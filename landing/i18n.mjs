@@ -295,7 +295,9 @@ export function applyLocale(nextLocale, { persist = true, animate = false } = {}
     }
   }
   if (changed) {
-    for (const fn of listeners) fn(resolved);
+    for (const fn of listeners) {
+      try { fn(resolved); } catch (err) { console.error(err); }
+    }
   }
   return resolved;
 }

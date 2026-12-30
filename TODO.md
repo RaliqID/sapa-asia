@@ -1,5 +1,97 @@
 # TODO — Sapa Asia · Landing interaktif
 
+---
+
+## Misi · Cleanup UI Congklak Challenge & Sushi Master · update: 2026-12-30
+
+**Goal**: Membersihkan copy Congklak Challenge dan menyederhanakan Sushi Master (hapus kredit, setelan resolusi, mode Latihan Bebas; kanvas tetap 1920×1080) tanpa mengubah gameplay lain.
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| MC1 | **Congklak: hapus kicker menu/topbar, label `Tutorial`** | orchestrator | ✅ Done | `landing/globeskip/congklak/{panels,data}.mjs`, `landing/globeskip/shell.mjs`; teks `MINI-GAME NUSANTARA`, `PERMAINAN TRADISIONAL INDONESIA · 7 X 7`, `Tutorial Interaktif` absen; hero tutorial `TUTORIAL · LANGKAH n DARI 5`; Playwright `landing/qa/congklak-browser.mjs` -> `landing/evidence/congklak-cleanup-2026-12-30/qa-report.json` (21 cek, 0 gagal/console/page/request error, 24 screenshot). |
+| MC2 | **Sushi: hapus kicker/kredit/resolusi/Latihan Bebas, kanvas 1920×1080** | orchestrator | ✅ Done | `landing/globeskip/sushi/{view,data,engine,storage,render}.mjs`, `sushi.css`; menu 6 tombol (Karir, Tanpa Batas, Toko, Resep, Pencapaian, Pengaturan), tanpa layar Kredit/selector resolusi/mode Latihan; kanvas & renderer `1920×1080`; `ASSET_CREDITS.md` tetap; Playwright `landing/qa/sushi-master-browser.mjs` -> `landing/evidence/sushi-cleanup-2026-12-30/qa-report.json` (24 cek, 0 gagal/console/page/request error, 36 screenshot). |
+| MC3 | **Tes, build, gerbang rilis & dokumentasi** | orchestrator | ✅ Done | `landing/test/sushi-master.test.mjs`, `landing/qa/minigame-stage04-browser.mjs`; `node --test` **151/151 PASS**; `node scripts\build-static.mjs` BUILD OK; `scripts/verify.ps1` **exit 0** (189 modul, 20 suite, 48 dist, 0 rahasia); `README.md`, `DECISION_LOG.md` D-41. |
+
+---
+
+---
+
+## Misi · PPOPPI (`ppoppi`) Pengganti Populasi Lebih Tinggi/Rendah (`population-higher-lower`) · update: 2026-12-30
+
+**Goal**: Mengganti mini-game `Populasi: Lebih Tinggi atau Lebih Rendah` (`population-higher-lower`) di Mini-Game Globe dengan **PPOPPI** (`ppoppi`), gim ketelitian & puzzle dalgona Korea 1280×720 bergaya warung jalanan (10 bentuk, ukir tahan-tekan, Crack Meter bercabang, 3 mode: Klasik 7 tahap, Time Attack, Latihan, 3 kesulitan, 4 skin jarum & 3 tema meja, koin/XP/pencapaian, BGM + 12 SFX WebAudio orisinal) tanpa mengganggu 6 game lain maupun Pulau Festival 3D.
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| PP1 | **Penggantian Katalog, Router, Koleksi, Progres Harian & Ikon (`population-higher-lower` -> `ppoppi`)** | orchestrator | ✅ Done | `landing/globeskip/{shell,app,collection,storage,games-batch1,engines,icons}.mjs`, `landing/dashboard.html`, `landing/globeskip/data/collection.json` (kit `dalgona-tin`), `landing/globeskip/kit/dalgona-tin.png`; hub tetap 7 kartu, `dailyKey: 'ppoppi'`, `completedMap` 4 misi harian utuh, stat koleksi `ppoppiExtracted`; sisa referensi pop-ladder sudah dihapus dari runtime/tes. |
+| PP2 | **Engine Murni 10 Bentuk, Crack Meter, Skor, Storage & Audio WebAudio** | orchestrator | ✅ Done | `landing/globeskip/ppoppi/{data,shapes,damage,scoring,engine,storage,audio}.mjs`; 10 bentuk (4 terbuka awal, 6 terkunci), validasi berurutan anti-skip/anti-teleport, jeda aman dari `lastValidPoint`, penalti kecepatan, Crack Meter 100→0% (Safe/Warning/Critical, retakan bercabang, shatter, latihan bebas retak), 3 mode (`classic` 7 tahap internal, `time-attack`, `practice`), 3 kesulitan, skor `1000 + 0–500 + 0–300 + 0–200 - penalti`, 6 pencapaian, BGM pentatonik Korea + 12 SFX. |
+| PP3 | **Kanvas 1280×720 Prosedural, Panel UI, Tema, Skin & Responsif** | orchestrator | ✅ Done | `landing/globeskip/ppoppi/{render,panels,view}.mjs`, `ppoppi.css`; palet caramel/honey/dark-chocolate, latar warung Korea 100% Canvas 2D prosedural, menu utama/toko/panduan/HUD/jeda/hasil, audio master/music/sfx + mute tersimpan, tanpa aset eksternal atau IP Squid Game. |
+| PP4 | **Dokumentasi, Kredit Aset, Unit Test, QA Playwright & Gerbang Rilis** | orchestrator | ✅ Done | `README.md`, `ASSET_CREDITS.md`, `DECISION_LOG.md`, `landing/test/{ppoppi,globeskip-asia}.test.mjs`, `landing/qa/{ppoppi-browser,minigame-stage04-browser}.mjs`; `node --test` **150/150 PASS** (9/9 `ppoppi.test.mjs`); Playwright `landing/qa/ppoppi-browser.mjs` -> `landing/evidence/ppoppi-2026-12-30/qa-report.json` (26 cek lintas 375/768/1024/1440, 0 gagal, 0 console/page/failed request, 22 screenshot); `scripts/verify.ps1` **exit 0** (189 modul, 20 suite, 48/48 dist, 0 rahasia). |
+| PP5 | **Redesign Anti-Slop (3 Mode, Tanpa Daily/Level/Korea) & Perbaikan Visual Menu** | orchestrator | ✅ Done | `landing/globeskip/ppoppi/{data,shapes,storage,panels,view,render,ppoppi.css}`, `landing/globeskip/shell.mjs`, `landing/globeskip/data/collection.json`; mode `classic` 7 tahap internal + `time-attack` + `practice`, tanpa layar pilih level, teks Korea, `Dalgona Artisan`, atau `← Arcade`; copy ringkas; bayangan dalgona dihapus, ikon koin SVG, ikon pengaturan sliders, jarum menu sama dengan in-game; hook harian hub + koleksi tetap jalan pada run selesai; `node --test` **151/151 PASS**; `node scripts\build-static.mjs` OK; `scripts/verify.ps1` **exit 0**; Playwright `landing/qa/ppoppi-browser.mjs` -> `landing/evidence/ppoppi-redesign-2026-12-30/qa-report.json` (26 cek lintas 375/768/1024/1440, 0 gagal/console/page/request error, 17 screenshot). |
+
+---
+
+---
+
+## Misi · Congklak Challenge 7x7 (`congklak-challenge`) Pengganti Pilihan Langka (`rare-picks`) · update: 2026-12-30
+
+**Goal**: Mengganti mini-game `Pilihan Langka` (`rare-picks`) di Mini-Game Globe dengan permainan tradisional Indonesia **Congklak Challenge** 7x7 lengkap (aturan 14 lubang + 2 lumbung 98 biji, AI Mudah/Sedang/Sulit Minimax alpha-beta, Lokal 2 Pemain, Latihan, Tutorial 5 langkah, tema papan, BGM+SFX WebAudio, statistik & 5 pencapaian, simpan/muat) tanpa mengganggu 6 game lain atau Pulau 3D.
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| CK1 | **Penggantian Katalog, Router, Koleksi & Ikon (`rare-picks` -> `congklak-challenge`)** | orchestrator | ✅ Done | `landing/globeskip/{shell,app,collection,storage,games-batch2,engines,icons}.mjs`, `landing/dashboard.html`; 7 game hub utuh, `dailyKey: null` (4 misi harian utuh), `NO_FLAG_TERRITORY_IDS` & `subregionLabel` dipertahankan. |
+| CK2 | **Engine Murni 7x7, AI Minimax Alpha-Beta, Storage & Audio WebAudio** | orchestrator | ✅ Done | `landing/globeskip/congklak/{data,engine,ai,storage,audio}.mjs`; konservasi 98 biji, lanjut sebar, giliran ekstra, tangkap seberang `13-p`, sapu akhir, Minimax depth-5 + `validateAiMove`, 5 pencapaian & simpan/muat di `storage.mjs`, BGM + 8 SFX + kontrol volume/bisu di `audio.mjs`. |
+| CK3 | **Kanvas 1280x720 Prosedural, Panel UI, Tema, Tutorial 5 Langkah & Optimasi Render** | orchestrator | ✅ Done | `landing/globeskip/congklak/{render,panels,view}.mjs`, `congklak.css`; 3 tema papan, 3 kecepatan animasi, input lock, saran langkah, riwayat langkah, overlay jeda/serah-terima, cache layer statis offscreen + gate rAF saat jeda. |
+| CK4 | **Dokumentasi, Kredit Aset, Unit Test & QA Playwright (`375/768/1024/1440`)** | orchestrator | ✅ Done | `README.md`, `ASSET_CREDITS.md`, `landing/test/{congklak,globeskip-asia}.test.mjs` (**141/141 PASS**; 8/8 `congklak.test.mjs`), `landing/qa/congklak-browser.mjs` -> `landing/evidence/congklak-2026-12-30/qa-report.json` (22 cek lintas `375/768/1024/1440`, 0 gagal/console/page/request error, 24 screenshot diverifikasi). |
+
+---
+
+---
+
+## Misi · Sushi Master Menggantikan Kuis Bentuk Negara di Mini-Game Globe · update: 2026-12-30
+
+**Goal**: Menghapus mini-game `country-outline-quiz` (Kuis Bentuk Negara) dari Mini-Game Globe dan menggantinya dengan **Sushi Master**, game memasak pixel art 2D (menu utama, HUD, jeda, hasil, pengaturan; mode Karir 5 level, Tanpa Batas, Latihan; progres, koin, bintang, toko, resep, pencapaian, simpan/muat, audio) tanpa menyentuh 6 game globe lain dan tanpa dependency npm baru.
+
+| ID | Task | Owner Agent | Status | Bukti / Verifikasi |
+|----|------|------------|--------|--------------------|
+| S1 | Riset aset CC0 & kredit | orchestrator | ✅ Done | `ASSET_CREDITS.md` tabel Asset / Source URL / Creator / License (karsiori, kangaru111, Tozan, aset orisinal); 31 sprite di `landing/globeskip/sushi/assets/sprites/` + BGM `assets/audio/asian-oriental.mp3` (1.225.173 B) |
+| S2 | Implementasi modul Sushi Master | orchestrator | ✅ Done | `landing/globeskip/sushi/{data,engine,storage,audio,render,view}.mjs` + `sushi.css`; 9 bahan, 11 resep, 5 tahap persiapan, validasi resep salah/berlebih, kombo, bonus cepat, 5 level karir, Tanpa Batas, Latihan, 16 item toko (resep/dekorasi/varian), 10 pencapaian, state Loading/Empty/Error/Partial |
+| S3 | Ganti kontrak `country-outline-quiz` → `sushi-master` | orchestrator | ✅ Done | `landing/globeskip/{app,shell,collection,storage,games-batch2}.mjs`, `landing/dashboard.html`, `data/collection.json` (kit `border-loupe` → `sushi-plate`, `border-loupe.png` dihapus, `sushi-plate.png` baru), total harian 5 → 4; `landing/test/sushi-master.test.mjs` (10 tes) + pembaruan `landing/test/globeskip-asia.test.mjs` |
+| S4 | QA browser 4 viewport + stage04 | orchestrator | ✅ Done | `landing/qa/sushi-master-browser.mjs` → `landing/evidence/sushi-master-2026-12-29/qa-report.json` (24 cek, 0 gagal, 0 console/page/failed request, 28 screenshot 375/768/1024/1440); `landing/qa/minigame-stage04-browser.mjs` → `landing/evidence/minigame-stage04-sushi-2026-12-29` (14 cek, 0 gagal, 11 screenshot) |
+| S5 | Gerbang rilis | orchestrator | ✅ Done | `node --check` 13 modul exit 0; `node --test` **116/116 PASS**; `node scripts\\build-static.mjs` BUILD OK (36 berkas sushi di `dist/`, 28 sprite + mp3); `scripts\\verify.ps1` **exit 0** (157 modul valid, 16 suite tes lulus, 48 negara lengkap, 0 rahasia) |
+| S6 | Polish visual 2026-12-30 (scene, sprite bg hitam, UI) | orchestrator | ✅ Done | `render.mjs` ditulis ulang (ruang restoran: dinding papan, shoji, plakat, lentera glow radial, noren + crest, rak, pot nabe, meja counter, papan persiapan hinoki, pelanggan 96x192 + gelembung pesanan + bar kesabaran, skala chef); `view.mjs` (pesanan pindah ke atas kanvas, panel persiapan saja saat bermain, ikon SVG item toko non-resep per item); `sushi.css` (tile sprite terang `#fff8ea` di 4 selector, layout bermain 2 kolom >=1180, grid bahan 9/3 kolom, ikon toko); bukti `landing/evidence/sushi-master-2026-12-29/*.png` (28 screenshot, QA 24 cek 0 gagal/0 error); `node --test` **116/116 PASS**; `build-static` BUILD OK; `verify.ps1` **exit 0** |
+| S7 | Feedback user 2026-12-30: aset resep, potong manual, panel persiapan (D-36) | orchestrator | ✅ Done | `roll-7.png`/`roll-8.png` orisinal untuk Rainbow Roll/Futomaki Deluxe + `knife.png` (Knife Pack 2D CC0, `ASSET_CREDITS.md`); `view.mjs` potong lewat drag pointer di kanvas dengan target bracket, garis potong, jejak bilah, fallback keyboard, tanpa tombol cut; `render.mjs` `cutTargetBounds` dibatasi 2 potongan (640/679/718); `sushi.css` + `view.mjs` header tahap, 5 chip sejajar, bar umpan balik, kotak potong 3 pip, empty state non-dashed; tes `sushi-master.test.mjs` 11/11; QA `qa-report.json` 24 cek 0 gagal/0 console/page/failed request + screenshot `prep-empty-*.png`/`cut-*.png`; `node --test` **117/117 PASS**; `build-static` BUILD OK; `verify.ps1` **exit 0** |
+| S8 | Feedback user 2026-12-30: pisau dapur kecil, potongan lebih kecil, potong presisi, panel longgar (D-37) | orchestrator | ✅ Done | `knife.png` orisinal 32x12 (Knife Pack dihapus dari `CREDIT_LINES` 4 entri + `ASSET_CREDITS.md`), `drawKnifeSprite` 56x21; `PIECE_W`/`PIECE_H`/`CUT_SPACING` 62/70/70, `cutTargetBounds` cx 640/675/710 top 382 bottom 452 halfW 31; `cutStrokeHitsCenter` elips 10x12 + min drag 20 px, tolak potongan meleset dengan umpan balik, goyangan kecil diterima, panduan zona tengah di kanvas; `sushi.css` header/chip/umpan balik/kotak potong/empty state dilonggarkan; tes `sushi-master.test.mjs` disesuaikan; QA `qa-report.json` 24 cek 0 gagal/0 console/page/failed request (uji tolak meleset + drag bergoyang lolos, `networkidle` sebelum buka game); `node --test` **117/117 PASS**; `build-static` BUILD OK; `verify.ps1` **exit 0** |
+
+### Catatan terbuka
+- Perubahan Sushi Master belum di-commit / di-push (STOP-GATE menunggu persetujuan user).
+- Aset `pixel-sushi-icon` tidak dipakai karena kreator/lisensi belum terverifikasi.
+- Rerun `landing/qa/minigame-stage04-browser.mjs` pada 2026-12-30 macet (timeout >10 menit, proses dihentikan); bukti stage04 memakai run 2026-12-29 karena kontrak koleksi/kit tidak berubah sejak itu.
+
+### Ringkasan
+Progress 8/8 done (S1–S8) · Kuis Bentuk Negara diganti Sushi Master · 7 kartu hub (6 game lama utuh) · 24 cek Playwright 4 viewport 0 gagal · 117/117 tes PASS · `verify.ps1` exit 0 · polish visual 2026-12-30 (scene, tile sprite terang, ikon toko, layout bermain) · perbaikan aset resep + potong manual + panel persiapan (D-36) · pisau dapur kecil orisinal + potongan lebih kecil + potong presisi tengah + panel longgar (D-37)
+
+---
+
+## Misi · Mini-Game Globe Asia-Only & Pembersihan Fitur Pulau Berulang · update: 2026-12-29
+
+**Goal**: Membatasi seluruh 7 mini-game `landing/globeskip/*` hanya ke Asia (51 negara, 5 kawasan), menghapus mini-game/fitur Pulau Festival 3D yang menduplikasi bagian belajar situs (tanpa menyentuh konten belajar `dashboard-language.mjs`, `dashboard-quest.mjs`, `quest-stop-builder.mjs`, `srs-deck.mjs`), dan memastikan cakupan Asia lengkap di 5 kawasan.
+
+| ID | Task | Owner Agent | Status | Bukti / Verifikasi |
+|----|------|------------|--------|--------------------|
+| A1 | Filter Asia 51 negara di seluruh data & mesin 7 game globe (`globeskip`, `globe-hunt`, `population-higher-lower`, `city-guesser`, `country-outline-quiz`, `flag-map-quiz`, `rare-picks`), koleksi, proyeksi globe, petunjuk, label, copy, tier | orchestrator | ✅ Done | `landing/globeskip/{data-loader,engines,collection,collection-view,shell,globe,app,games-batch1,games-batch2}.mjs`, `data/{countries,polygons,outline,collection}.json`, `globe-hunt-clues.json`, `flags/{hk,mo,mv}.svg`; `gs-check.mjs`: negara 51, poligon 54, featured 51, world 288, kelompok kenang-kenangan 13 (39 item), clues 67, outline 51/44, flags 51/0 bad/20 confOk, daily 60 hari 0 null, random 50/50, hunt bad 0 distinct 46, pop constraints 0 isu, guesser 107 kota/51 featured, 17 rare clues >0 |
+| A2 | Cakupan Asia 5 kawasan lengkap + kontrak regresi permanen | orchestrator | ✅ Done | Asia Timur 8 (`CHN, JPN, KOR, PRK, TWN, HKG, MNG, MAC`), Asia Tenggara 11, Asia Selatan 9, Asia Tengah 5, Asia Barat 18 = **51**; 48 negara katalog (`PSE`↔`PSX`) + TWN/HKG/MAC; `landing/test/globeskip-asia.test.mjs` (4 tes) PASS |
+| A3 | Hapus fitur Pulau yang menduplikasi bagian belajar (detektif/saksi, kuis lentera & time-trial, kuis resep/etiket dapur, frasa ucapan toko) + adaptasi storage, copy, CSS, tes | orchestrator | ✅ Done | `landing/minigames/{mg-games-data,mg-modals-play,mg-modals-ext,mg-cutscene,mg-assets,mg-world-3d,mg-storage}.mjs`, `landing/dashboard-minigame.{mjs,css}`, `landing/test/minigame.test.mjs`; 5 mini-game Pulau tersisa (lentera, dapur 12 resep × 2 langkah, toko 24 skenario, artefak, teh 2 langkah); copy `7 -> 5 mini-game` di `landing/dashboard.html:70,308` & `landing/nara-companion.mjs:142` |
+| A4 | QA browser 4 viewport + gerbang rilis | orchestrator | ✅ Done | `landing/evidence/asia-only-2026-12-29/qa-part-{375,768,1024,1440}.json` + screenshot: 375 13 cek, 768 13 cek, 1024 13 cek, 1440 14 cek, 0 gagal/error/failed request/overflow; `node --test` **106/106 PASS**; `node scripts\\build-static.mjs` BUILD OK; `scripts\\verify.ps1` **exit 0** (148 modul valid, 15 suite tes lulus, 48 negara lengkap, 0 rahasia) |
+
+### Catatan terbuka
+- Cek browser tertarget `landing/qa/asia-only-browser.mjs` (modal tugas Pulau 5 game + copy bebas fitur terhapus) masih dijalankan terpisah; hasil final dicatat setelah run selesai.
+- Perubahan belum di-commit / di-push (STOP-GATE menunggu persetujuan user).
+
+### Ringkasan
+Progress 4/4 done (A1–A4) · 7 game globe Asia-only · 51 negara / 5 kawasan · Pulau 5 mini-game · `verify.ps1` exit 0 · 106/106 tes PASS
+
+---
+
 ## Misi · Sync Push Raditya (`7975fdd..d7976b6`) & Fix EN `1280×720` Coach Step Clip (`S6`) · update: 2026-12-30
 
 **Goal**: Mengintegrasikan 6 commit terbaru Raditya (`7975fdd..d7976b6`: transisi Ruang Bahasa/Kalender/Asisten, single-viewport Ask Nara, bottom sheet Atlas mobile, simetri drawer Profil ID/EN, HUD mobile Pulau 3D + Sprint/Fullscreen + Android Super Low), menutup regresi pemotongan baris ke-3 `coach-en-1280` akibat wrap 2 baris pada single-viewport `100dvh`, dan memverifikasi ulang seluruh gerbang kualitas.
@@ -7,6 +99,8 @@
 | ID | Tahap | Owner | Status | Bukti / Verifikasi |
 |----|-------|-------|--------|--------------------|
 | S6 | **Fast-Forward Pull `9e405f7..d7976b6` (6 commit) + Audit Visual + Fix Clip `coach-en-1280`** | orchestrator | ✅ Done (STOP-GATE) | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, **`128/128` tes PASS**, `48/48` `dist/`, `0` rahasia); `uislop_scan` strict **`0/100`** (`dashboard-journal-coach.css`, `dashboard-profile-drawer.css`, `dashboard-language.css`, `dashboard-inspector.css`); Playwright `task-13573` (`5/5` viewport: `ovf=0, hDiff=0, clippedSteps=0, clippedChips=0, lowContrast=[], hiddenLeaks=0, errs=[]`); `coach-en-1280.png` diverifikasi visual utuh 3 langkah tanpa potong. |
+
+---
 
 ---
 
@@ -21,6 +115,8 @@
 
 ---
 
+---
+
 ## Misi · Asisten Nara Session Workflow & Layout Overhaul (`N1`–`N2`) · update: 2026-12-30
 
 **Goal**: Menghilangkan kebingungan pil waktu `5/10/15 mnt` pada Asisten Nara dengan label jelas (`Target waktu luang`), mode kecepatan (`Cepat/Rutin/Mendalam`), bar alokasi waktu tersegmen, penanda langkah aktif (`Berikutnya/Selesai`), perbaikan urutan `FOCUS_ORDER.language`, dan menghilangkan pemotongan langkah/chip pada viewport `1280×720` & `1440×900` (`ID`/`EN`, Light/Dark, `375px`).
@@ -29,6 +125,8 @@
 |----|-------|-------|--------|--------------------|
 | N1 | **Overhaul Workflow & Layout Asisten Nara** (`dashboard-coach-plan.mjs`, `dashboard-learning.mjs`, `dashboard-journal-coach.css`, `quest-and-srs.test.mjs`) — tambah `SESSION_PRESETS`, `renderSessionBudgetBarHtml`, `getStepCtaLabel`, perbaiki `FOCUS_ORDER.language` (`desk -> quest -> atlas -> expedition`), ganti `height` kaku dengan `min-height: 460px` equal-height bebas potong, warna solid `WCAG AA` tanpa `color-mix` kabur, full `ID`/`EN`, tanpa timer placebo | orchestrator | ✅ Done | `landing/dashboard-coach-plan.mjs`, `landing/dashboard-learning.mjs`, `landing/dashboard-journal-coach.css`, `landing/test/quest-and-srs.test.mjs`. |
 | N2 | **Verifikasi Gerbang Akhir (`verify.ps1`, `uislop=0`, Playwright `1440/1280/375` Light/Dark `ID/EN`) & Push `origin/main`** | orchestrator | ✅ Done | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, `127/127` tes PASS, `48/48` `dist/`, `0` rahasia); `uislop_scan` strict **`0/100`** (`dashboard-journal-coach.css`); Playwright `task-13480` (`5/5` viewport: `ovf=0`, `hDiff=0` desktop, `clippedSteps=0`, `clippedChips=0`, `lowContrast=[]`, `hiddenLeaks=0`, `hasTimer=false`, `errs=[]`); `coach-light-1440.png` diverifikasi visual. |
+
+---
 
 ---
 
@@ -41,6 +139,8 @@
 | T1 | **Fast-Forward Pull `origin/main` (`5c4695d -> 69a75b8`) & Audit Menyeluruh** — cek `preview.mjs`, `build-static.mjs`, 56 klip cutscene MP3, `aislop_scan`, `uislop_scan`, parity `48/48`, dan Playwright `/masuk` + `/landing/` + `/dashboard` | orchestrator | ✅ Done | 5 commit masuk bersih (`169` `.mjs`, `126/126` awal PASS); `56/56` cutscene MP3 ada di `src` & `dist`; `MISSING IN preview.mjs: []`; `auth.css` & `auth.html` `uislop 0/100`; `parity 48/48 (100%)`. |
 | T2 | **Perbaikan & Polish Pasca-Pull** — locale dinamis Google Sign-In (`ID`/`EN` + auto re-render saat ganti bahasa) di `landing/auth-page.mjs`, hapus duplikat kunci `Nyalakan Pesta Puncak Festival!` di `landing/minigames/mg-i18n-en.mjs`, rapikan ternary redundan `landing/i18n.mjs`, tambah tes regresi `registerTranslationLayer` di `landing/test/i18n.test.mjs`, dan sinkronkan `README.md` (`169` `.mjs`, `127` tes, `/admin`, `2FA TOTP`, `ETag/304`, Pulau 3D dwibahasa & atribusi `CC BY 4.0`). | orchestrator | ✅ Done | `landing/auth-page.mjs`, `landing/minigames/mg-i18n-en.mjs`, `landing/i18n.mjs`, `landing/test/i18n.test.mjs`, `README.md`; duplikat `no-dupe-keys` hilang di `aislop_scan` (`error: 0`). |
 | T3 | **Verifikasi Gerbang Akhir (`verify.ps1`, `aislop`, `uislop`, Playwright) & STOP-GATE** | orchestrator | ✅ Done (STOP-GATE) | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, **`127/127` tes PASS**, `48/48` `dist/`, `0` rahasia); `audit-profile-parity.mjs` **`48/48` (`100%`)**; `uislop_scan` strict `0/100` (`auth.css`, `auth.html`); `aislop_scan` `landing/minigames` `error: 0` (duplikat kunci bersih); Playwright `task-13404`: `/masuk` (`ID`/`EN`/`375px`), `/landing/` (`EN 1280px`), `/dashboard` `ovf=0`, `hiddenLeaks=[]`, `pageErrors=[]`, `failedReqs=[]` (`403` GSI hanya akibat port acak uji ≠ `127.0.0.1:4242`). |
+
+---
 
 ---
 
@@ -57,6 +157,8 @@
 
 ---
 
+---
+
 ## Misi · Bilingual Responsive Polish (ID & EN), Enterprise Security Hardening & Luxury Owner/Admin Console (`/admin`) (`SCOPE_MODE: A` · `A1`–`A4`) · update: 2026-12-30
 
 **Goal**: Menutup 100% bentrokan layout/responsif dwibahasa ID & EN lintas seluruh viewport (termasuk bentrokan Hero EN `Open atlas` vs `Featured stops` / `Photo credits`), memperkeras keamanan OWASP (RBAC `owner`/`admin`/`user`, anti-CSRF token per sesi, atomic store write, proteksi akun ditangguhkan, header keamanan/CSP ketat), serta membangun akun Owner/Admin & Dashboard Admin mewah (`/admin`) lengkap dengan manajemen pengguna, sesi global, log audit, kebijakan situs, dan kesehatan sistem tanpa menyentuh jalur minigame rekan (`MINIGAME_TOUCHED=0`).
@@ -67,6 +169,8 @@
 | A2 | **Hardening Keamanan OWASP + RBAC (`owner`/`admin`/`user`) + Backend Admin API (`landing/admin-api.mjs`) & CLI Owner (`scripts/manage-admin.mjs`)** — atomic store write, secret persisten lokal, `csrfToken` per sesi (`X-CSRF-Token`), `status` akun (`active`/`suspended`), `ADMIN_CSP` + header keamanan, first-run Owner bootstrap berbasis Setup Key (0 hardcoded password), seluruh endpoint `/api/admin/*` & `/api/site-banner` | orchestrator | ✅ Done | `landing/auth-api.mjs`, `landing/auth.mjs`, `landing/admin-api.mjs` (private, `404` via HTTP), `landing/preview.mjs` (`ADMIN_CSP`, `CORP`, `HSTS`, `X-Robots-Tag`, `Disallow: /admin`), `scripts/manage-admin.mjs`, `scripts/build-static.mjs`, `landing/robots.txt`; `node --check` 6/6 exit 0; `auth.test.mjs`, `preview.test.mjs`, `auth-security.test.mjs` (`11/11` PASS). |
 | A3 | **Console Owner/Admin Mewah (`/admin`) + Link Admin Kondisional & Banner Pengumuman Global** — 6 ruang kerja (`Ringkasan`, `Pengguna & RBAC`, `Keamanan & Audit`, `Sesi Global`, `Pengaturan Situs`, `Integritas Sistem`), Light/Dark, ID/EN, 0 emoji, 4 state lengkap, responsif `375/768/1280/1440`, `uislop_scan` strict `0/100`, `aislop_scan` `0` | orchestrator | ✅ Done | `landing/admin.html`, `landing/admin.css`, `landing/admin-views.mjs`, `landing/admin-app.mjs`, `landing/site-banner.mjs`, `landing/styles/i18n.css`, `landing/dashboard-profile-{drawer,settings}.mjs`, `landing/dashboard-profile-drawer.css`, `landing/dashboard-app.mjs` (fix sinkron sesi `/admin`↔`/dashboard`), `landing/world.html`, `landing/dashboard.html`, `landing/i18n-dict.mjs`; Playwright `task-12930` (`542/542` WCAG AA `0` gagal, `ovf=0`, `hiddenLeaks=0`, `bannerTextEn` sinkron, `consoleErrors=[]`, `pageErrors=[]`, `failedRequests=[]`); 9 screenshot diverifikasi visual. |
 | A4 | **Tes Keamanan/RBAC (`admin-security.test.mjs`), Verifikasi E2E Visual Playwright (`ID/EN`, Light/Dark, `/admin`) & Gerbang Akhir (`verify.ps1`, Parity `48/48`, `uislop=0`, `aislop=0`) + STOP-GATE** | orchestrator | ✅ Done (STOP-GATE) | `landing/test/admin-security.test.mjs` (30+ asersi keamanan/RBAC/CSRF/suspension/maintenance/CSV PASS); `scripts/verify.ps1` **exit `0`** (`167` `.mjs`, **`122/122` tes PASS**, `48/48` `dist/` + `dist/admin/index.html`, `0` rahasia, `PARITY_CHURN_REVERTED=1`); `audit-profile-parity.mjs` **`48/48` (`100%`)**; `uislop_scan` strict **`0/100`** (`admin.css`, `admin.html`, `styles/i18n.css`, `world.css`, `dashboard-profile-drawer.css`); `aislop_scan` **`0` non-minigame**; Playwright `task-12930` (`542/542` WCAG AA `0` gagal, `ovf=0`, `hiddenLeaks=0`, `errors=[]`, 9 screenshot diverifikasi visual); server live `127.0.0.1:4242` segar (`200 /admin`, `404 /landing/admin-api.mjs`, `401 /api/admin/overview`, `200 /api/admin/bootstrap-status`, `200 /api/site-banner`, `Disallow: /admin`); `MINIGAME_TOUCHED=0`, `ENV_LOCAL_STATUS=0`, `DIST_PRIVATE_API=False`. |
+
+---
 
 ---
 
@@ -83,6 +187,8 @@
 | R5 | **Deep 3D & Scroll Performance Optimization (Zero Visual Downgrade)** — `1024×1024` static-baked terrain shadow (hapus re-bake `2048×2048` 113k tris tiap 6 frame untuk pesawat/Santa), hapus `PointLight` global & `castShadow` Santa/4 rusa, merge 17 bank awan volumetrik Dashboard menjadi **1 `InstancedMesh` draw call** (`4×` lebih sedikit tris, `2` `sampler3D` + early discard, cache `24³` noise), `7.122`-tri `pickSurface` & integer-key `createSurfaceSampler` (`16×` lebih cepat hover & highlight negara), cegah double-render per frame, smart DPR `1.5` + adaptive downscaler, defer Hero 3D saat deep-link `#perjalanan`/`#cara-kerja` & `-88px` rootMargin `#anatomi-asia` agar tidak mencuri 100% GPU di balik header saat di Meja 3D, hapus `backdrop-filter` 95%-opaque header | orchestrator | ✅ Done | Benchmark BEFORE vs AFTER (`bench-and-audit.mjs`, SwiftShader CPU GL): Landing Panorama `896.8 -> 432.0 ms` (**`2.08×`**), Landing Atlas `758.3 -> 396.2 ms` (**`1.91×`**), Hover 6 gerak **`16.771 -> 3.796 ms` (`4.42×`)**, Dashboard Atlas **`>4.500 -> 482.2 ms` (`>9.3×`!!)**, `errs=[]`, `failedReqs=[]`; seluruh 9 screenshot `r9-*` & `r10-*` diverifikasi visual 100% identik/lebih tajam. |
 | R6 | **Verifikasi Gerbang Akhir Menyeluruh (`verify.ps1`, Parity `48/48`, `uislop=0`, `aislop=0` Non-Minigame, Live Server `4242`) & STOP-GATE** | orchestrator | ✅ Done | Terverifikasi & dirilis ke `origin/main` (`f075d6d`, `eb4e01f`). |
 | R7 | **Final Self-Improving Max-Optimization Pass: Instanced Billboard Batching, Geometry Merging, `-91.5%` Border Vertices, Live `Kualitas 3D` (`Otomatis/HD/Ringan`) & Fix Crash `ID↔EN` di Quest (`dashboard-quest.mjs:211`)** — batch `66` Santa spark/burst sprite -> **1** `InstancedMesh`, `26` asap pesawat -> **1** `InstancedMesh`, `20` awan lembut Landing -> **1** `InstancedMesh` (atlas `2×2` ter-cache), `18` sayap burung -> **1** `InstancedMesh`, gabung `5` rute udara & `~40` mesh pesawat statis per material + pita/tali kado Santa, hapus `castShadow` kado & pesawat bergerak, berbagi material 4 rusa (`3×` hemat VRAM) + throttle skinning `30 Hz`, lewati pembuatan pesawat di Dashboard, decimasi garis batas negara (`96.003 -> 8.187` segmen, `-91,5%`), tambah pengaturan hidup `Kualitas 3D` (`Otomatis/HD/Ringan` ID+EN) di `Pengaturan -> Umum`, tambah `[hidden]` guard di `styles/i18n.css`, dan perbaiki crash `TypeError: caches.basics.clear` saat ganti bahasa `ID↔EN` di `dashboard-quest.mjs:211` | orchestrator | ✅ Done (STOP-GATE) | `landing/{holiday-santa-3d,world-plane-flight,world-clouds-soft,world-atmosphere,world-ecosystem,world-scene,dashboard-prefs,dashboard-navigation,dashboard-profile-settings,dashboard-profile-drawer,dashboard-app,dashboard-quest,i18n-dict}.mjs`, `landing/styles/i18n.css` (`uislop=0/100`), `landing/test/{world-terrain-realism,i18n}.test.mjs`; Playwright `task-12652`: Landing Panorama **`177 -> 102` draw calls** (`avgMs 501.7 -> 425.3 ms`, `p95 1250 -> 900 ms`), Landing Atlas **`178 -> 103` calls**, border lines **`96.003 -> 8.187` (`-91.5%`)**, Dashboard Auto Pagi **`194 -> 137` calls** (dari `~260` sebelum batch Santa), `Lite` `553.2 -> 487.8 ms` (`points=0`, `shadowMap=false`), `Kualitas 3D` `3/3` reachable ID+EN, seluruh 13 viewport (`1440/1280/375`, Light+Dark, semua tab non-minigame) `ovf=0, hiddenLeaks=0, pageErrors=[], failedReqs=[]`; 7 screenshot `r7-*.png` diverifikasi visual tajam & 0 cacat. |
+
+---
 
 ---
 
@@ -138,6 +244,8 @@
 
 ---
 
+---
+
 ## Misi · Design Craft Overhaul, Aset 3D PBR Nyata, Quest Chronometer, Nara Context-Aware & Landing Optimization (`SCOPE_MODE: A` · `B0`–`B7`) · update: 2026-12-29
 
 **Goal**: Menghilangkan rasa template kotak-kotak/flat di layar utama non-minigame (Meja 3D, Quest, Ruang Bahasa, Dek SRS, Kalender, Asisten Nara), menghadirkan aset 3D & tekstur PBR CC0 nyata di Meja Ekspedisi 3D, membangun Live Chronometer + Bonus Kecepatan pada Quest 10-Pos, menghubungkan Asisten Nara dengan konteks belajar nyata lintas tahap, serta memulihkan & mengoptimalkan Landing Page (pesawat merah tanpa Santa, navbar terang, awan lembut, Meja Ekspedisi 3D HD beranimasi & scroll mulus) tanpa menyentuh jalur minigame rekan (`landing/dashboard-minigame.{mjs,css}`, `landing/minigames/*`, `landing/globeskip/*`).
@@ -155,6 +263,8 @@
 
 ---
 
+---
+
 ## Misi · Audit, Fix & Self-Improve Putaran 1 (`SCOPE_MODE: A`, Non-Minigame · `A0`–`A5`) · update: 2026-12-29
 
 **Goal**: Menutup seluruh temuan nyata hasil audit empiris (`375/768/1280/1440`, Terang & Gelap) dan meningkatkan mutu design, workflow, UX, aksesibilitas keyboard, serta modularitas non-minigame tanpa menyentuh jalur minigame rekan (`landing/dashboard-minigame.{mjs,css}`, `landing/minigames/*`).
@@ -167,6 +277,8 @@
 | A3 | **P1 Design & UX · Kamera Stempel 3D `/masuk`, Landing `5 Tahap` + `768/375px` Polish & Brand Tablet `768px`** | orchestrator | ✅ Done | Putaran 1 DITOLAK (`.chapter-link` menimpa `.panorama-primary` jadi krem + lerp kamera awal `/masuk`), diperbaiki & lolos ulang: `landing/auth-page.mjs`, `landing/auth.html`, `landing/expedition-table.mjs` (`immediate: true` saat mount -> Paspor & stempel kayu 3D tampil penuh di kiri kartu login), `landing/world.html` (`Nara · 5 Tahap`), `landing/world.css` (`.panorama-secondary` chip lembut `<=900px` + `h1` `max-inline-size: 9.5ch` di mobile), `landing/styles/dashboard-navbar.css` (`.brand-name` tampil pada `520–900px`); `uislop_scan` strict `0/100` (`world.css`, `dashboard-navbar.css`, `auth.html`); Playwright `PASS_A3_R2` (`primaryBg=rgb(23, 52, 43)`, `brand768.width=63`, `brand375.display=none`, `ovf=0`); 5 screenshot diverifikasi visual (`a3-auth-login-1440`, `a3-landing-boarding-1440`, `a3-landing-768`, `a3-landing-375`, `a3-atlas-768`). |
 | A4 | **P1 A11y & Modularitas · Keyboard `Escape`/Focus Dialog `aria-modal` & Refactor Fungsi Panjang Non-Minigame** | orchestrator | ✅ Done | `landing/quest-events.mjs` (`Escape` + focus masuk/kembali untuk semua 4 dialog `aria-modal`: picker, drawer materi `[data-qt-open-materials]`, catatan Nara `[data-qt-toggle-note]`, selebrasi — bug selector singular tertangkap & diperbaiki pada verifikasi adversarial), `landing/dashboard-app.mjs` (ekstrak `buildCoachTelemetry`, `getCountryRegionPeers`, `createProgressSyncBridge`, `scheduleInitialAtlasGuidance`), `landing/auth-page.mjs` (ekstrak `applyAuthPanelStates`, `bindAuthInputSanitizers`, `submitRegisterStep`, `startAuthCooldown` -> 3 warning `function-too-long` habis + salinan toast redirect selaras). |
 | A5 | **Verifikasi Adversarial Akhir, `verify.ps1`, Parity, Anti-Slop & STOP-GATE** | orchestrator | ✅ Done (STOP-GATE) | Pasca edit terakhir: `scripts/verify.ps1` **exit `0`** (`131` `.mjs`, **`102/102` tes PASS**, `48/48` `dist/`, `0` rahasia); `audit-profile-parity.mjs` **`PARITY_EXIT=0`** (`48/48` `PR-01..PR-19`, churn timestamp di-revert); `uislop_scan` strict `0/100` pada seluruh CSS/HTML berubah (terkecuali 1 false positive URL NASA `world.html:554`); `aislop_scan` (`landing/` `115` berkas): **`0` error, `0` security, `0` lint warning di cakupan non-minigame** (skor total tetap `72/100` karena 1 error + 9 lint warning berada di jalur minigame teman `dashboard-minigame.mjs:1909 'buildLiveBadgesHtml' is not defined`, tidak disentuh sesuai `SCOPE_MODE: A`); Playwright **`PASS_A5_ADVERSARIAL`** (`1.426` elemen diperiksa lintas Landing/Auth/Atlas/Sidebar/Quest/Drawer/Bahasa/SRS/Tour/Kalender/Coach/Meja 3D di `375/768/1280/1440` Terang & Gelap: `0` gagal WCAG AA, `0` overflow, `0` reachability, `0` `[hidden]` leak, `topbar_1280 gap=30`, `sidebar_closed_esc=true`, `quest_picker_esc`, `quest_material_esc`, `quest_note_esc` semua tertutup + fokus kembali ke pemicu, `0` console/page/network error); 4 screenshot pasca-edit diverifikasi visual (`a5-{quest-trail,bahasa-srs,calendar,coach}-dark-1440.png`); `MINIGAME_TOUCHED=0`, `ENV_TRACKED=`, `DIFF_SECRET_HITS=0`; server live `PID 10456` `HTTP 200` (`/landing/`, `/masuk`, `/dashboard`). **STOP-GATE: menunggu persetujuan eksplisit user sebelum `git commit` / `git push`.** |
+
+---
 
 ---
 
@@ -188,6 +300,8 @@
 
 ---
 
+---
+
 ## Misi · Overhaul V3: Santa Default, Presisi Layout, Foto==Caption, Dialog Murni & VoiceStudio (`V1`–`V7`) · update: 2026-12-29
 
 **Goal**: Menuntaskan seluruh revisi baru pada `docs/OVERHAUL-ROADMAP-V3.md` secara bertahap (satu fase per satu fase, nol halusinasi, tanpa menyentuh jalur game Pulau Festival 3D milik teman).
@@ -202,6 +316,8 @@
 | V5 | **VoiceStudio Eksternal (`OmniVoice GGUF` RTX 3050): Pilot 5 Bahasa → Batch 48 Sapaan & 12 Dialog → Integrasi Player** | orchestrator | ✅ Done | Eksternal `C:\Users\raso8\projects\VoiceStudio` (`SHA256_OK=True`, `Q8_0` `901,5 MB`, **RTX 3050 Vulkan0 `fp16: 1` `NV_coopmat2`**, `AGPL-3.0` di luar repo `Sapa Asia`); batch **`V5c`** via resident `tts-server-windows-x86_64.exe` (`32` steps, seed konsisten `100` NPC/sapaan & `202` penjelajah, `Opsi A` romanisasi khusus `THA` `31` klip): **`404/404` klip OK (`0` gagal, `4,95 MB` total < `15 MB` budget)** di `landing/media/audio/{phrases,dialogue}/` + `manifest.json`; sampel **`15` bahasa aksara langka** (`BTN`, `MDV`, `KHM`, `LAO`, `MMR`, `GEO`, `ARM`, `LKA`, `TLS`, `TKM`, `KGZ`, `TJK`, `THA`) dicek audio & jernih; klip pendek `PHL` `"Tulong!"` (`cbca369f060c.mp3`, `0,49 dtk`) diganti ulang (`seed=42`, `"Tulong"`); **`V5d`**: `landing/audio-player.mjs` (static-first, `playbackRate`, base-lang, dual-`/` prefix, normalisasi *tashkeel* Arab, fallback Web Speech nol `404`), terhubung ke `dashboard-prefs.mjs`, `quest-data.mjs`, `quest-events.mjs` (bug gate `hasSystemVoice` diperbaiki via `hasStaticAudioClip`), `dashboard-inspector.mjs`, `dashboard-app.mjs`, `showcase-desk.mjs`, `preview.mjs`, `scripts/build-static.mjs`, `landing/test/quest-and-srs.test.mjs`; `scripts/verify.ps1` **exit `0`** (`135` `.mjs`, **`99/99` tes PASS**, `0` rahasia); Playwright **`PASS_V5`** (`manifestStatus=200`, **`5/5` hit `audio/mpeg` `HTTP 200`**: Atlas `SAU` bertashkeel `e2a621775b13.mp3`, Ruang Bahasa `JPN` `9d9270ce50a8.mp3`, Dialog `JPN` `d908ebae890e.mp3`, Quest `JPN` `1.0x`/`0.75x`, `consoleErrors=0`, `pageErrors=0`, `failedRequests=0`); `ENV_TRACKED=`, `MINIGAME_TOUCHED=`. |
 | V6 | **Refactor Token CSS (`dashboard.css`) & Hapus Berkas Yatim (`japan-atlas.*` / `japan-world.*`)** | orchestrator | ✅ Done | `landing/styles/{tokens,dashboard-inspector,dashboard-dark,dashboard-navbar}.css`, `landing/dashboard.css` (`7.598 -> 4.843` baris), `landing/dashboard.html`, `landing/preview.mjs`, `scripts/build-static.mjs`; 6 berkas yatim dihapus (`japan-atlas-{3d,app,data}.mjs`, `japan-atlas.css`, `japan-world.{css,mjs}`) + 6 route mati dibersihkan (`japan-topics.mjs` & 3 route arsip tetap `200`); `0` aturan dark hilang vs `HEAD` (`197 -> 246` baris), `0` CSS proyek tanpa `[hidden]` guard (hanya `vendor/driver.css`); `uislop_scan` strict `0/100` (`landing/styles` `4` berkas & `landing/dashboard.css`); `scripts/verify.ps1` exit `0` (`131` `.mjs`, `99/99` tes PASS, `48` negara `dist/`, `0` rahasia); Playwright **`PASS_V6`** (`orphansRemoved: 404/404`, `archivalRoutes: 200/200/200`, `5/5` CSS `200`, `dark bg=rgb(12, 27, 22)`, tombol dark `Dengar`/`Baca Dasar` **`8.37:1`**, `Salin`/`Simpan`/icon **`12.62:1`**, `gap1280=16px`, `mobOverflow=0`, `jpnBg=rgb(251, 248, 237)`, `0` error); 4 screenshot diverifikasi visual (`v6-atlas-dark-1440.png` putaran 1 tertangkap transisi `120ms` di `300ms`, diverifikasi ulang settled `1000ms`); `ENV_TRACKED=.env.example`, `MINIGAME_TOUCHED=`. |
 | V7 | **QA E2E Penuh, WCAG AA, Anti-Slop, Sinkron `origin/main` & Release STOP-GATE (`commit`/`push`)** | orchestrator | ✅ Done (STOP-GATE) | Sinkron fast-forward 3 commit teman (`fd65df3`, `7a23f8d`, `1ffca41` -> `HEAD == origin/main`), 2 konflik diselesaikan (`dashboard-app.mjs` hapus `onLightingChange` + pertahankan `activity` reset; `preview.mjs` gabung `.webp` minigame + route audio statis); 2 bug nyata hasil audit `V7` ditutup (atomic theme flip `data-theme-switching` di `dashboard-app.mjs` + `tokens.css` menghilangkan kilatan tombol putih `1.08:1` di Dark Mode; `--ed-amber` `#a86c18 -> #8a5409` di `dashboard-journal-coach.css` menutup `4.17:1`); `uislop_scan` strict `0/100` (`tokens.css`, `dashboard-journal-coach.css`; scan penuh `landing/` `19/100` dengan `1` false positive URL NASA `world.html:554`); `aislop_scan` (`landing/` `115` berkas) `75/100` (`0` error, `25` warning kompleksitas); `scripts/verify.ps1` **exit `0`** (`131` `.mjs`, **`101/101` tes PASS** termasuk 2 tes baru minigame, `48/48` `dist/`, `0` rahasia); `audit-profile-parity.mjs` **`PARITY_EXIT=0`** (`48/48` `PR-01..PR-19`); Playwright **`verify-v7.mjs` 10 layar `0` gagal WCAG AA** (`atlasDefault: holidayClass=true`, `atlasLight/Dark 80/80`, `settingsLight 97/97`, `settingsDark 51/51`, `calendarLight/Dark 81/81`, `coachLight/Dark 50/50`, `bahasaLight 104/104`, `questLight 337/337`, `deskLight/Dark 36/36`, `minigameSmoke: 200 image/webp`, `375px` & `landing` overflow `0`, `consoleErrors=0`, `pageErrors=0`, `failedRequests=0`); 5 screenshot diverifikasi visual; `DIFF_SECRET_HITS=0`, `UNTRACKED_SECRET_HITS=0`, `MINIGAME_TOUCHED=0`, `404` MP3 (`4.95 MB`, catatan bobot `OmniVoice CC-BY-NC`). **Menunggu persetujuan eksplisit user sebelum `git commit` / `git push`.** |
+
+---
 
 ---
 
@@ -241,6 +357,8 @@ Progress **18/18 done** (`T1`–`T17`) · `verify.ps1` exit `0` (`126` modul, `9
 
 ---
 
+---
+
 ## Misi · Overhaul Pulau Festival 3D (M0–M6) · update: 2026-12-28
 
 **Goal**: Menjalankan `docs/MINIGAME-OVERHAUL-PLAN.md` — 3 trek musik CC0 terpisah, duduk terkoreksi, langit/cuaca/awan cerah-berawan, perbaikan WASD/pointer lock, aksesori proporsional, HUD bersih (3 tombol bulat + dock Suasana/Tugas), minimap + peta lengkap, transisi Grafis tirai awan, loading 4 state, panel objektif kolaps.
@@ -265,6 +383,8 @@ Progress **18/18 done** (`T1`–`T17`) · `verify.ps1` exit `0` (`126` modul, `9
 - ⏳ **Queued** — Perkecil/konversi tekstur PNG besar (`landing/media/minigame/world/`): `mtn-coastal-hills.png` (2.015 KB), `mtn-hero-volcano.png` (1.798 KB), `mtn-distant-alpine.png` (995 KB), `ground-grass.png` (661 KB), `ground-grass-nrm.png` (645 KB), `ocean-outer-2d.png` (642 KB), `waternormals.png` (620 KB), `ground-soil-nrm.png` (605 KB), `ground-soil.png` (594 KB).
 - ⏳ **Queued** — Audit `castShadow` batang pohon (jumlah *shadow casters* masih 530 pada pengukuran putaran 1 karena nama material batang belum tersaring).
 - ⏳ **Queued** — Sinkron koordinat `MAIN_QUESTS` di `landing/minigames/mg-quests.mjs` (mis. `quest-1` masih `[0, -18]` sementara `grand-hall` pindah ke `(0, -76)` di `mg-world-3d.mjs`) dan z-order label `Teleskop Barat` vs `Rumah Astronom` saat zoom `1.45` di `mg-map-2d.mjs`.
+
+---
 
 ## Misi · Profil Dashboard — panel padat interaktif, 48 negara setara, 48 landmark 3D · update: 2026-12-25
 
@@ -292,6 +412,8 @@ Progress **18/18 done** (`T1`–`T17`) · `verify.ps1` exit `0` (`126` modul, `9
 ### Ringkasan
 Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0` fixable, `uislop_scan` strict `0/100`, `verify.ps1` `70/70` PASS across `114` `.mjs`, `audit-profile-parity` `48/48` `1.0000`, Playwright **92/92 PASS** tanpa pengecualian `503`, serta uji `.env` live terverifikasi jujur).
 
+---
+
 ## Misi P21 · Guard `/api/capabilities` Suara 3D, Modularisasi `aislop >= 85`, & Uji `.env` Live · update: 2026-12-27
 
 **Goal**: Menutup error `503` saat suara NPC Pulau Festival 3D dijalankan offline (`geminiVoice: false` via `/api/capabilities`), membersihkan sisa utang modularisasi & duplikasi (`aislop >= 85/100`, `0` error, `0` fixable, seluruh modul baru terdaftar di `preview.mjs` & `build-static.mjs`), menguji alur `/api/nara-study` secara live terhadap `.env` tanpa membocorkan secret, lalu meluluskan seluruh gerbang (`verify.ps1`, `audit-profile-parity`, `uislop_scan` strict `0/100`, & 5 suite Playwright E2E) sebelum push rapi ke `origin/main`.
@@ -302,6 +424,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P21b | Refaktor modular & cleanup dead code/duplikasi lintas Dashboard & Mini-Game (`mg-modals-play.mjs` baru terdaftar di `preview.mjs` & `build-static.mjs`, plus `dashboard-app`, `dashboard-minigame`, `mg-*`) | @fixer + @reviewer | ✅ Done | `landing/minigames/mg-modals-play.mjs` terdaftar di `landing/preview.mjs:71` & otomatis di-build `scripts/build-static.mjs` (`landingDirs: minigames`); hapus dead fn `registerBlenderHallDynamics` (`mg-world-3d.mjs`), perbaiki `lanternMat` (`mg-character-3d.mjs`), pecah fungsi panjang/duplikasi (`dashboard-app`, `dashboard-minigame`, `mg-world-3d`, `mg-map-2d`, `mg-world-extras`, `mg-music`, `mg-sfx`, `mg-storage`, `mg-minimap`, `mg-perf-utils`, `mg-games-data`, `mg-quests`). Skor **`aislop` naik `79 -> 89/100`** (`errors: 0`, `fixable: 0`, `unused-vars: 0`, `duplicate-block: 0`) |
 | P21c | Uji `.env` live (`GET /api/capabilities`, `POST /api/nara-study`, & browser `/dashboard?tab=coach` + Pulau Festival 3D tanpa membocorkan key) | @ai-engineer + @qa-verifier | ✅ Done | `live-env-probe.mjs` CLI `.env`: `GET /api/capabilities` HTTP `200` `{"naraStudyAi":true,"geminiVoice":false}`; `POST /api/nara-study` mendapat upstream `429` (`Batas layanan Nara tercapai. Coba lagi nanti.`, ter-sanitasi tanpa kebocoran secret) dan browser otomatis fallback saran adaptif lokal (`BROWSER_COACH_ADVICE_LEN=229`) + audio Pulau 3D bebas `503` |
 | P21d | Verifikasi empiris menyeluruh pasca-edit akhir (`verify.ps1`, `audit-profile-parity`, `aislop`, `uislop_scan` strict `0/100`, 5 suite Playwright E2E) & push rapi ke GitHub | @qa-verifier + @devops | ✅ Done | `scripts/verify.ps1` exit 0 (`114` `.mjs` valid, **`70/70` tes PASS**, `dist/` 48/48, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `1.0000`); `npx aislop scan . --json` **`89/100`** (`errors: 0`, `fixable: 0`); `uislop_scan` strict **`0/100`** (`dashboard.html`, `dashboard.css`, `dashboard-minigame.css`, `mg-modals-play.mjs`); Playwright **92/92 PASS** (`ALL_E2E_EXITS=0,0,0,0,0,0` mencakup `live-env-probe`, `verify-p20`, `verify-p19-and-p20`, `audit-all-flows`, `probe-dark-gameplay`, `verify-all-e2e`) + inspeksi visual screenshot via `read_file` |
+
+---
 
 ## Misi P20 · Audit Celah Produk, Pemandu AI Nara 5-Tahap, Pencarian Cepat & Mutu Menyeluruh · update: 2026-12-27
 
@@ -317,6 +441,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P20f | Verifikasi empiris penuh (`verify.ps1`, `audit-profile-parity`, `aislop`, `uislop_scan` strict `0/100`, Playwright E2E **92/92 PASS** + inspeksi screenshot Desktop/Mobile Light+Dark) & push fast-forward GitHub | @qa-verifier + @devops | ✅ Done | Fresh pasca-edit akhir: `verify.ps1` exit 0 (`113` `.mjs`, `68/68` tes PASS, `dist/` 48/48, `0` rahasia); `audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `1.0000`); `uislop_scan` strict `0/100`; Playwright **92/92 PASS** (`verify-p20` **8/8** + `verify-p19-and-p20` **17/17** + `audit-all-flows` **27/27** + `probe-dark-gameplay` **11/11** + `verify-all-e2e` **29/29**, `ALL_REGRESSION_EXITS=0,0,0,0`); push fast-forward ke `origin/main` |
 | P20g | Endpoint `/api/capabilities` (`landing/preview.mjs`) & `hasStudyAi()` (`dashboard-learning.mjs`) agar mode lokal bebas error konsol `503` saat AI eksternal tidak dikonfigurasi | @fixer + @qa-verifier | ✅ Done | `preview.mjs` (`/api/capabilities` boolean-only, `200`/`HEAD`/`405`), `dashboard-learning.mjs` (`hasStudyAi`), tes baru `preview.test.mjs` lulus (`69/69` total tes Node), `verify.ps1` exit 0, `verify-p20.mjs` **8/8 PASS** dengan **`errs=[]` & `fails=[]` ketat tanpa pengecualian `503`** |
 
+---
+
 ## Misi P19 · Ekosistem Lengkap & Kompleks: 12 Bahasa (36 Topik), Dek SRS 48 Negara, Lencana & Paspor PNG, & Optimasi Pulau Festival 3D · update: 2026-12-27
 
 **Goal**: Mengubah Sapa Asia menjadi platform pembelajaran Asia yang utuh dan mendalam di seluruh 5 tahap: membuka seluruh 12 bahasa Asia (36 topik interaktif) di Ruang Bahasa berbasis dossier asli + menambahkan Dek Hafalan Cerdas SM-2 SRS 48 negara, menyatukan progres 5 tahap (termasuk Pulau Festival 3D) ke sistem 12 Lencana Ekspedisi + generator Kartu Paspor PNG siap unduh + Nara 5-tahap, mempercepat boot Pulau Festival 3D (`48 -> 21` GLB aktif) sekaligus memperbaiki koordinat teleport Kedai/Kios, toast HUD in-place, dan tata letak Mobile 375px, serta meluluskan seluruh tes unit baru (`quest-and-srs.test.mjs`), `verify.ps1`, `aislop_scan`, `uislop_scan` strict `0/100`, dan Playwright E2E penuh.
@@ -330,6 +456,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P19e | Suite tes unit baru `landing/test/quest-and-srs.test.mjs` (Quest 10-pos, dedup decoy, sumpit Daily, SM-2 SRS, 9 kursus dossier, 12 lencana) | @fixer | ✅ Done | `node --test` 61/61 pass (13 suite); 9 tes baru lulus; assertion streak diselaraskan ke API nyata `computeNextDailyStreak` (return angka, field `lastCompletedDate`) |
 | P19f | Verifikasi empiris menyeluruh pasca-edit akhir (`verify.ps1`, `audit-profile-parity`, `aislop` scan CLI, `uislop_scan` strict `0/100`, Playwright Desktop+375 + Regresi Penuh **84/84 PASS**: `17/17` P19+2× Archipelago, `27/27` 10-Pos+Daily+Bahasa+Mobile Dark, `11/11` Dark Gameplay, `29/29` Regresi + inspeksi visual semua screenshot) & push fast-forward ke GitHub | @qa-verifier + @devops | ✅ Done | `scripts/verify.ps1` exit 0 (`113` `.mjs` valid, `67/67` tes Node PASS across 13 suites, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `parityScore 1.0000`); `aislop` CLI `79/100` (`0` error, `0` fixable); `uislop_scan` strict `0/100` (`dashboard.css`, `dashboard-minigame.css`, `dashboard-language.css`, `dashboard-quest.css`, `dashboard.html`); Playwright **84/84 PASS** (`0` console/page/HTTP error, `0` overflow; visual `02`/`03`/`04`/`05`/`06`/`07`/`m01`/`m02`/`m03` terverifikasi via `read_file`); push fast-forward ke `origin/main` |
 
+---
+
 ## Misi P18 · Optimasi Menyeluruh & Profesional: Audit 10-Pos/Bahasa/Daily/375px, Arsitektur Modular (`aislop >= 87`), Performa, & Rilis · update: 2026-12-27
 
 **Goal**: Menemukan dan menutup seluruh celah gameplay/UI/performa tersembunyi melalui uji interaktif penuh (seluruh Pos 01→10 Ujian Cap Paspor Quest, 3 ronde Tantangan Harian, 1 topik tuntas Ruang Bahasa, dan audit visual Mobile 375px Dark/Light), memecah monolit 10-pos `dashboard-quest.mjs` (`4.913` baris) menjadi modul ESM kohesif serta membersihkan seluruh `function-too-long`/`duplicate-block`/`too-many-params`/`deep-nesting`/`no-unused-vars` (`aislop_scan` >= `86/100` MCP / >= `92/100` CLI, `errorCount: 0`, `uislop_scan` strict `0/100`), mengoptimalkan performa & aset (`preview.mjs` + pembersihan dead CSS), lalu meluluskan seluruh gerbang empiris segar dan push rapi ke `origin/main`.
@@ -342,6 +470,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P18d | Verifikasi empiris final pasca-edit akhir di atas `04d5a84` (`verify.ps1`, `audit-profile-parity`, `aislop_scan`, `uislop_scan` strict `0`, Playwright **79/79 PASS**: 5-Stage Navbar + Pulau Festival 3D `12/12`, Full 10-Stop + Daily + Bahasa + Mobile 375 Dark `27/27`, Dark Gameplay `11/11`, Regresi `29/29` + inspeksi visual semua screenshot) | @qa-verifier + @reviewer | ✅ Done | Fresh pasca-edit akhir: `scripts/verify.ps1` exit 0 (`103` `.mjs` valid, `52/52` tes Node PASS, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `1.0000`); MCP `aislop_scan` **`79/100`** (`passed: true`, `errorCount: 0`, `fixable: 0`); MCP `uislop_scan` strict **`0/100`** (7/7 CSS/HTML utama termasuk `dashboard-minigame.css` & `dashboard-quest.css`); Playwright **79/79 PASS** (`ALL_EXITS=0,0,0,0`, `0` console/page/HTTP error, `0` overflow; visual `m04` `ctaBottom=729 < dockTop=753`, `m05` `backTop=74`, `09-ruang-bahasa` `1/9`, `nav-1024/375`, `mg-01/02/03` terverifikasi via `read_file`) |
 | P18e | Git hygiene, secret scan (`0` temuan), sinkronisasi `origin/main@04d5a84`, commit terstruktur per domain, & push fast-forward ke GitHub | @devops + orchestrator | ✅ Done | Fast-forward sinkron ke `origin/main@04d5a84`, `assets/reports/profile-parity.json` timestamp-only dibersihkan, `secret-scan` `0` temuan, 3 commit logis per domain, push fast-forward bersih ke `origin/main` |
 
+---
+
 ## Misi P17 · Optimasi Menyeluruh, Integrasi `820b867` (10 Pos Seni 2D), Kartografi Malam 2D, & Rilis GitHub · update: 2026-12-27
 
 **Goal**: Memperkuat pengalaman Mode Gelap (`atlas-2d.mjs` kartografi malam + `MutationObserver` live repaint + tombol Studio Malam), menyelaraskan pembaruan terbaru kolaborator `origin/main@820b867` (peta seni budaya 2D 48 negara & 10 pos ekspedisi) tanpa konflik maupun regresi, menutup bug gameplay & kualitas kode nyata (`aislop_scan` kembali lolos gerbang `>= 70`, `errorCount: 0`, `fixable: 0`, `uislop_scan` strict `0/100`), meluluskan uji E2E mendalam + regresi penuh (`40/40 PASS`), lalu push fast-forward bersih ke `origin/main`.
@@ -352,6 +482,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P17b | Kartografi malam 2D (`atlas-2d.mjs`), harmoni Studio Malam Ruang Bahasa & Meja 3D, & perbaikan sinkronisasi XP Quest/Meja 3D | @designer + @fixer | ✅ Done | `landing/atlas-2d.mjs` (`REGION_FILL_DARK`, laut malam `#0d1e18`, `MutationObserver` tema live Dark `37` <-> Light `227`, `createAtlas2DNav` <80 baris); `dashboard-language.css` & `dashboard-expedition.css` (`#142a22`, `uislop_scan` strict `0/100`); `dashboard-shell-helpers.mjs:523` (`showLanguageXp = state.view === 'desk'`); `dashboard-expedition.mjs:603` + `dashboard-app.mjs:181` (`getQuestBonusXp` sinkron ke `#me-top-summary`) |
 | P17c | Integrasi penuh `origin/main@820b867` (10 pos ekspedisi & 48 peta seni budaya 2D) + perbaikan bug 10-pos & pembersihan mutu kode (`aislop_scan >= 75/100`, `errorCount: 0`, `fixable: 0`) | @fixer | ✅ Done | Seluruh fitur `820b867` utuh (`quest-art-landmarks.mjs`, `quest-country-worlds.mjs`, `quest-scenery.mjs`, `dashboard-quest.mjs/css`, `dashboard-tour.mjs`); fix bug penjaga Boss 10-pos `[0..8]` (`dashboard-quest.mjs:957`), deduplikasi `twoStepEtiquette` & `renderDailyStageCard`, split fungsi panjang (`auth-page.mjs`, `expedition-table.mjs`, `holiday-santa-3d.mjs`, `world-atmosphere.mjs`, `quest-daily.mjs`), hapus 34 banner komentar & semua `no-unused-vars`/`no-empty`/`thin-wrapper`; MCP `aislop_scan` naik `68 -> 75/100` (`passed: true`, `errorCount: 0`, `fixable: 0`) |
 | P17d | Verifikasi empiris penuh pasca-edit akhir (`verify.ps1`, `audit-profile-parity`, `aislop_scan`, `uislop_scan`, Playwright `11/11` Deep Gameplay + `29/29` Regresi, secret scan) & push fast-forward `origin/main` | @qa-verifier + @devops | ✅ Done | Fresh pasca-edit akhir: `scripts/verify.ps1` exit 0 (`85` modul `.mjs` valid, `43/43` tes PASS, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); MCP `aislop_scan` **`75/100`** (`passed: true`, `errorCount: 0`, `fixable: 0`); `uislop_scan` strict **`0/100`** (7/7 CSS/HTML utama); Playwright P17 Deep Gameplay **`11/11 PASS`** + Regresi Penuh **`29/29 PASS`** (`40/40`, `0` console/page/HTTP error, `0` overflow, semua screenshot visual termasuk peta seni 2D Nusantara 10 pos & cap stempel 3D `TERCAP THA` diverifikasi); push fast-forward ke `origin/main` |
+
+---
 
 ## Misi P16 · Finalisasi Poster ASIA48, Integrasi `ea1b4ca`, Uji Menyeluruh No-Kekurangan, & Release GitHub · update: 2026-12-27
 
@@ -364,6 +496,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P16c | Gerbang verifikasi akhir pasca-edit (`verify.ps1`, `audit-profile-parity.mjs`, `aislop_scan`, `uislop_scan` strict, `secret-scan`) | @security-reviewer + @qa-verifier | ✅ Done | Fresh pasca-edit akhir: `scripts/verify.ps1` exit 0 (`83` modul `.mjs` valid, `43/43` tes Node PASS, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `1.0000`); MCP `aislop_scan` repo **`72/100`** (`passed: true`, `errorCount: 0`, `confirmed-defect: 0`, `conservative-security: 0`); MCP `uislop_scan` strict **`0/100`** (`world.css`, `dashboard.css`, `dashboard.html`, `dashboard-quest.css`) & **`15/100`** (`landing/`, hanya URL NASA); secret-scan `0` kebocoran & `.env` ter-ignore |
 | P16d | Git hygiene, sinkronisasi non-force dengan `origin/main` (`ea1b4ca`), commit bersih, & `git push origin main` + konfirmasi SHA remote | @devops + orchestrator | ✅ Done | HEAD sinkron ke `origin/main@ea1b4ca` tanpa `--force`, `0` berkas `.env`/`dist/` ter-stage, rilis fast-forward ke `origin/main` |
 
+---
+
 ## Misi P15 · Polish Total Landing & 3D World (Anti-Flat, Bebas Titik Emas, Proporsi Landmark 3D) · update: 2026-12-26
 
 **Goal**: Merombak overlay flat/slop Landing (`Di kaki Himalaya` & `Ke mana dulu?` + celah visual bagian lain) menjadi desain kartografi editorial premium yang hidup & interaktif, menghilangkan seluruh titik emas/cokelat pengganggu pada peta & langit, mengecilkan serta menyatukan proporsi 48 landmark 3D + burung/kapal agar menyatu realistis dengan pegunungan & pulau tanpa kesan "ditimpa", dan memverifikasi visual penuh di 1440/768/375px + Dashboard Atlas 3D.
@@ -375,6 +509,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P15c | Redesign editorial interaktif `#permukaan` (`Di kaki Himalaya`) & `#tujuan` (`Ke mana dulu?` + quick-pick negara/kawasan) + poles celah visual section landing lainnya tanpa melanggar kontrak `world.test.mjs` & anti-slop (`world.html`, `world.css`, `world.mjs`) | @designer + @fixer | ✅ Done | `#permukaan` kartu Botanical Emerald & Brass (foto Everest `148px`, skala relief 3-warna, Nara peak, teks kontras `#e9f3ed`, CTA emas `#ebad57` + `Intip Nepal`), `#tujuan` kartu Archival Cartography (`19.5rem`, 5 chip kawasan + Nara map + `Cari 48 negara` + `Dashboard 3D`), `.country-pin::after` transparan saat idle (`opacity: 0`), hotspot `#perjalanan` bebas tumpuk, `#mulai` stempel kompas 48 negara + spesifikasi tiket |
 | P15d | Verifikasi empiris menyeluruh pasca-edit akhir (`verify.ps1`, `audit-profile-parity`, `aislop_scan`, `uislop_scan` strict, Playwright multi-section 1440/768/375 + Dashboard Atlas 3D + inspeksi visual semua screenshot) | @qa-verifier | ✅ Done | Fresh pasca-edit akhir: `scripts/verify.ps1` exit 0 (`80` modul `.mjs` valid, `43/43` tes PASS, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); MCP `aislop_scan` repo **`78/100`** (`landing/ 77/100`, `passed: true`, `errorCount: 0`, `confirmed-defect: 0`, `conservative-security: 0`); MCP `uislop_scan` strict **`0/100`** (`world.css`, `dashboard.css`, `dashboard.html`) & **`19/100`** (`landing/`, hanya URL NASA); Playwright `scratch/qa-p15/verify-p15.mjs` **12/12 PASS · 0 FAIL** lintas 1440/768/375 + Dashboard Atlas 3D (`NPL`/`THA`), `0` console/page/HTTP error, `0` overflow, 11 screenshot diverifikasi visual. |
 
+---
+
 ## Misi P14 · Pesawat Ekspedisi 3D Free-Roaming Lintas Asia (Gaya Santa) · update: 2026-12-26
 
 **Goal**: Membebaskan pesawat baling-baling merah 3D dari lintasan sempit pojok timur (`+5..+11`) menjadi penerbangan otonom bebas-jelajah yang mulus melintasi seluruh 12 titik ikonik di 5 kawasan Asia (Arabia, Anatolia, Jalur Sutra, Himalaya, India, Nusantara, Indochina, Tiongkok, Korea, Jepang) lengkap dengan banking roll halus, pita kontrail ganda ujung sayap 3D, asap knalpot dinamis, dan kedip lampu navigasi.
@@ -383,6 +519,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 |----|------|------------|--------|--------------------|
 | P14a | Sistem penerbangan bebas-jelajah 12 hub Asia + pita kontrail ujung sayap 3D (`landing/world-plane-flight.mjs`, integrasi `landing/world-atmosphere.mjs`, registrasi `preview.mjs` & `build-static.mjs`) | @three-d-developer | ✅ Done | `landing/world-plane-flight.mjs` (12 hub lintas 5 kawasan, Catmull-Rom bebas-jelajah, pita kontrail ganda ujung sayap, asap knalpot), terintegrasi di `landing/world-atmosphere.mjs`, terdaftar di `preview.mjs` & `build-static.mjs` |
 | P14b | Verifikasi mekanis & visual multi-frame Playwright (`verify.ps1`, `aislop_scan`, `uislop_scan`, bukti lintasan bebas lintas kawasan Asia + screenshot) | @qa-verifier | ✅ Done | `verify.ps1` exit 0 (`80` modul `.mjs` valid, `43/43` tes PASS, `dist/` 48 negara, `0` rahasia); `aislop_scan` repo `78/100` (`errorCount: 0`); `scratch/qa-p14/verify-p14.mjs` PASS (`spanX [-10.14, 9.11]`, `spanZ [-3.93, 5.15]`, 4/4 kuadran `["E-N","E-S","W-N","W-S"]`, `0` console/HTTP error, 4 screenshot diverifikasi visual) |
+
+---
 
 ## Misi P13 · Ekspedisi Hidup: Meja 3D Dinamis 48 Negara, Navbar 4-Tahap, & Maskot Nara Ekspresif · update: 2026-12-26
 
@@ -396,6 +534,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P13d | Upgrade Meja Ekspedisi 3D interaktif 48 negara (country switcher, 4-tahap misi, cap paspor 48 negara, SFX stempel, Nara live reaction) + sinkronisasi 3D Ruang Bahasa | @three-d-developer + @fixer | ✅ Done | `dashboard-expedition.mjs` + `dashboard-expedition.css`: live 48-negara switcher + quick chips, 4-tahap misi negara, cap paspor 48 negara + SFX stempel, Nara companion bar; `dashboard-language.mjs` & `auth-page.mjs` disinkronkan dengan `initialTheme` non-Jepang |
 | P13e | Verifikasi total (`verify.ps1`, `audit-profile-parity`, `aislop_scan`, `uislop_scan`, Playwright 1440/768/375 Light & Dark + inspeksi visual tekstur 3D multi-negara) | @qa-verifier | ✅ Done | Fresh pasca-edit terakhir: `verify.ps1` exit 0 (`79` modul `.mjs` valid, `43/43` tes PASS, `dist/` 48 negara lengkap, `0` rahasia); `audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); MCP `aislop_scan` repo **`79/100`** (`passed: true`, `errorCount: 0`, `confirmed-defect: 0`, `conservative-security: 0`); `uislop_scan` strict `0` (`dashboard.css`, `dashboard.html`, `dashboard-expedition.css`), `19` (`landing/`); Playwright **18/18 PASS · 0 FAIL** (1440 Light & Dark, 1024, 768 Tablet, 375 Mobile, `/masuk` Auth; `0` console/page/HTTP error, `0` overflow; 15 screenshot diverifikasi visual termasuk tekstur 3D THA/IDN/SAU/ASIA48, cap `TERCAP`, hotspot di atas tepi objek 3D, catatan tertulis di halaman kanan buku 3D). |
 
+---
+
 ## Misi P12 · Integrasi Push Dashboard Teman (`origin/main@771c44f`) + Upgrade & Zero Issues · update: 2026-12-26
 
 **Goal**: Mengambil seluruh fitur dashboard & 2D/3D dari `origin/main` (`771c44f` — Ruang Bahasa, Meja Ekspedisi 3D Arsip, Quest Trail 48 negara + pin emas 3D, Atlas 2D mobile, Tur Nara Driver.js, Langit Pagi/Malam + Siklus Matahari/Bulan + Tema Liburan, Mode Gelap, Auth akun bawaan) lalu memadukannya dengan seluruh keunggulan lokal P6–P11 (48/48 paritas dossier `1.0000`, 48 landmark 3D biome-blended, Panel Profil v2 4-tab, Bacaan Dasar editorial asimetris + sticky rail), memperbaiki seluruh bug/security/port/slop issues (`aislop` `errorCount: 0`, `>= 75/100`; `uislop` strict `0` dashboard & `<= 25` `landing/`; `verify.ps1` exit 0; Playwright 1440/768/375 Light & Dark PASS).
@@ -408,6 +548,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P12d | Integrasi Dashboard Terpadu (`dashboard.html`, `dashboard.css` + dark mode `.pf-*`/`.basics-*`, `dashboard-app.mjs` modular dgn Panel Profil v2 + Bacaan Dasar P10 + Ruang Bahasa + Meja Ekspedisi + Quest + Tur Nara) | @designer + @fixer | ✅ Done | 14 modul dashboard sintaks valid; 4 modul legacy dihapus & di-unregister; `dashboard.css` & `dashboard.html` `uislop_scan` strict = `0`; bug `dashboard-expedition.mjs` (`fact.script` + dossier 48 negara) diperbaiki; `verify.ps1` exit 0 (`77` modul, `43/43` tes PASS, `dist/` 48 negara, `0` secret); `audit-profile-parity.mjs` `48/48 (1.0000)` |
 | P12e | Perbaikan semua isu mutu/slop (`z-index`, empty catch, unused vars, dead CSS) & Verifikasi penuh (`verify.ps1`, `audit-profile-parity`, `aislop_scan`, `uislop_scan`, Playwright 1440/768/375 Light & Dark + visual check) | @qa-verifier + @reviewer | ✅ Done | 575 dead CSS selector/blok v1 di `dashboard.css` dibersihkan (-2.215 baris) + semua `no-empty`, `no-unused-vars`, `empty-function`, banner komentar dihapus; fix visual nyata dari inspeksi screenshot: `decoding="sync"` hero Panel v2, kontras `.basics-reading .cta-secondary` Dark Mode, Mobile 375 true bottom sheet (`bottom: 812`) & Tablet 768 centered sheet (`left: 104, right: 664`), header Landing 375 muat utuh (`authRight: 357`). Fresh gates: `verify.ps1` exit 0 (`77` modul valid, `43/43` tes PASS, `dist/` 48 negara, `0` rahasia); `audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); MCP `aislop_scan` repo **`79/100`** (`landing/ 77/100`, `passed: true`, `errorCount: 0`, `confirmed-defect: 0`, `conservative-security: 0`); `uislop_scan` strict `0` (`dashboard.css` & `dashboard.html`), `19` (`landing/`); Playwright **32/32 PASS** (1440 Light & Dark, 768 Dark, 375 Mobile 2D + 16 screenshot diverifikasi visual, `0` console/page/HTTP error, `0` overflow). Worktree sementara dihapus. |
 
+---
+
 ## Misi P11 · Optimasi Kualitas Kode Lanjutan (Bagian 3) · update: 2026-12-26
 
 **Goal**: Menaikkan skor `aislop_scan` repo dari `70/100` (`landing/ 69/100`) menjadi **`>= 85/100`** (`landing/ >= 82/100`), `errorCount: 0`, nol `ai-slop-indicator` nyata, seluruh fungsi inti modular (`<= 80` baris), sambil mempertahankan `verify.ps1` exit 0, `43/43` tes Node PASS, `48/48` paritas, `uislop_scan = 0` strict dashboard, dan 0 regresi visual Playwright.
@@ -418,6 +560,8 @@ Progress 65/65 done (P1–P21 tuntas · `aislop` `89/100` dengan `0` error & `0`
 | P11b | Pecah fungsi panjang & modularisasi `dashboard-app.mjs`, `dashboard-inspector.mjs`, `dashboard-desk.mjs`, `dashboard-profile-drawer.mjs`, `dashboard-country-starter.mjs`, `dashboard-onboarding.mjs`, `expedition-data.mjs`, `preview.mjs`, `build-static.mjs` | @fixer | ✅ Done | Semua modul dashboard + server/build (`dashboard-navigation.mjs`, `dashboard-shell-helpers.mjs` terdaftar di `preview.mjs` & `build-static.mjs`) = 0 temuan `aislop`; `verify.ps1` exit 0 (`43/43` tes PASS) |
 | P11c | Pecah fungsi panjang >80 baris pada core engine, Japan profile, & QA scripts + pembersihan dead CSS terverifikasi | @fixer | ✅ Done | Seluruh `function-too-long` (0), `too-many-params` (0), `empty-function` (0), & `unused-css` (0) bersih; MCP `aislop_scan` repo **`92/100`** (`landing/ 91/100`), `errorCount: 0`, `ai-slop-indicator: 0` |
 | P11d | Verifikasi menyeluruh pasca refactor (`verify.ps1`, `audit-profile-parity`, `aislop_scan >= 85`, `uislop_scan`, Playwright smoke & visual check) | @qa-verifier | ✅ Done | MCP `aislop_scan` repo **`92/100`** (`landing/ 91/100`, `errorCount: 0`, `ai-slop-indicator: 0`, sisa 17 `file-too-large`); `uislop_scan` strict `dashboard.css` & `dashboard.html` = `0`, `landing/` = `19`; `audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); `scripts/verify.ps1` exit 0 (`71` modul valid, `43/43` tes PASS, `dist/` 48 negara, `0` rahasia); Playwright 1440/768/375px + 5 state Bacaan Dasar + Auth/Dashboard/Landing/Profil Jepang + 3 topik PASS (`0` console error, `0` failed request, `0` overflow, 10 screenshot diverifikasi visual) |
+
+---
 
 ## Misi P10 · Optimasi Kualitas Kode (Bagian 3) + 3D Landmark Realism + Editorial Bacaan Dasar · update: 2026-12-26
 

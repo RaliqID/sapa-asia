@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "[1440] hub 7 kartu, Congklak Challenge ada, Pilihan Langka hilang",
+    "[1440] menu 5 tombol, overflowX=0",
+    "[1440] tutorial interaktif 5 langkah tuntas",
+    "[1440] klik kanvas lubang 1 (giliran ekstra) + saran + simpan + AI Sulit melangkah, 98/98 biji utuh",
+    "[1440] jeda, pengaturan tema/audio, & muat ulang simpanan berfungsi",
+    "[1440] mode Lokal 2 Pemain (serah terima giliran) & Latihan berjalan lancar",
+    "[1440] laga AI Mudah selesai penuh hingga layar hasil & statistik tercatat"
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "menu-1440.png",
+    "tutorial-1440.png",
+    "mode-1440.png",
+    "play-1440.png",
+    "pause-1440.png",
+    "settings-1440.png",
+    "result-1440.png",
+    "stats-1440.png"
+  ]
+}

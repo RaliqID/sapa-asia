@@ -19,6 +19,7 @@ Aplikasi web pembelajaran budaya, geografi, dan bahasa untuk 48 negara Asia. Dib
   - **02 Bahasa (Ruang Bahasa & SRS)**: 12 kursus bahasa Asia aktif (36 topik berurutan dengan audio neural **810 klip MP3 statis**, latihan terkunci, dialog murni bahasa target termasuk RTL Arab), **Sertifikat Lulus Bahasa PNG (1200×760)** saat 3/3 topik tuntas, serta Dek Hafalan SRS SM-2 lintas 48 negara.
   - **03 Quest 10 Pos**: jalur 10 pos per negara, **Live Chronometer** (`MM:SS` + bonus `Kilat`/`Sigap`/`Teliti`), tantangan harian 3 ronde, 3 hati, kombo, dan stempel penaklukan.
   - **04 Pulau Festival 3D**: kepulauan interaktif 3D dwibahasa (`ID`/`EN` lewat `mg-i18n-en.mjs`), 4 misi pusaka utama, kuis India dwibahasa, alur kurir Indonesia, 6 bangunan *walk-in*, 16 foto budaya warisan, **56 klip suara cutscene ID/EN**, serta SFX prosedural.
+  - **Mini-Game (7 gim Asia)**: `Berburu Trivia`, `Lompat Rute`, `Tebak Kota`, `Kuis Peta Bendera` (peta Asia datar, penanda arah kompas, dwibahasa ID/EN), **PPOPPI** (dalgona `1280×720`, 10 bentuk, 3 mode, 3 kesulitan, Crack Meter, 4 skin, 3 tema, BGM/SFX WebAudio), `Sushi Master` (kanvas `1920×1080`, mode Karir & Tanpa Batas, toko, resep, pencapaian), dan **Congklak Challenge** (7×7, 14 lubang + 2 lumbung, 98 biji, AI Minimax, Multiplayer Lokal, Latihan, Tutorial 5 langkah, 3 tema papan, simpan/lanjut, 5 pencapaian).
   - **05 Meja Ekspedisi 3D**: buku catatan, peta Asia/siluet negara dinamis dengan tekstur PBR PolyHaven CC0, paspor & stempel kayu 3D, serta optimalisasi GPU idle sleep.
   - **Kalender Belajar & Asisten Nara**: kalender jejak harian dengan target XP (`50/100/150`) & grafik mingguan 7 hari, rencana belajar adaptif context-aware lintas tahap (dengan handoff `Tanya Nara` 1 klik), serta **dukungan lampiran gambar (Vision)** lewat unggah, tempel `Ctrl+V`, atau drag & drop (kompresi Canvas otomatis yang menghapus EXIF, validasi magic bytes PNG/JPEG/WebP, anti-SVG/SSRF, dan lightbox `Escape`).
 
@@ -94,7 +95,7 @@ Tanpa `TOKENHARBOR_API_KEY` atau pada build statis `dist/`, aplikasi tetap berja
 powershell -ExecutionPolicy Bypass -File scripts\verify.ps1
 ```
 
-Skrip ini memvalidasi sintaks seluruh 169 modul `.mjs`, menjalankan seluruh 18 suite tes Node (127 tes), membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
+Skrip ini memvalidasi sintaks seluruh 189 modul `.mjs`, menjalankan seluruh 20 suite tes Node (151 tes), membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
 
 ### Perintah Manual (Lintas OS)
 
@@ -113,6 +114,7 @@ node scripts/build-static.mjs
 | Landing Atlas 3D & 48 Profil Negara | Selesai | 48 profil lengkap, 192 foto unik, 3 ruang Jepang |
 | Autentikasi, OWASP RBAC, 2FA TOTP & Console `/admin` | Selesai | `scrypt`, OTP Gmail, Google Sign-In (`ID`/`EN`), 2FA TOTP RFC 6238, `X-CSRF-Token`, rotasi log audit, `ETag/304`, Console 6 ruang kerja |
 | Ruang Bahasa & SRS SM-2 | Selesai | 12 bahasa aktif (36 topik) + ulasan kartu 48 negara |
+| Mini-Game (7 gim Asia) | Selesai | 4 gim geografi/peta Asia datar + **PPOPPI** + **Sushi Master** + **Congklak Challenge** 7×7; hub ilustrasi, dwibahasa ID/EN penuh |
 | Quest 10 Pos & Pulau Festival 3D | Selesai | Jalur 10 pos + tantangan harian; kepulauan 3D dwibahasa (`ID`/`EN`), 4 misi pusaka, 56 klip cutscene, 16 foto budaya |
 | Meja Ekspedisi 3D | Selesai | Tekstur 48 negara dinamis, cache `themeKey` & LRU, bebas lag `pointermove` |
 | Kalender Belajar & Asisten Nara (Vision) | Selesai | Equal-height studio, paste/drag-drop/upload gambar, validasi magic bytes, lightbox |
@@ -148,6 +150,7 @@ node scripts/build-static.mjs
 │   ├── dashboard-language.mjs   # Ruang Bahasa 12 bahasa (36 topik) & Dek SRS
 │   ├── dashboard-quest.mjs      # Quest 10 Pos & tantangan harian
 │   ├── dashboard-minigame.mjs   # Pulau Festival 3D (dwibahasa ID/EN)
+│   ├── globeskip/               # Hub mini-game (7 gim Asia, `ppoppi/`, `congklak/`, `sushi/`, i18n)
 │   ├── minigames/               # 17 modul Pulau 3D (4 misi pusaka, mg-i18n-en.mjs, SFX/voice)
 │   ├── vendor/                  # Three.js, Basis transcoder, dan driver.js lokal
 │   └── test/                    # 18 suite tes Node (`node --test`, 127 tes)

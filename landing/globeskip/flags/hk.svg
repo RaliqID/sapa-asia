@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-hk" viewBox="0 0 640 480">
+  <path fill="#de2910" d="M0 0h640v480H0z"/>
+  <g fill="#fff">
+    <path d="M320 240c-18-28-18-75 0-122 18 47 18 94 0 122z"/>
+    <path d="M320 240c-18-28-18-75 0-122 18 47 18 94 0 122z" transform="rotate(72 320 240)"/>
+    <path d="M320 240c-18-28-18-75 0-122 18 47 18 94 0 122z" transform="rotate(144 320 240)"/>
+    <path d="M320 240c-18-28-18-75 0-122 18 47 18 94 0 122z" transform="rotate(216 320 240)"/>
+    <path d="M320 240c-18-28-18-75 0-122 18 47 18 94 0 122z" transform="rotate(288 320 240)"/>
+  </g>
+  <circle cx="320" cy="240" r="10" fill="#de2910"/>
+</svg>

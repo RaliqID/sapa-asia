@@ -8,9 +8,18 @@ import {
 import { GlobeCanvas } from './globe.mjs';
 import { iconHtml } from './icons.mjs';
 import { playTick } from './sfx.mjs';
-import { continentLabel, escapeHtml, kindLabel, sourceLabel } from './shell.mjs';
+import { escapeHtml, kindLabel, sourceLabel, subregionLabel } from './shell.mjs';
+import { getLocale } from '../i18n.mjs';
 
-const CONTINENTS = ['All', 'Asia', 'Europe', 'Africa', 'North America', 'South America', 'Oceania'];
+const ASIA_REGIONS = ['All', 'Eastern Asia', 'South-Eastern Asia', 'Southern Asia', 'Central Asia', 'Western Asia'];
+
+function regionLabel(region) {
+  return region === 'All' ? 'Semua' : subregionLabel(region);
+}
+
+function countFeaturedKeepsakes(allCountries) {
+  return allCountries.filter((c) => c.isFlagship).reduce((n, c) => n + c.keepsakes.length, 0);
+}
 
 const SPRITE_ANCHORS = {
   RUS: { fauna: { lat: 60.5, lon: 88 }, flora: { lat: 62.5, lon: 132 }, culture: { lat: 57, lon: 43 } },
@@ -79,7 +88,7 @@ export class CollectionView {
     this.globeHost = null;
     this.globeMode = 'my-planet';
     this.activeTab = 'countries';
-    this.continent = 'All';
+    this.region = 'All';
     this.search = '';
     this.selectedCountryId = null;
     this.focusSeq = 0;
@@ -101,7 +110,8 @@ export class CollectionView {
         id: c.id,
         name: f?.name ?? c.name,
         code: (f?.code ?? c.code ?? c.id.slice(0, 2)).toUpperCase(),
-        continent: f?.continent ?? c.continent ?? 'World',
+        continent: f?.continent ?? c.continent ?? 'Asia',
+        subregion: c.subregion ?? f?.subregion ?? '',
         lat: c.lat,
         lon: c.lon,
         isFlagship: Boolean(f),
@@ -162,8 +172,8 @@ export class CollectionView {
       focusTarget: sel
         ? { lat: sel.lat, lon: sel.lon, zoom: 1.9, seq: this.focusSeq }
         : null,
-      heightClass: 'h-[360px] sm:h-[440px]',
-      ariaLabel: 'Globe Paspor Penjelajah 3D Hidup',
+      heightClass: 'gs-map-frame gs-map-frame--compact h-[360px] sm:h-[440px]',
+      ariaLabel: 'Peta Paspor Penjelajah Hidup',
       dataTest: 'collection-globe-canvas',
     };
   }
@@ -176,7 +186,7 @@ export class CollectionView {
     const kitList = getKitProgress(state);
     const allCountries = this.getCountryList();
     const filtered = allCountries.filter((c) => {
-      if (this.continent !== 'All' && c.continent !== this.continent) return false;
+      if (this.region !== 'All' && c.subregion !== this.region) return false;
       if (this.search.trim()) {
         const q = this.search.trim().toLowerCase();
         return (
@@ -195,6 +205,7 @@ export class CollectionView {
     const selectedStamp = selected ? buildStampPreview(selected.id, selected.code, selected.continent) : null;
 
     const totalCountries = allCountries.length;
+    const totalKeepsakes = countFeaturedKeepsakes(allCountries);
     const pct = Math.round((summary.countriesUnlocked / Math.max(1, totalCountries)) * 100);
 
     // Keep globe canvas element alive across filter/tab re-renders when possible
@@ -209,7 +220,7 @@ export class CollectionView {
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-dashed border-[#0b0b0b] bg-[#fffdf5] px-3.5 py-2.5" data-test="collection-sync-guest-bar">
             <div class="flex items-center gap-2">
               <span class="gt-chip gt-chip-mint text-[10px]">SINKRONISASI PASPOR OFFLINE</span>
-              <span class="gt-mono text-xs text-[#555249]">Disimpan secara privat di penyimpanan browser lokal untuk 7 game.</span>
+              <span class="gt-mono text-xs text-[#555249]">Disimpan secara privat di penyimpanan browser lokal untuk 7 minigame.</span>
             </div>
             <button type="button" data-gs-col-share="true" data-test="collection-share-btn" class="gt-btn gt-btn-sm bg-[#ffe600] px-3 py-1 text-xs text-[#0b0b0b]">
               ${iconHtml('share2', 'h-3.5 w-3.5', 2)}
@@ -221,7 +232,7 @@ export class CollectionView {
             <div>
               <h1 class="gt-display text-4xl leading-none text-[#0b0b0b] sm:text-5xl">Koleksi Penjelajah</h1>
               <p class="gt-prose mt-2 max-w-2xl text-sm text-[#555249]">
-                Setiap negara yang kamu selesaikan atau kunjungi di 7 mini game Sapa Asia menerangi Paspor 3D Hidupmu dan membuka 120 kenang-kenangan pixel-art serta 12 peningkatan kit penjelajah.
+                Setiap negara Asia yang kamu selesaikan atau kunjungi di 7 minigame Sapa Asia menerangi Paspor Penjelajah Hidupmu dan membuka ${totalKeepsakes} kenang-kenangan pixel-art serta 12 peningkatan kit penjelajah.
               </p>
             </div>
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -231,15 +242,15 @@ export class CollectionView {
               </div>
               <div class="gt-card bg-[#fffdf5] px-3 py-2 text-center">
                 <span class="gt-mono block text-[11px] text-[#7a776e]">Kenang-kenangan</span>
-                <strong class="gt-display text-2xl text-[#0b0b0b]">${summary.featuredKeepsakesUnlocked}/120</strong>
+                <strong class="gt-display text-2xl text-[#0b0b0b]">${summary.featuredKeepsakesUnlocked}/${totalKeepsakes}</strong>
               </div>
               <div class="gt-card bg-[#fffdf5] px-3 py-2 text-center">
                 <span class="gt-mono block text-[11px] text-[#7a776e]">Item Kit</span>
                 <strong class="gt-display text-2xl text-[#0b0b0b]">${summary.kitItemsUnlocked}/12</strong>
               </div>
               <div class="gt-card bg-[#fffdf5] px-3 py-2 text-center">
-                <span class="gt-mono block text-[11px] text-[#7a776e]">Benua</span>
-                <strong class="gt-display text-2xl text-[#0b0b0b]">${summary.continentsUnlocked}/6</strong>
+                <span class="gt-mono block text-[11px] text-[#7a776e]">Kawasan</span>
+                <strong class="gt-display text-2xl text-[#0b0b0b]">${summary.regionsUnlocked}/5</strong>
               </div>
             </div>
           </header>
@@ -254,7 +265,7 @@ export class CollectionView {
                   </button>
                   <button type="button" data-gs-col-gmode="full-bloom" data-test="globe-mode-full-bloom"
                     class="gt-mono cursor-pointer rounded-[8px] border px-2.5 py-1 text-xs font-semibold ${this.globeMode === 'full-bloom' ? 'border-[#0b0b0b] bg-[#10b25a] text-[#fffdf5]' : 'border-[#0b0b0b]/30 bg-[#f4efe2] text-[#555249]'}">
-                    Pratinjau Dunia Penuh
+                    Pratinjau Asia Penuh
                   </button>
                 </div>
                 <div class="flex items-center gap-2">
@@ -288,7 +299,7 @@ export class CollectionView {
                               ${selectedEntry ? 'Terbuka' : 'Terkunci'}
                             </span>
                             <h2 class="gt-display mt-1 text-3xl leading-none text-[#0b0b0b]">${escapeHtml(selected.name)}</h2>
-                            <p class="gt-mono text-xs text-[#7a776e]">${escapeHtml(continentLabel(selected.continent))} · ${selected.id}</p>
+                            <p class="gt-mono text-xs text-[#7a776e]">${escapeHtml(regionLabel(selected.subregion))} · ${selected.id}</p>
                           </div>
                         </div>
                         <button type="button" data-gs-col-select="" aria-label="Hapus negara terpilih" class="gt-icon-btn h-8 w-8">
@@ -335,7 +346,7 @@ export class CollectionView {
                     <div>
                       <span class="gt-chip gt-chip-voltage mb-2 text-[10px]">PENEMUAN TERBARU</span>
                       <h2 class="gt-display text-3xl leading-none text-[#0b0b0b]">BUKU CATATAN PASPOR</h2>
-                      <p class="gt-prose mt-1.5 text-xs text-[#555249]">Klik negara mana pun di globe atau di direktori stempel di bawah untuk melihat stempel siluet dan kenang-kenangan pixel-art-nya.</p>
+                      <p class="gt-prose mt-1.5 text-xs text-[#555249]">Klik negara mana pun di peta atau di direktori stempel di bawah untuk melihat stempel siluet dan kenang-kenangan pixel-art-nya.</p>
                       <div class="mt-3 space-y-2">
                         ${
                           state.recentUnlocks.length > 0
@@ -358,7 +369,7 @@ export class CollectionView {
                                 .join('')
                             : `<div class="rounded-[10px] border border-dashed border-[#0b0b0b]/40 bg-[#f4efe2] p-4 text-center">
                                 <p class="gt-mono text-xs font-bold text-[#0b0b0b]">Belum ada stempel terbuka</p>
-                                <p class="gt-prose mt-1 text-xs text-[#555249]">Selesaikan satu ronde di Lompat Rute, Berburu Globe, Kuis Bendera, atau game arkade lain untuk mendapatkan stempel pertamamu!</p>
+                                <p class="gt-prose mt-1 text-xs text-[#555249]">Selesaikan satu ronde di Lompat Rute, Berburu Trivia, Kuis Peta Bendera, atau minigame lain untuk mendapatkan stempel pertamamu!</p>
                               </div>`
                         }
                       </div>
@@ -370,7 +381,7 @@ export class CollectionView {
                   <span class="gt-btn-label text-xs">Mainkan Lompat Rute</span>
                 </button>
                 <button type="button" data-gs-nav="flag-map-quiz" class="gt-btn gt-btn-sm bg-[#fffdf5] px-3 py-1.5 text-xs text-[#0b0b0b]">
-                  <span class="gt-btn-label text-xs">Mainkan Kuis Bendera</span>
+                  <span class="gt-btn-label text-xs">Mainkan Kuis Peta Bendera</span>
                 </button>
               </div>
             </div>
@@ -385,7 +396,7 @@ export class CollectionView {
                 <span class="gt-btn-label text-xs">Kit Penjelajah (${summary.kitItemsUnlocked}/12)</span>
               </button>
               <button type="button" data-gs-col-tab="keepsakes" class="gt-btn gt-btn-sm px-3 py-1.5 text-xs ${this.activeTab === 'keepsakes' ? 'bg-[#ffe600] text-[#0b0b0b]' : 'bg-[#fffdf5] text-[#0b0b0b]'}">
-                <span class="gt-btn-label text-xs">120 Kenang-kenangan</span>
+                <span class="gt-btn-label text-xs">${totalKeepsakes} Kenang-kenangan</span>
               </button>
             </div>
             <input type="search" value="${escapeHtml(this.search)}" placeholder="Cari negara atau kenang-kenangan..." data-test="collection-search-input"
@@ -469,7 +480,7 @@ export class CollectionView {
     if (this.activeTab === 'keepsakes') {
       const flagships = allCountries.filter((c) => {
         if (!c.isFlagship) return false;
-        if (this.continent !== 'All' && c.continent !== this.continent) return false;
+        if (this.region !== 'All' && c.subregion !== this.region) return false;
         if (this.search.trim()) {
           const q = this.search.trim().toLowerCase();
           return (
@@ -491,7 +502,7 @@ export class CollectionView {
                   <div class="mb-3 flex items-center justify-between border-b border-dashed border-[#0b0b0b]/40 pb-2">
                     <div>
                       <h3 class="gt-display text-2xl leading-none text-[#0b0b0b]">${escapeHtml(c.name)}</h3>
-                      <span class="gt-mono text-xs text-[#7a776e]">${escapeHtml(continentLabel(c.continent))}</span>
+                      <span class="gt-mono text-xs text-[#7a776e]">${escapeHtml(regionLabel(c.subregion))}</span>
                     </div>
                     <span class="gt-chip ${unlockedIds.length === 3 ? 'gt-chip-mint' : 'bg-[#f4efe2]'} text-[10px]">${unlockedIds.length}/3</span>
                   </div>
@@ -538,7 +549,7 @@ export class CollectionView {
                 <div class="min-w-0 flex-1">
                   <p class="gt-mono truncate text-xs font-bold text-[#0b0b0b]">${escapeHtml(c.name)}</p>
                   <p class="gt-mono text-[11px] text-[#7a776e]">
-                    ${c.isFlagship ? `Unggulan · ${entry?.unlockedKeepsakeIds?.length ?? 0}/3` : owned ? 'Tercap' : escapeHtml(continentLabel(c.continent))}
+                    ${c.isFlagship ? `Unggulan · ${entry?.unlockedKeepsakeIds?.length ?? 0}/3` : owned ? 'Tercap' : escapeHtml(regionLabel(c.subregion))}
                   </p>
                 </div>
               </button>`;
@@ -550,11 +561,11 @@ export class CollectionView {
   renderContinentBar() {
     return `
       <div class="mb-4 flex flex-wrap gap-1.5">
-        ${CONTINENTS.map(
-          (cont) => `
-          <button type="button" data-gs-col-cont="${cont}"
-            class="gt-mono cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold ${this.continent === cont ? 'border-[#0b0b0b] bg-[#0b0b0b] text-[#fffdf5]' : 'border-[#0b0b0b]/30 bg-[#fffdf5] text-[#0b0b0b] hover:bg-[#ffe600]'}">
-            ${escapeHtml(continentLabel(cont))}
+        ${ASIA_REGIONS.map(
+          (region) => `
+          <button type="button" data-gs-col-cont="${region}"
+            class="gt-mono cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold ${this.region === region ? 'border-[#0b0b0b] bg-[#0b0b0b] text-[#fffdf5]' : 'border-[#0b0b0b]/30 bg-[#fffdf5] text-[#0b0b0b] hover:bg-[#ffe600]'}">
+            ${escapeHtml(regionLabel(region))}
           </button>`
         ).join('')}
       </div>`;
@@ -580,7 +591,7 @@ export class CollectionView {
     this.root.querySelectorAll('[data-gs-col-cont]').forEach((btn) => {
       btn.addEventListener('click', () => {
         playTick();
-        this.continent = btn.dataset.gsColCont;
+        this.region = btn.dataset.gsColCont;
         this.render();
       });
     });
@@ -619,19 +630,23 @@ export class CollectionView {
         .filter((id) => !id.startsWith('stamp:'))
         .slice(0, 3)
         .map((id) => `/images/collection/keepsakes/${id}.png`);
-      const text = `Koleksi Penjelajah Sapa Asia 🌍\nNegara: ${summary.countriesUnlocked}/${allCountries.length} · Kenang-kenangan: ${summary.featuredKeepsakesUnlocked}/120 · Kit: ${summary.kitItemsUnlocked}/12`;
+      const totalKeepsakes = countFeaturedKeepsakes(allCountries);
+      const text =
+        getLocale() === 'en'
+          ? `Sapa Asia Explorer Collection\nCountries: ${summary.countriesUnlocked}/${allCountries.length} · Keepsakes: ${summary.featuredKeepsakesUnlocked}/${totalKeepsakes} · Kits: ${summary.kitItemsUnlocked}/12`
+          : `Koleksi Penjelajah Sapa Asia\nNegara: ${summary.countriesUnlocked}/${allCountries.length} · Kenang-kenangan: ${summary.featuredKeepsakesUnlocked}/${totalKeepsakes} · Kit: ${summary.kitItemsUnlocked}/12`;
       this.openShare(
         {
           gameSlug: 'collection',
           gameLabel: 'Koleksi Penjelajah',
-          editionLabel: 'PASPOR 3D',
-          eyebrow: 'REKOR PENJELAJAH DUNIA',
+          editionLabel: 'PASPOR PENJELAJAH',
+          eyebrow: 'REKOR PENJELAJAH ASIA',
           headline: `${summary.countriesUnlocked} NEGARA TERCAP`,
-          scoreValue: `${summary.featuredKeepsakesUnlocked} / 120 KENANG-KENANGAN`,
-          subline: `${summary.kitItemsUnlocked} dari 12 alat Kit Penjelajah terbuka di ${summary.continentsUnlocked} benua.`,
+          scoreValue: `${summary.featuredKeepsakesUnlocked} / ${totalKeepsakes} KENANG-KENANGAN`,
+          subline: `${summary.kitItemsUnlocked} dari 12 alat Kit Penjelajah terbuka di ${summary.regionsUnlocked} kawasan Asia.`,
           stats: [
             { label: 'Negara', value: `${summary.countriesUnlocked}/${allCountries.length}` },
-            { label: 'Kenang-kenangan', value: `${summary.featuredKeepsakesUnlocked}/120` },
+            { label: 'Kenang-kenangan', value: `${summary.featuredKeepsakesUnlocked}/${totalKeepsakes}` },
             { label: 'Item Kit', value: `${summary.kitItemsUnlocked}/12` },
           ],
           spriteUrls: topSprites,

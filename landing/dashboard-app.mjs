@@ -259,7 +259,7 @@ function createStage04Controller({ dom, getUserId, pulau }) {
     box.className = 'mg04-mode-error';
     box.setAttribute('role', 'alert');
     const copy = document.createElement('p');
-    copy.textContent = 'Mini-Game Globe gagal dimuat. Periksa berkas lokal lalu coba lagi.';
+    copy.textContent = 'Minigame gagal dimuat. Periksa berkas lokal lalu coba lagi.';
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'mg04-mode-tab';

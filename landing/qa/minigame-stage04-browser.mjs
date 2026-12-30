@@ -27,7 +27,7 @@ const base = preview.url.replace(/\/landing\/$/, '');
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 const report = { checks: [], failures: [], consoleErrors: [], pageErrors: [], failedRequests: [], externalRequests: [], screenshots: [] };
-const viewports = [[375, 812], [768, 1024], [1440, 900]].filter(([w]) => !ONLY_WIDTH || w === ONLY_WIDTH);
+const viewports = [[375, 812], [768, 1024], [1024, 900], [1440, 900]].filter(([w]) => !ONLY_WIDTH || w === ONLY_WIDTH);
 
 function takeOtp(email) {
   const idx = mailboxOtps.findIndex(item => item.to === email);
@@ -66,7 +66,7 @@ async function login(page, email, password) {
   await page.fill('#login-email', email);
   await page.fill('#login-password', password);
   await Promise.all([
-    page.waitForURL(/\/dashboard/, { timeout: 20000 }),
+    page.waitForURL(/\/dashboard/, { timeout: 30000, waitUntil: 'domcontentloaded' }),
     page.click('#panel-login button[type="submit"]'),
   ]);
   await page.locator('#app-shell:not([hidden])').waitFor({ timeout: 20000 });
@@ -75,6 +75,7 @@ async function login(page, email, password) {
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('#dashboard-onboarding[open]'), { timeout: 5000 }).catch(() => {});
   }
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   const session = await page.evaluate(() => JSON.parse(localStorage.getItem('sapa-asia.session.v2') || 'null'));
   return session?.id || '';
 }
@@ -387,7 +388,7 @@ for (const [width, height] of viewports) {
       assert.equal(await page.locator('.driver-popover.sapa-driver-popover').count(), 0, 'tour retriggered after mode switch');
 
       // Check each route reachable from hub, back arrow returns to hub, and one interaction per game
-      const routes = ['globeskip', 'globe-hunt', 'population-higher-lower', 'city-guesser', 'country-outline-quiz', 'flag-map-quiz', 'rare-picks'];
+      const routes = ['globeskip', 'globe-hunt', 'ppoppi', 'city-guesser', 'sushi-master', 'flag-map-quiz', 'congklak-challenge'];
       const interactions = [];
       for (const r of routes) {
         await page.locator(`[data-test="game-card-${r}"]`).click();
@@ -427,7 +428,7 @@ for (const [width, height] of viewports) {
           await hintBtn.click();
           await page.waitForFunction(() => document.querySelector('[data-test="hunt-hint-btn"]')?.disabled === true, { timeout: 5000 });
           const hintBox = await page.locator('[data-test="hunt-hint-box"]').innerText();
-          assert.ok(!/Ungkap benua/i.test(hintBox) && /·/.test(hintBox), `hunt hint panel not revealed: ${hintBox}`);
+          assert.ok(!/Ungkap benua/i.test(hintBox) && /Asia (?:Tenggara|Timur|Selatan|Tengah|Barat)/.test(hintBox), `hunt hint panel not revealed: ${hintBox}`);
           await clickGameCanvas(page);
           await page.waitForFunction(() => {
             const t = document.querySelector('[data-test="hunt-wrong-guesses"]')?.innerText || '';
@@ -436,16 +437,23 @@ for (const [width, height] of viewports) {
           }, { timeout: 8000 });
           interactions.push('globe-hunt:hint+globe-guess');
         }
-        if (r === 'population-higher-lower') {
-          await page.locator('[data-test="pop-mode-endless"]').click();
-          await page.locator('[data-test="pop-endless-hint-box"]').waitFor({ timeout: 8000 });
-          await page.locator('[data-gs-pop-action="hint"]').click();
-          const clue = page.locator('[data-test="pop-hint-clue"]');
-          await clue.waitFor({ timeout: 5000 });
-          assert.ok((await clue.innerText()).trim().length > 5, 'pop hint clue empty');
-          await page.locator('[data-test="pop-mode-daily"]').click();
-          await page.locator('[data-test="pop-current-anchor-name"]').waitFor({ timeout: 8000 });
-          interactions.push('pop-higher-lower:endless+hint');
+        if (r === 'ppoppi') {
+          await page.locator('.ppoppi-shell[data-screen="menu"]').waitFor({ timeout: 8000 });
+          await page.locator('[data-test="ppoppi-mode-practice"]').click();
+          await page.locator('[data-test="ppoppi-play"]').click();
+          await page.locator('[data-test="ppoppi-canvas"]').waitFor({ timeout: 8000 });
+          const ppCanvas = await page.evaluate(() => {
+            const c = document.querySelector('[data-test="ppoppi-canvas"]');
+            if (!c) return { found: false };
+            const r = c.getBoundingClientRect();
+            return { found: true, w: r.width, h: r.height };
+          });
+          assert.ok(ppCanvas.found && ppCanvas.w > 50 && ppCanvas.h > 50, `ppoppi canvas missing ${JSON.stringify(ppCanvas)}`);
+          await page.locator('[data-test="ppoppi-pause"]').click();
+          await page.locator('[data-test="ppoppi-pause-modal"]').waitFor({ timeout: 5000 });
+          await page.locator('[data-test="ppoppi-resume"]').click();
+          await page.locator('[data-test="ppoppi-pause-modal"]').waitFor({ state: 'detached', timeout: 5000 });
+          interactions.push('ppoppi:practice+canvas+pause');
         }
         if (r === 'city-guesser') {
           const rounds = width === 1440 && theme === 'light' ? 5 : 1;
@@ -486,16 +494,19 @@ for (const [width, height] of viewports) {
             interactions.push('city-guesser:1-round');
           }
         }
-        if (r === 'country-outline-quiz') {
-          await page.locator('[data-test="outline-variant-classic"]').click();
-          const input = page.locator('[data-test="outline-classic-input"]');
-          await input.waitFor({ timeout: 8000 });
-          await input.fill('Japan');
-          const pick = page.locator('[data-gs-oq-pick]').first();
-          await pick.waitFor({ timeout: 8000 });
-          await pick.click();
-          await page.waitForFunction(() => /Japan[\s\S]{0,40}%/.test(document.querySelector('#gs-main-host')?.innerText || ''), { timeout: 8000 });
-          interactions.push('outline-quiz:search+pick');
+        if (r === 'sushi-master') {
+          await page.locator('[data-test="sushi-menu-endless"]').click();
+          await page.locator('[data-test="sushi-canvas"]').waitFor({ timeout: 10000 });
+          await page.locator('[data-test="sushi-order-card"]').first().click();
+          await page.locator('[data-test="sushi-action-primary"]').click();
+          await page.waitForFunction(() => document.querySelector('[data-test="sushi-stage-ingredients"]')?.classList.contains('is-active'), { timeout: 8000 });
+          await page.locator('[data-sushi-action="pause"]').click();
+          await page.locator('[data-test="sushi-resume"]').waitFor({ timeout: 5000 });
+          await page.locator('[data-test="sushi-resume"]').click();
+          await page.locator('[data-sushi-action="pause"]').click();
+          await page.locator('[data-test="sushi-pause"] [data-sushi-action="quit-menu"]').click();
+          await page.locator('[data-test="sushi-menu"]').waitFor({ timeout: 5000 });
+          interactions.push('sushi-master:endless+prep+pause+menu');
         }
         if (r === 'flag-map-quiz') {
           const img = page.locator('[data-test="flag-quiz-img"]');
@@ -553,17 +564,19 @@ for (const [width, height] of viewports) {
           assert.ok(flagGuessed, 'flag quiz globe click did not register a guess');
           interactions.push('flag-map-quiz:img+globe-guess');
         }
-        if (r === 'rare-picks') {
-          const input = page.locator('[data-test="rare-search-input"]');
-          await input.waitFor({ timeout: 8000 });
-          await input.fill('Japan');
-          const pick = page.locator('[data-gs-rp-pick]').first();
-          await pick.waitFor({ timeout: 8000 });
-          await pick.click();
-          const last = page.locator('[data-test="rare-last-result"]');
-          await last.waitFor({ timeout: 8000 });
-          assert.match(await last.innerText(), /Pilihan Terakhir:\s*Japan/i, 'rare picks result');
-          interactions.push('rare-picks:search+pick');
+        if (r === 'congklak-challenge') {
+          await page.locator('[data-test="congklak-menu-screen"]').waitFor({ timeout: 8000 });
+          await page.locator('[data-test="congklak-play-btn"]').click();
+          await page.locator('[data-test="congklak-mode-screen"]').waitFor({ timeout: 8000 });
+          await page.locator('[data-test="congklak-speed-instant"]').click();
+          await page.locator('[data-test="congklak-start-btn"]').click();
+          await page.locator('[data-test="congklak-play-screen"]').waitFor({ timeout: 8000 });
+          await page.locator('[data-test="congklak-pit-0"]').click();
+          await page.waitForFunction(() => {
+            const txt = document.querySelector('[data-test="congklak-seed-total"]')?.innerText || '';
+            return /Langkah\s*[1-9]\d*\s*·\s*98\/98\s*biji/i.test(txt);
+          }, undefined, { timeout: 8000 });
+          interactions.push('congklak-challenge:menu+sow-98');
         }
         await page.locator('[data-test="game-bar-hub"]').click();
         await page.locator('[data-test="games-hub-grid"]').waitFor({ timeout: 10000 });
@@ -699,7 +712,7 @@ if (!ONLY_WIDTH || ONLY_WIDTH === 1440) {
     await page.locator('#reg-otp').waitFor({ timeout: 15000 });
     await page.locator('#reg-otp').fill(takeOtp(newEmail));
     await Promise.all([
-      page.waitForURL(/\/dashboard/, { timeout: 20000 }),
+      page.waitForURL(/\/dashboard/, { timeout: 30000, waitUntil: 'domcontentloaded' }),
       page.locator('#reg-otp-verify').click(),
     ]);
     await page.locator('#app-shell:not([hidden])').waitFor({ timeout: 20000 });

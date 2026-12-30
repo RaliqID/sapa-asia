@@ -5,7 +5,6 @@ const ROUTE_FALLBACK_KEY = 'globehop:v1';
 const MINI_KEY = 'globeskip:minigames:v1';
 const OUTLINE_CLASSIC_KEY = 'globeskip:outline-classic:v1';
 const FLAG_QUIZ_KEY = 'globeskip:flag-quiz:v1';
-const RARE_RUN_KEY = 'globeskip:rare-run:v1';
 const LEADERBOARD_KEY = 'globeskip:offline-leaderboard:v1';
 
 const DEFAULT_ROUTE_STATE = {
@@ -28,7 +27,7 @@ const DEFAULT_MINI_STATE = {
   outlineFlashDaily: {},
   populationDaily: {},
   popGlobeDaily: {},
-  popLadderDaily: {},
+  ppoppiDaily: {},
   globeHuntDaily: {},
   globeHuntTriviaDaily: {},
   globeHuntSeenIds: [],
@@ -38,7 +37,6 @@ const DEFAULT_MINI_STATE = {
   outlineFlashBestScore: 0,
   globeHuntBestScore: 0,
   outlinePlayerName: '',
-  popPlayerName: '',
 };
 
 const listeners = new Set();
@@ -171,7 +169,7 @@ export function readMiniState() {
         outlineFlashDaily: isPlainObject(t.outlineFlashDaily) ? t.outlineFlashDaily : {},
         populationDaily: isPlainObject(t.populationDaily) ? t.populationDaily : {},
         popGlobeDaily: isPlainObject(t.popGlobeDaily) ? t.popGlobeDaily : {},
-        popLadderDaily: isPlainObject(t.popLadderDaily) ? t.popLadderDaily : {},
+        ppoppiDaily: isPlainObject(t.ppoppiDaily) ? t.ppoppiDaily : {},
         globeHuntDaily: isPlainObject(t.globeHuntDaily) ? t.globeHuntDaily : {},
         globeHuntTriviaDaily: isPlainObject(t.globeHuntTriviaDaily) ? t.globeHuntTriviaDaily : {},
         globeHuntSeenIds: Array.isArray(t.globeHuntSeenIds)
@@ -183,7 +181,6 @@ export function readMiniState() {
         outlineFlashBestScore: Number(t.outlineFlashBestScore) || 0,
         globeHuntBestScore: Number(t.globeHuntBestScore) || 0,
         outlinePlayerName: typeof t.outlinePlayerName === 'string' ? t.outlinePlayerName.slice(0, 24) : '',
-        popPlayerName: typeof t.popPlayerName === 'string' ? t.popPlayerName.slice(0, 24) : '',
       },
     };
   } catch {
@@ -228,26 +225,18 @@ export function updateGlobeHuntBestScore(score) {
   }
 }
 
-export function savePopLadderDaily(dateIso, entry) {
-  const { data } = readMiniState();
-  writeMiniState({
-    ...data,
-    popLadderDaily: { ...data.popLadderDaily, [dateIso]: entry },
-  });
-}
-
-export function setPopPlayerName(name) {
-  const clean = Array.from(String(name || '').trim()).slice(0, 24).join('').trim();
-  const { data } = readMiniState();
-  if (data.popPlayerName !== clean) {
-    writeMiniState({ ...data, popPlayerName: clean });
-  }
-}
-
-export function updatePopBestStreak(streak) {
-  const { data } = readMiniState();
-  if (streak > data.popGlobeBestStreak) {
-    writeMiniState({ ...data, popGlobeBestStreak: streak });
+export function recordDailyGameCompletion(gameKey, dateIso = todayIso()) {
+  const key = String(gameKey || '');
+  const date = String(dateIso || '').slice(0, 10);
+  if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  if (key === 'ppoppi') {
+    const { data } = readMiniState();
+    const prev = data.ppoppiDaily[date] || {};
+    if (prev.completed) return;
+    writeMiniState({
+      ...data,
+      ppoppiDaily: { ...data.ppoppiDaily, [date]: { ...prev, completed: true } },
+    });
   }
 }
 
@@ -324,41 +313,19 @@ export function writeFlagQuizState(state) {
   notifyAll();
 }
 
-export function readRareRunState() {
-  const raw = safeGet(RARE_RUN_KEY);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-export function writeRareRunState(state) {
-  if (!state) {
-    try {
-      window.localStorage.removeItem(RARE_RUN_KEY);
-    } catch {}
-  } else {
-    safeSet(RARE_RUN_KEY, JSON.stringify(state));
-  }
-  notifyAll();
-}
-
 export function getDailyGamesProgress(dateIso = todayIso()) {
   const route = readRouteState().data;
   const mini = readMiniState().data;
   const routeHop = Boolean(route.dailyJourneys[dateIso]?.completed);
   const globeHunt = Boolean(mini.globeHuntTriviaDaily[dateIso]?.completed);
-  const popHl = Boolean(mini.popLadderDaily[dateIso]?.completed);
+  const ppoppi = Boolean(mini.ppoppiDaily[dateIso]?.completed);
   const cityGuesser = Boolean(mini.cityGuesserDaily[dateIso]?.completed);
-  const outlineFlash = Boolean(mini.outlineFlashDaily[dateIso]?.completed);
-  const completedCount = [routeHop, globeHunt, popHl, cityGuesser, outlineFlash].filter(Boolean).length;
+  const completedCount = [routeHop, globeHunt, ppoppi, cityGuesser].filter(Boolean).length;
   return {
     dateIso,
     completedCount,
-    total: 5,
-    completedMap: { routeHop, globeHunt, popHl, cityGuesser, outlineFlash },
+    total: 4,
+    completedMap: { routeHop, globeHunt, ppoppi, cityGuesser },
   };
 }
 
@@ -411,21 +378,6 @@ export function getOfflineLeaderboard(gameKey, dateIso, options = {}) {
         score: totalDistanceKm,
         secondary: `${eff}% eff · ${14 + Math.floor(rng() * 10)} hops`,
         sortValue: totalDistanceKm,
-        ascending: true,
-        isSelf: false,
-      };
-    }
-    if (gameKey === 'pop-ladder') {
-      const won = rng() > 0.15;
-      const totalPopK =
-        options.direction === 'lower'
-          ? Math.round(85000 + idx * 24000 + rng() * 15000)
-          : Math.round(920000 - idx * 68000 - rng() * 25000);
-      return {
-        playerName: name,
-        score: totalPopK,
-        secondary: won ? '5/5 · Cleared' : '4/5 · Ladder',
-        sortValue: options.direction === 'lower' ? totalPopK : -totalPopK,
         ascending: true,
         isSelf: false,
       };

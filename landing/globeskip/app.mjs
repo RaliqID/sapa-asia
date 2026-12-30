@@ -1,4 +1,5 @@
 import { loadGlobeSkipData } from './data-loader.mjs';
+import { onLocaleChange } from '../i18n.mjs';
 import {
   dismissUnlockToast,
   getActiveUnlockToast,
@@ -9,8 +10,11 @@ import {
   subscribeUnlockToast,
 } from './collection.mjs';
 import { CollectionView } from './collection-view.mjs';
-import { GlobeHuntView, PopHigherLowerView, RouteHopView } from './games-batch1.mjs';
-import { CityGuesserView, FlagQuizView, OutlineQuizView, RarePicksView } from './games-batch2.mjs';
+import { GlobeHuntView, RouteHopView } from './games-batch1.mjs';
+import { CityGuesserView, FlagQuizView } from './games-batch2.mjs';
+import { CongklakView } from './congklak/view.mjs';
+import { PpoppiView } from './ppoppi/view.mjs';
+import { SushiMasterView } from './sushi/view.mjs';
 import { isSfxEnabled, playTick, subscribeSfx, toggleSfx } from './sfx.mjs';
 import { ShareCardController } from './share-modal.mjs';
 import {
@@ -26,11 +30,11 @@ const VALID_ROUTES = new Set([
   'hub',
   'globeskip',
   'globe-hunt',
-  'population-higher-lower',
+  'ppoppi',
   'city-guesser',
-  'country-outline-quiz',
+  'sushi-master',
   'flag-map-quiz',
-  'rare-picks',
+  'congklak-challenge',
   'collection',
 ]);
 
@@ -232,7 +236,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               kicker: 'Panduan Nara · Kontrol',
               title: 'Bilah Progres & Kontrol',
               description:
-                'Pantau tantangan harian, buka koleksi paspor 3D, atur suara (SFX), atau ulangi panduan ini kapan saja.',
+                'Pantau tantangan harian, buka koleksi paspor penjelajah, atur suara (SFX), atau ulangi panduan ini kapan saja.',
               side: 'bottom',
               align: 'center',
             },
@@ -249,10 +253,10 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
             {
               el: pick(['[data-test="hub-collection-btn"]', '[data-test="game-bar-collection"]']),
               avatar: 'nara-stamp.webp',
-              kicker: 'Panduan Nara · Paspor 3D',
+              kicker: 'Panduan Nara · Paspor',
               title: 'Koleksi Penjelajah',
               description:
-                'Setiap negara yang berhasil ditebak menerangi Paspor 3D serta membuka 120 kenang-kenangan pixel-art dan 12 perlengkapan penjelajah.',
+                'Setiap negara Asia yang berhasil ditebak menerangi Paspor Penjelajah serta membuka 39 kenang-kenangan pixel-art dan 12 perlengkapan penjelajah.',
               side: 'bottom',
               align: 'center',
             },
@@ -262,7 +266,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               kicker: 'Panduan Nara · Mulai Main',
               title: 'Mulai dengan Lompat Rute',
               description:
-                'Klik kartu permainan untuk memulai. Kamu bisa memutar globe 3D, menebak posisi negara, dan membagikan kartu paspor Sapa Asia.',
+                'Klik kartu permainan untuk memulai. Kamu bisa menggeser peta Asia, menebak posisi negara, dan membagikan kartu paspor Sapa Asia.',
               side: 'bottom',
               align: 'center',
             },
@@ -272,8 +276,8 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
             {
               el: pick(['[data-test="collection-sync-guest-bar"]']),
               avatar: 'nara-stamp.webp',
-              kicker: 'Panduan Nara · Paspor 3D',
-              title: 'Paspor 3D Offline',
+              kicker: 'Panduan Nara · Paspor',
+              title: 'Paspor Penjelajah Offline',
               description:
                 'Progres koleksimu tersimpan lokal di browser. Gunakan Bagikan Paspor untuk mengunduh atau menyalin kartu pencapaian Sapa Asia.',
               side: 'bottom',
@@ -283,9 +287,9 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               el: pick(['#gs-collection-globe-slot']),
               avatar: 'nara-map.webp',
               kicker: 'Panduan Nara · Koleksi',
-              title: 'Bola Dunia Koleksi 3D',
+              title: 'Peta Koleksi Asia',
               description:
-                'Putar globe untuk melihat negara yang sudah menyala, atau aktifkan Pratinjau Dunia Penuh untuk pratinjau seluruh dunia.',
+                'Geser peta untuk melihat negara Asia yang sudah menyala, atau aktifkan Pratinjau Asia Penuh untuk pratinjau seluruh Asia.',
               side: 'top',
               align: 'center',
             },
@@ -293,9 +297,9 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               el: pick(['[data-test="game-bar-hub"]', '[data-test="game-switcher-bar"]']),
               avatar: 'nara-wave.webp',
               kicker: 'Panduan Nara · Navigasi',
-              title: 'Kembali ke Pilihan Game',
+              title: 'Kembali ke Pilihan Minigame',
               description:
-                'Klik tombol Semua Game kapan saja untuk kembali ke daftar 7 mini game dan membuka stempel negara baru.',
+                'Klik tombol Semua Minigame kapan saja untuk kembali ke daftar 7 minigame dan membuka stempel negara baru.',
               side: 'bottom',
               align: 'start',
             },
@@ -305,19 +309,19 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               el: pick(['[data-test="game-bar-hub"]', '[data-test="game-switcher-bar"]']),
               avatar: 'nara-map.webp',
               kicker: 'Panduan Nara · Navigasi',
-              title: 'Kembali ke Menu Game',
+              title: 'Kembali ke Menu Minigame',
               description:
-                'Klik tombol panah Semua Game ini jika ingin berganti ke mini game lain, atau buka koleksi paspor dan kontrol suara di sebelah kanan.',
+                'Klik tombol panah Semua Minigame ini jika ingin berganti ke minigame lain, atau buka koleksi paspor dan kontrol suara di sebelah kanan.',
               side: 'bottom',
               align: 'start',
             },
             {
               el: pick(['[data-test="simple-globe-canvas"]', 'canvas']),
               avatar: 'nara-peak.webp',
-              kicker: 'Panduan Nara · Kontrol 3D',
-              title: 'Kontrol Globe 3D',
+              kicker: 'Panduan Nara · Kontrol Peta',
+              title: 'Kontrol Peta Asia',
               description:
-                'Seret untuk memutar bola dunia, gulir atau gunakan tombol zoom untuk mendekat, dan klik area target di atas globe.',
+                'Seret untuk menggeser peta Asia, gulir atau gunakan tombol zoom untuk mendekat, dan klik area target di atas peta.',
               side: 'right',
               align: 'center',
             },
@@ -325,11 +329,11 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
               el: pick([
                 '[data-test="moto-route-game"] .lg\\:col-span-5',
                 '[data-test="globe-hunt-game"] .lg\\:col-span-5',
-                '[data-test="population-higher-lower-game"] .lg\\:col-span-5',
+                '.ppoppi-shell',
                 '[data-test="city-guesser-game"] .lg\\:col-span-5',
-                '[data-test="country-outline-quiz-game"] .lg\\:col-span-5',
+                '[data-test="sushi-master-game"] .sushi-frame',
                 '[data-test="flag-map-quiz-game"] .lg\\:col-span-5',
-                '[data-test="rare-picks-game"] .lg\\:col-span-5',
+                '[data-test="congklak-game"] .congklak-stage',
                 '#gs-main-host',
               ]),
               avatar: 'nara-stamp.webp',
@@ -514,7 +518,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
         <main class="flex-1">
           <div class="mx-auto w-full max-w-6xl px-3 py-10 sm:px-4">
             <div class="gt-card bg-[#fffdf5] p-6 text-center">
-              <p class="gt-mono text-xs font-bold uppercase text-[#555249]">Memuat globe Natural Earth 50m offline &amp; 7 game arkade...</p>
+              <p class="gt-mono text-xs font-bold uppercase text-[#555249]">Memuat peta Asia Natural Earth 50m offline &amp; 7 minigame...</p>
             </div>
           </div>
         </main>
@@ -536,11 +540,11 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
     const opts = { openShare };
     if (route === 'globeskip') activeView = new RouteHopView(mainHost, opts);
     else if (route === 'globe-hunt') activeView = new GlobeHuntView(mainHost, opts);
-    else if (route === 'population-higher-lower') activeView = new PopHigherLowerView(mainHost, opts);
+    else if (route === 'ppoppi') activeView = new PpoppiView(mainHost, { ...opts, onBack: () => setRoute('hub') });
     else if (route === 'city-guesser') activeView = new CityGuesserView(mainHost, opts);
-    else if (route === 'country-outline-quiz') activeView = new OutlineQuizView(mainHost, opts);
+    else if (route === 'sushi-master') activeView = new SushiMasterView(mainHost, opts);
     else if (route === 'flag-map-quiz') activeView = new FlagQuizView(mainHost, opts);
-    else if (route === 'rare-picks') activeView = new RarePicksView(mainHost, opts);
+    else if (route === 'congklak-challenge') activeView = new CongklakView(mainHost, opts);
     else if (route === 'collection') activeView = new CollectionView(mainHost, opts);
 
     activeView?.render();
@@ -617,6 +621,12 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
     renderHeader();
     if (route === 'hub' && dataReady) renderMain();
   });
+  const unsubLocale = onLocaleChange(() => {
+    if (destroyed) return;
+    renderHeader();
+    renderMain();
+    renderToast();
+  });
 
   renderHeader();
   renderMain();
@@ -640,7 +650,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
         <main class="flex-1">
           <div class="mx-auto w-full max-w-2xl px-3 py-8 sm:px-4">
             <div class="gt-card bg-[#fffdf5] p-5">
-              <p class="gt-mono text-xs font-bold text-[#b91c1c]">Gagal memuat dataset globe Sapa Asia offline: ${String(err?.message || err)}</p>
+              <p class="gt-mono text-xs font-bold text-[#b91c1c]">Gagal memuat dataset peta Sapa Asia offline: ${String(err?.message || err)}</p>
             </div>
           </div>
         </main>
@@ -679,6 +689,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
       unsubToast();
       unsubStores();
       unsubCol();
+      unsubLocale();
       destroyActiveView();
       shareController.close();
     },

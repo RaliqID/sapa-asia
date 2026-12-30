@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "[375-light] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-8e956c4a-f1a\",\"done\"]]",
+    "[375-light] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128,160], overflowX=0",
+    "[375-light] screenshot Pulau 47039ms",
+    "[375-light] switcher Stage 04 globe↔pulau (Pulau fullscreen+3D aktif {\"w\":375,\"h\":759,\"cw\":375,\"ch\":759}, topbar/dock tersembunyi, Globe kembali normal) dalam 57941ms",
+    "[375-light] 7 game route + interaksi (route-hop:hint+5legs, globe-hunt:hint+globe-guess, ppoppi:practice+canvas+pause, city-guesser:1-round, sushi-master:endless+prep+pause+menu, flag-map-quiz:img+globe-guess, congklak-challenge:menu+sow-98), Semua Game kembali ke hub, flag img lokal, overflow 0",
+    "[375-light] collection: 12 kit img, 39 keepsake img, share modal Sapa Asia + download sapa-asia-collection.png, back button ada, overflow 0",
+    "[375-dark] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-8e956c4a-f1a\",\"done\"]]",
+    "[375-dark] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128,160], overflowX=0",
+    "[375-dark] screenshot Pulau 71645ms"
+  ],
+  "failures": [
+    "[375-dark] locator.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#mg-mode-bar [data-mg-mode=\"pulau\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button role=\"tab\" tabindex=\"0\" type=\"button\" data-mg-mode=\"pulau\" aria-selected=\"true\" id=\"mg-mode-tab-pulau\" data-test=\"mg-mode-pulau\" aria-controls=\"mg-pulau-host\" class=\"mg04-mode-tab is-active\">Pulau Festival 3D</button>\u001b[22m\n\n    at C:\\Users\\FABIAN\\Downloads\\sapa-asia\\landing\\qa\\minigame-stage04-browser.mjs:362:65"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "screenshots": [
+    "tour-375-light.png",
+    "hub-375-light.png",
+    "pulau-375-light.png",
+    "collection-375-light.png",
+    "share-375-light.png",
+    "tour-375-dark.png",
+    "hub-375-dark.png",
+    "pulau-375-dark.png"
+  ]
+}

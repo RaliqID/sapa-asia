@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-mo" viewBox="0 0 640 480">
+  <path fill="#00785e" d="M0 0h640v480H0z"/>
+  <g fill="#f4c400">
+    <path d="M0-22L6.5-6.8L23-6.8L10 3.7L14.8 20L0 10.6L-14.8 20L-10 3.7L-23-6.8L-6.5-6.8Z" transform="translate(320 78)"/>
+    <path d="M0-22L6.5-6.8L23-6.8L10 3.7L14.8 20L0 10.6L-14.8 20L-10 3.7L-23-6.8L-6.5-6.8Z" transform="translate(268 98) scale(.44)"/>
+    <path d="M0-22L6.5-6.8L23-6.8L10 3.7L14.8 20L0 10.6L-14.8 20L-10 3.7L-23-6.8L-6.5-6.8Z" transform="translate(240 128) scale(.44)"/>
+    <path d="M0-22L6.5-6.8L23-6.8L10 3.7L14.8 20L0 10.6L-14.8 20L-10 3.7L-23-6.8L-6.5-6.8Z" transform="translate(372 98) scale(.44)"/>
+    <path d="M0-22L6.5-6.8L23-6.8L10 3.7L14.8 20L0 10.6L-14.8 20L-10 3.7L-23-6.8L-6.5-6.8Z" transform="translate(400 128) scale(.44)"/>
+  </g>
+  <g fill="#fff">
+    <path d="M320 192C300 164 302 128 320 102 338 128 340 164 320 192Z"/>
+    <path d="M296 198C268 186 250 156 252 124 278 134 296 158 298 186Z"/>
+    <path d="M344 198C372 186 390 156 388 124 362 134 344 158 342 186Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M190 282Q320 228 450 282" stroke-width="13"/>
+    <path d="M196 310H444" stroke-width="9"/>
+    <path d="M236 336H404" stroke-width="9"/>
+    <path d="M276 362H364" stroke-width="9"/>
+  </g>
+</svg>

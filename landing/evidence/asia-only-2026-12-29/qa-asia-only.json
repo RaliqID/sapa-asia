@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "[375] globe: 7 kartu, hub & koleksi hanya Asia, 51 negara, 6 tab kawasan Asia, 39 kenang-kenangan, overflow 0px",
+    "[375] modal tugas terbuka (623 karakter) tanpa copy detektif/kuis lentera",
+    "[375] pulau: 3D aktif, tanpa copy detektif/kuis lentera, overflow 0px",
+    "[768] globe: 7 kartu, hub & koleksi hanya Asia, 51 negara, 6 tab kawasan Asia, 39 kenang-kenangan, overflow 0px",
+    "[768] modal tugas terbuka (623 karakter) tanpa copy detektif/kuis lentera",
+    "[768] pulau: 3D aktif, tanpa copy detektif/kuis lentera, overflow 0px",
+    "[1024] globe: 7 kartu, hub & koleksi hanya Asia, 51 negara, 6 tab kawasan Asia, 39 kenang-kenangan, overflow 0px",
+    "[1024] modal tugas terbuka (623 karakter) tanpa copy detektif/kuis lentera",
+    "[1024] pulau: 3D aktif, tanpa copy detektif/kuis lentera, overflow 0px",
+    "[1440] globe: 7 kartu, hub & koleksi hanya Asia, 51 negara, 6 tab kawasan Asia, 39 kenang-kenangan, overflow 0px",
+    "[1440] modal tugas terbuka (623 karakter) tanpa copy detektif/kuis lentera",
+    "[1440] pulau: 3D aktif, tanpa copy detektif/kuis lentera, overflow 0px"
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "asia-hub-375.png",
+    "asia-collection-375.png",
+    "asia-hub-768.png",
+    "asia-collection-768.png",
+    "asia-hub-1024.png",
+    "asia-collection-1024.png",
+    "asia-hub-1440.png",
+    "asia-collection-1440.png"
+  ]
+}

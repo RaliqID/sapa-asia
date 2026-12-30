@@ -1,5 +1,5 @@
-import { dayNumberFromIso, todayIso } from './data-loader.mjs';
-import { iconHtml } from './icons.mjs';
+import { dayNumberFromIso, getLoadedData, todayIso } from './data-loader.mjs';
+import { hubArtHtml, iconHtml } from './icons.mjs';
 
 export const GAMES_CATALOG = [
   {
@@ -8,7 +8,7 @@ export const GAMES_CATALOG = [
     title: 'Lompat Rute',
     subtitle: 'Relay 5 pos bertingkat · peringkat jarak',
     description:
-      'Selesaikan relay dunia harian 5 pos (1 Mudah, 2 Sedang, dan 2 Sulit) di globe 3D tanpa label dan bersaing untuk total jarak terpendek.',
+      'Selesaikan relay Asia harian 5 pos (1 Mudah, 2 Sedang, dan 2 Sulit) di peta Asia tanpa label dan bersaing untuk total jarak terpendek.',
     badge: '5 POS · PERINGKAT',
     icon: 'globe',
     dailyKey: 'routeHop',
@@ -17,11 +17,11 @@ export const GAMES_CATALOG = [
   },
   {
     id: 'globe-hunt',
-    shortTitle: 'Berburu Globe',
-    title: 'Berburu Globe Trivia',
-    subtitle: 'Perjalanan trivia dunia di globe 3D',
+    shortTitle: 'Berburu Trivia',
+    title: 'Berburu Trivia',
+    subtitle: 'Perjalanan trivia Asia di peta Asia',
     description:
-      'Selesaikan 5 pos trivia dunia di globe 3D tanpa label dengan 3 kesempatan per pos, busur jarak penerbangan, dan hingga 5.000 poin.',
+      'Selesaikan 5 pos trivia Asia di peta Asia tanpa label dengan 3 kesempatan per pos, busur jarak penerbangan, dan hingga 5.000 poin.',
     badge: '5 POS · 5.000 POIN',
     icon: 'target',
     dailyKey: 'globeHunt',
@@ -29,25 +29,25 @@ export const GAMES_CATALOG = [
     ctaKind: 'daily',
   },
   {
-    id: 'population-higher-lower',
-    shortTitle: 'Lebih Tinggi/Rendah',
-    title: 'Populasi: Lebih Tinggi atau Lebih Rendah',
-    subtitle: 'Populasi negara lebih tinggi atau lebih rendah',
+    id: 'ppoppi',
+    shortTitle: 'PPOPPI',
+    title: 'PPOPPI',
+    subtitle: 'Ukir dalgona pelan, jangan sampai retak',
     description:
-      'Setiap negara yang kamu klik menjadi ambang berikutnya. Naiki 5 langkah lebih tinggi atau lebih rendah untuk Peringkat Populasi Harian atau mainkan mode Tanpa Batas.',
-    badge: 'HARIAN 5 · PERINGKAT',
-    icon: 'barChart',
-    dailyKey: 'popHl',
+      'Gores permen dalgona mengikuti 10 bentuk dengan jarum, jaga integritas tetap aman, dan pilih mode Klasik, Time Attack, atau Latihan.',
+    badge: '3 MODE · 10 BENTUK',
+    icon: 'ppoppi',
+    dailyKey: 'ppoppi',
     feature: false,
     ctaKind: 'daily',
   },
   {
     id: 'city-guesser',
     shortTitle: 'Tebak Kota',
-    title: 'Tebak Kota 3D',
-    subtitle: 'Tebak peta 3D tanpa label',
+    title: 'Tebak Kota',
+    subtitle: 'Tebak kota di peta Asia tanpa label',
     description:
-      'Jatuhkan 5 pin buta di globe 3D tanpa label dan cetak hingga 5.000 poin berdasarkan akurasi kilometer bola bumi.',
+      'Jatuhkan 5 pin buta di peta Asia tanpa label dan cetak hingga 5.000 poin berdasarkan akurasi kilometer.',
     badge: '5 KOTA HARIAN',
     icon: 'mapPin',
     dailyKey: 'cityGuesser',
@@ -55,40 +55,40 @@ export const GAMES_CATALOG = [
     ctaKind: 'daily',
   },
   {
-    id: 'country-outline-quiz',
-    shortTitle: 'Kuis Bentuk',
-    title: 'Kuis Bentuk Negara',
-    subtitle: 'Kilat 3 detik + mode jarak tanpa batas',
+    id: 'sushi-master',
+    shortTitle: 'Sushi Master',
+    title: 'Sushi Master',
+    subtitle: 'Simulasi dapur sushi pixel art',
     description:
-      'Mainkan ingatan kilat 3 detik Harian 5 atau beralih ke mode Klasik Tanpa Batas dengan jarak km dan petunjuk kompas di globe 3D.',
-    badge: 'KILAT + KLASIK',
-    icon: 'shapes',
-    dailyKey: 'outlineFlash',
+      'Sajikan pesanan pelanggan, kumpulkan bintang di 5 level karir, atau kejar skor tertinggi di mode Tanpa Batas.',
+    badge: '5 LEVEL · 2 MODE',
+    icon: 'flame',
+    dailyKey: null,
     feature: false,
-    ctaKind: 'daily',
+    ctaKind: 'unlimited',
   },
   {
     id: 'flag-map-quiz',
-    shortTitle: 'Kuis Bendera',
-    title: 'Kuis Peta Bendera 3D',
-    subtitle: 'Tebak bendera di globe 3D',
+    shortTitle: 'Kuis Peta Bendera',
+    title: 'Kuis Peta Bendera',
+    subtitle: 'Tebak bendera di peta Asia',
     description:
-      'Kenali bendera dari 189 negara berdaulat dan temukan letaknya di globe 3D tanpa label lewat Harian 5, Rangkaian, dan filter Kawasan.',
-    badge: '189 BENDERA · TANPA BATAS',
+      'Kenali bendera dari 51 negara dan wilayah Asia dan temukan letaknya di peta Asia tanpa label lewat Harian 5, Rangkaian, dan filter Kawasan.',
+    badge: '51 BENDERA · TANPA BATAS',
     icon: 'flag',
     dailyKey: null,
     feature: false,
     ctaKind: 'unlimited',
   },
   {
-    id: 'rare-picks',
-    shortTitle: 'Pilihan Langka',
-    title: 'Pilihan Langka',
-    subtitle: 'Trivia negara langka yang dinilai pemain',
+    id: 'congklak-challenge',
+    shortTitle: 'Congklak',
+    title: 'Congklak Challenge',
+    subtitle: 'Permainan papan tradisional 7 x 7 Nusantara',
     description:
-      'Selesaikan lima petunjuk negara dengan banyak jawaban valid di globe 3D dan raih bonus lebih besar untuk negara yang diabaikan pemain lain.',
-    badge: 'BONUS · TANPA BATAS',
-    icon: 'diamond',
+      'Sebar 98 biji di 14 lubang dan 2 lumbung. Kejar giliran ekstra, tangkap biji lawan, dan taklukkan AI Minimax, mode lokal, atau tutorial.',
+    badge: '7 X 7 · AI & LOKAL',
+    icon: 'congklak',
     dailyKey: null,
     feature: false,
     ctaKind: 'unlimited',
@@ -164,12 +164,12 @@ export function kindLabel(kind) {
 export function sourceLabel(source) {
   const map = {
     globeskip: 'Lompat Rute',
-    'globe-hunt': 'Berburu Globe',
+    'globe-hunt': 'Berburu Trivia',
     'city-guesser': 'Tebak Kota',
-    'country-outline-quiz': 'Kuis Bentuk',
-    'population-higher-lower': 'Lebih Tinggi/Rendah',
-    'flag-map-quiz': 'Kuis Bendera',
-    'rare-picks': 'Pilihan Langka',
+    'sushi-master': 'Sushi Master',
+    ppoppi: 'PPOPPI',
+    'flag-map-quiz': 'Kuis Peta Bendera',
+    'congklak-challenge': 'Congklak Challenge',
   };
   return map[source] ?? source ?? '';
 }
@@ -190,6 +190,7 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
   const count = dailyProgress?.completedCount ?? 0;
   const countriesCount = collectionSummary?.countriesUnlocked ?? 0;
   const kitCount = collectionSummary?.kitItemsUnlocked ?? 0;
+  const totalCountries = getLoadedData()?.countries?.length || 51;
   const isHub = activeRoute === 'hub';
   const collectionActive = activeRoute === 'collection';
   const activeGame = GAMES_CATALOG.find((g) => g.id === activeRoute) || null;
@@ -210,7 +211,7 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
 
   const tourBtn = `
     <button type="button" data-test="tour-guide-btn" data-gs-action="start-tour"
-      aria-label="Mulai panduan tur mini game"
+      aria-label="Mulai panduan tur minigame"
       title="Mulai panduan interaktif"
       class="gt-chip cursor-pointer bg-[#fffdf5] text-[#0b0b0b] transition-colors hover:bg-[#ffe600]">
       ${iconHtml('helpCircle', 'h-3.5 w-3.5', 2)}
@@ -220,17 +221,17 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
 
   if (isHub) {
     return `
-      <nav aria-label="Mini Game Globe 3D" data-test="game-switcher-bar" class="relative z-20 w-full">
+      <nav aria-label="Minigame" data-test="game-switcher-bar" class="relative z-20 w-full">
         <div class="mx-auto w-full max-w-6xl px-3 pt-4 pb-2 sm:px-4">
           <div class="flex flex-wrap items-center justify-between gap-2.5" data-test="game-switcher-inner">
             <div class="flex flex-wrap items-center gap-2">
               <span class="gt-chip gt-chip-voltage" data-test="hub-daily-badge">
-                <span translate="no" class="notranslate">Harian #${dayNum} · ${count}/5</span>
+                <span translate="no" class="notranslate">Harian #${dayNum} · ${count}/4</span>
               </span>
               <button type="button" data-gs-nav="collection" data-test="hub-collection-btn"
                 class="gt-chip cursor-pointer bg-[#fffdf5] text-[#0b0b0b] transition-colors hover:bg-[#ffe600]">
                 ${iconHtml('trophy', 'h-3.5 w-3.5', 2)}
-                <span>${countriesCount}/199 Negara · ${kitCount}/12 Kit</span>
+                <span>${countriesCount}/${totalCountries} Negara · ${kitCount}/12 Kit</span>
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -243,19 +244,19 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
     `;
   }
 
-  const activeTitle = collectionActive ? 'Koleksi Penjelajah' : activeGame?.title ?? 'Mini Game';
+  const activeTitle = collectionActive ? 'Koleksi Penjelajah' : activeGame?.title ?? 'Minigame';
   const activeIcon = collectionActive ? 'trophy' : activeGame?.icon ?? 'globe';
 
   return `
-    <nav aria-label="Navigasi Mini Game Globe 3D" data-test="game-switcher-bar" class="relative z-20 w-full">
+    <nav aria-label="Navigasi Minigame" data-test="game-switcher-bar" class="relative z-20 w-full">
       <div class="mx-auto w-full max-w-6xl px-3 pt-4 pb-2 sm:px-4">
         <div class="flex flex-wrap items-center justify-between gap-2.5" data-test="game-switcher-inner">
           <div class="flex min-w-0 flex-wrap items-center gap-2.5">
             <button type="button" data-gs-nav="hub" data-test="game-bar-hub"
-              aria-label="Kembali ke pilihan semua mini game"
+              aria-label="Kembali ke pilihan semua minigame"
               class="gt-chip cursor-pointer bg-[#fffdf5] font-semibold text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-[#fffdf5]">
               ${iconHtml('arrowLeft', 'h-3.5 w-3.5 shrink-0', 2.2)}
-              <span>Semua Game</span>
+              <span>Semua Minigame</span>
             </button>
             <span aria-hidden="true" class="h-4 border-l border-[#0b0b0b]/25"></span>
             <div class="inline-flex min-w-0 items-center gap-2 text-[#0b0b0b]" data-test="game-bar-active-title">
@@ -275,9 +276,9 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
                   </button>`
             }
             <button type="button" data-gs-nav="hub" data-test="game-bar-daily-progress"
-              title="${count} dari 5 game globe harian selesai hari ini"
-              class="gt-chip cursor-pointer transition-colors ${count === 5 ? 'gt-chip-mint' : 'gt-chip-voltage'}">
-              <span translate="no">${count}/5 Harian</span>
+              title="${count} dari 4 minigame harian selesai hari ini"
+              class="gt-chip cursor-pointer transition-colors ${count === 4 ? 'gt-chip-mint' : 'gt-chip-voltage'}">
+              <span translate="no">${count}/4 Harian</span>
             </button>
             ${sfxBtn}
             ${tourBtn}
@@ -294,9 +295,9 @@ export function renderHubView({ dailyProgress }) {
 
   return `
     <main class="flex-1">
-      <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-6 sm:px-4">
-        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-test="games-hub-grid">
-          ${GAMES_CATALOG.map((g) => {
+      <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-8 sm:px-4">
+        <div class="hub-grid" data-test="games-hub-grid">
+          ${GAMES_CATALOG.map((g, idx) => {
             const isDone = g.dailyKey && dailyProgress?.completedMap?.[g.dailyKey];
             const footerLabel =
               g.ctaKind === 'daily'
@@ -304,26 +305,24 @@ export function renderHubView({ dailyProgress }) {
                   ? `Harian #${dayNum} selesai`
                   : `Harian #${dayNum}`
                 : 'Mode tanpa batas';
+            const index = String(idx + 1).padStart(2, '0');
             if (g.feature) {
               return `
-                <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}"
-                  class="gt-card-feature group md:col-span-2 lg:col-span-3 flex cursor-pointer flex-col justify-between gap-5 p-5 sm:p-6 text-left transition-colors md:flex-row md:items-center">
-                  <div class="flex items-start gap-4">
-                    <span class="gt-feature-icon h-12 w-12 shrink-0">
-                      ${iconHtml(g.icon, 'h-5 w-5', 2)}
-                    </span>
-                    <div>
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="gt-chip gt-chip-voltage text-[11px]">${escapeHtml(g.badge)}</span>
-                        ${isDone ? '<span class="gt-chip gt-chip-mint text-[11px]">Selesai hari ini</span>' : ''}
-                      </div>
-                      <h2 class="gt-display mt-2 text-3xl sm:text-4xl leading-none text-[#0b0b0b]">${escapeHtml(g.title)}</h2>
-                      <p class="gt-prose mt-2 max-w-2xl text-sm leading-relaxed text-[#1d1d1d]">${escapeHtml(g.description)}</p>
+                <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}"
+                  class="hub-card hub-card--feature group cursor-pointer text-left">
+                  <div class="hub-card-main">
+                    <div class="hub-card-head">
+                      <span class="hub-index" aria-hidden="true">${index}</span>
+                      <span class="gt-chip gt-chip-voltage hub-chip">${escapeHtml(g.badge)}</span>
+                      ${isDone ? '<span class="gt-chip gt-chip-mint hub-chip">Selesai hari ini</span>' : ''}
                     </div>
+                    <h2 class="gt-display hub-card-title hub-card-title--feature">${escapeHtml(g.title)}</h2>
+                    <p class="gt-prose hub-card-desc hub-card-desc--feature">${escapeHtml(g.description)}</p>
                   </div>
-                  <div class="flex shrink-0 items-center justify-between gap-3 border-t border-[#0b0b0b]/20 pt-3 md:flex-col md:items-end md:border-t-0 md:pt-0">
-                    <span class="gt-mono text-xs font-semibold text-[#555249]">${escapeHtml(footerLabel)}</span>
-                    <span class="gt-btn gt-btn-sm gt-card-play bg-[#0b0b0b] px-4 py-1.5 text-sm text-[#fffdf5]">
+                  <div class="hub-card-art">${hubArtHtml(g.id)}</div>
+                  <div class="hub-card-side">
+                    <span class="gt-mono hub-card-meta hub-card-meta--feature">${escapeHtml(footerLabel)}</span>
+                    <span class="gt-btn gt-btn-sm gt-card-play hub-play hub-play--feature">
                       ${isDone ? 'Main lagi' : 'Main'}
                     </span>
                   </div>
@@ -331,27 +330,20 @@ export function renderHubView({ dailyProgress }) {
               `;
             }
             return `
-              <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}"
-                class="gt-card group flex cursor-pointer flex-col justify-between gap-4 bg-[#fffdf5] p-5 text-left transition-colors hover:border-[#0b0b0b]">
-                <div class="flex flex-col gap-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="gt-feature-icon h-10 w-10">
-                      ${iconHtml(g.icon, 'h-4.5 w-4.5', 2)}
-                    </span>
-                    <div class="flex flex-wrap items-center justify-end gap-1.5">
-                      ${isDone ? '<span class="gt-chip gt-chip-mint text-[11px]">Selesai hari ini</span>' : `<span class="gt-chip bg-[#f4efe2] text-[11px]">${escapeHtml(g.badge)}</span>`}
-                    </div>
+              <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}"
+                class="hub-card group cursor-pointer text-left">
+                <div class="hub-card-main">
+                  <div class="hub-card-head">
+                    <span class="hub-index" aria-hidden="true">${index}</span>
+                    ${isDone ? '<span class="gt-chip gt-chip-mint hub-chip">Selesai hari ini</span>' : `<span class="hub-chip hub-chip--badge">${escapeHtml(g.badge)}</span>`}
                   </div>
-                  <div>
-                    <h2 class="gt-display text-2xl leading-tight text-[#0b0b0b]">${escapeHtml(g.title)}</h2>
-                    <p class="gt-prose mt-1.5 text-sm leading-relaxed text-[#4a4843]">${escapeHtml(g.description)}</p>
-                  </div>
+                  <h2 class="gt-display hub-card-title">${escapeHtml(g.title)}</h2>
+                  <p class="gt-prose hub-card-desc">${escapeHtml(g.description)}</p>
                 </div>
-                <div class="flex w-full items-center justify-between border-t border-[#0b0b0b]/20 pt-3">
-                  <span class="gt-mono text-xs font-medium text-[#555249]">${escapeHtml(footerLabel)}</span>
-                  <span class="gt-btn gt-btn-sm gt-card-play bg-[#f4efe2] px-3 py-1 text-xs text-[#0b0b0b]">
-                    Main
-                  </span>
+                <div class="hub-card-art">${hubArtHtml(g.id)}</div>
+                <div class="hub-card-foot">
+                  <span class="gt-mono hub-card-meta">${escapeHtml(footerLabel)}</span>
+                  <span class="gt-btn gt-btn-sm gt-card-play hub-play">Main</span>
                 </div>
               </button>
             `;

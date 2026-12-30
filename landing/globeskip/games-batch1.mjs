@@ -5,13 +5,10 @@ import {
   readRouteState,
   saveDailyJourney,
   saveGlobeHuntDaily,
-  savePopLadderDaily,
   saveSubmittedJourney,
-  setPopPlayerName,
   setRoutePlayerName,
   submitOfflineLeaderboardEntry,
   updateGlobeHuntBestScore,
-  updatePopBestStreak,
 } from './storage.mjs';
 import {
   buildJourneyShareText,
@@ -19,18 +16,12 @@ import {
   createInitialJourneyProgress,
   evaluateHuntGuess,
   evaluateJourney,
-  evaluatePopLadder,
-  formatPopPair,
   generateRandomJourney,
-  getBestPopHint,
-  getCityRank,
   getDailyGlobeHunt,
   getDailyJourney,
-  getDailyPopLadder,
   getHuntRank,
   getJourneyRank,
   getRandomGlobeHunt,
-  getRandomPopAnchor,
   getThermalBadge,
   getThermalColor,
   HUNT_CATEGORIES,
@@ -39,7 +30,6 @@ import {
 import {
   compassTextLabel,
   formatKm,
-  formatPop,
   getLoadedData,
   snapToLandOrCoast,
   todayIso,
@@ -58,23 +48,20 @@ import {
   playVictory,
   playWrong,
 } from './sfx.mjs';
-import { continentLabel, escapeHtml, huntCategoryLabel, renderOfflineBoardHtml, subregionLabel } from './shell.mjs';
+import { escapeHtml, huntCategoryLabel, renderOfflineBoardHtml, subregionLabel } from './shell.mjs';
+import { getLocale } from '../i18n.mjs';
 
 function difficultyLabel(d) {
-  return d === 'easy' ? 'Mudah' : d === 'medium' ? 'Sedang' : 'Sulit';
+  const en = getLocale() === 'en';
+  return d === 'easy' ? (en ? 'Easy' : 'Mudah') : d === 'medium' ? (en ? 'Medium' : 'Sedang') : en ? 'Hard' : 'Sulit';
 }
 
 function thermalLabel(t) {
-  const map = {
-    ARRIVED: 'TIBA',
-    SCORCHING: 'SANGAT PANAS',
-    HOT: 'PANAS',
-    WARM: 'HANGAT',
-    COOL: 'DINGIN',
-    FREEZING: 'BEKU',
-    READY: 'SIAP',
-  };
-  return map[t] ?? 'SIAP';
+  const map =
+    getLocale() === 'en'
+      ? { ARRIVED: 'ARRIVED', SCORCHING: 'SCORCHING', HOT: 'HOT', WARM: 'WARM', COOL: 'COOL', FREEZING: 'FREEZING', READY: 'READY' }
+      : { ARRIVED: 'TIBA', SCORCHING: 'SANGAT PANAS', HOT: 'PANAS', WARM: 'HANGAT', COOL: 'DINGIN', FREEZING: 'BEKU', READY: 'SIAP' };
+  return map[t] ?? (getLocale() === 'en' ? 'READY' : 'SIAP');
 }
 
 function makeSparkIcon(bars, color) {
@@ -267,7 +254,10 @@ export class RouteHopView {
       if (!nextEv.isJourneyComplete) {
         const nextIdx = nextEv.legEvaluations.findIndex((l) => !l.isArrived);
         if (nextIdx >= 0 && nextIdx !== this.legIndex) {
-          this.feedbackNotice = `Tiba di ${nextCur.targetCity.name}! Lompat ke Pos ${nextIdx + 1} saat siap.`;
+          this.feedbackNotice =
+            getLocale() === 'en'
+              ? `Arrived in ${nextCur.targetCity.name}! Jump to Stop ${nextIdx + 1} when ready.`
+              : `Tiba di ${nextCur.targetCity.name}! Lompat ke Pos ${nextIdx + 1} saat siap.`;
         }
       }
     } else {
@@ -368,8 +358,8 @@ export class RouteHopView {
       ripple: this.lastRipple,
       focusTarget: this.focusTarget,
       interactiveClick: !cur.isArrived,
-      heightClass: 'h-[440px] sm:h-[520px]',
-      ariaLabel: 'Globe interaktif 3D Lompat Rute',
+      heightClass: 'gs-map-frame h-[440px] sm:h-[520px]',
+      ariaLabel: 'Peta Asia interaktif Lompat Rute',
       dataTest: 'simple-globe-canvas',
     };
   }
@@ -709,7 +699,7 @@ export class RouteHopView {
               gameSlug: 'route-hop',
               gameLabel: 'Lompat Rute',
               editionLabel: this.mode === 'daily' ? `HARIAN #${this.journey.dayNumber}` : 'ACAK',
-              eyebrow: 'RELAY DUNIA 5 POS',
+              eyebrow: 'RELAY ASIA 5 POS',
               headline: `${ev.legEvaluations[0].startCity.name} → ${ev.legEvaluations[4].targetCity.name}`,
               scoreValue: formatKm(ev.totalDistanceKm),
               subline: `Peringkat ${rank.tier} (${rank.label}) · ${ev.overallEfficiencyPct}% efisiensi garis lurus`,
@@ -764,7 +754,7 @@ export class GlobeHuntView {
     this.roundsState = []; // { guesses: [], hintUsed: false, solved: false, finished: false, score: 0 }
     this.notice = '';
     this.focusSeq = 1;
-    this.focusTarget = { lat: 20, lon: 15, zoom: 1.15, seq: 1 };
+    this.focusTarget = { lat: 26, lon: 95, zoom: 1.25, seq: 1 };
     this.initDaily();
   }
 
@@ -819,7 +809,7 @@ export class GlobeHuntView {
     this.roundIndex = 0;
     this.notice = '';
     this.focusSeq += 1;
-    this.focusTarget = { lat: 20, lon: 15, zoom: 1.15, seq: this.focusSeq };
+    this.focusTarget = { lat: 26, lon: 95, zoom: 1.25, seq: this.focusSeq };
     this.render();
   }
 
@@ -839,7 +829,7 @@ export class GlobeHuntView {
 
   handleGlobeClick(country) {
     if (!country) {
-      this.notice = 'Ketuk langsung daratan negara di globe 3D.';
+      this.notice = 'Ketuk langsung daratan negara di peta Asia.';
       this.render();
       return;
     }
@@ -932,8 +922,8 @@ export class GlobeHuntView {
       highlightedCountries,
       focusTarget: this.focusTarget,
       interactiveClick: !rs.finished,
-      heightClass: 'h-[440px] sm:h-[520px]',
-      ariaLabel: 'Globe 3D Trivia Berburu Globe',
+      heightClass: 'gs-map-frame h-[440px] sm:h-[520px]',
+      ariaLabel: 'Peta Asia Berburu Trivia',
       dataTest: 'simple-globe-canvas',
     };
 
@@ -1053,7 +1043,7 @@ export class GlobeHuntView {
                     : `<div class="mb-3 flex items-center justify-between gap-2 rounded-[10px] border border-[#0b0b0b]/25 bg-[#f4efe2] p-3" data-test="hunt-hint-box">
                         <div>
                           <span class="gt-mono block text-[11px] font-bold text-[#0b0b0b]">Petunjuk Wilayah (-100 poin)</span>
-                          <span class="gt-prose text-xs text-[#555249]">${rs.hintUsed ? escapeHtml(`${continentLabel(q.country.continent)} · ${subregionLabel(q.country.subregion)}`) : 'Ungkap benua & subwilayah'}</span>
+                          <span class="gt-prose text-xs text-[#555249]">${rs.hintUsed ? escapeHtml(subregionLabel(q.country.subregion)) : 'Ungkap subwilayah Asia'}</span>
                         </div>
                         <button type="button" data-gs-gh-action="hint" data-test="hunt-hint-btn" ${rs.hintUsed ? 'disabled' : ''}
                           class="gt-btn gt-btn-sm bg-[#ffe600] px-3 py-1 text-xs text-[#0b0b0b] disabled:opacity-40">
@@ -1067,14 +1057,14 @@ export class GlobeHuntView {
                   <div class="mt-2 space-y-1.5">
                     ${
                       rs.guesses.length === 0
-                        ? `<p class="gt-prose text-xs text-[#7a776e]">Klik negara mana pun di globe 3D untuk tebakan pertamamu.</p>`
+                        ? `<p class="gt-prose text-xs text-[#7a776e]">Klik negara mana pun di peta Asia untuk tebakan pertamamu.</p>`
                         : rs.guesses
                             .map(
                               (g) => `
                             <div class="flex items-center justify-between rounded-[8px] border px-3 py-2 ${g.isCorrect ? 'bg-[#edf9f2]' : 'border-[#0b0b0b]/25 bg-[#f4efe2]'}" style="${g.isCorrect ? 'border-color:#10b25a;' : ''}">
                               <span class="gt-mono text-xs font-bold text-[#0b0b0b]">${escapeHtml(g.country.name)}</span>
                               <span class="gt-mono text-xs font-bold ${g.isCorrect ? 'text-[#10b25a]' : 'text-[#555249]'}">
-                                ${g.isCorrect ? '🎯 SASARAN' : `${g.arrow} ${formatKm(g.distanceKm)} ${compassTextLabel(g.compass)}`}
+                                ${g.isCorrect ? `<span style="display:inline-flex;align-items:center;gap:4px;vertical-align:-2px">${iconHtml('target', 'h-3.5 w-3.5', 2)} SASARAN</span>` : `${g.arrow} ${formatKm(g.distanceKm)} ${compassTextLabel(g.compass)}`}
                               </span>
                             </div>`
                             )
@@ -1145,7 +1135,7 @@ export class GlobeHuntView {
           playTick();
           this.roundIndex = Math.min(this.questions.length - 1, this.roundIndex + 1);
           this.focusSeq += 1;
-          this.focusTarget = { lat: 20, lon: 15, zoom: 1.15, seq: this.focusSeq };
+          this.focusTarget = { lat: 26, lon: 95, zoom: 1.25, seq: this.focusSeq };
           this.render();
         } else if (act === 'new-random') {
           playTick();
@@ -1154,13 +1144,16 @@ export class GlobeHuntView {
           playTick();
           const rank = getHuntRank(totalScore);
           const solved = this.roundsState.filter((r) => r.solved).length;
-          const text = `Sapa Asia · Berburu Globe Trivia · ${this.mode === 'daily' ? `Harian #${this.dayNumber}` : 'Acak 5'}\nSkor: ${totalScore.toLocaleString('en-US')}/5.000 (${solved}/5 terpecahkan · Peringkat ${rank.tier})`;
+          const text =
+            getLocale() === 'en'
+              ? `Sapa Asia · Trivia Hunt · ${this.mode === 'daily' ? `Daily #${this.dayNumber}` : 'Random 5'}\nScore: ${totalScore.toLocaleString('en-US')}/5,000 (${solved}/5 solved · Rank ${rank.tier})`
+              : `Sapa Asia · Berburu Trivia · ${this.mode === 'daily' ? `Harian #${this.dayNumber}` : 'Acak 5'}\nSkor: ${totalScore.toLocaleString('en-US')}/5.000 (${solved}/5 terpecahkan · Peringkat ${rank.tier})`;
           this.openShare(
             {
               gameSlug: 'globe-hunt',
-              gameLabel: 'Berburu Globe Trivia',
+              gameLabel: 'Berburu Trivia',
               editionLabel: this.mode === 'daily' ? `HARIAN #${this.dayNumber}` : 'ACAK 5',
-              eyebrow: 'EKSPEDISI TRIVIA DUNIA',
+              eyebrow: 'EKSPEDISI TRIVIA ASIA',
               headline: `${solved} DARI 5 POS TERPECAHKAN`,
               scoreValue: `${totalScore.toLocaleString('en-US')} POIN`,
               subline: `Peringkat ${rank.tier} · ${rank.label}`,
@@ -1176,422 +1169,6 @@ export class GlobeHuntView {
           );
         }
       });
-    });
-  }
-}
-
-// ===========================================================================
-// 3. HIGHER OR LOWER POPULATION VIEW
-// ===========================================================================
-export class PopHigherLowerView {
-  constructor(root, { openShare }) {
-    this.root = root;
-    this.openShare = openShare;
-    this.globe = null;
-    this.globeHost = null;
-    this.mode = 'daily'; // 'daily' | 'endless'
-    this.endlessDir = 'higher';
-    this.tab = 'ladder'; // 'ladder' | 'rank'
-    this.dailyLadder = null;
-    this.pickedIds = [];
-    this.endlessAnchor = null;
-    this.endlessPickedIds = [];
-    this.notice = '';
-    this.hintText = '';
-    this.focusSeq = 1;
-    this.focusTarget = null;
-    this.initDaily();
-  }
-
-  destroy() {
-    this.globe?.destroy();
-    this.globe = null;
-    this.globeHost = null;
-  }
-
-  initDaily() {
-    const data = getLoadedData();
-    if (!data) return;
-    const dateIso = todayIso();
-    this.dailyLadder = getDailyPopLadder(dateIso, data);
-    this.mode = 'daily';
-    const saved = readMiniState().data.popLadderDaily[dateIso];
-    if (saved && Array.isArray(saved.pickedIds)) {
-      this.pickedIds = saved.pickedIds;
-    } else {
-      this.pickedIds = [];
-    }
-    this.notice = '';
-    this.hintText = '';
-    const ac = this.dailyLadder.initialAnchor?.centroid;
-    this.focusSeq += 1;
-    this.focusTarget = ac
-      ? { lat: ac.lat, lon: ac.lon, zoom: 1.4, seq: this.focusSeq }
-      : { lat: 20, lon: 15, zoom: 1.15, seq: this.focusSeq };
-  }
-
-  startEndless(direction = this.endlessDir) {
-    const data = getLoadedData();
-    if (!data) return;
-    this.mode = 'endless';
-    this.endlessDir = direction;
-    this.endlessAnchor = getRandomPopAnchor({ direction }, data);
-    this.endlessPickedIds = [];
-    this.notice = '';
-    this.hintText = '';
-    const ac = this.endlessAnchor?.centroid;
-    this.focusSeq += 1;
-    this.focusTarget = ac
-      ? { lat: ac.lat, lon: ac.lon, zoom: 1.4, seq: this.focusSeq }
-      : { lat: 20, lon: 15, zoom: 1.15, seq: this.focusSeq };
-    this.render();
-  }
-
-  getEval() {
-    const data = getLoadedData();
-    if (this.mode === 'daily') {
-      return evaluatePopLadder(
-        {
-          initialAnchor: this.dailyLadder.initialAnchor,
-          direction: this.dailyLadder.direction,
-          pickedIds: this.pickedIds,
-          targetRounds: 5,
-          constraintId: this.dailyLadder.constraint.id,
-        },
-        data
-      );
-    }
-    return evaluatePopLadder(
-      {
-        initialAnchor: this.endlessAnchor,
-        direction: this.endlessDir,
-        pickedIds: this.endlessPickedIds,
-        targetRounds: null,
-        constraintId: 'global',
-      },
-      data
-    );
-  }
-
-  handlePickCountry(country) {
-    if (!country) {
-      this.notice = 'Ketuk langsung daratan negara di globe 3D.';
-      this.render();
-      return;
-    }
-    const ev = this.getEval();
-    if (ev.finished) return;
-    if (ev.usedIds.has(country.id)) {
-      this.notice = `${country.name} sudah dipakai di tangga ini.`;
-      this.render();
-      return;
-    }
-
-    const list = this.mode === 'daily' ? this.pickedIds : this.endlessPickedIds;
-    list.push(country.id);
-    this.notice = '';
-    this.hintText = '';
-
-    const nextEv = this.getEval();
-    const lastStep = nextEv.steps[nextEv.steps.length - 1];
-    const fc = country.centroid;
-    if (fc && Number.isFinite(fc.lat) && Number.isFinite(fc.lon)) {
-      this.focusSeq += 1;
-      this.focusTarget = { lat: fc.lat, lon: fc.lon, seq: this.focusSeq };
-    }
-
-    if (lastStep?.isCorrect) {
-      if (nextEv.status === 'won' || nextEv.status === 'endless_summit') playVictory();
-      else playHop();
-      recordCollectionReward({
-        source: 'population-higher-lower',
-        countryId: country.id,
-        isDaily: this.mode === 'daily',
-        completedRun: this.mode === 'daily' && nextEv.status === 'won',
-        eventKey: `${this.mode}:pop:${todayIso()}:${country.id}`,
-        statDelta: { ladderRungsClimbed: 1 },
-      });
-    } else {
-      playFailure();
-    }
-
-    if (this.mode === 'daily') {
-      const dateIso = todayIso();
-      savePopLadderDaily(dateIso, {
-        dateIso,
-        pickedIds: this.pickedIds,
-        completed: nextEv.status === 'won',
-        totalPopK: nextEv.totalPopK,
-      });
-    } else {
-      updatePopBestStreak(nextEv.validSteps.length);
-    }
-
-    this.render();
-  }
-
-  render() {
-    const data = getLoadedData();
-    if (!data || !this.dailyLadder) return;
-    const ev = this.getEval();
-    const { data: mini } = readMiniState();
-    const dateIso = todayIso();
-    const board = getOfflineLeaderboard('pop-ladder', dateIso, {
-      direction: this.dailyLadder.direction,
-    });
-    const highlightedCountries = { [ev.currentAnchor.id]: 'accent' };
-    for (const s of ev.steps) {
-      highlightedCountries[s.picked.id] = s.isCorrect ? 'correct' : 'wrong';
-    }
-
-    const globeOpts = {
-      theme: 'quiz',
-      highlightedCountries,
-      focusTarget: this.focusTarget,
-      interactiveClick: !ev.finished,
-      heightClass: 'h-[440px] sm:h-[520px]',
-      ariaLabel: 'Globe 3D Populasi Lebih Tinggi atau Lebih Rendah',
-      dataTest: 'simple-globe-canvas',
-    };
-
-    const hadHost = this.globeHost && this.root.contains(this.globeHost);
-    if (!hadHost) this.destroy();
-
-    this.root.innerHTML = `
-      <main class="flex-1" data-test="population-higher-lower-game">
-        <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-6 sm:px-4">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#0b0b0b] bg-[#fffdf5] px-3.5 py-2.5">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-gs-pop-mode="daily" data-test="pop-mode-daily"
-                class="gt-btn gt-btn-sm px-2.5 py-1 text-xs ${this.mode === 'daily' ? 'bg-[#ffe600] text-[#0b0b0b]' : 'bg-[#f4efe2] text-[#0b0b0b]'}">
-                Harian #${this.dailyLadder.dayNumber}
-              </button>
-              <button type="button" data-gs-pop-mode="endless" data-test="pop-mode-endless"
-                class="gt-btn gt-btn-sm px-2.5 py-1 text-xs ${this.mode === 'endless' ? 'bg-[#ffe600] text-[#0b0b0b]' : 'bg-[#f4efe2] text-[#0b0b0b]'}">
-                Tangga Tanpa Batas
-              </button>
-              ${
-                this.mode === 'endless'
-                  ? `<button type="button" data-gs-pop-dir="higher" data-test="pop-endless-higher" class="gt-chip cursor-pointer ${this.endlessDir === 'higher' ? 'gt-chip-voltage' : 'bg-[#f4efe2]'} text-[10px]">Lebih Tinggi ↑</button>
-                     <button type="button" data-gs-pop-dir="lower" data-test="pop-endless-lower" class="gt-chip cursor-pointer ${this.endlessDir === 'lower' ? 'gt-chip-voltage' : 'bg-[#f4efe2]'} text-[10px]">Lebih Rendah ↓</button>`
-                  : `<span class="gt-chip bg-[#f4efe2] text-[10px]" data-test="pop-daily-rule-chip">${escapeHtml(this.dailyLadder.constraint.badge)}</span>`
-              }
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="gt-chip gt-chip-ink text-[10px]" data-test="pop-progress-chip">
-                ${this.mode === 'daily' ? `${ev.validSteps.length}/5 Anak Tangga` : `${ev.validSteps.length} Beruntun`}
-              </span>
-              <span class="gt-chip gt-chip-voltage text-[10px]" data-test="pop-total-chip">Total ${formatPop(ev.totalPopK)}</span>
-              <span class="gt-chip bg-[#fffdf5] text-[10px]" data-test="pop-streak-chip">Terbaik ${mini.popGlobeBestStreak}</span>
-            </div>
-          </div>
-
-          <div class="grid gap-4 lg:grid-cols-12">
-            <div class="lg:col-span-7 flex flex-col gap-3">
-              <div class="gt-card overflow-hidden bg-[#f4efe2]">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#0b0b0b]/20 bg-[#fffbe6] px-4 py-2.5" data-test="pop-directive-banner">
-                  <div>
-                    <span class="gt-mono block text-[11px] font-semibold text-[#555249]">
-                      ${ev.direction === 'higher' ? 'Pilih negara dengan penduduk lebih banyak dari' : 'Pilih negara dengan penduduk lebih sedikit dari'}
-                    </span>
-                    <strong class="gt-display text-3xl leading-none text-[#0b0b0b]" data-test="pop-current-anchor-name">${escapeHtml(ev.currentAnchor.name)}</strong>
-                  </div>
-                  <div class="text-right">
-                    <span class="gt-mono block text-[11px] font-semibold text-[#555249]">Ambang saat ini</span>
-                    <strong class="gt-display text-3xl leading-none text-[#0b0b0b]" data-test="pop-current-anchor-pop">${formatPop(ev.currentAnchor.popK)}</strong>
-                  </div>
-                </div>
-                <div id="gs-pop-globe-slot"></div>
-              </div>
-              ${
-                this.notice
-                  ? `<div class="rounded-[10px] border border-[#0b0b0b] bg-[#ffe600] px-3 py-2 gt-mono text-xs font-bold" data-test="pop-notice">${escapeHtml(this.notice)}</div>`
-                  : ''
-              }
-            </div>
-
-            <div class="lg:col-span-5 flex flex-col gap-3">
-              <div class="gt-card bg-[#fffdf5] p-4">
-                <div class="mb-3 flex items-center gap-2 border-b border-dashed border-[#0b0b0b] pb-2.5">
-                  <button type="button" data-gs-pop-tab="ladder" data-test="pop-tab-ladder"
-                    class="gt-btn gt-btn-sm px-3 py-1 text-xs ${this.tab === 'ladder' ? 'bg-[#ffe600] text-[#0b0b0b]' : 'bg-[#f4efe2] text-[#0b0b0b]'}">
-                    Tangga (${ev.steps.length})
-                  </button>
-                  <button type="button" data-gs-pop-tab="rank" data-test="pop-tab-rank"
-                    class="gt-btn gt-btn-sm px-3 py-1 text-xs ${this.tab === 'rank' ? 'bg-[#ffe600] text-[#0b0b0b]' : 'bg-[#f4efe2] text-[#0b0b0b]'}">
-                    Klasemen
-                  </button>
-                </div>
-
-                ${
-                  this.tab === 'rank'
-                    ? renderOfflineBoardHtml({
-                        board,
-                        title: `Tangga Populasi Harian #${this.dailyLadder.dayNumber}`,
-                        scoreFormatter: (r) => formatPop(r.score),
-                        canSubmit: this.mode === 'daily' && ev.status === 'won',
-                        playerName: mini.popPlayerName,
-                        submitDataTestPrefix: 'pop',
-                      })
-                    : `
-                      ${
-                        ev.finished
-                          ? `<div class="mb-3 rounded-[12px] border-2 border-[#0b0b0b] p-3.5 ${ev.status === 'won' || ev.status === 'endless_summit' ? 'bg-[#edf9f2]' : ''}" style="${ev.status === 'won' || ev.status === 'endless_summit' ? '' : 'background:#ffe5ec;'}" data-test="${this.mode === 'daily' ? (ev.status === 'won' ? 'pop-daily-summary' : 'pop-daily-failed') : 'pop-endless-summary'}">
-                              <span class="gt-chip ${ev.status === 'won' || ev.status === 'endless_summit' ? 'gt-chip-mint' : 'bg-[#0b0b0b] text-[#fffdf5]'} text-[10px]">
-                                ${ev.status === 'won' ? 'TANGGA 5/5 SELESAI' : ev.status === 'endless_summit' ? 'PUNCAK TERCAPAI' : 'PERCOBAAN BERAKHIR'}
-                              </span>
-                              <p class="gt-display mt-1 text-3xl leading-none text-[#0b0b0b]" data-test="pop-daily-total-value">
-                                ${this.mode === 'daily' ? formatPop(ev.totalPopK) : `${ev.validSteps.length} Anak Tangga Didaki`}
-                              </p>
-                              <div class="mt-3 flex flex-wrap gap-2">
-                                <button type="button" data-gs-pop-action="share" data-test="pop-share-btn" class="gt-btn gt-btn-sm bg-[#ffe600] px-3 py-1.5 text-xs text-[#0b0b0b]">
-                                  ${iconHtml('share2', 'h-3.5 w-3.5', 2)} Bagikan
-                                </button>
-                                <button type="button" data-gs-pop-action="restart-endless" data-test="pop-restart-endless-btn" class="gt-btn gt-btn-sm bg-[#fffdf5] px-3 py-1.5 text-xs text-[#0b0b0b]">
-                                  Main Tanpa Batas
-                                </button>
-                              </div>
-                            </div>`
-                          : ''
-                      }
-
-                      ${
-                        this.mode === 'endless' && !ev.finished
-                          ? `<div class="mb-3 rounded-[10px] border border-dashed border-[#0b0b0b] bg-[#f4efe2] p-3" data-test="pop-endless-hint-box">
-                              <div class="flex items-center justify-between gap-2">
-                                <span class="gt-mono text-[11px] font-bold text-[#0b0b0b]">Opsi Valid Tersisa: ${ev.remainingTiersFromCurrent}</span>
-                                <button type="button" data-gs-pop-action="hint" class="gt-btn gt-btn-sm bg-[#ffe600] px-2.5 py-1 text-[11px] text-[#0b0b0b]">Intip Petunjuk</button>
-                              </div>
-                              ${this.hintText ? `<p class="gt-prose mt-1.5 text-xs text-[#555249]" data-test="pop-hint-clue">${escapeHtml(this.hintText)}</p>` : ''}
-                            </div>`
-                          : ''
-                      }
-
-                      <div class="space-y-1.5">
-                        ${
-                          ev.steps.length === 0
-                            ? `<p class="gt-prose text-xs text-[#7a776e]">Klik negara mana pun di globe 3D yang populasinya <strong>${ev.direction === 'higher' ? 'lebih tinggi' : 'lebih rendah'}</strong> daripada ${escapeHtml(ev.currentAnchor.name)}.</p>`
-                            : ev.steps
-                                .map((s) => {
-                                  const [pA, pB] = formatPopPair(s.anchor.popK, s.picked.popK);
-                                  return `
-                                    <div class="flex items-center justify-between rounded-[10px] border px-3 py-2 ${s.isCorrect ? 'bg-[#edf9f2]' : ''}" style="${s.isCorrect ? 'border-color:#10b25a;' : 'background:#ffe5ec;border-color:#e53935;'}">
-                                      <div>
-                                        <span class="gt-mono text-xs font-bold text-[#0b0b0b]">#${s.roundNumber} ${escapeHtml(s.picked.name)}</span>
-                                        ${s.ruleError ? `<span class="gt-mono block text-[10px] text-[#b91c1c]">${escapeHtml(s.ruleError)}</span>` : ''}
-                                      </div>
-                                      <span class="gt-mono text-xs font-bold ${s.isCorrect ? 'text-[#10b25a]' : 'text-[#b91c1c]'}">${pB} (dibanding ${pA})</span>
-                                    </div>`;
-                                })
-                                .join('')
-                        }
-                      </div>
-                    `
-                }
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-    `;
-
-    const slot = this.root.querySelector('#gs-pop-globe-slot');
-    if (hadHost && this.globeHost && this.globe) {
-      slot.appendChild(this.globeHost);
-      this.globe.update(globeOpts);
-    } else {
-      this.globeHost = document.createElement('div');
-      slot.appendChild(this.globeHost);
-      this.globe = new GlobeCanvas(this.globeHost, {
-        ...globeOpts,
-        onClickGlobe: ({ country }) => this.handlePickCountry(country),
-      });
-    }
-
-    this.bindEvents(ev);
-  }
-
-  bindEvents(ev) {
-    this.root.querySelectorAll('[data-gs-pop-mode]').forEach((b) => {
-      b.addEventListener('click', () => {
-        playTick();
-        if (b.dataset.gsPopMode === 'daily') {
-          this.initDaily();
-          this.render();
-        } else {
-          this.startEndless(this.endlessDir);
-        }
-      });
-    });
-
-    this.root.querySelectorAll('[data-gs-pop-dir]').forEach((b) => {
-      b.addEventListener('click', () => {
-        playTick();
-        this.startEndless(b.dataset.gsPopDir);
-      });
-    });
-
-    this.root.querySelectorAll('[data-gs-pop-tab]').forEach((b) => {
-      b.addEventListener('click', () => {
-        playTick();
-        this.tab = b.dataset.gsPopTab;
-        this.render();
-      });
-    });
-
-    this.root.querySelectorAll('[data-gs-pop-action]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const act = b.dataset.gsPopAction;
-        if (act === 'restart-endless') {
-          playTick();
-          this.startEndless(this.endlessDir);
-        } else if (act === 'hint') {
-          playCompassHint();
-          const h = getBestPopHint(ev.currentAnchor.popK, ev.direction, 'global', ev.usedContinents);
-          this.hintText = h
-            ? `Coba ${continentLabel(h.continent)} (mis. sekitar ${formatPop(h.popK)})`
-            : 'Hanya sedikit negara ekstrem tersisa!';
-          this.render();
-        } else if (act === 'share') {
-          playTick();
-          const text = `Sapa Asia · Populasi Lebih Tinggi atau Lebih Rendah · ${this.mode === 'daily' ? `Harian #${this.dailyLadder.dayNumber}` : 'Tanpa Batas'}\n${ev.validSteps.length} anak tangga didaki · Total: ${formatPop(ev.totalPopK)}`;
-          this.openShare(
-            {
-              gameSlug: 'pop-ladder',
-              gameLabel: 'Populasi Lebih Tinggi/Rendah',
-              editionLabel: this.mode === 'daily' ? `HARIAN #${this.dailyLadder.dayNumber}` : 'TANPA BATAS',
-              eyebrow: `TANGGA POPULASI ${ev.direction === 'higher' ? 'LEBIH TINGGI' : 'LEBIH RENDAH'}`,
-              headline: `${ev.validSteps.length} ANAK TANGGA DIDAKI`,
-              scoreValue: formatPop(ev.totalPopK),
-              subline: `Jangkar Awal: ${ev.initialAnchor.name}`,
-              stats: [
-                { label: 'Arah', value: ev.direction === 'higher' ? 'LEBIH TINGGI' : 'LEBIH RENDAH' },
-                { label: 'Anak Tangga Valid', value: String(ev.validSteps.length) },
-                { label: 'Tersisa', value: String(ev.remainingTiersFromCurrent) },
-              ],
-              stubBadge: ev.status === 'won' ? 'SELESAI 5/5' : `${ev.validSteps.length} TANGGA`,
-              celebrating: ev.validSteps.length >= 3,
-            },
-            text
-          );
-        }
-      });
-    });
-
-    const lbForm = this.root.querySelector('[data-gs-lb-form]');
-    lbForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = lbForm.querySelector('input');
-      const name = (input?.value || '').trim() || 'Penjelajah';
-      setPopPlayerName(name);
-      submitOfflineLeaderboardEntry('pop-ladder', todayIso(), {
-        playerName: name,
-        score: ev.totalPopK,
-        secondary: `${ev.validSteps.length}/5 · Selesai`,
-        sortValue: ev.direction === 'lower' ? ev.totalPopK : -ev.totalPopK,
-      });
-      playTick();
-      this.render();
     });
   }
 }

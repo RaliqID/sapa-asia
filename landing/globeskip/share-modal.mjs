@@ -1,4 +1,5 @@
 import { assetUrl } from './data-loader.mjs';
+import { translateString } from '../i18n.mjs';
 import { iconHtml } from './icons.mjs';
 import { playTick } from './sfx.mjs';
 import { drawSkippy, preloadSkippy } from './skippy.mjs';
@@ -78,17 +79,18 @@ export async function renderShareCardImage(card) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 26px "DM Sans", sans-serif';
-  ctx.fillText(`SAPA ASIA · ${String(card.gameLabel || 'MINI GAME').toUpperCase()}`, 124, 75);
+  ctx.fillText(`SAPA ASIA · ${translateString(String(card.gameLabel || 'Mini Game')).toUpperCase()}`, 124, 75);
 
   if (card.editionLabel) {
+    const editionTxt = translateString(String(card.editionLabel));
     ctx.font = '700 15px "DM Sans", ui-sans-serif, sans-serif';
-    const ew = ctx.measureText(card.editionLabel).width + 28;
+    const ew = ctx.measureText(editionTxt).width + 28;
     roundRectPath(ctx, 1126 - ew, 56, ew, 36, 999);
     ctx.fillStyle = '#eab354';
     ctx.fill();
     ctx.fillStyle = '#12261f';
     ctx.textAlign = 'center';
-    ctx.fillText(card.editionLabel, 1126 - ew / 2, 75);
+    ctx.fillText(editionTxt, 1126 - ew / 2, 75);
   }
 
   // Perforated stub divider at x=836
@@ -106,23 +108,24 @@ export async function renderShareCardImage(card) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#596e66';
   ctx.font = '700 13px "DM Sans", ui-sans-serif, sans-serif';
-  ctx.fillText(String(card.eyebrow || 'TIKET NAIK').toUpperCase(), 68, 158);
+  ctx.fillText(translateString(String(card.eyebrow || 'TIKET NAIK')).toUpperCase(), 68, 158);
 
   ctx.fillStyle = '#12261f';
-  const headlineSize = card.headline && card.headline.length > 26 ? 40 : 50;
+  const headlineTxt = translateString(String(card.headline || ''));
+  const headlineSize = headlineTxt.length > 26 ? 40 : 50;
   ctx.font = `400 ${headlineSize}px "Instrument Serif", Georgia, serif`;
-  ctx.fillText(String(card.headline || ''), 68, 212, 740);
+  ctx.fillText(headlineTxt, 68, 212, 740);
 
   if (card.scoreValue) {
     ctx.fillStyle = '#12694d';
     ctx.font = '700 44px "DM Sans", sans-serif';
-    ctx.fillText(card.scoreValue, 68, 282, 740);
+    ctx.fillText(translateString(String(card.scoreValue)), 68, 282, 740);
   }
 
   if (card.subline) {
     ctx.fillStyle = '#3d544c';
     ctx.font = '500 18px "DM Sans", system-ui, sans-serif';
-    ctx.fillText(card.subline, 68, 326, 740);
+    ctx.fillText(translateString(String(card.subline)), 68, 326, 740);
   }
 
   // Stat boxes
@@ -141,11 +144,11 @@ export async function renderShareCardImage(card) {
 
       ctx.fillStyle = '#596e66';
       ctx.font = '700 12px "DM Sans", ui-sans-serif, sans-serif';
-      ctx.fillText(String(st.label || '').toUpperCase(), bx + 16, by + 28, boxW - 32);
+      ctx.fillText(translateString(String(st.label || '')).toUpperCase(), bx + 16, by + 28, boxW - 32);
 
       ctx.fillStyle = '#12261f';
       ctx.font = '700 24px "DM Sans", ui-sans-serif, sans-serif';
-      ctx.fillText(String(st.value || ''), bx + 16, by + 64, boxW - 32);
+      ctx.fillText(translateString(String(st.value || '')), bx + 16, by + 64, boxW - 32);
     });
   }
 
@@ -153,12 +156,12 @@ export async function renderShareCardImage(card) {
   if (card.emojiRow) {
     ctx.fillStyle = '#12261f';
     ctx.font = '700 22px "DM Sans", ui-sans-serif, sans-serif';
-    ctx.fillText(card.emojiRow, 68, 514, 740);
+    ctx.fillText(translateString(card.emojiRow), 68, 514, 740);
   }
 
   ctx.fillStyle = '#596e66';
   ctx.font = '700 13px "DM Sans", ui-sans-serif, sans-serif';
-  ctx.fillText('SAPA ASIA · GLOBE 3D OFFLINE', 68, 558);
+  ctx.fillText(translateString('SAPA ASIA · PETA ASIA OFFLINE'), 68, 558);
 
   // Right stub area (x=836..1156, center=996)
   const stubCx = 996;
@@ -199,7 +202,7 @@ export async function renderShareCardImage(card) {
     });
   }
 
-  const badgeTxt = String(card.stubBadge || 'RONDE TERVERIFIKASI').toUpperCase();
+  const badgeTxt = translateString(String(card.stubBadge || 'RONDE TERVERIFIKASI')).toUpperCase();
   const bSize = fitFontSize(ctx, badgeTxt, 232, 15, 11);
   ctx.font = `700 ${bSize}px "DM Sans", ui-sans-serif, sans-serif`;
   const bw = Math.min(264, Math.max(176, ctx.measureText(badgeTxt).width + 32));

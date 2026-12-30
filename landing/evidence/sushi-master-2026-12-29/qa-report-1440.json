@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "[1440] hub 7 kartu, kartu Sushi Master ada, Kuis Bentuk hilang",
+    "[1440] menu lengkap 8 tombol, canvas 1276x718 (1280x720), aset siap, overflowX=0",
+    "[1440] layar karir 5 level, level 1 terbuka, level 2-5 terkunci",
+    "[1440] gameplay level 1 penuh: 6 pesanan disajikan lewat 5 tahap",
+    "[1440] layar hasil: 1 bintang menyala, level berikutnya terbuka, overflowX=0",
+    "[1440] persistensi reload, level 2 terbuka, toko membeli/memakai item, resep 11, achievement, kredit CC0",
+    "[1440] pause+settings (master 50%, mute, 1600x900 canvas, keyboard), keyboard P/Esc, jeda keluar, toko 3 tab"
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "menu-1440.png",
+    "levels-1440.png",
+    "play-1440.png",
+    "result-1440.png",
+    "shop-1440.png",
+    "pause-1440.png",
+    "settings-1440.png",
+    "shop-tab-1440.png"
+  ]
+}

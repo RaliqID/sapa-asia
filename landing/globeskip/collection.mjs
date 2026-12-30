@@ -1,6 +1,6 @@
 import { getLoadedData, haversineKm, todayIso, assetUrl } from './data-loader.mjs';
 import { iconHtml } from './icons.mjs';
-import { continentLabel } from './shell.mjs';
+import { subregionLabel } from './shell.mjs';
 
 const COLLECTION_KEY = 'globeskip:collection:v1';
 const DEG2RAD = Math.PI / 180;
@@ -12,10 +12,10 @@ const VALID_SOURCES = new Set([
   'globeskip',
   'globe-hunt',
   'city-guesser',
-  'country-outline-quiz',
-  'population-higher-lower',
+  'sushi-master',
+  'ppoppi',
   'flag-map-quiz',
-  'rare-picks',
+  'congklak-challenge',
 ]);
 
 const DEFAULT_STATE = {
@@ -27,18 +27,18 @@ const DEFAULT_STATE = {
       globeskip: 0,
       'globe-hunt': 0,
       'city-guesser': 0,
-      'country-outline-quiz': 0,
-      'population-higher-lower': 0,
+      'sushi-master': 0,
+      ppoppi: 0,
       'flag-map-quiz': 0,
-      'rare-picks': 0,
+      'congklak-challenge': 0,
     },
     routeHopArrivals: 0,
     routeHopBlindArrivals: 0,
     globeHuntSolved: 0,
     cityPinCloseHits: 0,
     cityPinBullseyes: 0,
-    outlineSolved: 0,
-    ladderRungsClimbed: 0,
+    sushiServed: 0,
+    ppoppiExtracted: 0,
     totalDistanceKm: 0,
   },
   seenKitTiers: {},
@@ -87,6 +87,14 @@ function showUnlockToast(notice) {
   for (const fn of toastListeners) fn(enriched);
   return enriched;
 }
+
+const ASIA_SUBREGIONS = new Set([
+  'Eastern Asia',
+  'South-Eastern Asia',
+  'Southern Asia',
+  'Central Asia',
+  'Western Asia',
+]);
 
 function normalizeContinent(continent = '', subregion = '') {
   const valid = new Set(['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']);
@@ -153,18 +161,18 @@ export function readCollectionState() {
           globeskip: Number(gp.globeskip ?? 0) || 0,
           'globe-hunt': Number(gp['globe-hunt'] ?? 0) || 0,
           'city-guesser': Number(gp['city-guesser'] ?? 0) || 0,
-          'country-outline-quiz': Number(gp['country-outline-quiz'] ?? 0) || 0,
-          'population-higher-lower': Number(gp['population-higher-lower'] ?? 0) || 0,
+          'sushi-master': Number(gp['sushi-master'] ?? 0) || 0,
+          ppoppi: Number(gp.ppoppi ?? 0) || 0,
           'flag-map-quiz': Number(gp['flag-map-quiz'] ?? 0) || 0,
-          'rare-picks': Number(gp['rare-picks'] ?? 0) || 0,
+          'congklak-challenge': Number(gp['congklak-challenge'] ?? 0) || 0,
         },
         routeHopArrivals: Number(s.routeHopArrivals ?? 0) || 0,
         routeHopBlindArrivals: Number(s.routeHopBlindArrivals ?? 0) || 0,
         globeHuntSolved: Number(s.globeHuntSolved ?? 0) || 0,
         cityPinCloseHits: Number(s.cityPinCloseHits ?? 0) || 0,
         cityPinBullseyes: Number(s.cityPinBullseyes ?? 0) || 0,
-        outlineSolved: Number(s.outlineSolved ?? 0) || 0,
-        ladderRungsClimbed: Number(s.ladderRungsClimbed ?? 0) || 0,
+        sushiServed: Number(s.sushiServed ?? 0) || 0,
+        ppoppiExtracted: Number(s.ppoppiExtracted ?? 0) || 0,
         totalDistanceKm: Number(s.totalDistanceKm ?? 0) || 0,
       },
       seenKitTiers:
@@ -205,13 +213,13 @@ function getCountryMeta(countryId) {
 function computeDailyStats(state) {
   const data = getLoadedData();
   const dailyEntries = Object.values(state.countries).filter((e) => e.dailyUnlocked !== false);
-  const continents = new Set();
+  const regions = new Set();
   let keepsakesUnlocked = 0;
   let countriesMastered = 0;
 
   for (const entry of dailyEntries) {
     const meta = getCountryMeta(entry.countryId);
-    if (meta.continent) continents.add(meta.continent);
+    if (ASIA_SUBREGIONS.has(meta.subregion)) regions.add(meta.subregion);
     keepsakesUnlocked += entry.unlockedKeepsakeIds.length;
     const flagship = data?.flagshipById.get(entry.countryId);
     if (flagship) {
@@ -222,7 +230,7 @@ function computeDailyStats(state) {
   const distinctGamesCompleted = Object.values(state.stats.gamesPlayedByType).filter((n) => n > 0).length;
   return {
     countriesUnlocked: dailyEntries.length,
-    continentsUnlocked: continents.size,
+    regionsUnlocked: regions.size,
     keepsakesUnlocked,
     countriesMastered,
     distinctGamesCompleted,
@@ -237,18 +245,18 @@ function metricValue(stats, daily, key) {
       return stats.routeHopArrivals;
     case 'cityPinCloseHits':
       return stats.cityPinCloseHits;
-    case 'outlineSolved':
-      return stats.outlineSolved;
-    case 'ladderRungsClimbed':
-      return stats.ladderRungsClimbed;
+    case 'sushiServed':
+      return stats.sushiServed;
+    case 'ppoppiExtracted':
+      return stats.ppoppiExtracted;
     case 'globeHuntSolved':
       return stats.globeHuntSolved;
     case 'totalDistanceKm':
       return stats.totalDistanceKm;
     case 'countriesUnlocked':
       return daily.countriesUnlocked;
-    case 'continentsUnlocked':
-      return daily.continentsUnlocked;
+    case 'regionsUnlocked':
+      return daily.regionsUnlocked;
     case 'keepsakesUnlocked':
       return daily.keepsakesUnlocked;
     case 'countriesMastered':
@@ -291,14 +299,14 @@ export function getKitProgress(state = readCollectionState()) {
 export function getCollectionSummary(state = readCollectionState()) {
   const data = getLoadedData();
   const entries = Object.values(state.countries);
-  const continents = new Set();
+  const regions = new Set();
   let keepsakesUnlocked = 0;
   let featuredKeepsakesUnlocked = 0;
   let countriesMastered = 0;
 
   for (const entry of entries) {
     const meta = getCountryMeta(entry.countryId);
-    if (meta.continent) continents.add(meta.continent);
+    if (ASIA_SUBREGIONS.has(meta.subregion)) regions.add(meta.subregion);
     keepsakesUnlocked += entry.unlockedKeepsakeIds.length;
     const flagship = data?.flagshipById.get(entry.countryId);
     if (flagship) {
@@ -318,7 +326,7 @@ export function getCollectionSummary(state = readCollectionState()) {
 
   return {
     countriesUnlocked: entries.length,
-    continentsUnlocked: continents.size,
+    regionsUnlocked: regions.size,
     keepsakesUnlocked,
     featuredKeepsakesUnlocked,
     countriesMastered,
@@ -433,8 +441,8 @@ export function recordCollectionReward(event) {
         globeHuntSolved: state.stats.globeHuntSolved + (delta.globeHuntSolved ?? 0),
         cityPinCloseHits: state.stats.cityPinCloseHits + (delta.cityPinCloseHits ?? 0),
         cityPinBullseyes: state.stats.cityPinBullseyes + (delta.cityPinBullseyes ?? 0),
-        outlineSolved: state.stats.outlineSolved + (delta.outlineSolved ?? 0),
-        ladderRungsClimbed: state.stats.ladderRungsClimbed + (delta.ladderRungsClimbed ?? 0),
+        sushiServed: state.stats.sushiServed + (delta.sushiServed ?? 0),
+        ppoppiExtracted: state.stats.ppoppiExtracted + (delta.ppoppiExtracted ?? 0),
         totalDistanceKm: state.stats.totalDistanceKm + Math.max(0, Math.round(delta.totalDistanceKm ?? 0)),
       }
     : state.stats;
@@ -497,7 +505,7 @@ export function recordCollectionReward(event) {
           id: `${dateIso}:${stampId}`,
           kind: 'stamp',
           title: `${meta.name} Stempel Atlas`,
-          subtitle: `${continentLabel(meta.continent)} · Negara Baru`,
+          subtitle: `${subregionLabel(meta.subregion)} · Negara Baru`,
           countryId: cid,
           source: event.source,
           dateIso,
@@ -610,7 +618,7 @@ export function recordCollectionReward(event) {
     notice = {
       kind: 'stamp',
       title: `${meta.name} Stempel Atlas`,
-      subtitle: `${continentLabel(meta.continent)} · Ditambahkan ke Paspor 3Dmu`,
+      subtitle: `${subregionLabel(meta.subregion)} · Ditambahkan ke Paspor 3Dmu`,
       badge: 'STEMPEL NEGARA BARU',
       countryId: newStampId,
       stampPreview: buildStampPreview(newStampId, meta.code, meta.continent),

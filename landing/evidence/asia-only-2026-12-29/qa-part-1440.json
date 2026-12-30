@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "[1440-light] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-71695416-484\",\"done\"]]",
+    "[1440-light] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128], overflowX=0",
+    "[1440-light] screenshot Pulau 124105ms",
+    "[1440-light] switcher Stage 04 globe↔pulau (Pulau fullscreen+3D aktif {\"w\":1440,\"h\":847,\"cw\":1440,\"ch\":847}, topbar/dock tersembunyi, Globe kembali normal) dalam 135784ms",
+    "[1440-light] 7 game route + interaksi (route-hop:hint+5legs, globe-hunt:hint+globe-guess, pop-higher-lower:endless+hint, city-guesser:5-rounds+game-share-modal, outline-quiz:search+pick, flag-map-quiz:img+globe-guess, rare-picks:search+pick), Semua Game kembali ke hub, flag img lokal, overflow 0",
+    "[1440-light] collection: 12 kit img, 40 keepsake img, share modal Sapa Asia + download sapa-asia-collection.png, back button ada, overflow 0",
+    "[1440-dark] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-71695416-484\",\"done\"]]",
+    "[1440-dark] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128], overflowX=0",
+    "[1440-dark] screenshot Pulau 135233ms",
+    "[1440-dark] switcher Stage 04 globe↔pulau (Pulau fullscreen+3D aktif {\"w\":1440,\"h\":847,\"cw\":1440,\"ch\":847}, topbar/dock tersembunyi, Globe kembali normal) dalam 148468ms",
+    "[1440-dark] 7 game route + interaksi (route-hop:hint+5legs, globe-hunt:hint+globe-guess, pop-higher-lower:endless+hint, city-guesser:1-round, outline-quiz:search+pick, flag-map-quiz:img+globe-guess, rare-picks:search+pick), Semua Game kembali ke hub, flag img lokal, overflow 0",
+    "[1440-dark] collection: 12 kit img, 40 keepsake img, share modal Sapa Asia + download sapa-asia-collection.png, back button ada, overflow 0",
+    "[1440-dark] dark theme kontras {\"root\":18.83,\"title\":13.73,\"play\":11.98,\"featurePlay\":8.05,\"chip\":13.73} colors={\"rootBg\":\"rgba(0, 0, 0, 0)\",\"rootColor\":\"rgb(238, 244, 240)\",\"cardBg\":\"rgb(21, 41, 34)\",\"titleColor\":\"rgb(238, 244, 240)\",\"playBg\":\"rgb(27, 52, 43)\",\"playColor\":\"rgb(238, 244, 240)\",\"featurePlayBg\":\"rgb(235, 173, 87)\",\"featurePlayColor\":\"rgb(18, 38, 31)\",\"chipBg\":\"rgb(21, 41, 34)\",\"chipColor\":\"rgb(238, 244, 240)\",\"theme\":\"dark\"}",
+    "[newuser-1440] akun baru punya key tour sendiri: [[\"sapa-asia:minigame-tour:v1:usr-0391dd52-e80\",\"done\"]] (berbeda dari usr-71695416-484)"
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "screenshots": [
+    "tour-1440-light.png",
+    "hub-1440-light.png",
+    "pulau-1440-light.png",
+    "share-game-1440-light.png",
+    "collection-1440-light.png",
+    "share-1440-light.png",
+    "tour-1440-dark.png",
+    "hub-1440-dark.png",
+    "pulau-1440-dark.png",
+    "collection-1440-dark.png",
+    "share-1440-dark.png"
+  ]
+}

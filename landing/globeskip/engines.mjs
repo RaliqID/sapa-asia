@@ -8,7 +8,6 @@ import {
   findPolygonAtCoord,
   fnv1a,
   formatKm,
-  formatPop,
   getLoadedData,
   haversineKm,
   initialBearingDeg,
@@ -20,45 +19,31 @@ import {
   snapToLandOrCoast,
 } from './data-loader.mjs';
 import { continentLabel, subregionLabel } from './shell.mjs';
+import { getLocale } from '../i18n.mjs';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
 
 export const NO_FLAG_TERRITORY_IDS = new Set([
-  'HKG', 'PRI', 'CUW', 'ABW', 'BMU', 'GRL', 'FRO', 'NCL', 'PYF', 'GUM',
+  'PRI', 'CUW', 'ABW', 'BMU', 'GRL', 'FRO', 'NCL', 'PYF', 'GUM',
 ]);
 
 // ---------------------------------------------------------------------------
-// 1. ROUTE HOP ENGINE (5-stop world relay)
+// 1. ROUTE HOP ENGINE (5-stop Asia relay)
 // ---------------------------------------------------------------------------
 
 export const HOP_DIFFICULTIES = ['easy', 'medium', 'medium', 'hard', 'hard'];
 export const JOURNEY_LEGS_COUNT = HOP_DIFFICULTIES.length;
 
 const JOURNEY_RULES = [
-  { difficulty: 'easy', minDirectKm: 1350, maxDirectKm: 2650, safeHopKm: 720, maxBfsSteps: 6, maxDetourRatio: 1.45 },
-  { difficulty: 'medium', minDirectKm: 3000, maxDirectKm: 5600, safeHopKm: 1300, maxBfsSteps: 6, maxDetourRatio: 1.45 },
-  { difficulty: 'medium', minDirectKm: 3000, maxDirectKm: 5800, safeHopKm: 1300, maxBfsSteps: 6, maxDetourRatio: 1.45 },
-  { difficulty: 'hard', minDirectKm: 6400, maxDirectKm: 13200, safeHopKm: 2450, maxBfsSteps: 8, maxDetourRatio: 1.55 },
-  { difficulty: 'hard', minDirectKm: 6800, maxDirectKm: 13800, safeHopKm: 2450, maxBfsSteps: 8, maxDetourRatio: 1.55 },
+  { difficulty: 'easy', minDirectKm: 1050, maxDirectKm: 2000, safeHopKm: 560, maxBfsSteps: 6, maxDetourRatio: 1.45 },
+  { difficulty: 'medium', minDirectKm: 1800, maxDirectKm: 3500, safeHopKm: 920, maxBfsSteps: 6, maxDetourRatio: 1.45 },
+  { difficulty: 'medium', minDirectKm: 2000, maxDirectKm: 3800, safeHopKm: 950, maxBfsSteps: 6, maxDetourRatio: 1.45 },
+  { difficulty: 'hard', minDirectKm: 3500, maxDirectKm: 6500, safeHopKm: 1500, maxBfsSteps: 8, maxDetourRatio: 1.55 },
+  { difficulty: 'hard', minDirectKm: 4000, maxDirectKm: 8000, safeHopKm: 1700, maxBfsSteps: 8, maxDetourRatio: 1.55 },
 ];
 
-const LAND_BRIDGES = [
-  { id: 'bridge:grl-sw', lat: 64.2, lon: -50.5 },
-  { id: 'bridge:grl-se', lat: 66, lon: -38.5 },
-  { id: 'bridge:isl', lat: 64.8, lon: -18.5 },
-  { id: 'bridge:can-nl', lat: 48.7, lon: -56 },
-  { id: 'bridge:can-lb', lat: 53.3, lon: -61 },
-  { id: 'bridge:can-nu', lat: 64.5, lon: -69 },
-  { id: 'bridge:rus-chu', lat: 65.5, lon: 174 },
-  { id: 'bridge:usa-ak', lat: 65, lon: -162.5 },
-];
-
-const FALLBACK_CITY_IDS = ['madrid', 'vienna', 'cairo', 'mumbai', 'tokyo', 'seattle'];
-
-const MENA_CODES = new Set(['MA', 'DZ', 'TN', 'LY', 'EG', 'SA', 'AE', 'QA', 'OM', 'KW', 'BH', 'YE', 'JO', 'IL', 'PS', 'LB', 'SY', 'IQ', 'IR', 'TR']);
-const SOUTH_ASIA_CODES = new Set(['IN', 'PK', 'BD', 'NP', 'LK', 'BT', 'AF', 'KZ', 'UZ', 'TM', 'KG', 'TJ']);
-const EUROPE_EXTRA_CODES = new Set(['CY', 'GE', 'AM', 'AZ']);
+const FALLBACK_CITY_IDS = ['istanbul', 'riyadh', 'delhi', 'bangkok', 'beijing', 'tokyo'];
 
 let cachedGraph = null;
 const anchorJourneyCache = new Map();
@@ -71,13 +56,6 @@ function getGraph() {
   const nodes = data.featuredCities.map((c) => ({ id: c.id, lat: c.lat, lon: c.lon }));
   const indexById = new Map();
   for (let i = 0; i < nodes.length; i++) indexById.set(nodes[i].id, i);
-
-  for (const b of LAND_BRIDGES) {
-    if (findPolygonAtCoord(b.lat, b.lon)) {
-      indexById.set(b.id, nodes.length);
-      nodes.push(b);
-    }
-  }
 
   const probes = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]];
   for (let i = 0; i < data.worldCities.length; i++) {
@@ -200,19 +178,7 @@ function bfsReachable(fromCity, toCity, hopKm, maxSteps, maxDetourRatio = Infini
 
 function cityRegion(city, data) {
   const code = city.code.toUpperCase();
-  if (MENA_CODES.has(code)) return 'mena';
-  if (SOUTH_ASIA_CODES.has(code)) return 'south-asia';
-  if (EUROPE_EXTRA_CODES.has(code)) return 'europe';
-  if (code === 'RU') return city.lon < 60 ? 'europe' : 'east-asia';
-  const cont = data.polyByCode.get(code)?.continent;
-  if (cont === 'North America') return 'north-america';
-  if (cont === 'South America') return 'south-america';
-  if (cont === 'Oceania') return 'oceania';
-  if (cont === 'Europe') return 'europe';
-  if (cont === 'Africa') return 'africa';
-  if (cont === 'Asia') return 'east-asia';
-  if (city.lon < -30) return city.lat >= 12 ? 'north-america' : 'south-america';
-  return city.lon >= 110 && city.lat < -10 ? 'oceania' : 'east-asia';
+  return data.polyByCode.get(code)?.subregion ?? 'Asia';
 }
 
 function lonDelta(a, b) {
@@ -227,7 +193,7 @@ function legPairKey(a, b) {
 function chooseNextChainCity(opts, data) {
   const { chain, legIdx, lonDir, rule, usedCityIds, usedCountryCodes, usedRegions, rng, cooldown, relaxed } = opts;
   const diffCfg = data.difficulty[rule.difficulty];
-  const pool = data.featuredCities.filter((c) => c.id !== 'honolulu');
+  const pool = data.featuredCities;
   const prev = chain[chain.length - 1];
   const start = chain[0];
   const prev2 = chain.length >= 2 ? chain[chain.length - 2] : null;
@@ -238,7 +204,7 @@ function chooseNextChainCity(opts, data) {
   const maxD = relaxed ? Math.round(1.15 * rule.maxDirectKm) : rule.maxDirectKm;
   const safeHop = relaxed ? diffCfg.maxHopKm - 10 : rule.safeHopKm;
   const maxDetour = relaxed ? rule.maxDetourRatio + 0.12 : rule.maxDetourRatio;
-  const minPrevDist = relaxed ? (legIdx >= 3 ? 2400 : 1500) : legIdx === 1 ? 2200 : legIdx === 2 ? 2700 : 3800;
+  const minPrevDist = relaxed ? (legIdx >= 3 ? 1600 : 1200) : legIdx === 1 ? 1400 : legIdx === 2 ? 1800 : 2200;
 
   const candidates = [];
   for (const c of pool) {
@@ -279,7 +245,7 @@ function chooseNextChainCity(opts, data) {
     if (sameDir) score += 14;
     else if (dLon * lonDir < -18) score -= 14;
     if (prevBearing !== null) score += turn <= 70 ? 10 : turn <= 100 ? 4 : -10;
-    if (legIdx >= 1 && legIdx <= 3 && distFromStart > startToPrev + 900) score += 8;
+    if (legIdx >= 1 && legIdx <= 3 && distFromStart > startToPrev + 500) score += 8;
     if (c.tier === 1) score += 10;
     const usedCnt = cooldown?.blockCityCounts?.get(c.id) ?? 0;
     if (usedCnt > 0) score -= 34 * usedCnt;
@@ -321,17 +287,17 @@ function buildCityChain(opts, data) {
 }
 
 function inferScope(start, target, difficulty) {
-  if (difficulty === 'hard') return 'world';
+  if (difficulty === 'hard') return 'asia';
   const lat = (start.lat + target.lat) / 2;
   const lon = (start.lon + target.lon) / 2;
   if (difficulty === 'medium') {
-    if (lon < -30) return lat >= 12 ? 'cont-namerica' : 'cont-samerica';
-    if (lon <= 50 && lat >= 34) return 'cont-europe';
-    if (lon <= 55 && lat < 34) return 'cont-africa';
-    return 'cont-asia';
+    if (lon < 45) return 'west-asia';
+    if (lon < 75) return 'south-asia';
+    if (lon < 105) return 'central-asia';
+    return lat >= 22 ? 'east-asia' : 'se-asia';
   }
-  if (lon < -30) return lat >= 12 ? (lon > -98 ? 'us-east' : 'us-west') : 'sa-south';
-  if (lon <= 45 && lat >= 34) return lat >= 49 ? 'north-central-eu' : lon >= 14 ? 'med-balkans' : 'west-europe';
+  if (lon < 50) return lat >= 30 ? 'west-asia' : 'arabia';
+  if (lon < 80) return lat >= 20 ? 'south-asia' : 'indian-ocean';
   return lat >= 22 ? 'east-asia' : 'se-asia';
 }
 
@@ -362,7 +328,7 @@ function getAnchorJourney(blockIdx, data) {
   const offset = 14 * blockIdx + 13;
   const dateIso = dateIsoFromOffset(offset);
   const rng = mulberry32(fnv1a(`globeskip:daily-journey:v3:anchor:${blockIdx}`));
-  const pool = data.featuredCities.filter((c) => c.id !== 'honolulu');
+  const pool = data.featuredCities;
   const tier1 = pool.filter((c) => c.tier === 1);
   const candidates = [...shuffleWithRng(tier1, rng), ...shuffleWithRng(pool, rng)];
   let chain = null;
@@ -390,7 +356,7 @@ export function getDailyJourney(dateIso, data = getLoadedData()) {
   if (!blockJourneyCache.has(blockIdx)) {
     const rng = mulberry32(fnv1a(`globeskip:daily-journey:v3:block:${blockIdx}`));
     const anchor = getAnchorJourney(blockIdx, data);
-    const pool = data.featuredCities.filter((c) => c.id !== 'honolulu');
+    const pool = data.featuredCities;
     const tier1 = pool.filter((c) => c.tier === 1);
     const usedStarts = new Set([anchor.cities[0].id]);
     const blockCityCounts = new Map();
@@ -470,7 +436,7 @@ export function generateRandomJourney(opts = {}, data = getLoadedData()) {
   if (!data) return null;
   const seed = typeof opts.seed === 'number' ? opts.seed >>> 0 : (Math.floor(Math.random() * 0xffffffff) >>> 0) || 1337;
   const rng = mulberry32(seed);
-  const pool = data.featuredCities.filter((c) => c.id !== 'honolulu');
+  const pool = data.featuredCities;
   const tier1 = pool.filter((c) => c.tier === 1);
   const excl = new Set(opts.excludeStartIds ?? []);
   if (opts.excludeStartId) excl.add(opts.excludeStartId);
@@ -528,15 +494,16 @@ function describeCoordPlace(coord, excludeTargetId) {
       distanceToNamedKm: distKm,
     };
   }
+  const isEn = getLocale() === 'en';
   if (distKm <= 260) {
     const countryName = poly?.name ?? near.country;
     const code = poly?.code ?? near.code;
     return {
-      title: `Dekat ${near.name}, ${countryName}`,
-      shortLabel: `Dekat ${near.name}`,
+      title: isEn ? `Near ${near.name}, ${countryName}` : `Dekat ${near.name}, ${countryName}`,
+      shortLabel: isEn ? `Near ${near.name}` : `Dekat ${near.name}`,
       country: countryName,
       code,
-      highlight: `${distKm} km dari ${near.name} · ${near.highlight}`,
+      highlight: isEn ? `${distKm} km from ${near.name} · ${near.highlight}` : `${distKm} km dari ${near.name} · ${near.highlight}`,
       kind: 'near-city',
       distanceToNamedKm: distKm,
     };
@@ -545,11 +512,13 @@ function describeCoordPlace(coord, excludeTargetId) {
   const code = poly?.code ?? near.code;
   const subregion = subregionLabel(poly?.subregion ?? 'Open Overland');
   return {
-    title: `Pedalaman ${countryName}`,
+    title: isEn ? `Inland ${countryName}` : `Pedalaman ${countryName}`,
     shortLabel: countryName,
     country: countryName,
     code,
-    highlight: `Hamparan daratan terpencil di ${subregion}, ${formatKm(distKm)} dari ${near.name}.`,
+    highlight: isEn
+      ? `Remote land in ${subregion}, ${formatKm(distKm)} from ${near.name}.`
+      : `Hamparan daratan terpencil di ${subregion}, ${formatKm(distKm)} dari ${near.name}.`,
     kind: 'wilderness',
     distanceToNamedKm: distKm,
   };
@@ -597,27 +566,28 @@ export function getThermalColor(thermal) {
 }
 
 export function getThermalBadge(leg) {
+  const isEn = getLocale() === 'en';
   const trend =
     leg.delta === 'ARRIVED'
-      ? 'TERKUNCI'
+      ? isEn ? 'LOCKED' : 'TERKUNCI'
       : leg.delta === 'WARMER'
-      ? 'MENDEKAT'
+      ? isEn ? 'CLOSER' : 'MENDEKAT'
       : leg.delta === 'COLDER'
-      ? 'MENJAUH'
-      : 'TETAP';
+      ? isEn ? 'AWAY' : 'MENJAUH'
+      : isEn ? 'SAME' : 'TETAP';
   switch (leg.thermal) {
     case 'ARRIVED':
-      return { bars: 5, trend: 'TERKUNCI', strengthLabel: 'TARGET TERKUNCI', barColor: '#10b25a', badgeBg: '#edf9f2', badgeText: '#10b25a' };
+      return { bars: 5, trend: isEn ? 'LOCKED' : 'TERKUNCI', strengthLabel: isEn ? 'TARGET LOCKED' : 'TARGET TERKUNCI', barColor: '#10b25a', badgeBg: '#edf9f2', badgeText: '#10b25a' };
     case 'SCORCHING':
-      return { bars: 5, trend, strengthLabel: 'MENGUNCI', barColor: '#ff3344', badgeBg: '#fff0f1', badgeText: '#d91f32' };
+      return { bars: 5, trend, strengthLabel: isEn ? 'LOCKING IN' : 'MENGUNCI', barColor: '#ff3344', badgeBg: '#fff0f1', badgeText: '#d91f32' };
     case 'HOT':
-      return { bars: 4, trend, strengthLabel: 'KUAT', barColor: '#e65c00', badgeBg: '#fff5eb', badgeText: '#c44900' };
+      return { bars: 4, trend, strengthLabel: isEn ? 'STRONG' : 'KUAT', barColor: '#e65c00', badgeBg: '#fff5eb', badgeText: '#c44900' };
     case 'WARM':
-      return { bars: 3, trend, strengthLabel: 'SEDANG', barColor: '#c49600', badgeBg: '#fffbe6', badgeText: '#856500' };
+      return { bars: 3, trend, strengthLabel: isEn ? 'MEDIUM' : 'SEDANG', barColor: '#c49600', badgeBg: '#fffbe6', badgeText: '#856500' };
     case 'COOL':
-      return { bars: 2, trend, strengthLabel: 'LEMAH', barColor: '#0d8a8a', badgeBg: '#eef8f8', badgeText: '#0a6c6c' };
+      return { bars: 2, trend, strengthLabel: isEn ? 'WEAK' : 'LEMAH', barColor: '#0d8a8a', badgeBg: '#eef8f8', badgeText: '#0a6c6c' };
     default:
-      return { bars: 1, trend, strengthLabel: 'SAMAR', barColor: '#2a5bff', badgeBg: '#eef3ff', badgeText: '#2a5bff' };
+      return { bars: 1, trend, strengthLabel: isEn ? 'FAINT' : 'SAMAR', barColor: '#2a5bff', badgeBg: '#eef3ff', badgeText: '#2a5bff' };
   }
 }
 
@@ -810,28 +780,43 @@ export function evaluateJourney(journey, progressList, rulesMode = 'standard', d
 }
 
 export function getJourneyRank(evaluation) {
+  const en = getLocale() === 'en';
   if (!evaluation.isJourneyComplete) {
-    return { tier: 'C', label: 'Sedang Berjalan', badgeClass: 'bg-[#f4efe2] text-[#0b0b0b]' };
+    return { tier: 'C', label: en ? 'In Progress' : 'Sedang Berjalan', badgeClass: 'bg-[#f4efe2] text-[#0b0b0b]' };
   }
   const eff = evaluation.overallEfficiencyPct;
-  if (eff >= 88) return { tier: 'S', label: 'Legenda Globe', badgeClass: 'bg-[#10b25a] text-[#fffdf5]' };
-  if (eff >= 76) return { tier: 'A', label: 'Navigator Andal', badgeClass: 'bg-[#ffe600] text-[#0b0b0b]' };
-  if (eff >= 62) return { tier: 'B', label: 'Pelompat Dunia', badgeClass: 'bg-[#ebe5d4] text-[#0b0b0b]' };
-  if (eff >= 46) return { tier: 'C', label: 'Penjelajah Pemandangan', badgeClass: 'bg-[#f4efe2] text-[#0b0b0b]' };
-  return { tier: 'D', label: 'Penjelajah Jalur Jauh', badgeClass: 'bg-[#f4efe2] text-[#7a776e]' };
+  if (eff >= 88) return { tier: 'S', label: en ? 'Asia Legend' : 'Legenda Asia', badgeClass: 'bg-[#10b25a] text-[#fffdf5]' };
+  if (eff >= 76) return { tier: 'A', label: en ? 'Skilled Navigator' : 'Navigator Andal', badgeClass: 'bg-[#ffe600] text-[#0b0b0b]' };
+  if (eff >= 62) return { tier: 'B', label: en ? 'Asia Hopper' : 'Pelompat Asia', badgeClass: 'bg-[#ebe5d4] text-[#0b0b0b]' };
+  if (eff >= 46) return { tier: 'C', label: en ? 'Scenic Explorer' : 'Penjelajah Pemandangan', badgeClass: 'bg-[#f4efe2] text-[#0b0b0b]' };
+  return { tier: 'D', label: en ? 'Long-Haul Explorer' : 'Penjelajah Jalur Jauh', badgeClass: 'bg-[#f4efe2] text-[#7a776e]' };
 }
 
 export function buildJourneyShareText({ title, evaluation, rankNumber }) {
   const rank = getJourneyRank(evaluation);
+  const isEn = getLocale() === 'en';
   const legLines = evaluation.legEvaluations.map((ev, i) => {
-    const d = ev.ride.difficulty === 'easy' ? 'Mudah' : ev.ride.difficulty === 'medium' ? 'Sedang' : 'Sulit';
+    const d =
+      ev.ride.difficulty === 'easy'
+        ? isEn ? 'Easy' : 'Mudah'
+        : ev.ride.difficulty === 'medium'
+        ? isEn ? 'Medium' : 'Sedang'
+        : isEn ? 'Hard' : 'Sulit';
     return `${i + 1}[${d}] ${ev.startCity.name}→${ev.targetCity.name} · ${formatKm(ev.totalDistanceKm)}`;
   });
-  const rankPart = typeof rankNumber === 'number' && rankNumber > 0 ? ` · #${rankNumber} Hari Ini` : '';
+  const rankPart = typeof rankNumber === 'number' && rankNumber > 0 ? ` · #${rankNumber} ${isEn ? 'Today' : 'Hari Ini'}` : '';
+  if (isEn) {
+    return [
+      `Sapa Asia · ${title} · Asia Relay 5 Stops${rankPart}`,
+      `Total ${formatKm(evaluation.totalDistanceKm)} (${evaluation.overallEfficiencyPct}% efficiency · Rank ${rank.tier})`,
+      `${evaluation.totalHopsCount} hops · ${evaluation.uniqueCountriesCount} countries · ${evaluation.totalHintsUsed} hints`,
+      ...legLines,
+    ].join('\n');
+  }
   return [
-    `🌍 Sapa Asia · ${title} · Relay Dunia 5 Pos${rankPart}`,
-    `📏 Total ${formatKm(evaluation.totalDistanceKm)} (${evaluation.overallEfficiencyPct}% efisiensi · Peringkat ${rank.tier})`,
-    `🧭 ${evaluation.totalHopsCount} lompatan · ${evaluation.uniqueCountriesCount} negara · ${evaluation.totalHintsUsed} petunjuk`,
+    `Sapa Asia · ${title} · Relay Asia 5 Pos${rankPart}`,
+    `Total ${formatKm(evaluation.totalDistanceKm)} (${evaluation.overallEfficiencyPct}% efisiensi · Peringkat ${rank.tier})`,
+    `${evaluation.totalHopsCount} lompatan · ${evaluation.uniqueCountriesCount} negara · ${evaluation.totalHintsUsed} petunjuk`,
     ...legLines,
   ].join('\n');
 }
@@ -848,16 +833,8 @@ export function getDailyGlobeHunt(dateIso, data = getLoadedData()) {
   const rng = mulberry32(fnv1a(`globeskip:globe-hunt:v2:${dateIso}`));
   const shuffled = shuffleWithRng(clues, rng);
   const picked = [];
-  const usedContinents = new Set();
   const usedCountries = new Set();
 
-  for (const clue of shuffled) {
-    if (picked.length >= 5) break;
-    if (usedCountries.has(clue.countryId) || usedContinents.has(clue.country.continent)) continue;
-    picked.push(clue);
-    usedCountries.add(clue.countryId);
-    usedContinents.add(clue.country.continent);
-  }
   for (const clue of shuffled) {
     if (picked.length >= 5) break;
     if (usedCountries.has(clue.countryId)) continue;
@@ -889,7 +866,7 @@ export function getRandomGlobeHunt({ category = 'All', excludeIds = [] } = {}, d
 export function evaluateHuntGuess(targetCountry, pickedCountry) {
   if (!targetCountry || !pickedCountry) return null;
   if (pickedCountry.id === targetCountry.id || pickedCountry.code === targetCountry.code) {
-    return { country: pickedCountry, isCorrect: true, distanceKm: 0, compass: 'TARGET', arrow: '🎯' };
+    return { country: pickedCountry, isCorrect: true, distanceKm: 0, compass: 'TARGET', arrow: '✓' };
   }
   const tc = targetCountry.centroid ?? { lat: 0, lon: 0 };
   const pc = pickedCountry.centroid ?? { lat: 0, lon: 0 };
@@ -910,315 +887,12 @@ export function scoreHuntRound({ solved, wrongClicks, hintUsed }) {
 }
 
 export function getHuntRank(totalScore) {
-  if (totalScore >= 4400) return { tier: 'S', label: 'Kronikler Agung' };
-  if (totalScore >= 3600) return { tier: 'A', label: 'Cendekiawan Dunia' };
-  if (totalScore >= 2600) return { tier: 'B', label: 'Detektif Atlas' };
-  if (totalScore >= 1600) return { tier: 'C', label: 'Penjelajah Lapangan' };
-  return { tier: 'D', label: 'Pelancong Penasaran' };
-}
-
-// ---------------------------------------------------------------------------
-// 3. HIGHER OR LOWER POPULATION ENGINE
-// ---------------------------------------------------------------------------
-
-export const POP_CONSTRAINTS = {
-  global: { id: 'global', shortLabel: 'Global', badgeLabel: 'NEGARA APA SAJA', description: 'Negara mana pun di Bumi.' },
-  'unique-continents': {
-    id: 'unique-continents',
-    shortLabel: '5 Benua',
-    badgeLabel: '5 BENUA BERBEDA',
-    description: 'Kelima pilihanmu harus berada di benua yang berbeda.',
-  },
-  'mid-cap': {
-    id: 'mid-cap',
-    shortLabel: 'Di Bawah 200 Jt',
-    badgeLabel: 'HANYA DI BAWAH 200 JT',
-    description: 'Negara raksasa di atas 200 juta tidak boleh dipilih hari ini.',
-  },
-  'over-1m': {
-    id: 'over-1m',
-    shortLabel: 'Negara 1 Jt+',
-    badgeLabel: 'HANYA DI ATAS 1 JT JIWA',
-    description: 'Hanya negara dengan sedikitnya 1 juta jiwa yang dihitung hari ini.',
-  },
-  'continent-europe': { id: 'continent-europe', shortLabel: 'Hanya Eropa', badgeLabel: 'HANYA EROPA', description: 'Pilih negara yang berada di Eropa saja.' },
-  'continent-africa': { id: 'continent-africa', shortLabel: 'Hanya Afrika', badgeLabel: 'HANYA AFRIKA', description: 'Pilih negara yang berada di Afrika saja.' },
-  'continent-asia': { id: 'continent-asia', shortLabel: 'Hanya Asia', badgeLabel: 'HANYA ASIA', description: 'Pilih negara yang berada di Asia saja.' },
-  'continent-americas': {
-    id: 'continent-americas',
-    shortLabel: 'Hanya Amerika',
-    badgeLabel: 'HANYA AMERIKA',
-    description: 'Pilih negara di Amerika Utara atau Selatan saja.',
-  },
-  landlocked: {
-    id: 'landlocked',
-    shortLabel: 'Terkurung Daratan',
-    badgeLabel: 'HANYA TERKURUNG DARATAN',
-    description: 'Pilih negara yang tidak memiliki garis pantai laut terbuka.',
-  },
-  island: {
-    id: 'island',
-    shortLabel: 'Negara Kepulauan',
-    badgeLabel: 'HANYA NEGARA KEPULAUAN',
-    description: 'Pilih negara pulau atau kepulauan saja.',
-  },
-};
-
-function normContinent(c) {
-  return String(c.continent || '').toLowerCase().includes('seven seas') ? 'Africa' : c.continent;
-}
-
-export function matchesPopConstraint(country, constraintId = 'global') {
-  switch (constraintId) {
-    case 'global':
-    case 'unique-continents':
-      return true;
-    case 'mid-cap':
-      return country.popK < 200000;
-    case 'over-1m':
-      return country.popK >= 1000;
-    case 'continent-europe':
-      return country.continent === 'Europe';
-    case 'continent-africa':
-      return normContinent(country) === 'Africa';
-    case 'continent-asia':
-      return country.continent === 'Asia';
-    case 'continent-americas':
-      return country.continent === 'North America' || country.continent === 'South America';
-    case 'landlocked':
-      return Boolean(country.landlocked);
-    case 'island':
-      return Boolean(country.island);
-    default:
-      return true;
-  }
-}
-
-export function validatePopConstraint({ country, constraintId, usedContinents }) {
-  if (constraintId === 'unique-continents') {
-    const cont = normContinent(country);
-    if (usedContinents?.has(cont)) {
-      return `Sudah memilih ${continentLabel(cont)} - pilih negara di benua lain!`;
-    }
-    return null;
-  }
-  if (matchesPopConstraint(country, constraintId)) return null;
-  const c = POP_CONSTRAINTS[constraintId];
-  switch (constraintId) {
-    case 'mid-cap': return `${country.name} di atas 200 juta - aturan hari ini ${c.shortLabel}!`;
-    case 'over-1m': return `${country.name} di bawah 1 juta - aturan hari ini ${c.shortLabel}!`;
-    case 'continent-europe': return `${country.name} berada di ${continentLabel(country.continent)} - pilih negara di Eropa hari ini!`;
-    case 'continent-africa': return `${country.name} berada di ${continentLabel(country.continent)} - pilih negara di Afrika hari ini!`;
-    case 'continent-asia': return `${country.name} berada di ${continentLabel(country.continent)} - pilih negara di Asia hari ini!`;
-    case 'continent-americas': return `${country.name} berada di ${continentLabel(country.continent)} - pilih negara di Amerika hari ini!`;
-    case 'landlocked': return `${country.name} memiliki garis pantai laut - pilih negara yang terkurung daratan hari ini!`;
-    case 'island': return `${country.name} bukan negara kepulauan - pilih negara pulau hari ini!`;
-    default: return null;
-  }
-}
-
-export function countRemainingPopTiers(popK, direction, constraintId = 'global', usedContinents = null, data = getLoadedData()) {
-  const countries = data?.countries ?? [];
-  if (constraintId === 'unique-continents') {
-    const conts = new Set();
-    for (const c of countries) {
-      if (!(direction === 'higher' ? c.popK > popK : c.popK < popK)) continue;
-      const cont = normContinent(c);
-      if (!usedContinents?.has(cont)) conts.add(cont);
-    }
-    return conts.size;
-  }
-  const pops = new Set();
-  for (const c of countries) {
-    if (!matchesPopConstraint(c, constraintId)) continue;
-    if (direction === 'higher' ? c.popK > popK : c.popK < popK) pops.add(c.popK);
-  }
-  return pops.size;
-}
-
-export function getBestPopHint(popK, direction, constraintId = 'global', usedContinents = null, data = getLoadedData()) {
-  const countries = data?.countries ?? [];
-  let best = null;
-  for (const c of countries) {
-    if (!matchesPopConstraint(c, constraintId)) continue;
-    if (constraintId === 'unique-continents' && usedContinents?.has(normContinent(c))) continue;
-    if (!(direction === 'higher' ? c.popK > popK : c.popK < popK)) continue;
-    if (!best || (direction === 'higher' ? c.popK < best.popK : c.popK > best.popK)) {
-      best = c;
-    }
-  }
-  return best;
-}
-
-export function formatPopPair(a, b) {
-  const s1 = formatPop(a);
-  const s2 = formatPop(b);
-  if (s1 !== s2 || a === b) return [s1, s2];
-  const r = (v) => (v >= 1000 ? `${(v / 1000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}M` : `${v.toLocaleString('en-US')}K`);
-  const r1 = r(a);
-  const r2 = r(b);
-  if (r1 !== r2) return [r1, r2];
-  const p3 = (v) => (v >= 1000 ? `${(v / 1000).toFixed(3)}M` : `${v.toLocaleString('en-US')}K`);
-  return [p3(a), p3(b)];
-}
-
-export function getDailyPopLadder(dateIso, data = getLoadedData()) {
-  const countries = [...(data?.countries ?? [])].sort((a, b) => b.popK - a.popK);
-  const dayNumber = dayNumberFromIso(dateIso);
-  const direction = dayNumber % 2 === 1 ? 'higher' : 'lower';
-  const top5 = new Set(countries.slice(0, 5).map((c) => c.id));
-  const bot5 = new Set(countries.slice(-5).map((c) => c.id));
-  const rules =
-    direction === 'higher'
-      ? ['unique-continents', 'mid-cap', 'continent-europe', 'continent-africa', 'continent-asia', 'continent-americas', 'landlocked', 'island']
-      : ['over-1m', 'unique-continents', 'continent-europe', 'continent-africa', 'continent-asia', 'continent-americas', 'landlocked', 'island'];
-
-  const rng = mulberry32(fnv1a(`globeskip:pop-daily:v2:${dateIso}`));
-  const constraintId = rules[dayNumber % rules.length];
-  const minTiers = constraintId === 'unique-continents' ? 5 : 9;
-  const viable = countries.filter(
-    (c) =>
-      !top5.has(c.id) &&
-      !bot5.has(c.id) &&
-      c.popK >= 1000 &&
-      (constraintId === 'global' || constraintId === 'unique-continents' || matchesPopConstraint(c, constraintId)) &&
-      !(direction === 'higher' && constraintId === 'unique-continents' && c.popK >= 25000) &&
-      !(direction === 'lower' && constraintId === 'unique-continents' && c.popK < 5000) &&
-      countRemainingPopTiers(c.popK, direction, constraintId, null, data) >= minTiers
-  );
-  const fallback = countries.filter((c) => !top5.has(c.id) && !bot5.has(c.id) && c.popK >= 1500);
-  const src = viable.length > 0 ? viable : fallback;
-  const anchor = src[Math.floor(rng() * src.length)] ?? countries[Math.floor(countries.length / 2)];
-  return {
-    dateIso,
-    dayNumber,
-    direction,
-    constraint: POP_CONSTRAINTS[constraintId],
-    initialAnchor: anchor,
-    maxPossibleSteps: countRemainingPopTiers(anchor.popK, direction, constraintId, null, data),
-  };
-}
-
-export function getRandomPopAnchor({ direction = 'higher', excludeIds = [] } = {}, data = getLoadedData()) {
-  const countries = [...(data?.countries ?? [])].sort((a, b) => b.popK - a.popK);
-  const top5 = new Set(countries.slice(0, 5).map((c) => c.id));
-  const bot5 = new Set(countries.slice(-5).map((c) => c.id));
-  const excl = new Set(excludeIds);
-  const viable = countries.filter(
-    (c) =>
-      !top5.has(c.id) &&
-      !bot5.has(c.id) &&
-      !excl.has(c.id) &&
-      c.popK >= (direction === 'higher' ? 1500 : 3000) &&
-      countRemainingPopTiers(c.popK, direction, 'global', null, data) >= (direction === 'higher' ? 12 : 20)
-  );
-  const pool = viable.length > 0 ? viable : countries.filter((c) => !top5.has(c.id) && !bot5.has(c.id));
-  return pool[Math.floor(Math.random() * pool.length)] ?? countries[Math.floor(countries.length / 2)];
-}
-
-export function evaluatePopLadder({ initialAnchor, direction, pickedIds, targetRounds = 5, constraintId = 'global' }, data = getLoadedData()) {
-  const constraint = POP_CONSTRAINTS[constraintId] ?? POP_CONSTRAINTS.global;
-  const steps = [];
-  const validSteps = [];
-  const usedIds = new Set([initialAnchor.id]);
-  const usedContinents = new Set();
-  let currentAnchor = initialAnchor;
-  let totalPopK = 0;
-  let status = 'playing';
-
-  for (const id of pickedIds) {
-    if (status !== 'playing') break;
-    const picked = data.countryById.get(id);
-    if (!picked || usedIds.has(picked.id)) continue;
-
-    const roundNumber = steps.length + 1;
-    const ruleError = validatePopConstraint({ country: picked, constraintId, usedContinents });
-    if (ruleError !== null) {
-      const rem = countRemainingPopTiers(currentAnchor.popK, direction, constraintId, usedContinents, data);
-      steps.push({
-        anchor: currentAnchor,
-        direction,
-        picked,
-        isCorrect: false,
-        ruleError,
-        diffPopK: picked.popK - currentAnchor.popK,
-        roundNumber,
-        remainingTiersAfter: rem,
-        isDeadEnd: false,
-      });
-      usedIds.add(picked.id);
-      status = 'failed_wrong';
-      break;
-    }
-
-    const isCorrect = direction === 'higher' ? picked.popK > currentAnchor.popK : picked.popK < currentAnchor.popK;
-    if (!isCorrect) {
-      const rem = countRemainingPopTiers(currentAnchor.popK, direction, constraintId, usedContinents, data);
-      steps.push({
-        anchor: currentAnchor,
-        direction,
-        picked,
-        isCorrect: false,
-        ruleError: null,
-        diffPopK: picked.popK - currentAnchor.popK,
-        roundNumber,
-        remainingTiersAfter: rem,
-        isDeadEnd: false,
-      });
-      usedIds.add(picked.id);
-      status = 'failed_wrong';
-      break;
-    }
-
-    const nextConts = new Set(usedContinents);
-    nextConts.add(normContinent(picked));
-    const remAfter = countRemainingPopTiers(picked.popK, direction, constraintId, nextConts, data);
-    const validCount = validSteps.length + 1;
-    const left = targetRounds !== null ? targetRounds - validCount : 0;
-    const isDeadEnd = targetRounds !== null && left > 0 && remAfter < left;
-
-    const stepObj = {
-      anchor: currentAnchor,
-      direction,
-      picked,
-      isCorrect: true,
-      ruleError: null,
-      diffPopK: picked.popK - currentAnchor.popK,
-      roundNumber,
-      remainingTiersAfter: remAfter,
-      isDeadEnd,
-    };
-    steps.push(stepObj);
-    validSteps.push(stepObj);
-    usedIds.add(picked.id);
-    usedContinents.add(normContinent(picked));
-    currentAnchor = picked;
-    totalPopK += picked.popK;
-
-    if (targetRounds !== null) {
-      if (validCount >= targetRounds) status = 'won';
-      else if (isDeadEnd) status = 'failed_dead_end';
-    } else if (remAfter === 0) {
-      status = 'endless_summit';
-    }
-  }
-
-  return {
-    initialAnchor,
-    direction,
-    constraint,
-    targetRounds,
-    steps,
-    validSteps,
-    currentAnchor,
-    totalPopK,
-    status,
-    finished: status !== 'playing',
-    maxPossibleSteps: countRemainingPopTiers(initialAnchor.popK, direction, constraintId, null, data),
-    remainingTiersFromCurrent: countRemainingPopTiers(currentAnchor.popK, direction, constraintId, usedContinents, data),
-    usedIds,
-    usedContinents,
-  };
+  const en = getLocale() === 'en';
+  if (totalScore >= 4400) return { tier: 'S', label: en ? 'Grand Chronicler' : 'Kronikler Agung' };
+  if (totalScore >= 3600) return { tier: 'A', label: en ? 'Asia Scholar' : 'Cendekiawan Asia' };
+  if (totalScore >= 2600) return { tier: 'B', label: en ? 'Atlas Detective' : 'Detektif Atlas' };
+  if (totalScore >= 1600) return { tier: 'C', label: en ? 'Field Explorer' : 'Penjelajah Lapangan' };
+  return { tier: 'D', label: en ? 'Curious Traveler' : 'Pelancong Penasaran' };
 }
 
 // ---------------------------------------------------------------------------
@@ -1261,6 +935,7 @@ export function getGuesserCities(data = getLoadedData()) {
       country: COUNTRY_NAME_FIX[fc.country] ?? fc.country,
       code: fc.code,
       continent: cont,
+      subregion: poly?.subregion ?? '',
       lat: fc.lat,
       lon: fc.lon,
       popK,
@@ -1345,26 +1020,28 @@ export function getRandomCityGuesser(excludeIds = [], data = getLoadedData()) {
 
 export function scoreCityGuess(city, guess) {
   const distanceKm = Math.round(haversineKm(city, guess));
-  const score = distanceKm <= 25 ? 1000 : Math.max(0, Math.round(1000 * Math.exp(-distanceKm / 1800)));
+  const score = distanceKm <= 25 ? 1000 : Math.max(0, Math.round(1000 * Math.exp(-distanceKm / 2200)));
+  const en = getLocale() === 'en';
   const rating =
     distanceKm <= 100
-      ? 'TEPAT SASARAN'
-      : distanceKm <= 400
-      ? 'HEBAT'
-      : distanceKm <= 1200
-      ? 'DEKAT'
-      : distanceKm <= 3000
-      ? 'SEWILAYAH'
-      : 'JAUH';
+      ? en ? 'BULLSEYE' : 'TEPAT SASARAN'
+      : distanceKm <= 350
+      ? en ? 'GREAT' : 'HEBAT'
+      : distanceKm <= 900
+      ? en ? 'CLOSE' : 'DEKAT'
+      : distanceKm <= 2200
+      ? en ? 'SAME REGION' : 'SEWILAYAH'
+      : en ? 'FAR' : 'JAUH';
   return { city, guess, distanceKm, score, rating };
 }
 
 export function getCityRank(totalScore) {
-  if (totalScore >= 4600) return { tier: 'S', label: 'Kartografer' };
+  const en = getLocale() === 'en';
+  if (totalScore >= 4600) return { tier: 'S', label: en ? 'Cartographer' : 'Kartografer' };
   if (totalScore >= 4000) return { tier: 'A', label: 'Navigator' };
-  if (totalScore >= 3200) return { tier: 'B', label: 'Penunjuk Jalan' };
-  if (totalScore >= 2200) return { tier: 'C', label: 'Pelancong' };
-  return { tier: 'D', label: 'Penjelajah' };
+  if (totalScore >= 3200) return { tier: 'B', label: en ? 'Wayfinder' : 'Penunjuk Jalan' };
+  if (totalScore >= 2200) return { tier: 'C', label: en ? 'Traveler' : 'Pelancong' };
+  return { tier: 'D', label: en ? 'Explorer' : 'Penjelajah' };
 }
 
 // ---------------------------------------------------------------------------
@@ -1406,6 +1083,7 @@ const OUTLINE_ALIASES = {
   TZ: ['tanzania'],
   TW: ['taiwan'],
   PS: ['palestine'],
+  MO: ['macao'],
   TT: ['trinidad and tobago', 'trinidad'],
   SB: ['solomon islands'],
   BS: ['bahamas', 'the bahamas'],
@@ -1441,6 +1119,7 @@ export function getOutlineCountries(data = getLoadedData()) {
   const seenNames = new Set();
 
   for (const poly of data.polygons) {
+    if (!data.countryById.has(poly.id)) continue;
     if (!poly.rings || poly.rings.length === 0 || seenNames.has(poly.name.toLowerCase())) continue;
     seenNames.add(poly.name.toLowerCase());
     const metas = poly.rings.map((ring) => ({ ring, meta: ringMeta(ring) })).sort((a, b) => b.meta.area - a.meta.area);
@@ -1558,21 +1237,9 @@ export function buildOutlineSvg(country, width = 360, height = 240, pad = 22) {
 export function getDailyOutlineFlash(dateIso, data = getLoadedData()) {
   const { flashPool } = getOutlineCountries(data);
   const dayNumber = dayNumberFromIso(dateIso);
-  const rng = mulberry32(fnv1a(`globeskip:outline-flash:v2:${dateIso}`));
-  const shuffled = shuffleWithRng(flashPool, rng);
-  const picked = [];
-  const conts = new Set();
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (conts.has(c.continent)) continue;
-    picked.push(c);
-    conts.add(c.continent);
-  }
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (!picked.some((p) => p.id === c.id)) picked.push(c);
-  }
-  return { dayNumber, dateIso, countries: picked };
+  const rng = mulberry32(fnv1a(`globeskip:outline-flash:v3:${dateIso}`));
+  const countries = shuffleWithRng(flashPool, rng).slice(0, 5);
+  return { dayNumber, dateIso, countries };
 }
 
 export function getRandomOutlineFlash(excludeIds = [], data = getLoadedData()) {
@@ -1581,20 +1248,7 @@ export function getRandomOutlineFlash(excludeIds = [], data = getLoadedData()) {
   const avail = flashPool.filter((c) => !excl.has(c.id));
   const pool = avail.length >= 15 ? avail : flashPool;
   const rng = mulberry32((Math.random() * 0xffffffff) >>> 0 || 55);
-  const shuffled = shuffleWithRng(pool, rng);
-  const picked = [];
-  const conts = new Set();
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (conts.has(c.continent)) continue;
-    picked.push(c);
-    conts.add(c.continent);
-  }
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (!picked.some((p) => p.id === c.id)) picked.push(c);
-  }
-  return picked;
+  return shuffleWithRng(pool, rng).slice(0, 5);
 }
 
 export function evaluateOutlineFlashRound(target, { pickedIds, peeksUsed }) {
@@ -1616,21 +1270,22 @@ export function evaluateOutlineFlashRound(target, { pickedIds, peeksUsed }) {
 }
 
 export function getOutlineFlashRank(totalScore) {
-  if (totalScore >= 4500) return { tier: 'S', label: 'Atlas Fotografis' };
-  if (totalScore >= 3750) return { tier: 'A', label: 'Kartografer Tajam' };
-  if (totalScore >= 2750) return { tier: 'B', label: 'Pengamat Perbatasan' };
-  if (totalScore >= 1750) return { tier: 'C', label: 'Pengintai Globe' };
-  return { tier: 'D', label: 'Pemagang Bentuk' };
+  const en = getLocale() === 'en';
+  if (totalScore >= 4500) return { tier: 'S', label: en ? 'Photographic Atlas' : 'Atlas Fotografis' };
+  if (totalScore >= 3750) return { tier: 'A', label: en ? 'Sharp Cartographer' : 'Kartografer Tajam' };
+  if (totalScore >= 2750) return { tier: 'B', label: en ? 'Border Watcher' : 'Pengamat Perbatasan' };
+  if (totalScore >= 1750) return { tier: 'C', label: en ? 'Atlas Scout' : 'Pengintai Atlas' };
+  return { tier: 'D', label: en ? 'Shape Intern' : 'Pemagang Bentuk' };
 }
 
 export function evaluateOutlineClassicGuess(guessCountry, targetCountry) {
   if (guessCountry.id === targetCountry.id || guessCountry.code === targetCountry.code) {
-    return { country: guessCountry, isCorrect: true, distanceKm: 0, bearingDeg: 0, compass: 'TARGET', arrow: '🎯', proximityPct: 100 };
+    return { country: guessCountry, isCorrect: true, distanceKm: 0, bearingDeg: 0, compass: 'TARGET', arrow: '✓', proximityPct: 100 };
   }
   const distanceKm = Math.round(haversineKm(guessCountry.centroid, targetCountry.centroid));
   const bearingDeg = initialBearingDeg(guessCountry.centroid, targetCountry.centroid);
   const compass = compassLabel(bearingDeg);
-  const proximityPct = Math.max(0, Math.min(99, Math.round((1 - distanceKm / 18000) * 100)));
+  const proximityPct = Math.max(0, Math.min(99, Math.round((1 - distanceKm / 9000) * 100)));
   return {
     country: guessCountry,
     isCorrect: false,
@@ -1676,30 +1331,17 @@ export function findOutlineCountryNearCoord(lat, lon, data = getLoadedData()) {
 }
 
 // ---------------------------------------------------------------------------
-// 6. 3D FLAG MAP QUIZ ENGINE (189 sovereign SVG flags)
+// 6. 3D FLAG MAP QUIZ ENGINE (51 Asia SVG flags)
 // ---------------------------------------------------------------------------
 
 export const FLAG_CONFUSABLES = [
-  { id: 'rou-tcd', label: 'Rumania vs. Chad', tip: 'Chad memakai garis biru laut yang sedikit lebih gelap di sisi tiang daripada Rumania.', countryIds: ['ROU', 'TCD', 'MDA', 'AND'] },
-  { id: 'irl-civ', label: 'Irlandia vs. Pantai Gading', tip: 'Irlandia diawali warna hijau di sisi tiang; Pantai Gading diawali warna oranye.', countryIds: ['IRL', 'CIV', 'ITA', 'IND', 'NER'] },
-  { id: 'idn-pol', label: 'Indonesia vs. Polandia', tip: 'Indonesia menaruh merah di atas; Polandia menaruh putih di atas.', countryIds: ['IDN', 'POL', 'SGP', 'AUT', 'LVA'] },
-  { id: 'nld-lux', label: 'Belanda vs. Luksemburg', tip: 'Luksemburg memakai biru langit di bagian bawah; Belanda memakai biru royal yang lebih pekat.', countryIds: ['NLD', 'LUX', 'FRA', 'RUS', 'PRY'] },
-  { id: 'aus-nzl', label: 'Australia vs. Selandia Baru', tip: 'Australia memiliki 6 bintang putih termasuk Commonwealth Star; Selandia Baru memiliki 4 bintang merah bergaris tepi putih.', countryIds: ['AUS', 'NZL', 'FJI'] },
-  { id: 'nor-isl', label: 'Bendera Salib Nordik', tip: 'Norwegia berwarna merah dengan salib biru; Islandia membaliknya menjadi biru dengan salib merah.', countryIds: ['NOR', 'ISL', 'DNK', 'SWE', 'FIN'] },
-  { id: 'bhr-qat', label: 'Bahrain vs. Qatar', tip: 'Qatar berwarna marun dengan 9 ujung bergerigi; Bahrain berwarna merah terang dengan 5 ujung.', countryIds: ['BHR', 'QAT'] },
-  { id: 'svn-svk', label: 'Tricolor Pan-Slavia', tip: 'Periksa lambangnya: Slovakia punya salib ganda di atas tiga bukit; Slovenia menampilkan Gunung Triglav.', countryIds: ['SVN', 'SVK', 'RUS', 'SRB', 'HRV'] },
-  { id: 'mli-gin', label: 'Tricolor Vertikal Afrika Barat', tip: 'Mali diawali hijau di kiri; Guinea diawali merah; Senegal menambahkan bintang hijau di tengah.', countryIds: ['MLI', 'GIN', 'SEN', 'CMR', 'GHA'] },
-  { id: 'col-ecu-ven', label: 'Tricolor Gran Colombia', tip: 'Kolombia punya pita kuning dua kali lebih tinggi; Venezuela menambahkan lengkungan 8 bintang; Ekuador punya lambang kondor.', countryIds: ['COL', 'ECU', 'VEN'] },
-  { id: 'central-america', label: 'Biru-Putih-Biru Amerika', tip: 'Honduras menampilkan 5 bintang pirus; Argentina punya Matahari Mei berwarna emas; Guatemala memakai pita vertikal.', countryIds: ['SLV', 'HND', 'NIC', 'ARG', 'GTM'] },
-  { id: 'pan-arab-chevron', label: 'Bendera Chevron Arab', tip: 'Yordania menaruh bintang putih bermata 7 di dalam segitiga merah; Palestina tanpa bintang.', countryIds: ['JOR', 'PSX', 'KWT', 'SDN', 'ARE'] },
-  { id: 'pan-arab-tricolor', label: 'Bendera Arab Merah-Putih-Hitam', tip: 'Mesir memakai Elang Salahuddin berwarna emas; Irak memakai tulisan Arab hijau; Yaman berwarna putih polos di tengah.', countryIds: ['EGY', 'IRQ', 'SYR', 'YEM'] },
-  { id: 'stars-stripes', label: 'Keluarga Bintang dan Garis', tip: 'Liberia punya satu bintang; Malaysia menambahkan bulan sabit dan bintang bermata 14.', countryIds: ['USA', 'LBR', 'MYS', 'CHL'] },
-  { id: 'cri-tha', label: 'Kosta Rika vs. Thailand', tip: 'Kosta Rika menaruh merah di tengah dan biru di luar; Thailand membaliknya dengan biru di tengah.', countryIds: ['CRI', 'THA'] },
-  { id: 'hun-bgr', label: 'Bendera Merah-Putih-Hijau Horizontal', tip: 'Hungaria menaruh merah di atas; Bulgaria menaruh putih di atas; Iran menambahkan tulisan dan lambang merah.', countryIds: ['HUN', 'BGR', 'IRN', 'TJK'] },
-  { id: 'tun-tur', label: 'Bendera Bulan Sabit dan Bintang Merah', tip: 'Tunisia membingkai bulan sabit merah dalam cakram putih di tengah; Turki menaruh bulan sabit putih langsung di atas merah.', countryIds: ['TUN', 'TUR', 'PAK', 'DZA'] },
-  { id: 'hti-lie', label: 'Bendera Biru-Merah Horizontal', tip: 'Liechtenstein memiliki mahkota emas di kiri atas; Haiti menampilkan kotak lambang putih di tengah.', countryIds: ['HTI', 'LIE'] },
-  { id: 'bel-deu', label: 'Bendera Hitam-Kuning-Merah', tip: 'Belgia memakai pita vertikal; Jerman memakai pita horizontal.', countryIds: ['BEL', 'DEU'] },
-  { id: 'jpn-bgd', label: 'Bendera Cakram Tunggal', tip: 'Jepang menaruh cakram merah tua di tengah putih; Bangladesh menggeser matahari merahnya sedikit ke sisi tiang di atas hijau tua.', countryIds: ['JPN', 'BGD'] },
+  { id: 'idn-sgp', label: 'Indonesia vs. Singapura', tip: 'Indonesia membagi merah di atas dan putih di bawah; Singapura menaruh bulan sabit dan lima bintang putih di kanan atas.', labelEn: 'Indonesia vs. Singapore', tipEn: 'Indonesia splits red over white; Singapore puts a crescent and five white stars in the upper left.', countryIds: ['IDN', 'SGP'] },
+  { id: 'bhr-qat', label: 'Bahrain vs. Qatar', tip: 'Qatar berwarna marun dengan 9 ujung bergerigi; Bahrain berwarna merah terang dengan 5 ujung.', labelEn: 'Bahrain vs. Qatar', tipEn: 'Qatar is maroon with 9 serrated points; Bahrain is bright red with 5 points.', countryIds: ['BHR', 'QAT'] },
+  { id: 'pan-arab-chevron', label: 'Bendera Chevron Arab', tip: 'Yordania menaruh bintang putih bermata 7 di dalam segitiga merah; Palestina tanpa bintang; Kuwait memakai trapesium hitam.', labelEn: 'Arab Chevron Flags', tipEn: 'Jordan puts a 7-point white star inside a red triangle; Palestine has no star; Kuwait uses a black trapezoid.', countryIds: ['JOR', 'PSX', 'KWT', 'ARE'] },
+  { id: 'pan-arab-tricolor', label: 'Bendera Arab Merah-Putih-Hitam', tip: 'Irak memakai tulisan Arab hijau; Suriah memakai dua bintang hijau; Yaman berwarna putih polos di tengah.', labelEn: 'Red-White-Black Arab Flags', tipEn: 'Iraq uses green Arabic script; Syria uses two green stars; Yemen has a plain white middle band.', countryIds: ['IRQ', 'SYR', 'YEM'] },
+  { id: 'iran-tajik', label: 'Merah-Putih-Hijau Asia', tip: 'Iran menambahkan lambang merah di tengah; Tajikistan menampilkan mahkota dan tujuh bintang di pita putih.', labelEn: 'Red-White-Green Asia', tipEn: 'Iran adds a red emblem in the center; Tajikistan shows a crown and seven stars on the white band.', countryIds: ['IRN', 'TJK'] },
+  { id: 'tur-pak', label: 'Bulan Sabit dan Bintang Merah', tip: 'Turki menaruh bulan sabit dan bintang putih di atas merah; Pakistan menaruhnya di atas hijau tua dengan pita putih di sisi tiang.', labelEn: 'Crescent and Star on Red', tipEn: 'Turkey puts a white crescent and star on red; Pakistan puts them on dark green with a white band at the hoist.', countryIds: ['TUR', 'PAK'] },
+  { id: 'jpn-bgd', label: 'Bendera Cakram Tunggal', tip: 'Jepang menaruh cakram merah tua di tengah putih; Bangladesh menggeser matahari merahnya sedikit ke sisi tiang di atas hijau tua.', labelEn: 'Single Disc Flags', tipEn: 'Japan puts a deep red disc centered on white; Bangladesh shifts its red sun slightly toward the hoist on dark green.', countryIds: ['JPN', 'BGD'] },
 ];
 
 export function getFlagCountries(data = getLoadedData()) {
@@ -1713,29 +1355,16 @@ export function getFlagCountries(data = getLoadedData()) {
 }
 
 export function filterFlagRegion(countries, region = 'all') {
-  if (region === 'all') return countries;
-  if (region === 'Americas') return countries.filter((c) => c.continent === 'North America' || c.continent === 'South America');
-  return countries.filter((c) => c.continent === region);
+  if (region === 'all' || region === 'Asia') return countries;
+  return [];
 }
 
 export function getDailyFlagQuiz(dateIso, data = getLoadedData()) {
   const all = getFlagCountries(data);
   const dayNumber = dayNumberFromIso(dateIso);
-  const rng = mulberry32(fnv1a(`globeskip-flag-daily:v1:${dateIso}`));
-  const shuffled = shuffleWithRng(all, rng);
-  const picked = [];
-  const conts = new Set();
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (conts.has(c.continent)) continue;
-    picked.push(c);
-    conts.add(c.continent);
-  }
-  for (const c of shuffled) {
-    if (picked.length >= 5) break;
-    if (!picked.some((p) => p.id === c.id)) picked.push(c);
-  }
-  return { dayNumber, dateIso, countries: picked };
+  const rng = mulberry32(fnv1a(`globeskip-flag-daily:v2:${dateIso}`));
+  const countries = shuffleWithRng(all, rng).slice(0, 5);
+  return { dayNumber, dateIso, countries };
 }
 
 export function getRandomFlagCountry({ region = 'all', confusableOnly = false, excludeIds = [] } = {}, data = getLoadedData()) {
@@ -1756,7 +1385,7 @@ export function getConfusableTipForCountry(countryId) {
 
 export function evaluateFlagGuess(pickedCountry, targetCountry) {
   if (pickedCountry.id === targetCountry.id) {
-    return { country: pickedCountry, isCorrect: true, distanceKm: 0, compass: 'TARGET', arrow: '🎯', sameContinent: true };
+    return { country: pickedCountry, isCorrect: true, distanceKm: 0, compass: 'TARGET', arrow: '✓', sameContinent: true };
   }
   const distanceKm = Math.round(haversineKm(pickedCountry.centroid, targetCountry.centroid));
   const compass = compassLabel(initialBearingDeg(pickedCountry.centroid, targetCountry.centroid));
@@ -1776,190 +1405,10 @@ export function scoreFlagRound(triesUsed, solved) {
 }
 
 export function getFlagRank(totalScore) {
-  if (totalScore >= 4600) return { tier: 'S', label: 'Ahli Veksiologi' };
-  if (totalScore >= 3700) return { tier: 'A', label: 'Utusan Dunia' };
-  if (totalScore >= 2600) return { tier: 'B', label: 'Navigator Bendera' };
-  if (totalScore >= 1400) return { tier: 'C', label: 'Kadet Atlas' };
-  return { tier: 'D', label: 'Pelayaran Pertama' };
-}
-
-// ---------------------------------------------------------------------------
-// 7. RARE PICKS ENGINE (Multi-answer rarity scoring)
-// ---------------------------------------------------------------------------
-
-export const RARE_CLUES = [
-  { id: 'eu-small', clue: 'Pilih negara Eropa dengan penduduk kurang dari 5 juta jiwa.', accepts: (c) => c.continent === 'Europe' && c.popK < 5000 },
-  { id: 'af-inland', clue: 'Temukan negara yang terkurung daratan di Afrika.', accepts: (c) => c.continent === 'Africa' && c.landlocked },
-  { id: 'as-big', clue: 'Temukan negara di Asia dengan penduduk lebih dari 50 juta jiwa.', accepts: (c) => c.continent === 'Asia' && c.popK > 50000 },
-  { id: 'sa-small', clue: 'Pilih negara Amerika Selatan dengan penduduk kurang dari 20 juta jiwa.', accepts: (c) => c.continent === 'South America' && c.popK < 20000 },
-  { id: 'na-small', clue: 'Temukan negara di Amerika Utara, termasuk Karibia, dengan penduduk kurang dari 10 juta jiwa.', accepts: (c) => c.continent === 'North America' && c.popK < 10000 },
-  { id: 'eu-inland', clue: 'Pilih negara yang terkurung daratan di Eropa.', accepts: (c) => c.continent === 'Europe' && c.landlocked },
-  { id: 'af-big', clue: 'Pilih negara Afrika dengan penduduk lebih dari 40 juta jiwa.', accepts: (c) => c.continent === 'Africa' && c.popK > 40000 },
-  { id: 'as-inland', clue: 'Temukan negara yang terkurung daratan di Asia.', accepts: (c) => c.continent === 'Asia' && c.landlocked },
-  { id: 'oc-small', clue: 'Pilih negara di Oseania dengan penduduk kurang dari 2 juta jiwa.', accepts: (c) => c.continent === 'Oceania' && c.popK < 2000 },
-  { id: 'giants', clue: 'Temukan negara dengan penduduk lebih dari 100 juta jiwa.', accepts: (c) => c.popK > 100000 },
-  { id: 'tiny-inland', clue: 'Temukan negara terkurung daratan dengan penduduk kurang dari 3 juta jiwa.', accepts: (c) => c.landlocked && c.popK < 3000 },
-  { id: 'tiny-coast', clue: 'Temukan negara dengan garis pantai laut dan penduduk kurang dari 1 juta jiwa.', accepts: (c) => !c.landlocked && c.popK < 1000 },
-  { id: 'large-inland', clue: 'Temukan negara terkurung daratan dengan penduduk lebih dari 15 juta jiwa.', accepts: (c) => c.landlocked && c.popK > 15000 },
-  { id: 'eu-coast', clue: 'Temukan negara Eropa dengan garis pantai dan penduduk lebih dari 15 juta jiwa.', accepts: (c) => c.continent === 'Europe' && !c.landlocked && c.popK > 15000 },
-  { id: 'af-coast', clue: 'Temukan negara pesisir di Afrika dengan penduduk kurang dari 10 juta jiwa.', accepts: (c) => c.continent === 'Africa' && !c.landlocked && c.popK < 10000 },
-  { id: 'island-big', clue: 'Pilih negara kepulauan dengan penduduk lebih dari 20 juta jiwa.', accepts: (c) => c.island && c.popK > 20000 },
-  { id: 'island-small', clue: 'Temukan negara kepulauan dengan penduduk kurang dari 500.000 jiwa.', accepts: (c) => c.island && c.popK < 500 },
-  { id: 'south-hem-small', clue: 'Temukan negara di Belahan Bumi Selatan dengan penduduk kurang dari 15 juta jiwa.', accepts: (c) => c.centroid.lat < 0 && c.popK < 15000 },
-  { id: 'south-hem-big', clue: 'Pilih negara di Belahan Bumi Selatan dengan penduduk lebih dari 25 juta jiwa.', accepts: (c) => c.centroid.lat < 0 && c.popK > 25000 },
-  { id: 'eu-mid', clue: 'Pilih negara Eropa dengan penduduk 5 hingga 20 juta jiwa.', accepts: (c) => c.continent === 'Europe' && c.popK >= 5000 && c.popK <= 20000 },
-  { id: 'eu-north', clue: 'Temukan negara Eropa yang berpusat di utara lintang 55°LU.', accepts: (c) => c.continent === 'Europe' && c.centroid.lat > 55 },
-  { id: 'as-small', clue: 'Pilih negara Asia dengan penduduk kurang dari 5 juta jiwa.', accepts: (c) => c.continent === 'Asia' && c.popK < 5000 },
-  { id: 'as-island', clue: 'Temukan negara kepulauan di Asia.', accepts: (c) => c.continent === 'Asia' && c.island },
-  { id: 'as-small-inland', clue: 'Temukan negara terkurung daratan di Asia dengan penduduk kurang dari 15 juta jiwa.', accepts: (c) => c.continent === 'Asia' && c.landlocked && c.popK < 15000 },
-  { id: 'af-island', clue: 'Temukan negara kepulauan di Afrika.', accepts: (c) => c.continent === 'Africa' && c.island },
-  { id: 'af-south-hem', clue: 'Pilih negara Afrika yang berpusat di selatan Khatulistiwa.', accepts: (c) => c.continent === 'Africa' && c.centroid.lat < 0 },
-  { id: 'sa-coast', clue: 'Pilih negara pesisir di Amerika Selatan.', accepts: (c) => c.continent === 'South America' && !c.landlocked },
-  { id: 'na-island', clue: 'Temukan negara kepulauan di Amerika Utara atau Karibia.', accepts: (c) => c.continent === 'North America' && c.island },
-  { id: 'na-mainland', clue: 'Temukan negara daratan utama (bukan pulau) di Amerika Utara atau Tengah.', accepts: (c) => c.continent === 'North America' && !c.island },
-  { id: 'equator-band', clue: 'Temukan negara yang berpusat dalam 10° dari Khatulistiwa.', accepts: (c) => Math.abs(c.centroid.lat) <= 10 },
-  { id: 'starts-s', clue: 'Temukan negara yang nama Inggrisnya diawali huruf S.', accepts: (c) => c.name.startsWith('S') },
-  { id: 'starts-m', clue: 'Temukan negara yang nama Inggrisnya diawali huruf M.', accepts: (c) => c.name.startsWith('M') },
-  { id: 'starts-c', clue: 'Temukan negara yang nama Inggrisnya diawali huruf C.', accepts: (c) => c.name.startsWith('C') },
-  { id: 'starts-b', clue: 'Temukan negara yang nama Inggrisnya diawali huruf B.', accepts: (c) => c.name.startsWith('B') },
-  { id: 'multi-word-name', clue: 'Temukan negara yang nama Inggrisnya terdiri dari dua kata atau lebih.', accepts: (c) => c.name.includes(' ') },
-  { id: 'west-hem-small', clue: 'Temukan negara di Belahan Bumi Barat dengan penduduk kurang dari 5 juta jiwa.', accepts: (c) => c.centroid.lon < 0 && c.popK < 5000 },
-];
-
-const RARE_CLUE_BY_ID = new Map(RARE_CLUES.map((c) => [c.id, c]));
-const RARE_NAME_OVERRIDES = {
-  COD: 'Democratic Republic of the Congo',
-  COG: 'Republic of the Congo',
-  SDS: 'South Sudan',
-  DOM: 'Dominican Republic',
-  CAF: 'Central African Republic',
-  BIH: 'Bosnia and Herzegovina',
-  GNQ: 'Equatorial Guinea',
-  SLB: 'Solomon Islands',
-  VCT: 'Saint Vincent and the Grenadines',
-  ATG: 'Antigua and Barbuda',
-  SWZ: 'Eswatini',
-  USA: 'United States',
-};
-const RARE_ALIASES = {
-  USA: ['us', 'usa', 'america', 'united states of america'],
-  GBR: ['uk', 'britain', 'great britain', 'england'],
-  ARE: ['uae', 'emirates'],
-  COD: ['drc', 'dr congo', 'congo kinshasa'],
-  COG: ['congo brazzaville'],
-  CZE: ['czech republic'],
-  CIV: ['ivory coast', 'cote divoire'],
-  NLD: ['holland'],
-  KOR: ['south korea', 'rok'],
-  PRK: ['north korea', 'dprk'],
-  SWZ: ['swaziland', 'eswatini'],
-  MKD: ['macedonia'],
-  TUR: ['turkiye', 'turkey'],
-  MMR: ['burma'],
-  CPV: ['cape verde'],
-  TLS: ['east timor'],
-  BIH: ['bosnia'],
-  DOM: ['dominican rep'],
-  CAF: ['car'],
-  STP: ['sao tome'],
-};
-
-let cachedRarePool = null;
-export function getRareCountries(data = getLoadedData()) {
-  if (cachedRarePool) return cachedRarePool;
-  if (!data) return { countries: [], byId: new Map(), searchIndex: [] };
-  const countries = data.countries
-    .filter((c) => !NO_FLAG_TERRITORY_IDS.has(c.id))
-    .map((c) => (c.id === 'MUS' || c.id === 'SYC' ? { ...c, continent: 'Africa' } : c))
-    .map((c) => ({ ...c, name: RARE_NAME_OVERRIDES[c.id] ?? c.name }))
-    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  const byId = new Map(countries.map((c) => [c.id, c]));
-  const searchIndex = countries.map((c) => ({
-    country: c,
-    tokens: [
-      normalizeText(c.name),
-      c.code.toLowerCase(),
-      c.id.toLowerCase(),
-      ...(RARE_ALIASES[c.id] ?? []).map(normalizeText),
-    ],
-  }));
-  cachedRarePool = { countries, byId, searchIndex };
-  return cachedRarePool;
-}
-
-export function searchRareCountries(query, limit = 10, data = getLoadedData()) {
-  const { countries, searchIndex } = getRareCountries(data);
-  const q = normalizeText(query);
-  if (!q) return countries.slice(0, limit);
-  const exact = [], prefix = [], inc = [];
-  for (const row of searchIndex) {
-    if (row.tokens.some((t) => t === q)) exact.push(row.country);
-    else if (row.tokens.some((t) => t.startsWith(q))) prefix.push(row.country);
-    else if (row.tokens.some((t) => t.includes(q))) inc.push(row.country);
-  }
-  return [...exact, ...prefix, ...inc].slice(0, limit);
-}
-
-export function createRareSession(mode = 'daily', dateIso = '', excludeClueIds = []) {
-  const seed = mode === 'daily' ? fnv1a(`globeskip:rare-picks:v1:${dateIso}`) : ((Math.random() * 0xffffffff) >>> 0 || 2026);
-  const rng = mulberry32(seed);
-  const excl = new Set(excludeClueIds);
-  const avail = RARE_CLUES.filter((c) => !excl.has(c.id));
-  const pool = avail.length >= 5 ? avail : RARE_CLUES;
-  const picked = shuffleWithRng(pool, rng).slice(0, 5);
-  return {
-    mode,
-    dateIso,
-    clueIds: picked.map((c) => c.id),
-    results: [],
-  };
-}
-
-export function getRareClue(clueId) {
-  return RARE_CLUE_BY_ID.get(clueId) ?? null;
-}
-
-export function scoreRarePick(rankFromSmallest, totalMatches) {
-  return 500 + Math.round((500 * (totalMatches - rankFromSmallest)) / (totalMatches + 5));
-}
-
-export function evaluateRarePick(clueId, countryId, data = getLoadedData()) {
-  const clue = RARE_CLUE_BY_ID.get(clueId);
-  const { countries, byId } = getRareCountries(data);
-  const country = byId.get(countryId);
-  if (!clue || !country) return null;
-  const qualifying = countries.filter(clue.accepts).sort((a, b) => a.popK - b.popK || a.name.localeCompare(b.name, 'en'));
-  const idx = qualifying.findIndex((c) => c.id === countryId);
-  if (idx < 0) {
-    return { valid: false, country, clue, points: 0, rankFromSmallest: null, totalMatches: qualifying.length };
-  }
-  const rankFromSmallest = idx + 1;
-  const points = scoreRarePick(rankFromSmallest, qualifying.length);
-  return {
-    valid: true,
-    country,
-    clue,
-    points,
-    rankFromSmallest,
-    totalMatches: qualifying.length,
-    rarestSample: qualifying.filter((c) => c.id !== countryId).slice(0, 4),
-  };
-}
-
-export function findRareExamples(clueId, excludeId, count = 4, roundSeed = 0, data = getLoadedData()) {
-  const clue = RARE_CLUE_BY_ID.get(clueId);
-  if (!clue) return [];
-  const { countries } = getRareCountries(data);
-  return countries
-    .filter((c) => clue.accepts(c) && c.id !== excludeId)
-    .sort((a, b) => fnv1a(`${clueId}:${roundSeed}:${a.id}`) - fnv1a(`${clueId}:${roundSeed}:${b.id}`))
-    .slice(0, count);
-}
-
-export function getRareRank(totalScore) {
-  if (totalScore >= 4400) return { tier: 'S', label: 'Pemburu Permata Tersembunyi' };
-  if (totalScore >= 3600) return { tier: 'A', label: 'Jagoan Atlas Tersembunyi' };
-  if (totalScore >= 2600) return { tier: 'B', label: 'Penjelajah Unik' };
-  if (totalScore >= 1600) return { tier: 'C', label: 'Pengembara Atlas' };
-  return { tier: 'D', label: 'Ekspedisi Pertama' };
+  const en = getLocale() === 'en';
+  if (totalScore >= 4600) return { tier: 'S', label: en ? 'Vexillology Expert' : 'Ahli Veksiologi' };
+  if (totalScore >= 3700) return { tier: 'A', label: en ? 'Asia Envoy' : 'Utusan Asia' };
+  if (totalScore >= 2600) return { tier: 'B', label: en ? 'Flag Navigator' : 'Navigator Bendera' };
+  if (totalScore >= 1400) return { tier: 'C', label: en ? 'Atlas Cadet' : 'Kadet Atlas' };
+  return { tier: 'D', label: en ? 'First Voyage' : 'Pelayaran Pertama' };
 }

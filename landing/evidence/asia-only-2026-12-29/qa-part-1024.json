@@ -1,0 +1,34 @@
+{
+  "checks": [
+    "[1024-light] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-145e9b88-ecc\",\"done\"]]",
+    "[1024-light] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128], overflowX=0",
+    "[1024-light] screenshot Pulau 91073ms",
+    "[1024-light] switcher Stage 04 globe↔pulau (Pulau fullscreen+3D aktif {\"w\":1024,\"h\":847,\"cw\":1024,\"ch\":847}, topbar/dock tersembunyi, Globe kembali normal) dalam 111147ms",
+    "[1024-light] 7 game route + interaksi (route-hop:hint+5legs, globe-hunt:hint+globe-guess, pop-higher-lower:endless+hint, city-guesser:1-round, outline-quiz:search+pick, flag-map-quiz:img+globe-guess, rare-picks:search+pick), Semua Game kembali ke hub, flag img lokal, overflow 0",
+    "[1024-light] collection: 12 kit img, 40 keepsake img, share modal Sapa Asia + download sapa-asia-collection.png, back button ada, overflow 0",
+    "[1024-dark] auto tour 4 langkah, scroll terkunci, popover & target bebas topbar+modebar, key [[\"sapa-asia:minigame-tour:v1:usr-145e9b88-ecc\",\"done\"]]",
+    "[1024-dark] hub 7 kartu, tanpa chrome lama, bar sejajar konten, rowTops=[128], overflowX=0",
+    "[1024-dark] screenshot Pulau 97591ms",
+    "[1024-dark] switcher Stage 04 globe↔pulau (Pulau fullscreen+3D aktif {\"w\":1024,\"h\":847,\"cw\":1024,\"ch\":847}, topbar/dock tersembunyi, Globe kembali normal) dalam 110649ms",
+    "[1024-dark] 7 game route + interaksi (route-hop:hint+5legs, globe-hunt:hint+globe-guess, pop-higher-lower:endless+hint, city-guesser:1-round, outline-quiz:search+pick, flag-map-quiz:img+globe-guess, rare-picks:search+pick), Semua Game kembali ke hub, flag img lokal, overflow 0",
+    "[1024-dark] collection: 12 kit img, 40 keepsake img, share modal Sapa Asia + download sapa-asia-collection.png, back button ada, overflow 0",
+    "[1024-dark] dark theme kontras {\"root\":18.83,\"title\":13.73,\"play\":11.98,\"featurePlay\":8.05,\"chip\":13.73} colors={\"rootBg\":\"rgba(0, 0, 0, 0)\",\"rootColor\":\"rgb(238, 244, 240)\",\"cardBg\":\"rgb(21, 41, 34)\",\"titleColor\":\"rgb(238, 244, 240)\",\"playBg\":\"rgb(27, 52, 43)\",\"playColor\":\"rgb(238, 244, 240)\",\"featurePlayBg\":\"rgb(235, 173, 87)\",\"featurePlayColor\":\"rgb(18, 38, 31)\",\"chipBg\":\"rgb(21, 41, 34)\",\"chipColor\":\"rgb(238, 244, 240)\",\"theme\":\"dark\"}"
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "screenshots": [
+    "tour-1024-light.png",
+    "hub-1024-light.png",
+    "pulau-1024-light.png",
+    "collection-1024-light.png",
+    "share-1024-light.png",
+    "tour-1024-dark.png",
+    "hub-1024-dark.png",
+    "pulau-1024-dark.png",
+    "collection-1024-dark.png",
+    "share-1024-dark.png"
+  ]
+}

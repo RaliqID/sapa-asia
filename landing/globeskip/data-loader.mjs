@@ -1,3 +1,5 @@
+import { getLocale } from '../i18n.mjs';
+
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
 export const EPOCH_DATE_ISO = '2026-11-27';
@@ -109,7 +111,7 @@ export const COMPASS_ARROWS = {
   SOUTHWEST: '↙',
   WEST: '←',
   NORTHWEST: '↖',
-  TARGET: '🎯',
+  TARGET: '✓',
 };
 
 export function compassLabel(bearingDeg) {
@@ -127,18 +129,24 @@ const COMPASS_TEXT_LABELS = {
   NORTHWEST: 'BARAT LAUT',
 };
 
+const COMPASS_TEXT_LABELS_EN = {
+  NORTH: 'NORTH',
+  NORTHEAST: 'NORTHEAST',
+  EAST: 'EAST',
+  SOUTHEAST: 'SOUTHEAST',
+  SOUTH: 'SOUTH',
+  SOUTHWEST: 'SOUTHWEST',
+  WEST: 'WEST',
+  NORTHWEST: 'NORTHWEST',
+};
+
 export function compassTextLabel(label) {
-  return COMPASS_TEXT_LABELS[label] ?? label ?? '';
+  const table = getLocale() === 'en' ? COMPASS_TEXT_LABELS_EN : COMPASS_TEXT_LABELS;
+  return table[label] ?? label ?? '';
 }
 
 export function formatKm(km) {
   return `${Math.round(km).toLocaleString('en-US')} km`;
-}
-
-export function formatPop(popK) {
-  if (popK >= 1e6) return `${(popK / 1e6).toFixed(2)} miliar`;
-  if (popK >= 1e3) return `${(popK / 1e3).toFixed(1)} juta`;
-  return `${Math.round(popK).toLocaleString('en-US')} ribu`;
 }
 
 export function pointInRing(lon10, lat10, ring) {
@@ -177,9 +185,21 @@ export async function loadGlobeSkipData() {
     fetch('/landing/globeskip/data/outline.json').then((r) => r.json()),
     fetch('/landing/globeskip/globe-hunt-clues.json').then((r) => r.json()),
   ]).then(([countries, polygons, cities, collection, outline, globeHuntClues]) => {
+    const asiaCountries = countries.filter((c) => c.continent === 'Asia');
+    const asiaCountryIds = new Set(asiaCountries.map((c) => c.id));
+    const asiaCodes = new Set(asiaCountries.map((c) => c.code.toUpperCase()));
+    const asiaPolygons = polygons.filter((p) => p.continent === 'Asia');
+    const asiaPolyIds = new Set(asiaPolygons.map((p) => p.id));
+    const asiaFeatured = cities.featured.filter((c) => asiaCodes.has(c.code.toUpperCase()));
+    const asiaWorld = cities.world.filter((row) => asiaCodes.has(String(row[2]).toUpperCase()));
+    const asiaKeepsakes = collection.keepsakes.filter((f) => asiaCountryIds.has(f.countryId));
+    const asiaOutlineAll = outline.all.filter((id) => asiaPolyIds.has(id) && asiaCountryIds.has(id));
+    const asiaOutlinePool = outline.pool.filter((id) => asiaPolyIds.has(id) && asiaCountryIds.has(id));
+    const asiaClues = globeHuntClues.filter((clue) => asiaCountryIds.has(clue.countryId));
+
     const countryById = new Map();
     const countryByCode = new Map();
-    for (const c of countries) {
+    for (const c of asiaCountries) {
       countryById.set(c.id, c);
       if (c.code) countryByCode.set(c.code.toUpperCase(), c);
     }
@@ -187,7 +207,7 @@ export async function loadGlobeSkipData() {
     const polyById = new Map();
     const polyByCode = new Map();
     const polyLargestArea = new Map();
-    for (const p of polygons) {
+    for (const p of asiaPolygons) {
       polyById.set(p.id, p);
       const [minLon, maxLon, minLat, maxLat] = p.bbox;
       const area = (maxLon - minLon) * (maxLat - minLat);
@@ -198,41 +218,41 @@ export async function loadGlobeSkipData() {
     }
 
     const featuredCityById = {};
-    for (const fc of cities.featured) {
+    for (const fc of asiaFeatured) {
       featuredCityById[fc.id] = fc;
     }
 
     const flagshipById = new Map();
-    for (const f of collection.keepsakes) {
+    for (const f of asiaKeepsakes) {
       flagshipById.set(f.countryId, f);
     }
 
     const outlineAllById = new Map();
-    for (const id of outline.all) {
+    for (const id of asiaOutlineAll) {
       const poly = polyById.get(id);
       if (poly) outlineAllById.set(id, poly);
     }
 
     cachedData = {
-      countries,
+      countries: asiaCountries,
       countryById,
       countryByCode,
-      polygons,
+      polygons: asiaPolygons,
       polyById,
       polyByCode,
-      featuredCities: cities.featured,
-      worldCities: cities.world,
+      featuredCities: asiaFeatured,
+      worldCities: asiaWorld,
       scopes: cities.scopes,
       difficulty: cities.difficulty,
       citiesMeta: cities.meta,
       featuredCityById,
-      keepsakeCountries: collection.keepsakes,
+      keepsakeCountries: asiaKeepsakes,
       flagshipById,
       kitItems: collection.kit,
-      outlineAll: outline.all,
-      outlinePool: outline.pool,
+      outlineAll: asiaOutlineAll,
+      outlinePool: asiaOutlinePool,
       outlineAllById,
-      globeHuntClues,
+      globeHuntClues: asiaClues,
     };
     return cachedData;
   });
@@ -313,13 +333,25 @@ export function nearestWorldOrFeaturedCity(coord, opts = {}) {
     const lat = lat10 / 10;
     const lon = lon10 / 10;
     const dist = haversineKm(coord, { lat, lon });
-    const popTxt = popK >= 1e3 ? `${(popK / 1e3).toFixed(1)} juta` : `${popK} ribu`;
-    const highlight =
-      role === 1
-        ? `Ibu kota nasional ${country} (populasi ~${popTxt}).`
+    const isEn = getLocale() === 'en';
+    const popTxt = isEn
+      ? popK >= 1e3
+        ? `${(popK / 1e3).toFixed(1)} million`
+        : `${popK} thousand`
+      : popK >= 1e3
+      ? `${(popK / 1e3).toFixed(1)} juta`
+      : `${popK} ribu`;
+    const highlight = isEn
+      ? role === 1
+        ? `National capital of ${country} (pop. ~${popTxt}).`
         : role === 2
-        ? `Pusat kawasan di ${country} (populasi ~${popTxt}).`
-        : `Kota berpenduduk ~${popTxt} jiwa di ${country}.`;
+        ? `Regional hub in ${country} (pop. ~${popTxt}).`
+        : `City of ~${popTxt} people in ${country}.`
+      : role === 1
+      ? `Ibu kota nasional ${country} (populasi ~${popTxt}).`
+      : role === 2
+      ? `Pusat kawasan di ${country} (populasi ~${popTxt}).`
+      : `Kota berpenduduk ~${popTxt} jiwa di ${country}.`;
 
     if (!best || dist < best.distanceKm) {
       best = { name, country, code, lat, lon, highlight, distanceKm: dist, featuredId: null };
@@ -334,8 +366,8 @@ export function nearestWorldOrFeaturedCity(coord, opts = {}) {
 
 export function snapToLandOrCoast(lat, lon) {
   const coord = {
-    lat: Math.max(-58, Math.min(74, Number(lat.toFixed(2)))),
-    lon: Math.max(-180, Math.min(180, Number(lon.toFixed(2)))),
+    lat: Math.max(-18, Math.min(62, Number(lat.toFixed(2)))),
+    lon: Math.max(18, Math.min(154, Number(lon.toFixed(2)))),
   };
   const poly = findPolygonAtCoord(coord.lat, coord.lon);
   if (poly) return { onLand: true, country: poly, coord };

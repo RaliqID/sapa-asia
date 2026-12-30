@@ -1,10 +1,59 @@
 import { assetUrl, findCountryAtCoord, findPolygonAtCoord, getLoadedData } from './data-loader.mjs';
+import { onLocaleChange, translateString } from '../i18n.mjs';
 import { iconHtml } from './icons.mjs';
 import { drawRipple, drawSkippy, onSkippyLoaded } from './skippy.mjs';
 
 const DEG2RAD = Math.PI / 180;
-const RAD2DEG = 180 / Math.PI;
 const readLatLon = (o) => (o && o.coord ? o.coord : o);
+
+const ASIA_LON_SPAN = 145.8 - 26;
+const ASIA_LAT_SPAN = 55.4 - -10.9;
+const ZOOM_MIN = 0.85;
+const ZOOM_MAX = 5;
+const VIEW_LON_MIN = 18;
+const VIEW_LON_MAX = 154;
+const VIEW_LAT_MIN = -18;
+const VIEW_LAT_MAX = 62;
+
+const HIGHLIGHT_FILLS = {
+  living: { accent: '#F7E08A', correct: '#9FD39A', visited: '#C7E0AE', wrong: '#F2B8A8' },
+  quiz: { accent: '#FFE600', correct: '#B8E3B4', wrong: '#F6C7C0', visited: '#D6E4EC' },
+};
+const HIGHLIGHT_STROKES = {
+  living: { accent: '#7A5B12', correct: '#2F6B3F', visited: '#4C6B3C', wrong: '#8C3A2C' },
+  quiz: { accent: '#0b0b0b', correct: '#1F7A45', wrong: '#B23A2E', visited: '#3F5D73' },
+};
+
+function clampViewLon(lon) {
+  if (!Number.isFinite(lon)) return 95;
+  return Math.max(VIEW_LON_MIN, Math.min(VIEW_LON_MAX, lon));
+}
+
+function clampViewLat(lat) {
+  if (!Number.isFinite(lat)) return 26;
+  return Math.max(VIEW_LAT_MIN, Math.min(VIEW_LAT_MAX, lat));
+}
+
+function clampZoom(zoom) {
+  const z = Number.isFinite(zoom) ? zoom : 1.22;
+  return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Number(z.toFixed(3))));
+}
+
+function isCssColor(value) {
+  return typeof value === 'string' && (value.startsWith('#') || value.startsWith('rgb') || value.startsWith('hsl'));
+}
+
+function resolveHighlightFill(map, value) {
+  if (!value) return null;
+  if (isCssColor(value)) return value;
+  return map[value] ?? null;
+}
+
+function resolveHighlightStroke(map, value) {
+  if (!value) return null;
+  if (isCssColor(value)) return value;
+  return map[value] ?? null;
+}
 
 const COUNTRY_BIOMES = {
   CHN: { fill: '#A3C579', masteredFill: '#93BA67', flora: 'ginkgo' },
@@ -195,24 +244,24 @@ export function getCountryFloraPoints(countryId, fallbackCoord, maxPoints = 4) {
 }
 
 const OCEAN_SPARKLES = [
-  { lat: 24, lon: -42, phase: 0.2 },
-  { lat: -22, lon: -18, phase: 2.5 },
-  { lat: -10, lon: -115, phase: 0.8 },
-  { lat: 22, lon: -148, phase: 3.1 },
-  { lat: 14, lon: 155, phase: 2.1 },
-  { lat: -18, lon: 78, phase: 1 },
-  { lat: -36, lon: 55, phase: 2.9 },
-  { lat: -38, lon: 112, phase: 0.5 },
-  { lat: 44, lon: -32, phase: 5.6 },
+  { lat: 15, lon: 63, phase: 0.2 },
+  { lat: 14, lon: 88.5, phase: 2.5 },
+  { lat: 13, lon: 114, phase: 0.8 },
+  { lat: 22, lon: 131, phase: 3.1 },
+  { lat: -5, lon: 110, phase: 2.1 },
+  { lat: 39, lon: 135.5, phase: 1 },
+  { lat: 29, lon: 125, phase: 2.9 },
+  { lat: 10, lon: 95, phase: 0.5 },
+  { lat: -11.5, lon: 125, phase: 5.6 },
 ];
 
 const CLOUDS = [
-  { lat: 34, baseLon: -25, speedDegPerSec: 1, scale: 0.95 },
-  { lat: 14, baseLon: 68, speedDegPerSec: 0.8, scale: 1.05 },
-  { lat: -22, baseLon: 132, speedDegPerSec: 1.15, scale: 0.9 },
-  { lat: 46, baseLon: 118, speedDegPerSec: 0.9, scale: 0.95 },
-  { lat: -12, baseLon: -88, speedDegPerSec: 0.95, scale: 1 },
-  { lat: 26, baseLon: -128, speedDegPerSec: 0.85, scale: 0.85 },
+  { lat: 46, baseLon: 44, speedDegPerSec: 1, scale: 0.95 },
+  { lat: 32, baseLon: 78, speedDegPerSec: 0.8, scale: 1.05 },
+  { lat: 14, baseLon: 118, speedDegPerSec: 1.15, scale: 0.9 },
+  { lat: 52, baseLon: 128, speedDegPerSec: 0.9, scale: 0.95 },
+  { lat: 24, baseLon: 58, speedDegPerSec: 0.95, scale: 1 },
+  { lat: -6, baseLon: 100, speedDegPerSec: 0.85, scale: 0.85 },
 ];
 
 function lerp(a, b, t) {
@@ -222,58 +271,6 @@ function lerp(a, b, t) {
 function lerpRgb(c1, c2, t) {
   const k = Math.max(0, Math.min(1, t));
   return `rgb(${lerp(c1[0], c2[0], k)}, ${lerp(c1[1], c2[1], k)}, ${lerp(c1[2], c2[2], k)})`;
-}
-
-function toVec(lat, lon) {
-  const a = lat * DEG2RAD;
-  const b = lon * DEG2RAD;
-  const ca = Math.cos(a);
-  return { x: ca * Math.sin(b), y: Math.sin(a), z: ca * Math.cos(b) };
-}
-
-function fromVec(v) {
-  return {
-    lat: Math.asin(Math.max(-1, Math.min(1, v.y))) * RAD2DEG,
-    lon: Math.atan2(v.x, v.z) * RAD2DEG,
-  };
-}
-
-function slerpVec(a, b, t) {
-  const dot = Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z));
-  const omega = Math.acos(dot);
-  if (omega < 5e-4) return b;
-  const s = Math.sin(omega);
-  if (s < 1e-4) return t < 0.5 ? a : b;
-  const w1 = Math.sin((1 - t) * omega) / s;
-  const w2 = Math.sin(t * omega) / s;
-  return { x: a.x * w1 + b.x * w2, y: a.y * w1 + b.y * w2, z: a.z * w1 + b.z * w2 };
-}
-
-function normLon(lon) {
-  const x = (((lon + 180) % 360) + 360) % 360 - 180;
-  return x === -180 ? 180 : x;
-}
-
-function clampLat(lat) {
-  return Math.max(-65, Math.min(68, lat));
-}
-
-function rotMat(lon, lat) {
-  const a = lon * DEG2RAD;
-  const b = lat * DEG2RAD;
-  return { cosLon: Math.cos(a), sinLon: Math.sin(a), cosLat: Math.cos(b), sinLat: Math.sin(b) };
-}
-
-function rotVec(v, m) {
-  const x = v.x * m.cosLon - v.z * m.sinLon;
-  const z0 = v.x * m.sinLon + v.z * m.cosLon;
-  return { x, y: v.y * m.cosLat - z0 * m.sinLat, z: v.y * m.sinLat + z0 * m.cosLat };
-}
-
-function invRotVec(u, v, w, m) {
-  const y = v * m.cosLat + w * m.sinLat;
-  const z0 = -v * m.sinLat + w * m.cosLat;
-  return { x: u * m.cosLon + z0 * m.sinLon, y, z: -u * m.sinLon + z0 * m.cosLon };
 }
 
 function pxRect(ctx, ox, oy, x, y, s, color, w = 1, h = 1) {
@@ -517,11 +514,13 @@ function getGlobePolys() {
   if (precomputedPolys) return precomputedPolys;
   const data = getLoadedData();
   if (!data) return [];
-  precomputedPolys = data.polygons.map((poly) => ({
-    code: poly.code,
-    id: poly.id,
-    rings: poly.rings.map((ring) => {
-      const vecs = [];
+  precomputedPolys = data.polygons.map((poly) => {
+    let minLon = Infinity;
+    let maxLon = -Infinity;
+    let minLat = Infinity;
+    let maxLat = -Infinity;
+    const rings = poly.rings.map((ring) => {
+      const flat = [];
       const n = ring.length / 2;
       for (let i = 0; i < n; i++) {
         const lon1 = ring[2 * i] / 10;
@@ -529,19 +528,24 @@ function getGlobePolys() {
         const j = (i + 1) % n;
         const lon2 = ring[2 * j] / 10;
         const lat2 = ring[2 * j + 1] / 10;
-        vecs.push(toVec(lat1, lon1));
+        flat.push(lon1, lat1);
+        if (lon1 < minLon) minLon = lon1;
+        if (lon1 > maxLon) maxLon = lon1;
+        if (lat1 < minLat) minLat = lat1;
+        if (lat1 > maxLat) maxLat = lat1;
         const d = Math.hypot(lon2 - lon1, lat2 - lat1);
         if (d > 5 && Math.abs(lon2 - lon1) < 180) {
           const steps = Math.ceil(d / 5);
           for (let s = 1; s < steps; s++) {
             const t = s / steps;
-            vecs.push(toVec(lat1 + (lat2 - lat1) * t, lon1 + (lon2 - lon1) * t));
+            flat.push(lon1 + (lon2 - lon1) * t, lat1 + (lat2 - lat1) * t);
           }
         }
       }
-      return vecs;
-    }),
-  }));
+      return flat;
+    });
+    return { code: poly.code, id: poly.id, rings, bbox: [minLon, minLat, maxLon, maxLat] };
+  });
   return precomputedPolys;
 }
 
@@ -573,20 +577,20 @@ export class GlobeCanvas {
       highlightedCountries: opts.highlightedCountries ?? {},
       highlightedStrokes: opts.highlightedStrokes ?? {},
       focusTarget: opts.focusTarget ?? null,
-      initialCenter: opts.initialCenter ?? { lon: 12, lat: 24, zoom: 1.08 },
+      initialCenter: opts.initialCenter ?? { lon: 95, lat: 26, zoom: 1.22 },
       interactiveClick: opts.interactiveClick ?? false,
       onClickGlobe: opts.onClickGlobe ?? null,
       onClickSprite: opts.onClickSprite ?? null,
       onDraggingChange: opts.onDraggingChange ?? null,
-      heightClass: opts.heightClass ?? 'h-[440px] sm:h-[520px]',
-      ariaLabel: opts.ariaLabel ?? 'Globe dunia 3D interaktif',
+      heightClass: opts.heightClass ?? 'gs-map-frame h-[440px] sm:h-[520px]',
+      ariaLabel: opts.ariaLabel ?? 'Peta Asia interaktif',
       dataTest: opts.dataTest ?? 'simple-globe-canvas',
     };
 
     this.view = {
-      lon: this.opts.initialCenter.lon ?? 12,
-      lat: this.opts.initialCenter.lat ?? 24,
-      zoom: this.opts.initialCenter.zoom ?? 1.08,
+      lon: clampViewLon(this.opts.initialCenter.lon ?? 95),
+      lat: clampViewLat(this.opts.initialCenter.lat ?? 26),
+      zoom: clampZoom(this.opts.initialCenter.zoom ?? 1.22),
     };
     this.size = { width: 800, height: 500 };
     this.isDragging = false;
@@ -614,8 +618,18 @@ export class GlobeCanvas {
     this.baseCanvas = document.createElement('canvas');
     this.buildDom();
     this.bindEvents();
+    this.unsubLocale = onLocaleChange(() => this.refreshLabels());
     this.applyPropSideEffects();
     this.drawLoop(performance.now());
+  }
+
+  refreshLabels() {
+    if (!this.canvas || !this.controlsEl) return;
+    this.canvas.setAttribute('aria-label', translateString(this.opts.ariaLabel));
+    const map = { in: 'Perbesar peta', out: 'Perkecil peta', reset: 'Atur ulang tampilan peta' };
+    for (const [key, txt] of Object.entries(map)) {
+      this.controlsEl.querySelector(`[data-globe-ctrl="${key}"]`)?.setAttribute('aria-label', translateString(txt));
+    }
   }
 
   buildDom() {
@@ -624,9 +638,10 @@ export class GlobeCanvas {
     this.wrapper.dataset.test = this.opts.dataTest;
     this.wrapper.className = `relative w-full overflow-hidden overscroll-contain select-none ${this.opts.heightClass}`;
 
+    const t = (s) => translateString(s);
     this.canvas = document.createElement('canvas');
     this.canvas.setAttribute('translate', 'no');
-    this.canvas.setAttribute('aria-label', this.opts.ariaLabel);
+    this.canvas.setAttribute('aria-label', t(this.opts.ariaLabel));
     this.canvas.dataset.zoom = this.view.zoom.toFixed(2);
     this.canvas.className = 'notranslate absolute inset-0 block h-full w-full touch-none cursor-grab';
     this.updateCursor();
@@ -634,14 +649,14 @@ export class GlobeCanvas {
     const controls = document.createElement('div');
     controls.className = 'pointer-events-auto absolute bottom-3 left-3 z-10 flex items-center gap-1.5';
     controls.innerHTML = `
-      <button type="button" translate="no" data-globe-ctrl="in" aria-label="Perbesar globe" class="gt-icon-btn notranslate">${iconHtml('plus', 'h-4 w-4', 2)}</button>
-      <button type="button" translate="no" data-globe-ctrl="out" aria-label="Perkecil globe" class="gt-icon-btn notranslate">${iconHtml('minus', 'h-4 w-4', 2)}</button>
-      <button type="button" translate="no" data-globe-ctrl="reset" aria-label="Atur ulang tampilan globe" class="gt-icon-btn notranslate">${iconHtml('rotateCcw', 'h-3.5 w-3.5', 2)}</button>
+      <button type="button" translate="no" data-globe-ctrl="in" aria-label="${t('Perbesar peta')}" class="gt-icon-btn notranslate">${iconHtml('plus', 'h-4 w-4', 2)}</button>
+      <button type="button" translate="no" data-globe-ctrl="out" aria-label="${t('Perkecil peta')}" class="gt-icon-btn notranslate">${iconHtml('minus', 'h-4 w-4', 2)}</button>
+      <button type="button" translate="no" data-globe-ctrl="reset" aria-label="${t('Atur ulang tampilan peta')}" class="gt-icon-btn notranslate">${iconHtml('rotateCcw', 'h-3.5 w-3.5', 2)}</button>
       ${
         this.opts.interactiveClick
-          ? `<span class="gt-chip hidden sm:inline-flex">${iconHtml('compass', 'h-3 w-3', 2)}${
-              isLiving ? 'DRAG TO SPIN · CLICK TO INSPECT' : 'DRAG TO SPIN · CLICK TO PIN'
-            }</span>`
+          ? `<span class="gt-chip hidden sm:inline-flex">${iconHtml('compass', 'h-3 w-3', 2)}${t(
+              isLiving ? 'GESER UNTUK LIHAT PETA · KLIK UNTUK INSPECT' : 'GESER UNTUK LIHAT PETA · KLIK UNTUK PIN'
+            )}</span>`
           : ''
       }
     `;
@@ -669,7 +684,8 @@ export class GlobeCanvas {
   }
 
   projection(w, h, zoom) {
-    return { cx: w / 2, cy: h / 2, radius: 0.44 * Math.min(w, h) * zoom };
+    const base = Math.min(w / (ASIA_LON_SPAN * 1.18), h / (ASIA_LAT_SPAN * 1.28));
+    return { scale: base * zoom, cx: w / 2, cy: h / 2 };
   }
 
   update(nextOpts = {}) {
@@ -679,6 +695,7 @@ export class GlobeCanvas {
     if (nextOpts.heightClass && nextOpts.heightClass !== prevHeight) {
       this.wrapper.className = `relative w-full overflow-hidden overscroll-contain select-none ${this.opts.heightClass}`;
     }
+    this.refreshLabels();
     this.baseDirty = true;
     this.applyPropSideEffects();
     this.updateCursor();
@@ -699,35 +716,28 @@ export class GlobeCanvas {
     if (explorer && expCoord && expCoord.lat != null) {
       if (explorer.jumpSeq !== this.lastJumpSeq) {
         this.lastJumpSeq = explorer.jumpSeq;
-        const to = toVec(expCoord.lat, expCoord.lon);
+        const to = { lat: expCoord.lat, lon: expCoord.lon };
         const hasFrom =
           expFrom &&
           expFrom.lat != null &&
-          (Math.abs(expFrom.lat - expCoord.lat) > 0.05 ||
-            Math.abs(expFrom.lon - expCoord.lon) > 0.05);
-        const fromVecVec = hasFrom ? toVec(expFrom.lat, expFrom.lon) : null;
-        if (fromVecVec) {
-          const refCoord = readLatLon(focusTarget);
-          const refRot =
-            refCoord && Number.isFinite(refCoord.lat) && Number.isFinite(refCoord.lon)
-              ? rotMat(normLon(refCoord.lon), clampLat(refCoord.lat))
-              : rotMat(this.view.lon, this.view.lat);
-          const pFrom = rotVec(fromVecVec, refRot);
-          const pTo = rotVec(to, refRot);
-          if (pTo.x < pFrom.x - 0.01) this.explorerFacing = -1;
-          else if (pTo.x > pFrom.x + 0.01) this.explorerFacing = 1;
+          (Math.abs(expFrom.lat - to.lat) > 0.05 || Math.abs(expFrom.lon - to.lon) > 0.05);
+        const from = hasFrom ? { lat: expFrom.lat, lon: expFrom.lon } : null;
+        if (from) {
+          if (to.lon < from.lon - 0.01) this.explorerFacing = -1;
+          else if (to.lon > from.lon + 0.01) this.explorerFacing = 1;
         }
         const durationMs = hasFrom ? 480 : 340;
         this.explorerHop = {
           seq: explorer.jumpSeq,
           startMs: now,
-          from: fromVecVec,
+          from,
           to,
           durationMs,
         };
         this.explorerHopEndMs = now + durationMs;
         this.ripples.push({
-          vec: to,
+          lat: to.lat,
+          lon: to.lon,
           color: explorer.celebrating ? '#10b25a' : '#ffe600',
           sparkle: Boolean(explorer.celebrating),
           startMs: now + (hasFrom ? 390 : 120),
@@ -742,7 +752,8 @@ export class GlobeCanvas {
     if (ripple && ripCoord && ripCoord.lat != null && ripple.seq !== this.lastRippleSeq) {
       this.lastRippleSeq = ripple.seq;
       this.ripples.push({
-        vec: toVec(ripCoord.lat, ripCoord.lon),
+        lat: ripCoord.lat,
+        lon: ripCoord.lon,
         color: ripple.color,
         sparkle: Boolean(ripple.sparkle),
         startMs: now,
@@ -770,9 +781,9 @@ export class GlobeCanvas {
       fromLon: this.view.lon,
       fromLat: this.view.lat,
       fromZoom: this.view.zoom,
-      toLon: normLon(tc.lon),
-      toLat: clampLat(tc.lat),
-      toZoom: target.zoom ?? this.view.zoom,
+      toLon: clampViewLon(tc.lon),
+      toLat: clampViewLat(tc.lat),
+      toZoom: clampZoom(target.zoom ?? this.view.zoom),
       startMs: performance.now(),
       durationMs: 520,
     };
@@ -781,9 +792,9 @@ export class GlobeCanvas {
 
   setView(next) {
     this.view = {
-      lon: normLon(next.lon),
-      lat: clampLat(next.lat),
-      zoom: Math.max(0.85, Math.min(5, Number(next.zoom.toFixed(3)))),
+      lon: clampViewLon(Number(next.lon)),
+      lat: clampViewLat(Number(next.lat)),
+      zoom: clampZoom(Number(next.zoom)),
     };
     this.canvas.dataset.zoom = this.view.zoom.toFixed(2);
     this.baseDirty = true;
@@ -821,9 +832,9 @@ export class GlobeCanvas {
       else if (kind === 'out') this.setView({ ...this.view, zoom: this.view.zoom * 0.8 });
       else if (kind === 'reset') {
         this.setView({
-          lon: this.opts.initialCenter?.lon ?? 12,
-          lat: this.opts.initialCenter?.lat ?? 24,
-          zoom: this.opts.initialCenter?.zoom ?? 1.08,
+          lon: this.opts.initialCenter?.lon ?? 95,
+          lat: this.opts.initialCenter?.lat ?? 26,
+          zoom: this.opts.initialCenter?.zoom ?? 1.22,
         });
       }
     };
@@ -868,13 +879,19 @@ export class GlobeCanvas {
       if (this.pointers.size >= 2 && this.pinchState) {
         const [a, b] = Array.from(this.pointers.values());
         const dist = Math.max(12, Math.hypot(b.x - a.x, b.y - a.y));
-        const zoom = Math.max(0.85, Math.min(5, this.pinchState.origZoom * (dist / this.pinchState.startDist)));
+        const zoom = clampZoom(this.pinchState.origZoom * (dist / this.pinchState.startDist));
         const midX = (a.x + b.x) / 2;
         const midY = (a.y + b.y) / 2;
-        const sens = 0.28 / Math.max(0.7, zoom);
+        const rect = this.canvas.getBoundingClientRect();
+        const oldProj = this.projection(rect.width, rect.height, this.pinchState.origZoom);
+        const newProj = this.projection(rect.width, rect.height, zoom);
+        const startMidX = this.pinchState.startMidX - rect.left;
+        const startMidY = this.pinchState.startMidY - rect.top;
+        const geoLon = this.pinchState.origLon + (startMidX - oldProj.cx) / oldProj.scale;
+        const geoLat = this.pinchState.origLat - (startMidY - oldProj.cy) / oldProj.scale;
         this.setView({
-          lon: this.pinchState.origLon - (midX - this.pinchState.startMidX) * sens,
-          lat: this.pinchState.origLat + (midY - this.pinchState.startMidY) * sens,
+          lon: geoLon - (midX - rect.left - newProj.cx) / newProj.scale,
+          lat: geoLat + (midY - rect.top - newProj.cy) / newProj.scale,
           zoom,
         });
         return;
@@ -910,11 +927,11 @@ export class GlobeCanvas {
         this.setDragging(true);
       }
       if (this.dragState.moved) {
-        const sens = 0.28 / Math.max(0.7, this.view.zoom);
+        const scale = this.projection(this.size.width, this.size.height, this.view.zoom).scale;
         this.setView({
           ...this.view,
-          lon: this.view.lon - dx * sens,
-          lat: this.view.lat + dy * sens,
+          lon: this.view.lon - dx / scale,
+          lat: this.view.lat + dy / scale,
         });
       }
       this.dragState.lastX = e.clientX;
@@ -958,18 +975,15 @@ export class GlobeCanvas {
       }
 
       if (!this.opts.onClickGlobe) return;
-      const { cx, cy, radius } = this.projection(rect.width, rect.height, this.view.zoom);
-      const u = (px - cx) / radius;
-      const v = -(py - cy) / radius;
-      const r2 = u * u + v * v;
-      if (r2 > 1) return;
-      const coord = fromVec(invRotVec(u, v, Math.sqrt(Math.max(0, 1 - r2)), rotMat(this.view.lon, this.view.lat)));
-      const lat = Math.round(100 * coord.lat) / 100;
-      const lon = Math.round(100 * coord.lon) / 100;
+      const { scale, cx, cy } = this.projection(rect.width, rect.height, this.view.zoom);
+      const lon = this.view.lon + (px - cx) / scale;
+      const lat = this.view.lat - (py - cy) / scale;
+      const rLat = Math.round(100 * lat) / 100;
+      const rLon = Math.round(100 * lon) / 100;
       this.opts.onClickGlobe({
-        lat,
-        lon,
-        country: findCountryAtCoord(lat, lon),
+        lat: rLat,
+        lon: rLon,
+        country: findCountryAtCoord(rLat, rLon),
       });
     };
 
@@ -991,25 +1005,20 @@ export class GlobeCanvas {
       else if (e.deltaMode === 2) dy *= 320;
       if (dy === 0) return;
       const factor = Math.exp(-Math.max(-180, Math.min(180, dy)) * (e.ctrlKey ? 0.009 : 0.0018));
-      const nextZoom = Math.max(0.85, Math.min(5, Number((this.view.zoom * factor).toFixed(3))));
+      const nextZoom = clampZoom(this.view.zoom * factor);
       if (nextZoom === this.view.zoom) return;
-      let nextLon = this.view.lon;
-      let nextLat = this.view.lat;
-      if (nextZoom > this.view.zoom) {
-        const rect = this.canvas.getBoundingClientRect();
-        const { cx, cy, radius } = this.projection(rect.width, rect.height, this.view.zoom);
-        const u = (e.clientX - rect.left - cx) / radius;
-        const v = (cy - (e.clientY - rect.top)) / radius;
-        const r2 = u * u + v * v;
-        if (r2 <= 1) {
-          const coord = fromVec(invRotVec(u, v, Math.sqrt(Math.max(0, 1 - r2)), rotMat(this.view.lon, this.view.lat)));
-          let dLon = normLon(coord.lon - this.view.lon);
-          const blend = Math.min(0.35, 1 - this.view.zoom / nextZoom);
-          nextLon = normLon(this.view.lon + dLon * blend);
-          nextLat = clampLat(this.view.lat + (coord.lat - this.view.lat) * blend);
-        }
-      }
-      this.setView({ lon: nextLon, lat: nextLat, zoom: nextZoom });
+      const rect = this.canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const oldProj = this.projection(rect.width, rect.height, this.view.zoom);
+      const newProj = this.projection(rect.width, rect.height, nextZoom);
+      const geoLon = this.view.lon + (px - oldProj.cx) / oldProj.scale;
+      const geoLat = this.view.lat - (py - oldProj.cy) / oldProj.scale;
+      this.setView({
+        lon: geoLon - (px - newProj.cx) / newProj.scale,
+        lat: geoLat + (py - newProj.cy) / newProj.scale,
+        zoom: nextZoom,
+      });
     };
 
     this.onVisibility = () => {
@@ -1050,21 +1059,15 @@ export class GlobeCanvas {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const { cx, cy, radius } = this.projection(w, h, this.view.zoom);
-    const rot = rotMat(this.view.lon, this.view.lat);
-
-    if (radius < 0.72 * Math.max(w, h) && !isLiving) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
-      ctx.shadowColor = 'rgba(11, 11, 11, 0.14)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 5;
-      ctx.fillStyle = '#e5edf2';
-      ctx.fill();
-      ctx.restore();
-    }
+    const { scale, cx, cy } = this.projection(w, h, this.view.zoom);
+    const project = (lat, lon) => ({
+      x: cx + (lon - this.view.lon) * scale,
+      y: cy - (lat - this.view.lat) * scale,
+    });
+    const geoLeft = this.view.lon - cx / scale;
+    const geoRight = this.view.lon + (w - cx) / scale;
+    const geoTop = this.view.lat + cy / scale;
+    const geoBottom = this.view.lat - (h - cy) / scale;
 
     const hlCountries = this.opts.highlightedCountries || {};
     const hlStrokes = this.opts.highlightedStrokes || {};
@@ -1072,87 +1075,51 @@ export class GlobeCanvas {
     const bloom = Math.min(1, hlCount / 65);
 
     if (isLiving) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx + 3, cy + 4, radius, 0, 2 * Math.PI);
-      ctx.fillStyle = 'rgba(11, 11, 11, 0.14)';
-      ctx.fill();
-      ctx.restore();
-      const grad = ctx.createRadialGradient(cx - 0.25 * radius, cy - 0.25 * radius, 0.15 * radius, cx, cy, radius);
+      const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, lerpRgb([232, 234, 226], [190, 220, 217], bloom));
-      grad.addColorStop(0.68, lerpRgb([224, 228, 221], [169, 206, 207], bloom));
+      grad.addColorStop(0.55, lerpRgb([224, 228, 221], [169, 206, 207], bloom));
       grad.addColorStop(1, lerpRgb([212, 219, 213], [148, 190, 195], bloom));
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
       ctx.fillStyle = grad;
-      ctx.fill();
-    }
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
-    if (!isLiving) {
+    } else {
       ctx.fillStyle = '#e5edf2';
-      ctx.fill();
     }
-    ctx.clip();
+    ctx.fillRect(0, 0, w, h);
 
     ctx.strokeStyle = isLiving ? 'rgba(54, 72, 66, 0.13)' : 'rgba(11, 11, 11, 0.11)';
     ctx.lineWidth = isLiving ? 0.75 : 0.85;
-    for (let lat = -60; lat <= 60; lat += 30) {
+    for (let lon = Math.ceil(geoLeft / 10) * 10; lon <= geoRight; lon += 10) {
+      const x = cx + (lon - this.view.lon) * scale;
       ctx.beginPath();
-      let pen = false;
-      for (let lon = -180; lon <= 180; lon += 6) {
-        const p = rotVec(toVec(lat, lon), rot);
-        if (p.z > 0) {
-          const sx = cx + p.x * radius;
-          const sy = cy - p.y * radius;
-          if (pen) ctx.lineTo(sx, sy);
-          else {
-            ctx.moveTo(sx, sy);
-            pen = true;
-          }
-        } else pen = false;
-      }
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
       ctx.stroke();
     }
-    for (let lon = -180; lon < 180; lon += 30) {
+    for (let lat = Math.ceil(geoBottom / 10) * 10; lat <= geoTop; lat += 10) {
+      const y = cy - (lat - this.view.lat) * scale;
       ctx.beginPath();
-      let pen = false;
-      for (let lat = -84; lat <= 84; lat += 6) {
-        const p = rotVec(toVec(lat, lon), rot);
-        if (p.z > 0) {
-          const sx = cx + p.x * radius;
-          const sy = cy - p.y * radius;
-          if (pen) ctx.lineTo(sx, sy);
-          else {
-            ctx.moveTo(sx, sy);
-            pen = true;
-          }
-        } else pen = false;
-      }
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
       ctx.stroke();
     }
 
+    const fillMap = HIGHLIGHT_FILLS[isLiving ? 'living' : 'quiz'];
+    const strokeMap = HIGHLIGHT_STROKES[isLiving ? 'living' : 'quiz'];
     const visible = [];
     for (const poly of getGlobePolys()) {
-      const fillOverride = hlCountries[poly.id] ?? hlCountries[poly.code];
-      const strokeOverride = hlStrokes[poly.id] ?? hlStrokes[poly.code];
+      const [minLon, minLat, maxLon, maxLat] = poly.bbox;
+      if (maxLon < geoLeft - 1 || minLon > geoRight + 1 || maxLat < geoBottom - 1 || minLat > geoTop + 1) {
+        continue;
+      }
+      const fillOverride = resolveHighlightFill(fillMap, hlCountries[poly.id] ?? hlCountries[poly.code]);
+      const strokeOverride = resolveHighlightStroke(strokeMap, hlStrokes[poly.id] ?? hlStrokes[poly.code]);
       const rings = [];
       for (const ring of poly.rings) {
-        let front = 0;
+        if (ring.length < 6) continue;
         const pts = [];
-        for (const v of ring) {
-          const p = rotVec(v, rot);
-          if (p.z >= 0) {
-            front++;
-            pts.push({ x: cx + p.x * radius, y: cy - p.y * radius });
-          } else {
-            const len = Math.hypot(p.x, p.y) || 1;
-            pts.push({ x: cx + (p.x / len) * radius, y: cy - (p.y / len) * radius });
-          }
+        for (let i = 0; i < ring.length; i += 2) {
+          pts.push(project(ring[i + 1], ring[i]));
         }
-        if (front > 0 && pts.length >= 3) rings.push(pts);
+        if (pts.length >= 3) rings.push(pts);
       }
       if (rings.length > 0) {
         visible.push({ id: poly.id, code: poly.code, fillOverride, strokeOverride, rings });
@@ -1212,28 +1179,14 @@ export class GlobeCanvas {
     }
 
     if (isLiving) {
-      const vig = ctx.createRadialGradient(cx - 0.18 * radius, cy - 0.18 * radius, 0.65 * radius, cx, cy, radius);
+      const vig = ctx.createRadialGradient(w * 0.42, h * 0.38, Math.min(w, h) * 0.25, cx, cy, Math.hypot(w, h) * 0.62);
       vig.addColorStop(0, 'rgba(255, 253, 245, 0)');
       vig.addColorStop(0.82, 'rgba(34, 46, 42, 0.03)');
       vig.addColorStop(1, 'rgba(28, 40, 38, 0.13)');
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
       ctx.fillStyle = vig;
-      ctx.fill();
+      ctx.fillRect(0, 0, w, h);
     }
 
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius - 1.25, 0, 2 * Math.PI);
-    ctx.strokeStyle = isLiving ? 'rgba(42, 54, 48, 0.16)' : 'rgba(11, 11, 11, 0.10)';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
-    ctx.lineWidth = isLiving ? 2 : 1.75;
-    ctx.strokeStyle = '#0b0b0b';
-    ctx.stroke();
     this.baseDirty = false;
   }
 
@@ -1251,13 +1204,11 @@ export class GlobeCanvas {
     if (this.focusAnim) {
       const t = Math.min(1, Math.max(0, (now - this.focusAnim.startMs) / this.focusAnim.durationMs));
       const ease = 1 - Math.pow(1 - t, 3);
-      let dLon = this.focusAnim.toLon - this.focusAnim.fromLon;
-      if (dLon > 180) dLon -= 360;
-      if (dLon < -180) dLon += 360;
+      const dLon = this.focusAnim.toLon - this.focusAnim.fromLon;
       this.view = {
-        lon: normLon(this.focusAnim.fromLon + dLon * ease),
-        lat: clampLat(this.focusAnim.fromLat + (this.focusAnim.toLat - this.focusAnim.fromLat) * ease),
-        zoom: Math.max(0.85, Math.min(5, Number((this.focusAnim.fromZoom + (this.focusAnim.toZoom - this.focusAnim.fromZoom) * ease).toFixed(3)))),
+        lon: clampViewLon(this.focusAnim.fromLon + dLon * ease),
+        lat: clampViewLat(this.focusAnim.fromLat + (this.focusAnim.toLat - this.focusAnim.fromLat) * ease),
+        zoom: clampZoom(this.focusAnim.fromZoom + (this.focusAnim.toZoom - this.focusAnim.fromZoom) * ease),
       };
       this.canvas.dataset.zoom = this.view.zoom.toFixed(2);
       this.baseDirty = true;
@@ -1290,25 +1241,24 @@ export class GlobeCanvas {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const { cx, cy, radius } = this.projection(w, h, this.view.zoom);
-    const rot = rotMat(this.view.lon, this.view.lat);
+    const { scale, cx, cy } = this.projection(w, h, this.view.zoom);
+    const project = (lat, lon) => ({
+      x: cx + (lon - this.view.lon) * scale,
+      y: cy - (lat - this.view.lat) * scale,
+    });
+    const inView = (p, pad = 0) => p.x >= -pad && p.x <= w + pad && p.y >= -pad && p.y <= h + pad;
     const isLiving = this.opts.theme === 'living';
     const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
     let needsAnim = focusActive;
     const arcLabels = [];
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
-    ctx.clip();
-
     if (isLiving) {
       if (!reduced) needsAnim = true;
       for (const sp of OCEAN_SPARKLES) {
-        const p = rotVec(toVec(sp.lat, sp.lon), rot);
-        if (p.z <= 0.15) continue;
-        const sx = cx + p.x * radius;
-        const sy = cy - p.y * radius;
+        const p = project(sp.lat, sp.lon);
+        if (!inView(p, 12)) continue;
+        const sx = p.x;
+        const sy = p.y;
         const twinkle = reduced ? 0.55 : 0.35 + 0.65 * Math.sin(0.0018 * now + sp.phase);
         const drift = reduced ? 0 : 2 * Math.sin(0.001 * now + sp.phase);
         ctx.save();
@@ -1325,16 +1275,13 @@ export class GlobeCanvas {
         for (const t of tufts) {
           const tc = readLatLon(t);
           if (!tc || tc.lat == null) continue;
-          const p = rotVec(toVec(tc.lat, tc.lon), rot);
-          if (p.z > 0.08) {
-            visTufts.push({ tuft: t, sx: cx + p.x * radius, sy: cy - p.y * radius, z: p.z });
-          }
+          const p = project(tc.lat, tc.lon);
+          if (inView(p, 30)) visTufts.push({ tuft: t, sx: p.x, sy: p.y });
         }
         visTufts.sort((a, b) => a.sy - b.sy);
         for (const vt of visTufts) {
-          const alpha = Math.min(1, (vt.z - 0.08) / 0.22);
-          if (vt.tuft.unlocked) drawFlora(ctx, vt.sx, vt.sy, vt.tuft, this.view.zoom, alpha, now, reduced);
-          else drawSeedSprout(ctx, vt.sx, vt.sy, alpha);
+          if (vt.tuft.unlocked) drawFlora(ctx, vt.sx, vt.sy, vt.tuft, this.view.zoom, 1, now, reduced);
+          else drawSeedSprout(ctx, vt.sx, vt.sy, 1);
         }
       }
     }
@@ -1344,54 +1291,21 @@ export class GlobeCanvas {
       const rc = readLatLon(r);
       const km = r.km ?? r.radiusKm ?? 0;
       if (!rc || rc.lat == null || !km) continue;
-      const angRad = km / 6371;
-      const center = toVec(rc.lat, rc.lon);
-      // Orthonormal basis around center
-      const up = Math.abs(center.y) < 0.9 ? { x: 0, y: 1, z: 0 } : { x: 1, y: 0, z: 0 };
-      const e1 = {
-        x: up.y * center.z - up.z * center.y,
-        y: up.z * center.x - up.x * center.z,
-        z: up.x * center.y - up.y * center.x,
-      };
-      const len1 = Math.hypot(e1.x, e1.y, e1.z) || 1;
-      e1.x /= len1;
-      e1.y /= len1;
-      e1.z /= len1;
-      const e2 = {
-        x: center.y * e1.z - center.z * e1.y,
-        y: center.z * e1.x - center.x * e1.z,
-        z: center.x * e1.y - center.y * e1.x,
-      };
-      const cosA = Math.cos(angRad);
-      const sinA = Math.sin(angRad);
-
+      const dLat = km / 111.32;
+      const dLon = km / (111.32 * Math.max(0.2, Math.cos(rc.lat * DEG2RAD)));
       ctx.save();
       ctx.strokeStyle = r.color || '#0b0b0b';
       ctx.lineWidth = r.lineWidth || 1.75;
       if (r.dashed) ctx.setLineDash(r.dashed);
       ctx.beginPath();
-      let pen = false;
       const segs = 72;
       for (let i = 0; i <= segs; i++) {
         const th = (i / segs) * Math.PI * 2;
-        const ct = Math.cos(th);
-        const st = Math.sin(th);
-        const vec = {
-          x: center.x * cosA + (e1.x * ct + e2.x * st) * sinA,
-          y: center.y * cosA + (e1.y * ct + e2.y * st) * sinA,
-          z: center.z * cosA + (e1.z * ct + e2.z * st) * sinA,
-        };
-        const p = rotVec(vec, rot);
-        if (p.z > 0) {
-          const sx = cx + p.x * radius;
-          const sy = cy - p.y * radius;
-          if (pen) ctx.lineTo(sx, sy);
-          else {
-            ctx.moveTo(sx, sy);
-            pen = true;
-          }
-        } else pen = false;
+        const p = project(rc.lat + dLat * Math.sin(th), rc.lon + dLon * Math.cos(th));
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
       }
+      ctx.closePath();
       ctx.stroke();
       ctx.restore();
     }
@@ -1400,8 +1314,6 @@ export class GlobeCanvas {
       const fc = readLatLon(arc.from);
       const tc = readLatLon(arc.to);
       if (!fc || !tc || fc.lat == null || tc.lat == null) continue;
-      const fromV = toVec(fc.lat, fc.lon);
-      const toV = toVec(tc.lat, tc.lon);
       let prog = 1;
       if (!reduced && arc.animateSeq !== undefined) {
         const rec = this.arcStartTimes.get(arc.id);
@@ -1417,20 +1329,13 @@ export class GlobeCanvas {
       ctx.lineWidth = 2.6;
       if (arc.dashed) ctx.setLineDash([6, 5]);
       ctx.beginPath();
-      let pen = false;
       let mid = null;
       for (let i = 0; i <= steps; i++) {
-        const p = rotVec(slerpVec(fromV, toV, i / 40), rot);
-        if (p.z > 0) {
-          const sx = cx + p.x * radius;
-          const sy = cy - p.y * radius;
-          if (i === 20) mid = { x: sx, y: sy };
-          if (pen) ctx.lineTo(sx, sy);
-          else {
-            ctx.moveTo(sx, sy);
-            pen = true;
-          }
-        } else pen = false;
+        const t = i / 40;
+        const p = project(fc.lat + (tc.lat - fc.lat) * t, fc.lon + (tc.lon - fc.lon) * t);
+        if (i === 20) mid = { x: p.x, y: p.y };
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
       }
       ctx.stroke();
       ctx.restore();
@@ -1438,7 +1343,6 @@ export class GlobeCanvas {
         arcLabels.push({ x: mid.x, y: mid.y, text: arc.label });
       }
     }
-    ctx.restore();
 
     const hitboxes = [];
     const markers = this.opts.spriteMarkers || [];
@@ -1447,10 +1351,8 @@ export class GlobeCanvas {
       for (const m of markers) {
         const mc = readLatLon(m);
         if (!mc || mc.lat == null) continue;
-        const p = rotVec(toVec(mc.lat, mc.lon), rot);
-        if (p.z > 0.14) {
-          visSprites.push({ marker: m, sx: cx + p.x * radius, sy: cy - p.y * radius, z: p.z });
-        }
+        const p = project(mc.lat, mc.lon);
+        if (inView(p, 44)) visSprites.push({ marker: m, sx: p.x, sy: p.y });
       }
       visSprites.sort((a, b) => a.sy - b.sy);
       let hoverPill = null;
@@ -1458,10 +1360,8 @@ export class GlobeCanvas {
         const img = getSpriteImage(vs.marker.spriteUrl, () => this.scheduleRender());
         if (!img) continue;
         const hovered = this.hoveredSpriteId === vs.marker.id;
-        const zScale = 0.72 + 0.32 * Math.min(1, vs.z);
-        const zoomScale = Math.min(1.45, 0.92 + (this.view.zoom - 1) * 0.22);
-        const sz = Math.round(36 * (vs.marker.sizeScale ?? 1) * zScale * zoomScale * (hovered ? 1.15 : 1));
-        const alpha = Math.min(1, (vs.z - 0.14) / 0.22);
+        const zoomScale = Math.max(0.8, Math.min(1.45, 0.92 + (this.view.zoom - 1) * 0.22));
+        const sz = Math.round(36 * (vs.marker.sizeScale ?? 1) * zoomScale * (hovered ? 1.15 : 1));
         const bob = reduced ? 0 : 2.8 * Math.abs(Math.sin(0.0026 * now + (vs.marker.phase ?? 0)));
         const sx = Math.round(vs.sx);
         const sy = Math.round(vs.sy);
@@ -1477,7 +1377,6 @@ export class GlobeCanvas {
         });
 
         ctx.save();
-        ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.ellipse(sx, sy + 1, 0.34 * sz, 0.11 * sz, 0, 0, 2 * Math.PI);
         ctx.fillStyle = hovered ? 'rgba(255, 230, 0, 0.55)' : 'rgba(15, 42, 28, 0.32)';
@@ -1487,7 +1386,7 @@ export class GlobeCanvas {
         if (vs.marker.mastered) {
           const mx = bx + sz - 4;
           const my = gy + 3;
-          ctx.globalAlpha = alpha * (reduced ? 1 : 0.55 + 0.45 * Math.sin(0.006 * now + (vs.marker.phase ?? 0)));
+          ctx.globalAlpha = reduced ? 1 : 0.55 + 0.45 * Math.sin(0.006 * now + (vs.marker.phase ?? 0));
           ctx.fillStyle = '#FFE600';
           ctx.fillRect(mx - 1, my - 4, 2, 8);
           ctx.fillRect(mx - 4, my - 1, 8, 2);
@@ -1503,7 +1402,7 @@ export class GlobeCanvas {
             text: vs.marker.sublabel ? `${vs.marker.label} · ${vs.marker.sublabel}` : vs.marker.label,
             mastered: Boolean(vs.marker.mastered),
           };
-        } else if (!vs.marker.hideZoomLabel && this.view.zoom >= 1.95 && vs.z > 0.45) {
+        } else if (!vs.marker.hideZoomLabel && this.view.zoom >= 1.95) {
           drawPill(
             ctx,
             sx,
@@ -1532,31 +1431,26 @@ export class GlobeCanvas {
     this.spriteHitboxes = hitboxes;
 
     if (isLiving) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius - 1, 0, 2 * Math.PI);
-      ctx.clip();
       const tSec = reduced ? 0 : 0.001 * now;
       for (const cl of CLOUDS) {
-        const lon = normLon(cl.baseLon + tSec * cl.speedDegPerSec);
-        const p = rotVec(toVec(cl.lat, lon), rot);
-        if (p.z <= 0.12) continue;
-        const alpha = Math.min(1, (p.z - 0.12) / 0.35);
+        let lon = cl.baseLon + tSec * cl.speedDegPerSec;
+        lon = 26 + ((((lon - 26) % 120) + 120) % 120);
+        const p = project(cl.lat, lon);
+        if (!inView(p, 60)) continue;
         const sc = Math.max(1.5, Math.round(2.2 * cl.scale * (0.85 + Math.min(0.4, (this.view.zoom - 1) * 0.25)) * 10) / 10);
-        const ox = Math.round(cx + p.x * radius - 4 * sc);
-        const oy = Math.round(cy - p.y * radius - 2 * sc);
+        const ox = Math.round(p.x - 4 * sc);
+        const oy = Math.round(p.y - 2 * sc);
         ctx.save();
-        ctx.globalAlpha = 0.12 * alpha;
+        ctx.globalAlpha = 0.12;
         pxRect(ctx, ox, oy + 4, 1, 2, sc, '#2B3E3D', 6, 1.3);
-        ctx.globalAlpha = 0.84 * alpha;
+        ctx.globalAlpha = 0.84;
         pxRect(ctx, ox, oy, 2, 0, sc, '#FAF6E8', 3, 1);
         pxRect(ctx, ox, oy, 1, 1, sc, '#FAF6E8', 6, 1);
         pxRect(ctx, ox, oy, 0, 2, sc, '#FAF6E8', 8, 1.1);
-        ctx.globalAlpha = 0.52 * alpha;
+        ctx.globalAlpha = 0.52;
         pxRect(ctx, ox, oy, 1, 3, sc, '#CBD8D2', 6, 0.7);
         ctx.restore();
       }
-      ctx.restore();
     }
 
     if (!reduced && this.ripples.length > 0) {
@@ -1572,8 +1466,8 @@ export class GlobeCanvas {
         if (prog < 1) {
           alive.push(rp);
           needsAnim = true;
-          const p = rotVec(rp.vec, rot);
-          if (p.z > 0) drawRipple(ctx, cx + p.x * radius, cy - p.y * radius, prog, rp.color, 34, rp.sparkle);
+          const p = project(rp.lat, rp.lon);
+          if (inView(p, 40)) drawRipple(ctx, p.x, p.y, prog, rp.color, 34, rp.sparkle);
         }
       }
       this.ripples = alive;
@@ -1586,10 +1480,10 @@ export class GlobeCanvas {
     for (const pin of this.opts.pins || []) {
       const pc = readLatLon(pin);
       if (!pc || pc.lat == null) continue;
-      const p = rotVec(toVec(pc.lat, pc.lon), rot);
-      if (p.z <= 0) continue;
-      const px = cx + p.x * radius;
-      const py = cy - p.y * radius;
+      const p = project(pc.lat, pc.lon);
+      if (!inView(p, 40)) continue;
+      const px = p.x;
+      const py = p.y;
       const fill = pin.fill ?? pin.color ?? '#ffe600';
       const r = typeof pin.size === 'number' ? pin.size : pin.size === 'lg' ? 8.5 : pin.size === 'sm' ? 5 : 6.5;
       if (pin.pulse) {
@@ -1618,9 +1512,10 @@ export class GlobeCanvas {
     const exp = this.opts.explorer;
     const expC = readLatLon(exp);
     if (exp && expC && expC.lat != null) {
-      let vec = toVec(expC.lat, expC.lon);
+      let curLat = expC.lat;
+      let curLon = expC.lon;
       let hopY = 0;
-      let scale = 1;
+      let popScale = 1;
       let hopping = false;
       const hop = this.explorerHop;
       if (!reduced && hop) {
@@ -1630,11 +1525,12 @@ export class GlobeCanvas {
           if (hop.from) {
             hopping = true;
             const ease = 1 - Math.pow(1 - t, 3);
-            vec = slerpVec(hop.from, hop.to, ease);
+            curLat = hop.from.lat + (hop.to.lat - hop.from.lat) * ease;
+            curLon = hop.from.lon + (hop.to.lon - hop.from.lon) * ease;
             hopY = 34 * Math.sin(Math.PI * t);
           } else {
             hopY = 24 * Math.pow(1 - t, 2);
-            scale = t < 0.65 ? 0.45 + (t / 0.65) * 0.68 : 1.13 - ((t - 0.65) / 0.35) * 0.13;
+            popScale = t < 0.65 ? 0.45 + (t / 0.65) * 0.68 : 1.13 - ((t - 0.65) / 0.35) * 0.13;
           }
         } else {
           hopY = 3.5 * Math.abs(Math.sin(Math.max(0, now - this.explorerHopEndMs) / 340));
@@ -1645,9 +1541,9 @@ export class GlobeCanvas {
         needsAnim = true;
       }
 
-      const p = rotVec(vec, rot);
-      if (p.z > -0.02) {
-        drawSkippy(ctx, cx + p.x * radius, cy - p.y * radius, hopY, Boolean(exp.celebrating), 1, scale, {
+      const p = project(curLat, curLon);
+      if (inView(p, 70)) {
+        drawSkippy(ctx, p.x, p.y, hopY, Boolean(exp.celebrating), 1, popScale, {
           pose: hopping ? 'hop' : exp.pose,
           facing: exp.celebrating ? 1 : this.explorerFacing,
         });
@@ -1667,6 +1563,7 @@ export class GlobeCanvas {
     if (this.rafId) cancelAnimationFrame(this.rafId);
     if (this.focusRaf) cancelAnimationFrame(this.focusRaf);
     this.unsubSkippy?.();
+    this.unsubLocale?.();
     this.resizeObs?.disconnect();
     this.controlsEl?.removeEventListener('click', this.onControlsClick);
     this.canvas?.removeEventListener('pointerdown', this.onPointerDown);
