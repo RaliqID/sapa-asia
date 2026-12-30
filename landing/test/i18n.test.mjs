@@ -8,9 +8,11 @@ import {
   getLocale,
   normalizeLocale,
   profileDataBase,
+  registerTranslationLayer,
   renderLocaleSwitchHtml,
   translateString,
 } from '../i18n.mjs';
+import { MG_REGEX_EN, MG_TEXT_EN } from '../minigames/mg-i18n-en.mjs';
 import { renderCountryBasics, renderCountryProfile, renderNotFoundPage } from '../profile.mjs';
 import { startPreviewServer } from '../preview.mjs';
 
@@ -59,6 +61,14 @@ test('i18n dictionary translates UI strings, attrs, regions, countries, and rege
   assert.equal(profileDataBase('id'), '/landing/profile');
   assert.equal(applyLocale('id', { persist: false }), 'id');
   assert.equal(getLocale(), 'id');
+});
+
+test('registerTranslationLayer integrates minigame EN dictionary, straight quotes, and regex layers', () => {
+  registerTranslationLayer(MG_TEXT_EN, MG_REGEX_EN);
+  assert.equal(translateString('Nyalakan Pesta Puncak Festival!', 'en'), 'Light the Grand Festival Finale!');
+  assert.equal(translateString('"Tugas Aktif"', 'en'), '"Active Quest"');
+  assert.equal(translateString('Nyalakan Pesta Puncak Festival!', 'id'), 'Nyalakan Pesta Puncak Festival!');
+  assert.ok(Object.keys(MG_TEXT_EN).length >= 1000);
 });
 
 test('localized English profiles, basics, and preview routes serve full English content while keeping native scripts', async () => {

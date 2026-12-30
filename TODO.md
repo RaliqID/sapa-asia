@@ -1,5 +1,17 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Misi · Sync Push Tim (`69a75b8`) & Post-Pull Quality/i18n Improvements (`T1`–`T3`) · update: 2026-12-30
+
+**Goal**: Mengintegrasikan 5 commit terbaru rekan tim (`bdfb886`..`69a75b8`: Pulau Festival 3D bilingual ID/EN, 4 misi pusaka, 56 klip cutscene VoiceStudio, 16 foto warisan, Google Sign-In stage), menutup temuan audit pasca-pull (locale Google Sign-In dinamis, duplikat kunci `mg-i18n-en.mjs`, ternary redundan `i18n.mjs`, sinkron `README.md`), dan memverifikasi ulang seluruh gerbang kualitas (`verify.ps1`, parity `48/48`, `uislop=0`, Playwright).
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| T1 | **Fast-Forward Pull `origin/main` (`5c4695d -> 69a75b8`) & Audit Menyeluruh** — cek `preview.mjs`, `build-static.mjs`, 56 klip cutscene MP3, `aislop_scan`, `uislop_scan`, parity `48/48`, dan Playwright `/masuk` + `/landing/` + `/dashboard` | orchestrator | ✅ Done | 5 commit masuk bersih (`169` `.mjs`, `126/126` awal PASS); `56/56` cutscene MP3 ada di `src` & `dist`; `MISSING IN preview.mjs: []`; `auth.css` & `auth.html` `uislop 0/100`; `parity 48/48 (100%)`. |
+| T2 | **Perbaikan & Polish Pasca-Pull** — locale dinamis Google Sign-In (`ID`/`EN` + auto re-render saat ganti bahasa) di `landing/auth-page.mjs`, hapus duplikat kunci `Nyalakan Pesta Puncak Festival!` di `landing/minigames/mg-i18n-en.mjs`, rapikan ternary redundan `landing/i18n.mjs`, tambah tes regresi `registerTranslationLayer` di `landing/test/i18n.test.mjs`, dan sinkronkan `README.md` (`169` `.mjs`, `127` tes, `/admin`, `2FA TOTP`, `ETag/304`, Pulau 3D dwibahasa & atribusi `CC BY 4.0`). | orchestrator | ✅ Done | `landing/auth-page.mjs`, `landing/minigames/mg-i18n-en.mjs`, `landing/i18n.mjs`, `landing/test/i18n.test.mjs`, `README.md`; duplikat `no-dupe-keys` hilang di `aislop_scan` (`error: 0`). |
+| T3 | **Verifikasi Gerbang Akhir (`verify.ps1`, `aislop`, `uislop`, Playwright) & STOP-GATE** | orchestrator | ✅ Done (STOP-GATE) | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, **`127/127` tes PASS**, `48/48` `dist/`, `0` rahasia); `audit-profile-parity.mjs` **`48/48` (`100%`)**; `uislop_scan` strict `0/100` (`auth.css`, `auth.html`); `aislop_scan` `landing/minigames` `error: 0` (duplikat kunci bersih); Playwright `task-13404`: `/masuk` (`ID`/`EN`/`375px`), `/landing/` (`EN 1280px`), `/dashboard` `ovf=0`, `hiddenLeaks=[]`, `pageErrors=[]`, `failedReqs=[]` (`403` GSI hanya akibat port acak uji ≠ `127.0.0.1:4242`). |
+
+---
+
 ## Misi · Final Max Optimization: Owner Account Provisioning, RFC 6238 TOTP 2FA, Audit Log Auto-Rotation & HTTP ETag/304 (`SCOPE_MODE: A` · `O1`–`O4`) · update: 2026-12-30
 
 **Goal**: Mengaktifkan akun Owner lokal `raso86435@gmail.com` secara aman (hash `scrypt` di `.local/auth-store.json`, 0 password di repo), menambah TOTP 2FA (RFC 6238 murni `node:crypto`, zero deps) untuk Owner/Pengurus di `/admin` + `/masuk`, memasang rotasi otomatis `security-audit.log`, dan mengoptimalkan transfer aset statis via `ETag` + `304 Not Modified`, lalu membuktikan seluruh gerbang teknis & visual siap push (`MINIGAME_TOUCHED=0`).

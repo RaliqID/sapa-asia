@@ -17,6 +17,7 @@ import {
   serverVerifySession,
 } from './auth.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
+import { getLocale, onLocaleChange } from './i18n.mjs';
 
 const loginCopy = {
   eyebrow: 'Gerbang Ekspedisi',
@@ -459,16 +460,23 @@ async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal })
         enterDashboard();
       },
     });
-    if (dom.googleSlot) {
+    const renderGoogleButton = () => {
+      if (!dom.googleSlot || !google?.accounts?.id) return;
       dom.googleSlot.hidden = false;
       dom.googleSlot.replaceChildren();
       const width = Math.min(400, Math.max(240, Math.round(dom.googleSlot.parentElement?.clientWidth || 360)));
+      const gisLocale = getLocale() === 'en' ? 'en' : 'id';
       google.accounts.id.renderButton(dom.googleSlot, {
         type: 'standard', theme: 'outline', size: 'large', text: 'continue_with',
-        shape: 'rectangular', logo_alignment: 'center', locale: 'id', width,
+        shape: 'rectangular', logo_alignment: 'center', locale: gisLocale, width,
       });
-    }
-    if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = 'Lanjutkan dengan Google';
+    };
+    renderGoogleButton();
+    const unsubLocale = onLocaleChange(() => {
+      if (!dom.googleSlot?.hidden) renderGoogleButton();
+    });
+    signal?.addEventListener('abort', unsubLocale, { once: true });
+    if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = getLocale() === 'en' ? 'Continue with Google' : 'Lanjutkan dengan Google';
     if (dom.googleFallbackBtn) {
       dom.googleFallbackBtn.hidden = false;
       dom.googleFallbackBtn.disabled = false;

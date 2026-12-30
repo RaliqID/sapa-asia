@@ -10,14 +10,15 @@ Aplikasi web pembelajaran budaya, geografi, dan bahasa untuk 48 negara Asia. Dib
   - Registrasi dan masuk memakai password hashing `scrypt` di server, bot shield (honeypot, challenge bertanda tangan HMAC, batas waktu isi), dan cookie sesi `HttpOnly` + `SameSite=Lax`.
   - Verifikasi email dan **Lupa Kata Sandi** dengan OTP 6 digit via Gmail SMTP (`smtp.gmail.com:465`) atau alternatif Resend API.
   - **Ubah Kata Sandi**, daftar **Sesi Aktif**, cabut sesi satuan (dengan proteksi IDOR), **Keluar dari semua perangkat**, dan **Hapus Akun permanen** self-serve (konfirmasi ganda `HAPUS` + kata sandi) di panel profil.
-  - Dukungan **Google Sign-In** (OAuth 2.0 Web Client ID).
-  - Header keamanan OWASP (`CSP`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), halaman `404` editorial bermerek, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml` (54 URL), dan caching biner (`public, max-age=86400, stale-while-revalidate=604800`) tanpa mengorbankan `no-store` pada API & HTML.
+  - Dukungan **Google Sign-In** (OAuth 2.0 Web Client ID) dengan sinkronisasi bahasa otomatis `ID`/`EN` dan **autentikasi 2 faktor TOTP (RFC 6238)** murni `node:crypto` untuk Owner/Pengurus.
+  - **Console Owner & Pengurus (`/admin`)**: 6 ruang kendali (Ringkasan & peringkat penjelajah, Pengguna & RBAC `owner/admin/user`, Keamanan & Audit + 2FA TOTP + ekspor CSV anti formula-injection, Sesi Global, Pengaturan Situs + banner pengumuman global ID/EN, Integritas Sistem).
+  - Header keamanan OWASP (`CSP`, `ADMIN_CSP`, `CORP`, `HSTS`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), halaman `404` editorial bermerek, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml` (54 URL), rotasi otomatis `security-audit.log` (`2 MB`), serta caching `ETag` + `304 Not Modified` pada aset statis tanpa mengorbankan `no-store` pada API & HTML.
 - **Dashboard Ekspedisi (`/dashboard/`)**:
   - **Onboarding Identitas 5 Pertanyaan** (menghasilkan profil & gelar penjelajah), **Panduan Nara** (`driver.js` spotlight), serta **Command Palette (`Ctrl+K` / `Cmd+K`)** lintas 12 bahasa & 48 negara.
   - **01 Jelajah (Atlas 3D)**: 48 negara terbuka sejak awal, 3 mode langit (`Pagi / Senja / Malam`), bacaan dasar 192 topik bersumber, dan pintasan langsung ke Asisten Nara.
   - **02 Bahasa (Ruang Bahasa & SRS)**: 12 kursus bahasa Asia aktif (36 topik berurutan dengan audio neural **810 klip MP3 statis**, latihan terkunci, dialog murni bahasa target termasuk RTL Arab), **Sertifikat Lulus Bahasa PNG (1200×760)** saat 3/3 topik tuntas, serta Dek Hafalan SRS SM-2 lintas 48 negara.
   - **03 Quest 10 Pos**: jalur 10 pos per negara, **Live Chronometer** (`MM:SS` + bonus `Kilat`/`Sigap`/`Teliti`), tantangan harian 3 ronde, 3 hati, kombo, dan stempel penaklukan.
-  - **04 Pulau Festival 3D**: dunia festival interaktif 3D dengan misi, lentera, dan artefak.
+  - **04 Pulau Festival 3D**: kepulauan interaktif 3D dwibahasa (`ID`/`EN` lewat `mg-i18n-en.mjs`), 4 misi pusaka utama, kuis India dwibahasa, alur kurir Indonesia, 6 bangunan *walk-in*, 16 foto budaya warisan, **56 klip suara cutscene ID/EN**, serta SFX prosedural.
   - **05 Meja Ekspedisi 3D**: buku catatan, peta Asia/siluet negara dinamis dengan tekstur PBR PolyHaven CC0, paspor & stempel kayu 3D, serta optimalisasi GPU idle sleep.
   - **Kalender Belajar & Asisten Nara**: kalender jejak harian dengan target XP (`50/100/150`) & grafik mingguan 7 hari, rencana belajar adaptif context-aware lintas tahap (dengan handoff `Tanya Nara` 1 klik), serta **dukungan lampiran gambar (Vision)** lewat unggah, tempel `Ctrl+V`, atau drag & drop (kompresi Canvas otomatis yang menghapus EXIF, validasi magic bytes PNG/JPEG/WebP, anti-SVG/SSRF, dan lightbox `Escape`).
 
@@ -65,8 +66,8 @@ Alamat aktif akan tercetak di terminal (misalnya `http://127.0.0.1:4242/landing/
 
 - **Peta & relief**: NASA Earth Observatory (Blue Marble), Natural Earth (Public Domain), Mapzen Terrain Tiles.
 - **Foto 48 negara**: Wikimedia Commons dengan tautan penulis & lisensi (`CC BY` / `CC BY-SA` / `Public Domain`) di masing-masing halaman profil.
-- **Model & tekstur Meja 3D**: Poly Haven (`CC0 1.0`).
-- **Audio pengucapan (810 klip MP3 statis, `7,49 MB`)**: disintesis offline memakai bobot default **OmniVoice** (`CC-BY-NC`, **non-komersial**). Tidak ada kode sumber `VoiceStudio` (`AGPL-3.0`) yang disalin ke repositori ini; untuk rilis komersial, bobot/klip audio wajib diganti dengan penyedia berlisensi komersial.
+- **Model & tekstur Meja 3D & Pulau 3D**: Poly Haven (`CC0 1.0`), serta aset komunitas `ASIA3D` & `POLYFORK` (`CC BY 4.0`, detail atribusi di `landing/media/minigame/{ASIA3D,POLYFORK}-CC-BY-4.0.txt`).
+- **Audio pengucapan (810 klip MP3 statis, `7,49 MB`) & cutscene Pulau 3D (56 klip ID/EN)**: disintesis offline memakai bobot default **OmniVoice** (`CC-BY-NC`, **non-komersial**). Tidak ada kode sumber `VoiceStudio` (`AGPL-3.0`) yang disalin ke repositori ini; untuk rilis komersial, bobot/klip audio wajib diganti dengan penyedia berlisensi komersial.
 
 ## Konfigurasi Opsional (`.env`)
 
@@ -92,7 +93,7 @@ Tanpa `TOKENHARBOR_API_KEY` atau pada build statis `dist/`, aplikasi tetap berja
 powershell -ExecutionPolicy Bypass -File scripts\verify.ps1
 ```
 
-Skrip ini memvalidasi sintaks seluruh 150 modul `.mjs`, menjalankan seluruh suite tes Node, membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
+Skrip ini memvalidasi sintaks seluruh 169 modul `.mjs`, menjalankan seluruh 18 suite tes Node (127 tes), membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
 
 ### Perintah Manual (Lintas OS)
 
@@ -109,9 +110,9 @@ node scripts/build-static.mjs
 | Area | Status | Ringkasan |
 | --- | --- | --- |
 | Landing Atlas 3D & 48 Profil Negara | Selesai | 48 profil lengkap, 192 foto unik, 3 ruang Jepang |
-| Autentikasi, Bot Shield & Gmail SMTP OTP | Selesai | `scrypt`, reset OTP, sesi aktif, revoke/IDOR guard, Google Sign-In |
+| Autentikasi, OWASP RBAC, 2FA TOTP & Console `/admin` | Selesai | `scrypt`, OTP Gmail, Google Sign-In (`ID`/`EN`), 2FA TOTP RFC 6238, `X-CSRF-Token`, rotasi log audit, `ETag/304`, Console 6 ruang kerja |
 | Ruang Bahasa & SRS SM-2 | Selesai | 12 bahasa aktif (36 topik) + ulasan kartu 48 negara |
-| Quest 10 Pos & Pulau Festival 3D | Selesai / berjalan paralel | Jalur 10 pos + tantangan harian; pengembangan lanjut Pulau 3D aktif di jalur tim |
+| Quest 10 Pos & Pulau Festival 3D | Selesai | Jalur 10 pos + tantangan harian; kepulauan 3D dwibahasa (`ID`/`EN`), 4 misi pusaka, 56 klip cutscene, 16 foto budaya |
 | Meja Ekspedisi 3D | Selesai | Tekstur 48 negara dinamis, cache `themeKey` & LRU, bebas lag `pointermove` |
 | Kalender Belajar & Asisten Nara (Vision) | Selesai | Equal-height studio, paste/drag-drop/upload gambar, validasi magic bytes, lightbox |
 
@@ -125,6 +126,9 @@ node scripts/build-static.mjs
 ├── landing/
 │   ├── world.html / .mjs        # Landing Atlas 3D
 │   ├── auth.html / auth-api.mjs # Autentikasi, bot shield, OTP, Google Sign-In
+│   ├── totp.mjs                 # Autentikasi 2 faktor RFC 6238 TOTP (privat 404)
+│   ├── admin.html / admin-api.mjs # Console Owner & Pengurus (RBAC, CSRF, audit CSV)
+│   ├── site-banner.mjs          # Banner pengumuman global ID/EN
 │   ├── smtp-client.mjs          # Klien Gmail SMTP TLS & alternatif Resend
 │   ├── dashboard.html / -app.mjs# Shell dashboard 5 tahap + onboarding identitas
 │   ├── dashboard-learning.mjs   # Koordinator Asisten Nara & timer sesi
@@ -142,11 +146,14 @@ node scripts/build-static.mjs
 │   ├── nara-study-api.mjs       # Endpoint lokal AI teks & vision (magic-byte guard)
 │   ├── dashboard-language.mjs   # Ruang Bahasa 12 bahasa (36 topik) & Dek SRS
 │   ├── dashboard-quest.mjs      # Quest 10 Pos & tantangan harian
-│   ├── dashboard-minigame.mjs   # Pulau Festival 3D
+│   ├── dashboard-minigame.mjs   # Pulau Festival 3D (dwibahasa ID/EN)
+│   ├── minigames/               # 17 modul Pulau 3D (4 misi pusaka, mg-i18n-en.mjs, SFX/voice)
 │   ├── vendor/                  # Three.js, Basis transcoder, dan driver.js lokal
-│   └── test/                    # Suite tes Node (`node --test`)
+│   └── test/                    # 18 suite tes Node (`node --test`, 127 tes)
 ├── scripts/
 │   ├── build-static.mjs         # Generator build statis ke dist/
+│   ├── audit-profile-parity.mjs # Auditor 19 aturan paritas 48 negara
+│   ├── manage-admin.mjs         # CLI Owner/Admin (create, promote, reset, disable-2fa)
 │   └── verify.ps1               # Gerbang verifikasi otomatis (exit 0 = lolos)
 ├── jalankan.bat / stop.bat      # Peluncur & penghenti server lokal Windows
 └── .env.example                 # Templat variabel lingkungan

@@ -151,18 +151,14 @@ export function translateString(rawText, locale = currentLocale) {
   }
   for (const [pattern, replacement] of UI_REGEX_EN) {
     if (pattern.test(collapsed)) {
-      const next = typeof replacement === 'function'
-        ? collapsed.replace(pattern, replacement)
-        : collapsed.replace(pattern, replacement);
+      const next = collapsed.replace(pattern, replacement);
       if (next !== collapsed) return `${lead}${next}${tail}`;
     }
   }
   for (const layer of extraRegexLayers) {
     for (const [pattern, replacement] of layer) {
       if (pattern.test(collapsed)) {
-        const next = typeof replacement === 'function'
-          ? collapsed.replace(pattern, replacement)
-          : collapsed.replace(pattern, replacement);
+        const next = collapsed.replace(pattern, replacement);
         if (next !== collapsed) return `${lead}${next}${tail}`;
       }
     }
