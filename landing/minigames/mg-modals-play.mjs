@@ -3,9 +3,12 @@ import { TOTAL_ARTIFACTS, computeCashDelta } from './mg-storage.mjs';
 import { KITCHEN_RECIPES, SHOP_SCENARIOS, buildChangeMakerTask } from './mg-games-data.mjs';
 import { buildStructuredNpcDialog, getActiveQuest } from './mg-quests.mjs';
 import {
+  renderAccessoryQuizModal,
   renderArtifactGalleryGrid,
   renderCourierModal,
   renderDailyMuseumModal,
+  renderIndiaRelicQuizModal,
+  renderLandmarkLoreModal,
   renderStructuredNpcModal,
   renderTasksAchievementsModal,
   renderTeaCeremonyModal,
@@ -23,17 +26,19 @@ export const WITNESS_INTRO_SPEECH = {
 };
 
 export const FAST_TRAVEL_STATIONS = [
-  { id: 'plaza', label: 'Alun-Alun Pulau Tengah & Nara', game: 'Pusat · Air Mancur & 4 Jembatan Kanal', x: 0, z: 12.0, yaw: Math.PI },
-  { id: 'grand-hall', label: 'Balai Agung Sapa Asia (Walk-In)', game: 'Utara · Museum 15 Artefak & Misi', x: 0, z: -58.0, yaw: Math.PI },
-  { id: 'culinary-house', label: 'Rumah Jamuan & Kedai Ramen (Walk-In)', game: 'Barat · Mini-Game 12 Sajian Asia', x: -78.0, z: -12.0, yaw: Math.PI },
-  { id: 'shop', label: 'Kios Suvenir & Mata Uang 3D', game: 'Barat · 24 Mata Uang Asia', x: -72.0, z: 12.0, yaw: 0 },
-  { id: 'sakura-house', label: 'Tanjung Sakura & Rumah Teh (Walk-In)', game: 'Timur · Upacara Teh & Katapel Timur', x: 70.0, z: 0.0, yaw: -Math.PI / 2 },
-  { id: 'windmill-house', label: 'Balai Kincir & Langit Utara (Walk-In)', game: 'Utara · Spark Run & Katapel Utara', x: -46.0, z: -86.0, yaw: Math.PI },
-  { id: 'observatory-house', label: 'Rumah Astronom & Teleskop (Walk-In)', game: 'Barat · Teleskop & Katapel Barat', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
-  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Selatan · Misi Kurir & Kapal Phinisi', x: 4.0, z: 92.0, yaw: -Math.PI / 2 },
-  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 118.0, z: -14.0, yaw: -Math.PI / 2 },
-  { id: 'catapult-north', label: 'Katapel Bukit Kincir', game: 'Lontar terbang ke Pulau Tengah', x: 38.0, z: -102.0, yaw: 0 },
-  { id: 'catapult-west', label: 'Katapel Distrik Barat', game: 'Lontar terbang ke Pulau Tengah', x: -120.0, z: 36.0, yaw: Math.PI / 2 },
+  { id: 'plaza', label: 'Alun-Alun Sapa Asia & Nara', game: 'Pusat · Air Mancur & 4 Jembatan Negara', x: 0, z: 12.0, yaw: Math.PI },
+  { id: 'grand-hall', label: 'Pulau Tiongkok · Balai Agung (Walk-In)', game: 'Utara · Kuil Jing\'an, Pagoda & Museum', x: 0, z: -58.0, yaw: Math.PI },
+  { id: 'culinary-house', label: 'Pulau India · Rumah Jamuan (Walk-In)', game: 'Barat · Mini-Game 12 Sajian Asia', x: -78.0, z: -12.0, yaw: Math.PI },
+  { id: 'shop', label: 'Pulau India · Kios Suvenir & Bazar', game: 'Barat · Gateway of India & 24 Mata Uang', x: -72.0, z: 12.0, yaw: 0 },
+  { id: 'sakura-house', label: 'Pulau Jepang · Rumah Teh Sakura (Walk-In)', game: 'Timur · Gerbang Torii, Pagoda & Upacara Teh', x: 70.0, z: 0.0, yaw: -Math.PI / 2 },
+  { id: 'windmill-house', label: 'Pulau Tiongkok · Balai Kincir (Walk-In)', game: 'Utara · Hutan Bambu & Spark Run', x: -46.0, z: -86.0, yaw: Math.PI },
+  { id: 'observatory-house', label: 'Pulau India · Rumah Astronom (Walk-In)', game: 'Barat · Teleskop & Katapel India', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
+  { id: 'harbor-house', label: 'Pulau Indonesia · Rumah Nakhoda (Walk-In)', game: 'Selatan · Candi Bentar, Joglo & Phinisi', x: 4.0, z: 92.0, yaw: -Math.PI / 2 },
+  { id: 'catapult-plaza', label: 'Katapel Alun-Alun Sapa Asia', game: 'Lontar terbang ke Pulau Jepang', x: 10.5, z: 6.8, yaw: -Math.PI / 2 },
+  { id: 'catapult-sakura', label: 'Katapel Pulau Jepang', game: 'Lontar terbang ke Pulau Tiongkok', x: 118.0, z: -14.0, yaw: -Math.PI / 2 },
+  { id: 'catapult-north', label: 'Katapel Pulau Tiongkok', game: 'Lontar terbang ke Alun-Alun Sapa Asia', x: 38.0, z: -102.0, yaw: 0 },
+  { id: 'catapult-west', label: 'Katapel Pulau India', game: 'Lontar terbang ke Alun-Alun & Indonesia', x: -120.0, z: 36.0, yaw: Math.PI / 2 },
+  { id: 'catapult-south', label: 'Katapel Pulau Indonesia', game: 'Lontar terbang ke Pulau Jepang', x: 39.0, z: 92.0, yaw: -Math.PI / 2 },
 ];
 
 export function kitchenVoiceRole(recipe) {
@@ -45,7 +50,7 @@ export function renderFullscreenMapModal({ store, mapFilters, mapZoom, mapFastTr
   const filterDefs = [['houses', 'Rumah'], ['catapults', 'Katapel'], ['lanterns', 'Lentera'], ['npcs', 'NPC']];
   return `
     <div class="mg-map-full" role="dialog" aria-label="Peta Kepulauan Festival Fullscreen">
-      <canvas class="mg-map-full-canvas" data-mg-map2d aria-label="Peta topografi interaktif 5 pulau, 6 rumah terbuka, dan 3 katapel"></canvas>
+      <canvas class="mg-map-full-canvas" data-mg-map2d aria-label="Peta topografi interaktif 5 pulau, 6 rumah terbuka, dan 5 katapel"></canvas>
       <div class="mg-map-top-left">
         <button type="button" class="mg-back-btn" data-mg-close>${SVG_BACK}<span>Tutup Peta</span></button>
         <div class="mg-map-title-pill"><strong>Peta Kepulauan Festival</strong><span>5 Pulau · ${visitedCount}/6 Rumah</span></div>
@@ -213,22 +218,29 @@ export function renderWitnessAndDeductionHtml(ctx) {
   if (activeModal.type === 'witness') {
     const info = kase.cluesByWitness[activeModal.npcId];
     const existing = gatheredClues.get(activeModal.npcId);
+    const briefCard = `
+      <div class="mg-witness-brief">
+        <strong>Misi Sampingan · Detektif Kompas (${gatheredClues.size}/4 Saksi)</strong>
+        <p>Seorang pengunjung dari salah satu negara Asia menjatuhkan kompasnya di pulau ini. Kumpulkan petunjuk dari saksi, lalu klik <strong>Tebak Negara</strong> untuk menebak asal negaranya!</p>
+      </div>
+    `;
     return `
       <div class="mg-sheet mg-sheet--side" role="dialog" aria-label="Interogasi Saksi Detektif">
-        <div class="mg-sheet-head"><div><span class="mg-kicker">Misteri Alun-Alun Asia · Saksi 3D</span><h2>${escapeHtml(info.witnessName)}</h2></div><button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button></div>
+        <div class="mg-sheet-head"><div><span class="mg-kicker">Misi Sampingan · Detektif Kompas</span><h2>${escapeHtml(info.witnessName)}</h2></div><button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button></div>
+        ${briefCard}
         ${!existing ? `
           ${renderVoiceBar(activeModal.npcId, WITNESS_INTRO_SPEECH[activeModal.npcId] || `Halo, aku ${info.witnessName}. Sapa aku terlebih dahulu ya.`, `${activeModal.npcId.replace('npc-', '')}-intro`)}
-          <p class="mg-copy">Pilih cara menyapa saksi ini terlebih dahulu agar ia mau berbagi petunjuk paling akurat:</p>
+          <p class="mg-copy">Pilih cara menyapa saksi ini terlebih dahulu agar ia mau berbagi petunjuk negara pemilik kompas:</p>
           <div class="mg-choice-list"><button type="button" class="mg-choice-btn" data-mg-greet="polite">${escapeHtml(info.politeGreeting)}</button><button type="button" class="mg-choice-btn" data-mg-greet="rude">${escapeHtml(info.rudeGreeting)}</button></div>
         ` : `
           ${renderVoiceBar(activeModal.npcId, existing.clue, `${activeModal.npcId.replace('npc-', '')}-${existing.polite ? 'polite' : 'rude'}`)}
-          <div class="mg-feedback ${existing.polite ? 'is-ok' : 'is-warn'}"><strong>${existing.polite ? 'Saksi terkesan dengan sopan santunmu!' : 'Saksi memberi petunjuk singkat:'}</strong><p>"${escapeHtml(existing.clue)}"</p></div>
+          <div class="mg-feedback ${existing.polite ? 'is-ok' : 'is-warn'}"><strong>${existing.polite ? 'Petunjuk Saksi (Sapaan Sopan):' : 'Petunjuk Singkat Saksi:'}</strong><p>"${escapeHtml(existing.clue)}"</p></div>
           <div class="mg-ai-ask-box">
             <label for="mg-witness-q">Tanya 1 pertanyaan tambahan ke saksi (AI / Offline):</label>
             <div class="mg-ai-ask-row"><input id="mg-witness-q" type="text" class="mg-text-input" placeholder="Misal: apa ciri khas negaranya?" value="${escapeHtml(activeModal.askInput || '')}" data-mg-witness-input><button type="button" class="mg-btn mg-btn--ghost" data-mg-witness-ask ${activeModal.askLoading ? 'disabled' : ''}>${activeModal.askLoading ? 'Menanya…' : 'Tanya'}</button></div>
             ${activeModal.askReply ? `<p class="mg-ai-reply">${escapeHtml(activeModal.askReply)}</p>` : ''}
           </div>
-          <div class="mg-sheet-foot"><button type="button" class="mg-btn mg-btn--ghost" data-mg-open-deduction>Papan Deduksi (${gatheredClues.size}/4)</button><button type="button" class="mg-btn mg-btn--primary" data-mg-close>Cari Saksi Lain</button></div>
+          <div class="mg-sheet-foot"><button type="button" class="mg-btn mg-btn--primary" data-mg-open-deduction>Tebak Negara (${gatheredClues.size}/4)</button><button type="button" class="mg-btn mg-btn--ghost" data-mg-close>Cari Saksi Lain</button></div>
         `}
       </div>
     `;
@@ -255,8 +267,11 @@ export function renderWitnessAndDeductionHtml(ctx) {
 }
 
 export function renderActiveGameplayModalHtml(ctx) {
-  const { activeModal, store, activeCourier, lanternTrialActive, lanternTrialSeconds, webglFailed, renderVoiceBar, liveHtml = '' } = ctx;
-  if (activeModal.type === 'tasks') return renderTasksAchievementsModal(store, activeModal.tab || 'quests', activeModal.selectedQuestId || null, liveHtml);
+  const { activeModal, store, activeCourier, lanternTrialActive, lanternTrialSeconds, webglFailed, renderVoiceBar, liveHtml = '', trackedAccessoryId = null } = ctx;
+  if (activeModal.type === 'tasks') return renderTasksAchievementsModal(store, activeModal.tab || 'quests', activeModal.selectedQuestId || null, liveHtml, trackedAccessoryId);
+  if (activeModal.type === 'acc-quiz') return renderAccessoryQuizModal(activeModal, store);
+  if (activeModal.type === 'india-quiz') return renderIndiaRelicQuizModal(activeModal, store);
+  if (activeModal.type === 'landmark-lore') return renderLandmarkLoreModal(activeModal, store);
   if (activeModal.type === 'daily-board') return renderDailyMuseumModal(store);
   if (activeModal.type === 'tea') return renderTeaCeremonyModal(activeModal, store);
   if (activeModal.type === 'telescope') return renderTelescopeModal(activeModal, store);

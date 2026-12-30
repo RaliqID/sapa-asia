@@ -23,6 +23,20 @@ let flushQueued = false;
 let isApplying = false;
 let contentDictEn = null;
 let contentDictPromise = null;
+const extraTextLayers = [];
+const extraRegexLayers = [];
+
+export function registerTranslationLayer(textMap = null, regexList = null) {
+  if (textMap && typeof textMap === 'object' && !extraTextLayers.includes(textMap)) {
+    extraTextLayers.push(textMap);
+  }
+  if (Array.isArray(regexList) && !extraRegexLayers.includes(regexList)) {
+    extraRegexLayers.push(regexList);
+  }
+  if (currentLocale === 'en' && typeof document !== 'undefined' && document.body) {
+    translateSubtree(document.body, 'en');
+  }
+}
 
 function ensureContentDictEn() {
   if (contentDictEn || contentDictPromise || typeof fetch !== 'function') return;
@@ -94,11 +108,17 @@ export function translateString(rawText, locale = currentLocale) {
   const lead = src.slice(0, src.indexOf(trimmed));
   const tail = src.slice(src.indexOf(trimmed) + trimmed.length);
   const collapsed = trimmed.replace(/\s+/g, ' ');
-  const direct = UI_TEXT_EN[trimmed] || UI_TEXT_EN[collapsed]
+  let direct = UI_TEXT_EN[trimmed] || UI_TEXT_EN[collapsed]
     || UI_ATTR_EN[trimmed] || UI_ATTR_EN[collapsed]
     || REGION_EN[trimmed] || REGION_EN[collapsed]
     || COUNTRY_NAME_EN[trimmed] || COUNTRY_NAME_EN[collapsed]
     || contentDictEn?.[trimmed] || contentDictEn?.[collapsed];
+  if (!direct && extraTextLayers.length) {
+    for (const layer of extraTextLayers) {
+      direct = layer[trimmed] || layer[collapsed];
+      if (direct) break;
+    }
+  }
   if (direct) return `${lead}${direct}${tail}`;
   if (collapsed.startsWith('(') && collapsed.endsWith(')') && collapsed.length > 2) {
     const inner = collapsed.slice(1, -1).trim();
@@ -124,12 +144,27 @@ export function translateString(rawText, locale = currentLocale) {
     const innerTr = translateString(quoteWrap[1], 'en');
     if (innerTr !== quoteWrap[1]) return `${lead}“${innerTr}”${tail}`;
   }
+  const straightQuoteWrap = /^"([^"]+)"$/.exec(collapsed);
+  if (straightQuoteWrap) {
+    const innerTr = translateString(straightQuoteWrap[1], 'en');
+    if (innerTr !== straightQuoteWrap[1]) return `${lead}"${innerTr}"${tail}`;
+  }
   for (const [pattern, replacement] of UI_REGEX_EN) {
     if (pattern.test(collapsed)) {
       const next = typeof replacement === 'function'
         ? collapsed.replace(pattern, replacement)
         : collapsed.replace(pattern, replacement);
       if (next !== collapsed) return `${lead}${next}${tail}`;
+    }
+  }
+  for (const layer of extraRegexLayers) {
+    for (const [pattern, replacement] of layer) {
+      if (pattern.test(collapsed)) {
+        const next = typeof replacement === 'function'
+          ? collapsed.replace(pattern, replacement)
+          : collapsed.replace(pattern, replacement);
+        if (next !== collapsed) return `${lead}${next}${tail}`;
+      }
     }
   }
   return src;

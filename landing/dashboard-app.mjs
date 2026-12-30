@@ -393,6 +393,9 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
       const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame' ? state.returnFromMinigame : 'atlas';
       setView(target, { focus: true });
     },
+    onSwitchToGlobe() {
+      state.stage04Ref?.setMode?.('globe');
+    },
     onXpEarned({ gameKey, title }) {
       recordLesson({ kind: 'game', id: `minigame-${gameKey}-${Date.now()}`, countryId: state.selectedMapId || state.countryId || 'JPN', title: `Pulau 3D · ${title}` });
       renderTopStats();
@@ -473,6 +476,7 @@ function createDashboardSubsystems(ctx) {
     getUserId: () => getUser().id,
     pulau: qm.minigameController,
   });
+  state.stage04Ref = stage04Controller;
   secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id,
