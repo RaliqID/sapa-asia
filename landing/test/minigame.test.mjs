@@ -561,9 +561,9 @@ test('M1: accessory anchors, glider transform, sitting surface and seat stand po
   assert.ok(Math.abs(stand.x - 10) < 1e-6 && Math.abs(stand.z - 21.45) < 1e-6);
 });
 
-test('M2: music playlist ships 3 distinct audio files and engine keeps its public API', async () => {
+test('M2: music playlist ships 4 distinct calm fantasy audio files and engine keeps its public API', async () => {
   const { VILLAGE_MUSIC_TRACKS, createVillageMusicEngine, computePerceptualMusicGain } = await import('../minigames/mg-music.mjs');
-  assert.equal(VILLAGE_MUSIC_TRACKS.length, 3);
+  assert.equal(VILLAGE_MUSIC_TRACKS.length, 4);
   assert.ok(computePerceptualMusicGain(0.05) > 0 && computePerceptualMusicGain(0.05) < 0.005, '5% music slider must stay genuinely quiet');
   assert.ok(computePerceptualMusicGain(0.5) > 0.15 && computePerceptualMusicGain(0.5) < 0.26, '50% default music slider must be relaxed');
   assert.equal(computePerceptualMusicGain(1), 1);
@@ -575,7 +575,7 @@ test('M2: music playlist ships 3 distinct audio files and engine keeps its publi
     assert.ok(s.size > 100_000, `${tr.id}.mp3 missing`);
     sizes.add(s.size);
   }
-  assert.equal(sizes.size, 3, 'Each music track must be a distinct audio file');
+  assert.equal(sizes.size, 4, 'Each music track must be a distinct audio file');
 
   const engine = createVillageMusicEngine();
   for (const fn of ['unlockAndPlay', 'setActive', 'setEnabled', 'setNightMode', 'setVolume', 'setTrack', 'nextTrack', 'prevTrack', 'setOrderMode', 'getState']) {
@@ -583,7 +583,7 @@ test('M2: music playlist ships 3 distinct audio files and engine keeps its publi
   }
   const state = engine.getState();
   assert.equal(state.trackIndex, 0);
-  assert.equal(state.trackCount, 3);
+  assert.equal(state.trackCount, 4);
   assert.equal(state.track.id, VILLAGE_MUSIC_TRACKS[0].id);
 });
 

@@ -4,17 +4,27 @@
 const BGM_BASE = '/landing/media/minigame/music/';
 const PENTATONIC_HZ = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0];
 
+export const CALM_FANTASY_PLAYLIST = Object.freeze([
+  Object.freeze({ id: 'rising-moon', label: 'Rising Moon', artist: 'RandomMind', src: `${BGM_BASE}rising-moon.mp3`, gain: 1.0 }),
+  Object.freeze({ id: 'a-new-town', label: 'A New Town', artist: 'cynicmusic', src: `${BGM_BASE}a-new-town.mp3`, gain: 1.0 }),
+  Object.freeze({ id: 'town-theme', label: 'Town Theme', artist: 'cynicmusic', src: `${BGM_BASE}town-theme.mp3`, gain: 1.0 }),
+  Object.freeze({ id: 'field-of-dreams', label: 'Field of Dreams', artist: 'pauliuw', src: `${BGM_BASE}field-of-dreams.mp3`, gain: 1.0 }),
+]);
+
+const DEFAULT_SCENE_TRACK = CALM_FANTASY_PLAYLIST[0];
+
+// All dashboard non-minigame views share one continuous calm fantasy soundtrack so tab switches never cut or restart the music.
 export const SCENE_MUSIC_MAP = Object.freeze({
-  atlas: {
-    pagi: { id: 'market-day', label: 'Market Day', src: `${BGM_BASE}market-day.mp3`, gain: 0.62 },
-    senja: { id: 'rising-moon', label: 'Rising Moon', src: `${BGM_BASE}rising-moon.mp3`, gain: 0.68 },
-    malam: { id: 'rising-moon', label: 'Rising Moon', src: `${BGM_BASE}rising-moon.mp3`, gain: 0.72 },
-  },
-  desk: { id: 'rising-moon', label: 'Rising Moon', src: `${BGM_BASE}rising-moon.mp3`, gain: 0.6 },
-  quest: { id: 'market-day', label: 'Market Day', src: `${BGM_BASE}market-day.mp3`, gain: 0.72 },
-  expedition: { id: 'firelit-tavern', label: 'Firelit Tavern', src: `${BGM_BASE}firelit-tavern.mp3`, gain: 0.66 },
-  calendar: { id: 'firelit-tavern', label: 'Firelit Tavern', src: `${BGM_BASE}firelit-tavern.mp3`, gain: 0.56 },
-  coach: { id: 'firelit-tavern', label: 'Firelit Tavern', src: `${BGM_BASE}firelit-tavern.mp3`, gain: 0.54 },
+  atlas: Object.freeze({
+    pagi: DEFAULT_SCENE_TRACK,
+    senja: DEFAULT_SCENE_TRACK,
+    malam: DEFAULT_SCENE_TRACK,
+  }),
+  desk: DEFAULT_SCENE_TRACK,
+  quest: DEFAULT_SCENE_TRACK,
+  expedition: DEFAULT_SCENE_TRACK,
+  calendar: DEFAULT_SCENE_TRACK,
+  coach: DEFAULT_SCENE_TRACK,
   minigame: null, // Pulau Festival 3D runs its own dedicated mg-music.mjs soundtrack.
 });
 
@@ -206,10 +216,11 @@ export function createSoundEngine() {
     sfxEnabled: true,
     sfxVolume: 0.65,
     bgmEnabled: false,
-    bgmVolume: 0.22,
+    bgmVolume: 0.34,
     viewName: 'atlas',
     atlasSky: 'pagi',
     ducked: false,
+    trackIndex: 0,
     activeTrackId: null,
     activeTrackLabel: '',
     listeners: new Set(),
@@ -220,8 +231,12 @@ export function createSoundEngine() {
   let sfxMaster = null;
   let bgmAudio = null;
   let fadeRaf = 0;
+  let switchTimer = 0;
+  let errorStreak = 0;
   let currentGain = 0;
   let visBound = false;
+
+  const currentTrack = () => CALM_FANTASY_PLAYLIST[state.trackIndex % CALM_FANTASY_PLAYLIST.length];
 
   const notify = () => {
     const snap = getState();
@@ -229,8 +244,10 @@ export function createSoundEngine() {
   };
 
   function getState() {
-    const track = resolveSceneMusicTrack(state.viewName, state.atlasSky);
-    const active = Boolean(state.bgmEnabled && state.bgmVolume > 0.005 && track && !isSoundMutedForView(state.viewName));
+    const mutedForView = isSoundMutedForView(state.viewName);
+    const hasSceneTrack = Boolean(resolveSceneMusicTrack(state.viewName, state.atlasSky));
+    const track = hasSceneTrack && !mutedForView ? currentTrack() : null;
+    const active = Boolean(state.bgmEnabled && state.bgmVolume > 0.005 && track);
     return {
       sfxEnabled: state.sfxEnabled,
       sfxVolume: state.sfxVolume,
@@ -240,7 +257,10 @@ export function createSoundEngine() {
       atlasSky: state.atlasSky,
       ducked: state.ducked,
       bgmPlaying: active,
+      trackId: track?.id || '',
       trackLabel: track?.label || '',
+      trackIndex: state.trackIndex,
+      trackCount: CALM_FANTASY_PLAYLIST.length,
     };
   }
 
@@ -261,17 +281,17 @@ export function createSoundEngine() {
   function targetBgmVolume() {
     if (typeof document !== 'undefined' && document.hidden) return 0;
     if (!state.bgmEnabled || state.bgmVolume <= 0.005) return 0;
-    const track = resolveSceneMusicTrack(state.viewName, state.atlasSky);
-    if (!track || isSoundMutedForView(state.viewName)) return 0;
-    const duckFactor = state.ducked ? 0.2 : 1.0;
+    if (!resolveSceneMusicTrack(state.viewName, state.atlasSky) || isSoundMutedForView(state.viewName)) return 0;
+    const track = currentTrack();
+    const duckFactor = state.ducked ? 0.22 : 1.0;
     return Math.min(1, state.bgmVolume * track.gain * duckFactor);
   }
 
-  function animateBgmVolume(durationMs = 480) {
+  function animateBgmVolume(durationMs = 520, overrideGoal = null) {
     if (typeof window === 'undefined' || !bgmAudio) return;
     if (fadeRaf) { window.cancelAnimationFrame(fadeRaf); fadeRaf = 0; }
     const startVol = currentGain;
-    const goalVol = targetBgmVolume();
+    const goalVol = overrideGoal === null ? targetBgmVolume() : Math.max(0, Math.min(1, overrideGoal));
     if (Math.abs(goalVol - startVol) < 0.002) {
       currentGain = goalVol;
       bgmAudio.volume = goalVol;
@@ -293,40 +313,94 @@ export function createSoundEngine() {
     fadeRaf = window.requestAnimationFrame(step);
   }
 
-  function syncBgm({ fromGesture = false } = {}) {
+  function ensureBgmAudio() {
+    if (bgmAudio) return bgmAudio;
+    const el = new Audio();
+    el.loop = false;
+    el.preload = 'none';
+    el.volume = 0;
+    el.addEventListener('ended', () => {
+      stepTrack(1, { fade: false });
+    });
+    el.addEventListener('playing', () => { errorStreak = 0; });
+    el.addEventListener('error', () => {
+      errorStreak += 1;
+      if (errorStreak >= CALM_FANTASY_PLAYLIST.length) return;
+      stepTrack(1, { fade: false });
+    });
+    bgmAudio = el;
+    return el;
+  }
+
+  function loadAndPlayActive({ fromGesture = false } = {}) {
     if (typeof Audio === 'undefined' || typeof document === 'undefined') return;
-    if (!visBound) {
-      visBound = true;
-      document.addEventListener('visibilitychange', () => animateBgmVolume(260));
-    }
-    const track = resolveSceneMusicTrack(state.viewName, state.atlasSky);
-    const shouldPlay = Boolean(state.bgmEnabled && state.bgmVolume > 0.005 && track && !isSoundMutedForView(state.viewName) && !document.hidden);
-    if (!shouldPlay) {
-      if (bgmAudio) animateBgmVolume(360);
-      return;
-    }
-    if (!bgmAudio) {
-      bgmAudio = new Audio();
-      bgmAudio.loop = true;
-      bgmAudio.preload = 'none';
-      bgmAudio.volume = 0;
-    }
+    const el = ensureBgmAudio();
+    const track = currentTrack();
     if (state.activeTrackId !== track.id) {
       state.activeTrackId = track.id;
       state.activeTrackLabel = track.label;
-      bgmAudio.src = track.src;
-      bgmAudio.load();
+      el.src = track.src;
+      el.load();
     }
-    if (bgmAudio.paused) {
-      const played = bgmAudio.play();
+    if (el.paused) {
+      const played = el.play();
       if (played && typeof played.then === 'function') {
-        played.then(() => animateBgmVolume(fromGesture ? 520 : 650)).catch(() => {
+        played.then(() => animateBgmVolume(fromGesture ? 560 : 850)).catch(() => {
           // Browser blocked autoplay before user gesture; keep state honest without console spam.
         });
       }
     } else {
-      animateBgmVolume(state.ducked ? 220 : 420);
+      animateBgmVolume(state.ducked ? 220 : 520);
     }
+  }
+
+  function canPlayBgmNow() {
+    return Boolean(
+      typeof Audio !== 'undefined'
+      && typeof document !== 'undefined'
+      && state.bgmEnabled
+      && state.bgmVolume > 0.005
+      && resolveSceneMusicTrack(state.viewName, state.atlasSky)
+      && !isSoundMutedForView(state.viewName)
+      && !document.hidden,
+    );
+  }
+
+  function syncBgm({ fromGesture = false } = {}) {
+    if (typeof Audio === 'undefined' || typeof document === 'undefined') return;
+    if (!visBound) {
+      visBound = true;
+      document.addEventListener('visibilitychange', () => animateBgmVolume(320));
+    }
+    if (!canPlayBgmNow()) {
+      if (switchTimer) { clearTimeout(switchTimer); switchTimer = 0; }
+      if (bgmAudio) animateBgmVolume(480);
+      return;
+    }
+    loadAndPlayActive({ fromGesture });
+  }
+
+  function stepTrack(dir = 1, { fade = true } = {}) {
+    const len = CALM_FANTASY_PLAYLIST.length;
+    if (len < 1) return state.trackIndex;
+    state.trackIndex = (state.trackIndex + dir + len) % len;
+    const next = currentTrack();
+    state.activeTrackId = null;
+    state.activeTrackLabel = next.label;
+    if (switchTimer) { clearTimeout(switchTimer); switchTimer = 0; }
+    if (canPlayBgmNow()) {
+      if (fade && bgmAudio && !bgmAudio.paused) {
+        animateBgmVolume(260, 0);
+        switchTimer = setTimeout(() => {
+          switchTimer = 0;
+          if (canPlayBgmNow()) loadAndPlayActive({ fromGesture: true });
+        }, 280);
+      } else {
+        loadAndPlayActive({ fromGesture: true });
+      }
+    }
+    notify();
+    return state.trackIndex;
   }
 
   function playSfx(name, opts = {}) {
@@ -353,15 +427,19 @@ export function createSoundEngine() {
     if (typeof next.sfxEnabled === 'boolean') state.sfxEnabled = next.sfxEnabled;
     if (next.sfxVolume !== undefined) state.sfxVolume = clampVolume(next.sfxVolume, 0.55);
     if (typeof next.bgmEnabled === 'boolean') state.bgmEnabled = next.bgmEnabled;
-    if (next.bgmVolume !== undefined) state.bgmVolume = clampVolume(next.bgmVolume, 0.22);
+    if (next.bgmVolume !== undefined) state.bgmVolume = clampVolume(next.bgmVolume, 0.34);
     syncBgm();
     notify();
   }
 
   function setScene(viewName, opts = {}) {
+    const prevView = state.viewName;
     if (viewName) state.viewName = String(viewName);
     if (opts.atlasSky) state.atlasSky = String(opts.atlasSky);
-    syncBgm();
+    // Avoid restarting or swapping music on intra-dashboard tab or sky mood changes.
+    if (isSoundMutedForView(prevView) !== isSoundMutedForView(state.viewName) || !bgmAudio || bgmAudio.paused) {
+      syncBgm();
+    }
     notify();
   }
 
@@ -375,7 +453,7 @@ export function createSoundEngine() {
     const next = Boolean(ducked);
     if (state.ducked === next) return;
     state.ducked = next;
-    animateBgmVolume(next ? 180 : 380);
+    animateBgmVolume(next ? 180 : 420);
   }
 
   function onChange(listener) {
@@ -386,6 +464,7 @@ export function createSoundEngine() {
   }
 
   function dispose() {
+    if (switchTimer) { clearTimeout(switchTimer); switchTimer = 0; }
     if (typeof window !== 'undefined' && fadeRaf) {
       window.cancelAnimationFrame(fadeRaf);
       fadeRaf = 0;
@@ -402,7 +481,18 @@ export function createSoundEngine() {
     state.listeners.clear();
   }
 
-  return { playSfx, configure, setScene, setBgmEnabled, setDucking, getState, onChange, dispose };
+  return {
+    playSfx,
+    configure,
+    setScene,
+    setBgmEnabled,
+    setDucking,
+    nextTrack: () => stepTrack(1),
+    prevTrack: () => stepTrack(-1),
+    getState,
+    onChange,
+    dispose,
+  };
 }
 
 export const soundEngine = createSoundEngine();

@@ -67,6 +67,7 @@ Alamat aktif akan tercetak di terminal (misalnya `http://127.0.0.1:4242/landing/
 - **Peta & relief**: NASA Earth Observatory (Blue Marble), Natural Earth (Public Domain), Mapzen Terrain Tiles.
 - **Foto 48 negara**: Wikimedia Commons dengan tautan penulis & lisensi (`CC BY` / `CC BY-SA` / `Public Domain`) di masing-masing halaman profil.
 - **Model & tekstur Meja 3D & Pulau 3D**: Poly Haven (`CC0 1.0`), serta aset komunitas `ASIA3D` & `POLYFORK` (`CC BY 4.0`, detail atribusi di `landing/media/minigame/{ASIA3D,POLYFORK}-CC-BY-4.0.txt`).
+- **Musik latar fantasy tenang (CC0 1.0 Public Domain)**: *Rising Moon* (`RandomMind`), *A New Town* & *Town Theme* (`cynicmusic`), serta *The Field of Dreams* (`pauliuw`), seluruhnya di-mastering seragam ke `-20,9 LUFS` (detail tautan sumber di `landing/media/minigame/CC0-LICENSE.txt`).
 - **Audio pengucapan (810 klip MP3 statis, `7,49 MB`) & cutscene Pulau 3D (56 klip ID/EN)**: disintesis offline memakai bobot default **OmniVoice** (`CC-BY-NC`, **non-komersial**). Tidak ada kode sumber `VoiceStudio` (`AGPL-3.0`) yang disalin ke repositori ini; untuk rilis komersial, bobot/klip audio wajib diganti dengan penyedia berlisensi komersial.
 
 ## Konfigurasi Opsional (`.env`)

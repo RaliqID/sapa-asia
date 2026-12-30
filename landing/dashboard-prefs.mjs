@@ -48,7 +48,7 @@ export const DEFAULT_PREFS = {
   sfxEnabled: true,
   sfxVolume: 0.65,
   bgmEnabled: false,
-  bgmVolume: 0.22,
+  bgmVolume: 0.34,
   keyboardShortcuts: true,
 };
 

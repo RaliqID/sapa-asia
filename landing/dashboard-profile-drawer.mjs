@@ -301,6 +301,23 @@ function bindSettingsTabEvents(ctx) {
     persistPrefs();
     render();
   }));
+  const syncBgmTrackUi = () => {
+    const label = document.getElementById('pref-bgm-label');
+    if (!label) return;
+    const snap = soundEngine.getState();
+    const titleEl = label.querySelector('strong');
+    const countEl = label.querySelector('small');
+    if (titleEl) titleEl.textContent = snap.trackLabel || 'Rising Moon';
+    if (countEl) countEl.textContent = `${snap.trackIndex + 1}/${snap.trackCount}`;
+  };
+  document.getElementById('pref-bgm-prev')?.addEventListener('click', () => {
+    soundEngine.prevTrack();
+    syncBgmTrackUi();
+  });
+  document.getElementById('pref-bgm-next')?.addEventListener('click', () => {
+    soundEngine.nextTrack();
+    syncBgmTrackUi();
+  });
   document.getElementById('pref-test-sfx')?.addEventListener('click', () => soundEngine.playSfx('stamp'));
   document.getElementById('pref-test-audio')?.addEventListener('click', event => speak('すみません', 'ja-JP', event.currentTarget));
   document.getElementById('dashboard-tour-replay-btn')?.addEventListener('click', () => { close(); startTour(); });

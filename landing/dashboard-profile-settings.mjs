@@ -1,11 +1,14 @@
 import { isSafeAvatarUrl } from './auth.mjs';
 import { AVATAR_TONES, SPEAKER_ICON, escapeHtml } from './dashboard-prefs.mjs';
 import { FLAG_EN_SVG, FLAG_ID_SVG, getLocale } from './i18n.mjs';
+import { soundEngine } from './sound-engine.mjs';
 
 const SVG_CAMERA = '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h1.7l1.2-1.8h4.2L13.3 5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><circle cx="10" cy="10.5" r="2.6"/></svg>';
 const SVG_CLOSE = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>';
 const SVG_UPLOAD = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V4m0 0-3.5 3.5M10 4l3.5 3.5M3.5 14.5v1a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>';
 const SVG_DOWNLOAD = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v9m0 0-3.5-3.5M10 13l3.5-3.5M3.5 14.5v1a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>';
+const SVG_PREV = '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5-5 5 5 5"/></svg>';
+const SVG_NEXT = '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 5 5 5-5 5"/></svg>';
 
 export function renderAvatarInner(user, displayName) {
   const safe = isSafeAvatarUrl(user?.avatar) ? user.avatar : '';
@@ -150,10 +153,19 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
         </div>
         <div class="seg-row seg-row--4">
           <button type="button" class="seg-btn${!prefs.bgmEnabled ? ' is-active' : ''}" data-pref-bgm="0">Mati</button>
-          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume <= 0.2 ? ' is-active' : ''}" data-pref-bgm="0.14">Pelan</button>
-          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume > 0.2 && prefs.bgmVolume < 0.38 ? ' is-active' : ''}" data-pref-bgm="0.26">Sedang</button>
-          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume >= 0.38 ? ' is-active' : ''}" data-pref-bgm="0.44">Kuat</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume <= 0.3 ? ' is-active' : ''}" data-pref-bgm="0.24">Pelan</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume > 0.3 && prefs.bgmVolume < 0.49 ? ' is-active' : ''}" data-pref-bgm="0.4">Sedang</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume >= 0.49 ? ' is-active' : ''}" data-pref-bgm="0.58">Kuat</button>
         </div>
+        <div class="pd-bgm-track-row" role="group" aria-label="Pilih lagu latar">
+          <button type="button" class="pd-bgm-step" id="pref-bgm-prev" aria-label="Lagu sebelumnya">${SVG_PREV}</button>
+          <span class="pd-bgm-label" id="pref-bgm-label">
+            <strong>${escapeHtml(soundEngine.getState().trackLabel || 'Rising Moon')}</strong>
+            <small>${soundEngine.getState().trackIndex + 1}/${soundEngine.getState().trackCount}</small>
+          </span>
+          <button type="button" class="pd-bgm-step" id="pref-bgm-next" aria-label="Lagu berikutnya">${SVG_NEXT}</button>
+        </div>
+        <p class="pd-bgm-note">Lagu mengalir terus saat pindah tab agar tidak terpotong.</p>
       </div>
     </section>
     <section class="pd-section" aria-label="Bantuan dan identitas">

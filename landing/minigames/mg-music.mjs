@@ -1,9 +1,10 @@
-// Pulau Festival 3D soundtrack engine: 3 separate audio files, playlist & order modes.
-// Track 1: "Medieval: The Old Tower Inn" by RandomMind (CC0) via firelit-tavern.mp3.
-// Track 2: "Medieval: Market Day" by RandomMind (CC0), https://opengameart.org/content/medieval-market-day
-// Track 3: "Fantasy: Rising Moon" by RandomMind (CC0), https://opengameart.org/content/fantasy-rising-moon
+// Pulau Festival 3D soundtrack engine: 4 calm CC0 fantasy tracks mastered uniformly to ~-20.9 LUFS.
+// Track 1: "Fantasy: Rising Moon" by RandomMind (CC0), https://opengameart.org/content/fantasy-rising-moon
+// Track 2: "A New Town (RPG Theme)" by cynicmusic (CC0), https://opengameart.org/content/a-new-town-rpg-theme
+// Track 3: "Town Theme RPG" by cynicmusic (CC0), https://opengameart.org/content/town-theme-rpg
+// Track 4: "The Field of Dreams" by pauliuw (CC0), https://opengameart.org/content/the-field-of-dreams
 
-const BGM_MAX_GAIN = 0.56;
+const BGM_MAX_GAIN = 0.72;
 
 export function computePerceptualMusicGain(linearVolume) {
   const v = Math.max(0, Math.min(1, Number(linearVolume) || 0));
@@ -12,9 +13,10 @@ export function computePerceptualMusicGain(linearVolume) {
 }
 
 export const VILLAGE_MUSIC_TRACKS = [
-  { id: 'firelit-tavern', title: 'Firelit Tavern', src: new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href, gain: 0.72 },
-  { id: 'market-day', title: 'Market Day', src: new URL('../media/minigame/music/market-day.mp3', import.meta.url).href, gain: 0.66 },
-  { id: 'rising-moon', title: 'Rising Moon', src: new URL('../media/minigame/music/rising-moon.mp3', import.meta.url).href, gain: 0.68 },
+  { id: 'rising-moon', title: 'Rising Moon', src: new URL('../media/minigame/music/rising-moon.mp3', import.meta.url).href, gain: 0.92 },
+  { id: 'a-new-town', title: 'A New Town', src: new URL('../media/minigame/music/a-new-town.mp3', import.meta.url).href, gain: 0.92 },
+  { id: 'town-theme', title: 'Town Theme', src: new URL('../media/minigame/music/town-theme.mp3', import.meta.url).href, gain: 0.9 },
+  { id: 'field-of-dreams', title: 'Field of Dreams', src: new URL('../media/minigame/music/field-of-dreams.mp3', import.meta.url).href, gain: 0.92 },
 ];
 
 export function createVillageMusicEngine() {
