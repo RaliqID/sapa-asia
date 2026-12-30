@@ -308,7 +308,7 @@ export function buildExpeditionShellHtml(mobile) {
     <div class="me-studio${mobile ? ' is-mobile' : ''}" data-open="${mobile ? 'true' : 'false'}" data-tab="${mobile ? 'journal' : 'overview'}" data-focus-country="ASIA">
       ${!mobile ? `<div class="me-canvas-host" id="me-desk-stage" data-desk-state="loading">
         <canvas id="me-desk-canvas" class="me-canvas" aria-label="Meja Ekspedisi 3D interaktif 48 negara"></canvas>
-        <img class="me-poster" src="/landing/media/expedition-poster.webp" alt="Meja Ekspedisi Sapa Asia" width="1600" height="1000" decoding="async">
+        <img class="me-poster" src="/landing/media/expedition-poster.png" alt="Meja Ekspedisi Sapa Asia" width="1600" height="1000" decoding="async">
         <div class="me-scrim" aria-hidden="true"></div>
         <button type="button" class="desk-hotspot me-hotspot" data-hotspot="journal" data-open-archive="journal" hidden><span class="me-hotspot-label">Buku Catatan</span><span class="me-hotspot-badge" id="me-badge-journal">0 item</span></button>
         <button type="button" class="desk-hotspot me-hotspot" data-hotspot="mission" data-open-archive="map" hidden><span class="me-hotspot-label">Peta Misi</span><span class="me-hotspot-badge" id="me-badge-map">0/48</span></button>

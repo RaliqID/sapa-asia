@@ -562,6 +562,9 @@
   pointer-events: none;
   transition: opacity .45s ease;
 }
+html[data-theme="dark"] .atlas-poster {
+  filter: brightness(.46) saturate(.88);
+}
 .atlas-stage[data-atlas-state="loading"] .atlas-poster,
 
 .atlas-stage[data-atlas-state="poster"] .atlas-poster { opacity: 1; }

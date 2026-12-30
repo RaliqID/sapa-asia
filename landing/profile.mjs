@@ -285,7 +285,7 @@ function countryMap(country, point, locale = 'id') {
   </svg>`;
 }
 
-function pageTemplate({ title, back, body, description = '', ogImage = '/landing/media/world-poster.webp', robots = '', jsonLd = null, extraHead = '', locale = 'id' }) {
+function pageTemplate({ title, back, body, description = '', ogImage = '/landing/media/world-poster.png', robots = '', jsonLd = null, extraHead = '', locale = 'id' }) {
   const isEn = locale === 'en';
   const metaDesc = description || (isEn
     ? 'Interactive cultural atlas, local etiquette, iconic landmarks, and native greetings across 48 Asian countries on Sapa Asia.'
@@ -775,7 +775,7 @@ export async function renderCountryProfile(slug, { locale = 'id' } = {}) {
   const desc = editorial.summary || (isEn
     ? `Discover iconic places, culture, local etiquette, and native greetings of ${localizedCountry.name} (${localizedCountry.region}) on Sapa Asia.`
     : `Kenali tempat ikonik, budaya, etika lokal, dan sapaan khas ${country.name} (${country.region}) di Sapa Asia.`);
-  const ogImage = editorial.photos[0]?.src || '/landing/media/world-poster.webp';
+  const ogImage = editorial.photos[0]?.src || '/landing/media/world-poster.png';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',

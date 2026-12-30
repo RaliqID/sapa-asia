@@ -151,6 +151,18 @@ test('preview serves PWA manifest, robots.txt, sitemap.xml, branded 404, binary 
 
     const cmpModRes = await rawRequest(url, '/landing/profile/country-compare.mjs');
     assert.equal(cmpModRes.status, 200);
+    for (const modPath of [
+      '/landing/world-terrain-realism.mjs',
+      '/landing/world-ocean-mist.mjs',
+      '/landing/world-maritime-life.mjs',
+      '/landing/media/world-poster.png',
+      '/landing/media/expedition-atlas.png',
+      '/landing/media/expedition-route.png',
+      '/landing/media/expedition-poster.png',
+    ]) {
+      const modRes = await rawRequest(url, modPath, undefined, 'HEAD');
+      assert.equal(modRes.status, 200, `Expected 200 for ${modPath}`);
+    }
   } finally {
     await close();
   }

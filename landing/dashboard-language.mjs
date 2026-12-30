@@ -184,7 +184,7 @@ export function createLanguageRoom({
     assess: {},
   };
 
-  // Banner uses static expedition-poster.webp (zero extra WebGL context or background zoom).
+  // Banner uses static expedition-poster.png (zero extra WebGL context or background zoom).
 
   function persistTopics() {
     saveTopicProgress(getUser()?.id, topicProgress);
@@ -381,7 +381,7 @@ export function createLanguageRoom({
         <header class="rb-hero-banner" id="rb-hero-banner">
           ${!mobile ? `
             <div class="rb-banner-stage" id="rb-banner-stage" data-desk-state="poster" aria-hidden="true">
-              <img class="rb-banner-poster" src="/landing/media/expedition-poster.webp" alt="" width="1600" height="1000" decoding="async">
+              <img class="rb-banner-poster" src="/landing/media/expedition-poster.png" alt="" width="1600" height="1000" decoding="async">
             </div>
           ` : ''}
           <div class="rb-banner-scrim" aria-hidden="true"></div>

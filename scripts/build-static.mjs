@@ -89,6 +89,9 @@ const landingFiles = [
   'world-clouds-soft.mjs',
   'world-plane-flight.mjs',
   'world-ecosystem.mjs',
+  'world-terrain-realism.mjs',
+  'world-ocean-mist.mjs',
+  'world-maritime-life.mjs',
   'holiday-santa-3d.mjs',
   'holiday-snow-3d.mjs',
   'world-celestial-3d.mjs',
@@ -121,7 +124,9 @@ const geoFiles = [
 
 const SKIP_DIST_MEDIA = new Set([
   'nara.png',
-  'world-poster.png',
+  'expedition-atlas.webp',
+  'expedition-route.webp',
+  'expedition-poster.webp',
 ]);
 
 async function copyIfExists(src, dest) {

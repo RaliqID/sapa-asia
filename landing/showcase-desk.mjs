@@ -4,6 +4,7 @@ import { playPhraseWithManifest } from './audio-player.mjs';
 
 const LANDING_ASIA_DESK_THEME = {
   id: 'ASIA48',
+  mode: 'asia',
   name: '48 Negara Asia',
   region: '5 Kawasan · Sapa Asia',
   title: 'Ekspedisi Lintas Asia',
@@ -12,6 +13,11 @@ const LANDING_ASIA_DESK_THEME = {
   meaning: 'Jurnal budaya, peta misi, dan paspor dinamis untuk 48 negara Asia',
   note: 'Ganti negara kapan saja di Dashboard untuk melihat aksara dan peta tiap negara.',
   routeLabels: ['AMATI', 'PILIH TINDAKAN', 'TERAPKAN'],
+  visitedIds: ['IDN', 'JPN', 'THA', 'KOR', 'SGP', 'IND', 'UZB', 'TUR', 'VNM', 'MYS', 'SAU'],
+  conqueredIds: ['IDN', 'JPN', 'THA', 'KOR'],
+  visitedCount: 11,
+  conqueredCount: 4,
+  totalStamps: 4,
   stamped: false,
   completedSteps: 1,
 };
@@ -339,9 +345,9 @@ function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updat
 }
 
 const MOBILE_DESK_PREVIEWS = {
-  overview: { src: './media/expedition-poster.webp', alt: 'Meja Ekspedisi Sapa Asia dengan jurnal, peta misi, dan paspor', badge: 'Meja Ekspedisi · 4 Ruang Belajar', progress: 0.25 },
+  overview: { src: './media/expedition-poster.png', alt: 'Meja Ekspedisi Sapa Asia dengan jurnal, peta misi, dan paspor', badge: 'Meja Ekspedisi · 4 Ruang Belajar', progress: 0.25 },
   journal: { src: '/landing/profile/photos/JPN/nakamise.webp', alt: 'Lorong Nakamise di Asakusa, Tokyo', badge: '01 · Jurnal Budaya & Audio Sapaan', progress: 0.5 },
-  mission: { src: './media/expedition-route.webp', alt: 'Peta rute misi Asakusa bersama Nara', badge: '02 · Peta Misi & Rute Interaktif', progress: 0.75 },
+  mission: { src: './media/expedition-route.png', alt: 'Peta rute misi Asakusa bersama Nara', badge: '02 · Peta Misi & Rute Interaktif', progress: 0.75 },
   passport: { src: './media/nara-stamp.webp', alt: 'Nara mengecap stempel Paspor Sapa Asia', badge: '03 · Paspor & Stempel Negara', progress: 1 },
 };
 

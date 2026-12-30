@@ -8,6 +8,7 @@
 .dash-topbar {
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: auto;
+  min-width: 0;
   min-height: var(--topbar-h);
   height: var(--topbar-h);
   padding: 0 clamp(12px, 1.8vw, 24px);
@@ -49,7 +50,7 @@ html[data-theme="dark"] .dash-topbar {
   color: #ffd788;
 }
 
-/* Center 4-Stage Interactive Expedition Rail */
+/* Center 5-Stage Interactive Expedition Rail */
 .topbar-stage-rail {
   justify-self: center;
   display: inline-flex;
@@ -60,7 +61,9 @@ html[data-theme="dark"] .dash-topbar {
   border: 1px solid rgb(234 179 84 / .24);
   background: rgb(7 18 14 / .62);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+  min-width: 0;
   max-width: 100%;
+  overflow: hidden;
 }
 
 .stage-step {
@@ -368,26 +371,39 @@ html[data-theme="dark"] .workspace-icon--step {
   display: none;
 }
 
-@media (max-width: 1520px) {
-  .dash-topbar { padding: 0 14px; gap: 10px; }
+@media (max-width: 1580px) {
+  .dash-topbar { padding: 0 12px; gap: 8px; }
   .dash-topbar .brand-name { font-size: 20px; }
-  .stage-step { padding: 0 7px 0 5px; gap: 5px; font-size: 11.8px; height: 34px; }
-  .stage-num { width: 21px; height: 21px; font-size: 10px; }
-  .stage-badge { padding: 1px 5px; font-size: 9.8px; }
-  .stage-connector { width: 6px; }
-  .dash-topbar .global-search { width: 168px; }
-  .dash-topbar .topbar-user-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stage-step { padding: 0 7px 0 4px; gap: 4.5px; font-size: 11.6px; height: 34px; }
+  .stage-num { width: 20px; height: 20px; font-size: 9.8px; }
+  .stage-badge { padding: 1px 5px; font-size: 9.6px; }
+  .stage-due-pill { padding: 1.5px 5px; font-size: 9.6px; }
+  .stage-connector { width: 5px; }
+  .dash-topbar .topbar-right { gap: 6px; }
+  .dash-topbar .global-search { width: 152px; }
+  .dash-topbar .topbar-xp { padding: 4px 9px; }
+  .dash-topbar .topbar-xp-bar { width: 54px; }
+  .dash-topbar .topbar-user-name { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
-@media (max-width: 1400px) {
-  .dash-topbar .global-search { width: 138px; }
-}
-
-@media (max-width: 1340px) {
-  .stage-badge { display: none; }
-  .dash-topbar .global-search { width: 148px; }
+@media (max-width: 1460px) {
+  .dash-topbar .brand-name { font-size: 19px; }
+  .stage-step { padding: 0 5.5px 0 4px; gap: 4px; font-size: 11.2px; }
+  .stage-badge { padding: 1px 4.5px; font-size: 9.3px; }
+  .stage-connector { width: 3px; }
+  .dash-topbar .global-search { width: 150px; }
   .dash-topbar .global-search:focus-within { width: 204px; }
-  .dash-topbar .topbar-user-name { display: none; }
+}
+
+@media (max-width: 1390px) {
+  .stage-badge { display: none; }
+  .stage-step { padding: 0 7px 0 4.5px; gap: 5px; font-size: 11.6px; }
+  .stage-connector { width: 6px; }
+  .dash-topbar .global-search { width: 158px; }
+  .dash-topbar .global-search:focus-within { width: 208px; }
+  .dash-topbar .topbar-user-name,
+  .dash-topbar .topbar-user-caret { display: none; }
+  .dash-topbar .topbar-user-btn { padding: 3px; }
 }
 
 @media (max-width: 1080px) {
@@ -956,89 +972,6 @@ html[data-theme="dark"] .passport-xp-breakdown {
 }
 .level-up-toast strong { font-size: 15px; line-height: 1.25; }
 .level-up-toast small { font-size: 12px; color: #c4d8ce; }
-
-/* V1: Responsive Topbar Guard (zero overlap across 1024px–1420px) */
-@media (max-width: 1420px) and (min-width: 901px) {
-  .dash-topbar {
-    gap: 10px;
-    padding: 0 14px;
-  }
-  .dash-topbar .brand-name {
-    font-size: 21px;
-  }
-  .topbar-stage-rail {
-    gap: 1px;
-    padding: 3px;
-  }
-  .stage-step {
-    height: 36px;
-    gap: 5px;
-    padding: 0 8px 0 5px;
-    font-size: 12px;
-  }
-  .stage-num {
-    width: 22px;
-    height: 22px;
-    font-size: 10px;
-  }
-  .stage-badge {
-    padding: 2px 5px;
-    font-size: 10px;
-  }
-  .stage-connector {
-    width: 6px;
-  }
-  .dash-topbar .global-search {
-    width: 148px;
-    min-width: 118px;
-  }
-  .dash-topbar .global-search:focus-within {
-    width: 192px;
-  }
-  .dash-topbar .topbar-xp {
-    padding: 4px 9px;
-    font-size: 11.5px;
-  }
-  .topbar-user-name {
-    max-width: 96px;
-  }
-}
-
-@media (max-width: 1240px) and (min-width: 901px) {
-  .stage-badge {
-    display: none;
-  }
-  .stage-step {
-    padding: 0 9px 0 5px;
-  }
-  .dash-topbar .global-search {
-    width: 136px;
-  }
-  .dash-topbar .global-search:focus-within {
-    width: 176px;
-  }
-  .topbar-user-name {
-    max-width: 78px;
-  }
-}
-
-@media (max-width: 1060px) and (min-width: 901px) {
-  .dash-topbar .brand-name {
-    display: none;
-  }
-  .stage-connector {
-    width: 4px;
-  }
-  .topbar-user-name {
-    display: none;
-  }
-  .topbar-user-btn {
-    padding: 3px;
-  }
-  .topbar-user-caret {
-    display: none;
-  }
-}
 
 /* Global Keyboard Shortcuts Modal (?) */
 .shortcuts-dialog {

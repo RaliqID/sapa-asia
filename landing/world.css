@@ -298,11 +298,8 @@ summary:focus-visible {
   will-change: transform;
 }
 
-@supports (backdrop-filter: blur(12px)) {
-  .site-header {
-    background: rgb(244 249 246 / .95);
-    backdrop-filter: blur(12px);
-  }
+.site-header {
+  background: rgb(244 249 246 / .97);
 }
 
 .site-header a:focus-visible,
@@ -3997,11 +3994,11 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
   object-fit: cover;
 }
 
-.field-visual--atlas { background: #eeefe1; }
-.field-visual--atlas img { object-fit: contain; block-size: calc(100% - 39px); }
+.field-visual--atlas { background: #e3eee8; }
+.field-visual--atlas img { object-fit: cover; object-position: 52% 48%; block-size: calc(100% - 39px); }
 .field-visual--photo img { object-position: 43% 55%; }
 .field-visual--mission img { object-position: 55% 52%; }
-.field-visual--passport { background: #b98a55; overflow: clip; }
+.field-visual--passport { background: #4a3420; overflow: clip; }
 
 .field-passport-art {
   position: absolute;
@@ -4760,9 +4757,9 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
   grid-column: 1;
   align-self: start;
   justify-self: start;
-  max-inline-size: 31rem;
-  margin-block-start: clamp(14px, 2.4vh, 28px);
-  padding: 18px 22px;
+  max-inline-size: 26rem;
+  margin-block-start: clamp(4px, 1vh, 12px);
+  padding: 13px 18px;
   border: 1px solid rgb(242 189 107 / .28);
   border-block-start: 2px solid #ebad57;
   border-radius: 12px;
@@ -4781,16 +4778,16 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 
 .desk-intro-banner h2 {
   margin: 0;
-  font: 400 clamp(2.1rem, 3.6vw, 3.3rem) / .98 var(--display);
+  font: 400 clamp(1.72rem, 2.7vw, 2.4rem) / 1 var(--display);
   letter-spacing: -.022em;
   color: var(--paper);
 }
 
 .desk-intro-banner p {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: #d6e4dc;
-  font-size: .9rem;
-  line-height: 1.5;
+  font-size: .84rem;
+  line-height: 1.46;
 }
 
 .desk-story-card {
