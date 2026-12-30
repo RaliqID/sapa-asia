@@ -1404,12 +1404,102 @@ html[data-theme="dark"] .rb-speed-pill.is-active {
   52% { transform: translateX(5px); }
   78% { transform: translateX(-3px); }
 }
+
+/* Smooth Quest-Parity View, Step, Card & Photo Transitions */
+@keyframes rbStageSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes rbStepSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes rbTileIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rbRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rbPhotoCrossfade {
+  0% {
+    opacity: .35;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rbBubbleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.rb-anim-stage {
+  animation: rbStageSwap 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.rb-anim-step {
+  animation: rbStepSlide 240ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.rb-anim-tile {
+  animation: rbTileIn 320ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.rb-anim-rise {
+  animation: rbRiseIn 340ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.rb-stagger-1 { animation-delay: 40ms; }
+.rb-stagger-2 { animation-delay: 100ms; }
+.rb-stagger-3 { animation-delay: 160ms; }
+.rb-anim-photo {
+  animation: rbPhotoCrossfade 360ms ease-out both;
+}
+.rb-anim-bubble {
+  animation: rbBubbleIn 220ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rb-celebrate-burst { display: none; }
   .rb-stamp-seal.is-stamp-slam,
   .rb-summary-hero.is-celebrate .rb-sheet-title,
   .rb-option-card.is-pulse-once,
-  .rb-feedback.is-pulse-once { animation: none; }
+  .rb-feedback.is-pulse-once,
+  .rb-anim-stage,
+  .rb-anim-step,
+  .rb-anim-tile,
+  .rb-anim-rise,
+  .rb-anim-photo,
+  .rb-anim-bubble { animation: none !important; }
 }
 .rb-stamp-seal span {
   font-family: var(--serif);

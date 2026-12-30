@@ -145,6 +145,8 @@ export function createLanguageRoom({
   let speakDelayTimer = 0;
   let lastSummaryCueKey = '';
   let lastPulseKey = '';
+  let lastRenderSig = null;
+  let lastDialogueBubbleCount = 0;
   const scheduleAutoSpeak = (text, lang) => {
     if (speakDelayTimer) window.clearTimeout(speakDelayTimer);
     speakDelayTimer = window.setTimeout(() => {
@@ -298,6 +300,8 @@ export function createLanguageRoom({
   function openLobby() {
     state.phase = 'lobby';
     state.loadError = null;
+    lastRenderSig = null;
+    lastDialogueBubbleCount = 0;
     render();
   }
 
@@ -308,6 +312,8 @@ export function createLanguageRoom({
     state.srsQuizPick = null;
     state.srsQuizLockedCard = null;
     state.srsFeedback = '';
+    lastRenderSig = null;
+    lastDialogueBubbleCount = 0;
     destroyAmbient3D();
     render();
   }
@@ -1377,8 +1383,105 @@ export function createLanguageRoom({
     bindDialogueAndSummaryEvents(country, topic, entry, key);
   }
 
+  function computeRenderSig() {
+    if (state.phase === 'lobby') {
+      return { phase: 'lobby', sub: `filter:${state.soonFilter || 'all'}` };
+    }
+    if (state.phase === 'topics') {
+      return { phase: 'topics', sub: `lang:${state.countryId}` };
+    }
+    if (state.phase === 'srs') {
+      return { phase: 'srs', sub: `srs:${state.srsMode}:${state.srsFilter}:${state.srsIndex}:${state.srsQuizNonce}` };
+    }
+    return {
+      phase: 'lesson',
+      sub: `lesson:${state.countryId}:${state.topicId}:${state.step}:${state.practiceSub}`,
+    };
+  }
+
+  function resolveAnimKind(prev, next) {
+    if (!prev || prev.phase !== next.phase) return 'stage';
+    if (prev.sub !== next.sub) {
+      if (next.phase === 'topics') return 'stage';
+      if (next.phase === 'lobby') return 'filter';
+      return 'step';
+    }
+    return 'none';
+  }
+
+  function applyTransitionClasses(animKind) {
+    if (!container) return;
+    if (state.phase === 'lesson' && state.step === 'dialogue') {
+      const bubbles = container.querySelectorAll('.rb-chat-bubble');
+      if (animKind === 'none' && bubbles.length > lastDialogueBubbleCount) {
+        bubbles.forEach((el, idx) => {
+          if (idx >= lastDialogueBubbleCount) {
+            el.classList.add('rb-anim-bubble');
+            el.style.animationDelay = `${(idx - lastDialogueBubbleCount) * 70}ms`;
+          }
+        });
+      }
+      lastDialogueBubbleCount = bubbles.length;
+    } else {
+      lastDialogueBubbleCount = 0;
+    }
+    if (animKind === 'none') return;
+    if (animKind === 'stage') {
+      if (state.phase === 'lobby') {
+        container.querySelector('.rb-banner-copy')?.classList.add('rb-anim-rise', 'rb-stagger-1');
+        container.querySelector('.rb-banner-stats')?.classList.add('rb-anim-rise', 'rb-stagger-2');
+        container.querySelectorAll('.rb-lang-card').forEach((el, idx) => {
+          el.classList.add('rb-anim-tile');
+          el.style.animationDelay = `${Math.min(idx, 5) * 55}ms`;
+        });
+        container.querySelector('.rb-srs-promo')?.classList.add('rb-anim-rise', 'rb-stagger-3');
+        container.querySelectorAll('.rb-soon-card').forEach((el, idx) => {
+          el.classList.add('rb-anim-tile');
+          el.style.animationDelay = `${60 + Math.min(idx, 8) * 35}ms`;
+        });
+      } else if (state.phase === 'topics') {
+        container.querySelector('.rb-hub-header')?.classList.add('rb-anim-stage');
+        container.querySelector('.rb-hub-photo')?.classList.add('rb-anim-photo');
+        container.querySelectorAll('.rb-topic-card').forEach((el, idx) => {
+          el.classList.add('rb-anim-tile');
+          el.style.animationDelay = `${45 + idx * 60}ms`;
+        });
+      } else if (state.phase === 'lesson') {
+        container.querySelector('.rb-lesson-frame')?.classList.add('rb-anim-stage');
+        container.querySelector('.rb-lesson-sheet')?.classList.add('rb-anim-step');
+      } else if (state.phase === 'srs') {
+        container.querySelector('.rb-srs-header')?.classList.add('rb-anim-rise', 'rb-stagger-1');
+        container.querySelector('.rb-srs-stage')?.classList.add('rb-anim-stage');
+        container.querySelector('.rb-srs-hero-media img')?.classList.add('rb-anim-photo');
+        container.querySelectorAll('.rb-srs-panel').forEach((el, idx) => {
+          el.classList.add('rb-anim-tile');
+          el.style.animationDelay = `${55 + idx * 55}ms`;
+        });
+      }
+      return;
+    }
+    if (animKind === 'step') {
+      if (state.phase === 'lesson') {
+        container.querySelector('.rb-lesson-sheet')?.classList.add('rb-anim-step');
+      } else if (state.phase === 'srs') {
+        container.querySelector('.rb-srs-stage')?.classList.add('rb-anim-step');
+        container.querySelector('.rb-srs-hero-media img')?.classList.add('rb-anim-photo');
+      }
+      return;
+    }
+    if (animKind === 'filter') {
+      container.querySelectorAll('.rb-soon-card').forEach((el, idx) => {
+        el.classList.add('rb-anim-tile');
+        el.style.animationDelay = `${Math.min(idx, 8) * 32}ms`;
+      });
+    }
+  }
+
   function render() {
     if (!container) return;
+    const nextSig = computeRenderSig();
+    const animKind = resolveAnimKind(lastRenderSig, nextSig);
+    lastRenderSig = nextSig;
     if (state.phase === 'lobby') {
       container.innerHTML = renderLobby();
       bindEvents();
@@ -1387,6 +1490,7 @@ export function createLanguageRoom({
         pulseEl?.classList.add('is-pulse-once');
         lastPulseKey = '';
       }
+      applyTransitionClasses(animKind);
       void mountAmbient3DBanner();
     } else if (state.phase === 'srs') {
       container.innerHTML = renderSrsView();
@@ -1396,6 +1500,7 @@ export function createLanguageRoom({
         pulseEl?.classList.add('is-pulse-once');
         lastPulseKey = '';
       }
+      applyTransitionClasses(animKind);
     } else if (state.phase === 'topics') {
       container.innerHTML = renderTopicsHub();
       bindEvents();
@@ -1404,6 +1509,7 @@ export function createLanguageRoom({
         pulseEl?.classList.add('is-pulse-once');
         lastPulseKey = '';
       }
+      applyTransitionClasses(animKind);
     } else {
       container.innerHTML = renderLesson();
       bindEvents();
@@ -1412,6 +1518,7 @@ export function createLanguageRoom({
         pulseEl?.classList.add('is-pulse-once');
         lastPulseKey = '';
       }
+      applyTransitionClasses(animKind);
     }
   }
 
