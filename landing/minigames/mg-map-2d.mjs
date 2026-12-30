@@ -11,6 +11,7 @@ import {
   toHallLocal,
 } from './mg-world-3d.mjs';
 import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
+import { getLocale, translateString } from '../i18n.mjs';
 
 const BASE_SPAN = 430;
 const BAKED_SIZE = 320;
@@ -309,19 +310,21 @@ function drawMapRoadsAndBridges(ctx, toPx, scalePx) {
 }
 
 function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
-  const { showHouses, visitedHouses, selectedPoiId, clampedZoom } = opts;
+  const { showHouses, visitedHouses, selectedPoiId, clampedZoom, locale = 'id' } = opts;
+  const tr = s => (locale === 'en' ? translateString(s, 'en') : s);
   const stalls = [
-    { id: 'ramen', x: -56, z: -10, label: 'Kedai Ramen', sub: 'Dapur Jamuan Asia', color: '#e66a45' },
-    { id: 'shop', x: -72, z: 22, label: 'Kios Suvenir', sub: 'Kasir 24 Mata Uang', color: '#39b88b' },
-    { id: 'telescope', x: -128, z: -22, label: 'Teleskop Barat', sub: 'Observasi 5 Kawasan', color: '#60b6ff' },
-    { id: 'harbor', x: 0, z: 162, label: 'Dermaga Phinisi', sub: 'Misi Kurir Laut', color: '#e09a46' },
-    { id: 'campfire', x: -34, z: 74, label: 'Api Unggun', sub: 'Wilayah Campfire Selatan', color: '#ff8a4c' },
-    { id: 'gateway', x: -94, z: 34, label: 'Gateway of India', sub: 'Monumen Bazar Barat', color: '#e6b355' },
-    { id: 'khan-bazaar', x: -80, z: 14, label: 'Bazar Lentera', sub: 'Kios Khan el-Khalili', color: '#f2c86b' },
-    { id: 'pagoda-5', x: 98, z: 26, label: 'Pagoda 5 Tingkat', sub: 'Tanjung Sakura Timur', color: '#d96a6a' },
-    { id: 'jingan', x: 112, z: -38, label: "Kuil Jing'an", sub: 'Taman Pesisir Timur', color: '#ecc34b' },
-    { id: 'pagoda-oct', x: 24, z: -116, label: 'Pagoda Oktagonal', sub: 'Bukit Utara Balai', color: '#68b0ab' },
-    { id: 'lighthouse', x: 38, z: 110, label: 'Mercusuar', sub: 'Pantai Selatan Dermaga', color: '#e06d53' },
+    { id: 'ramen', x: -56, z: -10, label: tr('Kedai Jamuan'), sub: tr('Pulau India · Dapur Rempah'), color: '#e66a45' },
+    { id: 'shop', x: -72, z: 22, label: tr('Kios Suvenir'), sub: tr('Pulau India · 24 Mata Uang'), color: '#39b88b' },
+    { id: 'telescope', x: -128, z: -22, label: tr('Teleskop Barat'), sub: tr('Pulau India · Observatorium'), color: '#60b6ff' },
+    { id: 'harbor', x: 0, z: 162, label: tr('Dermaga Phinisi'), sub: tr('Pulau Indonesia · Misi Kurir'), color: '#e09a46' },
+    { id: 'joglo', x: -32, z: 104, label: tr('Pendopo Joglo'), sub: tr('Pulau Indonesia · Gamelan & Gong'), color: '#d49a47' },
+    { id: 'campfire', x: -34, z: 74, label: tr('Api Unggun'), sub: tr('Pulau Indonesia · Kemah Pesisir'), color: '#ff8a4c' },
+    { id: 'gateway', x: -94, z: 34, label: 'Gateway of India', sub: tr('Pulau India · Monumen Utama'), color: '#e6b355' },
+    { id: 'khan-bazaar', x: -80, z: 14, label: tr('Bazar Rempah'), sub: tr('Pulau India · Lentera & Chai'), color: '#f2c86b' },
+    { id: 'pagoda-5', x: 98, z: 26, label: tr('Pagoda 5 Tingkat'), sub: tr('Pulau Jepang · Tanjung Sakura'), color: '#d96a6a' },
+    { id: 'jingan', x: 34, z: -84, label: tr("Kuil Jing'an"), sub: tr('Pulau Tiongkok · Taman Utara'), color: '#ecc34b' },
+    { id: 'pagoda-oct', x: 24, z: -116, label: tr('Pagoda Oktagonal'), sub: tr('Pulau Tiongkok · Bukit Bambu'), color: '#68b0ab' },
+    { id: 'lighthouse', x: 38, z: 110, label: tr('Mercusuar'), sub: tr('Pulau Indonesia · Pantai Selatan'), color: '#e06d53' },
   ];
   for (const st of stalls) {
     const [sx, sy] = toPx(st.x, st.z); const isSel = selectedPoiId === st.id;
@@ -339,15 +342,16 @@ function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
     const [hx, hy] = toPx(h.x, h.z);
     const rw = Math.max(18, scalePx(h.width)); const rd = Math.max(14, scalePx(h.depth));
     const isVisited = visitedHouses.includes(h.id); const isSel = selectedPoiId === h.id;
-    const shortName = h.name.replace(' Sapa Asia', '').replace(' Agung', '');
+    const rawShort = h.name.replace(' Sapa Asia', '').replace(' Agung', '');
+    const shortName = tr(rawShort);
     const ry = h.rotY || 0;
     const isSideways = Math.abs(Math.sin(ry)) > 0.7;
     const visH = isSideways ? rw : rd;
     const doorTp = fromHallLocal(h, 0, h.depth * 0.78);
     hitPois.push({
       id: h.id, kind: 'house', x: hx, y: hy, wx: doorTp.x, wz: doorTp.z,
-      r: Math.max(20, Math.max(rw, rd) * 0.65), label: h.name,
-      sub: isVisited ? 'Rumah Walk-In · Sudah Dikunjungi' : 'Rumah Walk-In · Klik untuk Lompat Cepat',
+      r: Math.max(20, Math.max(rw, rd) * 0.65), label: tr(h.name),
+      sub: tr(isVisited ? 'Rumah Walk-In · Sudah Dikunjungi' : 'Rumah Walk-In · Klik untuk Lompat Cepat'),
     });
     drawHouseRoof(ctx, h, { hx, hy, rw, rd }, { isVisited, isSelected: isSel });
     ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
@@ -361,13 +365,14 @@ function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
 }
 
 function drawMapCatapultsAndDynamicPois(ctx, toPx, opts, hitPois) {
-  const { showCatapults, showLanterns, showNpcs, litIds, npcs, selectedPoiId } = opts;
+  const { showCatapults, showLanterns, showNpcs, litIds, npcs, selectedPoiId, locale = 'id' } = opts;
+  const tr = s => (locale === 'en' ? translateString(s, 'en') : s);
   if (showCatapults) {
     for (const cat of CATAPULT_SPOTS) {
       const [cx, cy] = toPx(cat.x, cat.z);
       const [tx, ty] = toPx(cat.x + cat.launchVel.vx * 2.2, cat.z + cat.launchVel.vz * 2.2);
       const isSel = selectedPoiId === cat.id;
-      hitPois.push({ id: cat.id, kind: 'catapult', x: cx, y: cy, wx: cat.x, wz: cat.z + 5, r: 18, label: cat.label, sub: 'Katapel Pelontar · Tahan SPASI untuk terbang' });
+      hitPois.push({ id: cat.id, kind: 'catapult', x: cx, y: cy, wx: cat.x, wz: cat.z + 5, r: 18, label: tr(cat.label), sub: tr('Katapel Pelontar · Tahan SPASI untuk terbang') });
       const mx = (cx + tx) * 0.5; const my = (cy + ty) * 0.5 - 16;
       ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255, 168, 76, 0.88)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(mx, my, tx, ty); ctx.stroke(); ctx.setLineDash([]);
@@ -398,14 +403,15 @@ function drawMapCatapultsAndDynamicPois(ctx, toPx, opts, hitPois) {
   }
 }
 
-function drawMapHudChrome(ctx, W, H, pxPerMeter, scalePx) {
+function drawMapHudChrome(ctx, W, H, pxPerMeter, scalePx, locale = 'id') {
   const crx = W - 46; const cry = H - 46;
+  const [nLbl, sLbl, wLbl, eLbl] = locale === 'en' ? ['N', 'S', 'W', 'E'] : ['U', 'S', 'B', 'T'];
   ctx.save(); ctx.fillStyle = 'rgba(10, 27, 34, 0.84)'; ctx.strokeStyle = 'rgba(235, 173, 87, 0.72)'; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.arc(crx, cry, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f3b856'; ctx.beginPath(); ctx.moveTo(crx, cry - 14); ctx.lineTo(crx + 3.5, cry); ctx.lineTo(crx, cry + 14); ctx.lineTo(crx - 3.5, cry); ctx.closePath(); ctx.fill();
   ctx.fillStyle = 'rgba(235, 240, 244, 0.55)'; ctx.beginPath(); ctx.moveTo(crx - 14, cry); ctx.lineTo(crx, cry - 3.5); ctx.lineTo(crx + 14, cry); ctx.lineTo(crx, cry + 3.5); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#ffd98a'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('U', crx, cry - 16);
-  ctx.fillStyle = 'rgba(232, 238, 244, 0.78)'; ctx.fillText('S', crx, cry + 23); ctx.fillText('B', crx - 19, cry + 3.5); ctx.fillText('T', crx + 19, cry + 3.5);
+  ctx.fillStyle = '#ffd98a'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(nLbl, crx, cry - 16);
+  ctx.fillStyle = 'rgba(232, 238, 244, 0.78)'; ctx.fillText(sLbl, crx, cry + 23); ctx.fillText(wLbl, crx - 19, cry + 3.5); ctx.fillText(eLbl, crx + 19, cry + 3.5);
   ctx.restore();
   const barPx = clamp(scalePx(100), 48, 160);
   const bx0 = W - 92 - barPx; const by0 = H - 34;
@@ -420,7 +426,7 @@ function drawMapHudChrome(ctx, W, H, pxPerMeter, scalePx) {
 export function drawFullMap2D(canvas, state = {}) {
   const ctx = canvas?.getContext?.('2d');
   if (!ctx || !canvas) return null;
-  const { playerPos = { x: 0, z: 18 }, facingYaw = 0, zoom = 1, centerX = 0, centerZ = 0, litIds = [], visitedHouses = [], npcs = [], activeQuest = null, activeCourier = null, customPin = null, filters = {}, selectedPoiId = null } = state;
+  const { playerPos = { x: 0, z: 18 }, facingYaw = 0, zoom = 1, centerX = 0, centerZ = 0, litIds = [], visitedHouses = [], npcs = [], activeQuest = null, activeCourier = null, customPin = null, filters = {}, selectedPoiId = null, locale = getLocale() } = state;
   const W = canvas.width; const H = canvas.height;
   const clampedZoom = clamp(Number(zoom) || 1, 0.85, 3.2);
   const pxPerMeter = Math.min(W, H) / (BASE_SPAN / clampedZoom);
@@ -429,14 +435,14 @@ export function drawFullMap2D(canvas, state = {}) {
   drawMapLandscapeLayers(ctx, W, H, toPx, scalePx);
   drawMapRoadsAndBridges(ctx, toPx, scalePx);
   const hitPois = [];
-  const opts = { showHouses: filters.houses !== false, showCatapults: filters.catapults !== false, showLanterns: filters.lanterns !== false, showNpcs: filters.npcs !== false, litIds, visitedHouses, npcs, selectedPoiId, clampedZoom };
+  const opts = { showHouses: filters.houses !== false, showCatapults: filters.catapults !== false, showLanterns: filters.lanterns !== false, showNpcs: filters.npcs !== false, litIds, visitedHouses, npcs, selectedPoiId, clampedZoom, locale };
   drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois);
   drawMapCatapultsAndDynamicPois(ctx, toPx, opts, hitPois);
   for (const isl of ISLANDS) {
     if (isl.id === 'main') continue;
     const [cx, cy] = toPx(isl.x, isl.z + isl.rz * (isl.id === 'south-isle' ? 0.96 : 0.84));
     ctx.font = '700 12px "Instrument Serif", Georgia, serif'; ctx.textAlign = 'center';
-    const label = isl.name.toUpperCase(); const tw = ctx.measureText(label).width + 16;
+    const label = (locale === 'en' ? translateString(isl.name, 'en') : isl.name).toUpperCase(); const tw = ctx.measureText(label).width + 16;
     ctx.fillStyle = 'rgba(10, 26, 28, 0.74)'; ctx.strokeStyle = 'rgba(235, 173, 87, 0.42)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(cx - tw * 0.5, cy - 11, tw, 20, 999); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#f8eed5'; ctx.fillText(label, cx, cy + 3);
@@ -455,7 +461,7 @@ export function drawFullMap2D(canvas, state = {}) {
   ctx.fillStyle = '#fffdf5'; ctx.strokeStyle = '#0d221c'; ctx.lineWidth = 2.2;
   ctx.beginPath(); ctx.moveTo(0, -10.5); ctx.lineTo(7, 7); ctx.lineTo(0, 3.2); ctx.lineTo(-7, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
-  drawMapHudChrome(ctx, W, H, pxPerMeter, scalePx);
+  drawMapHudChrome(ctx, W, H, pxPerMeter, scalePx, locale);
   return {
     pxPerMeter,
     toWorld(px, py) {

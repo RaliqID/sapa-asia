@@ -20,25 +20,39 @@ import {
   createCatapults,
   createExtraToyboxes,
   createFestivalFireworks,
+  createFestivalSealPillars,
+  createFestivalWorldRelics,
+  createGenshinStarMarker,
+  createLandmarkPlaques,
   createLivingFauna,
   createMuseumExhibits,
   createOceanBoundaryRing,
+  createQuestWaypointBeacon,
   createSittableSeats,
   createSparkGlideRun,
+  createStormEffects,
 } from './mg-world-extras.mjs';
+import { LANDMARK_LORE } from './mg-games-data.mjs';
 
 const PLAYER_RADIUS = 0.52;
+const REFLECTION_LAYER = 1;
 export const WORLD_SPAN = 840;
 export const WORLD_HALF = 420;
 export const OCEAN_BOUNDARY_RADIUS = 192;
 
-// Konsep 2: Kota Kanal Nusantara — central circular plaza island + 4 compass quarters across short arched bridges
+function enableReflectionLayer(root) {
+  root?.traverse?.(obj => {
+    obj.layers?.enable?.(REFLECTION_LAYER);
+  });
+}
+
+// Konsep 1 Pulau = 1 Negara: Alun-Alun Sapa Asia (pusat) + 4 pulau negara (Jepang, Tiongkok, India, Indonesia)
 export const ISLANDS = [
-  { id: 'main', name: 'Kota Kanal Nusantara', region: 'Pusat Festival', x: 0, z: 0, rx: 148, rz: 148, baseH: 1.85 },
-  { id: 'east-isle', name: 'Tanjung Sakura & Teh', region: 'Asia Timur', x: 96, z: 0, rx: 56, rz: 66, baseH: 1.88 },
-  { id: 'north-isle', name: 'Bukit Balai & Kincir', region: 'Asia Tengah', x: 0, z: -96, rx: 66, rz: 56, baseH: 2.0 },
-  { id: 'west-isle', name: 'Distrik Bazar & Observatorium', region: 'Asia Barat', x: -102, z: 0, rx: 58, rz: 68, baseH: 1.88 },
-  { id: 'south-isle', name: 'Dermaga Jalur Sutra', region: 'Asia Selatan', x: 0, z: 96, rx: 66, rz: 56, baseH: 1.72 },
+  { id: 'main', name: 'Alun-Alun Sapa Asia', country: 'Pusat Festival', countryId: null, region: 'Pusat Festival', x: 0, z: 0, rx: 148, rz: 148, baseH: 1.85 },
+  { id: 'east-isle', name: 'Pulau Jepang · Tanjung Sakura', country: 'Jepang', countryId: 'JPN', region: 'Jepang', x: 96, z: 0, rx: 56, rz: 66, baseH: 1.88 },
+  { id: 'north-isle', name: 'Pulau Tiongkok · Bukit Bambu', country: 'Tiongkok', countryId: 'CHN', region: 'Tiongkok', x: 0, z: -96, rx: 66, rz: 56, baseH: 2.0 },
+  { id: 'west-isle', name: 'Pulau India · Bazar Rempah', country: 'India', countryId: 'IND', region: 'India', x: -102, z: 0, rx: 58, rz: 68, baseH: 1.88 },
+  { id: 'south-isle', name: 'Pulau Indonesia · Dermaga Nusantara', country: 'Indonesia', countryId: 'IDN', region: 'Indonesia', x: 0, z: 96, rx: 66, rz: 56, baseH: 1.72 },
 ];
 
 // ALL 6 enlarged walk-in halls across the 4 canal districts
@@ -120,8 +134,8 @@ export const GRAND_HALLS = [
     roofColor: 0x24486b,
     carpetColor: 0x2a665a,
     withDome: true,
-    interactKind: 'telescope',
-    interactLabel: 'Arsip Peta & Teleskop 5 Kawasan',
+    interactKind: 'india-quiz',
+    interactLabel: 'Meja Kuis Budaya & Sejarah India',
   },
   {
     id: 'harbor-house',
@@ -172,35 +186,43 @@ const TERRAIN_HILLS = [
 ];
 
 export const BRIDGES = [
-  { id: 'bridge-nw', name: 'Jembatan Utara · Balai & Kincir', x1: 0, z1: -21, x2: 0, z2: -46, halfW: 3.3, arch: 1.8 },
-  { id: 'bridge-ne', name: 'Jembatan Timur · Tanjung Sakura', x1: 21, z1: 0, x2: 46, z2: 0, halfW: 3.3, arch: 1.8 },
-  { id: 'bridge-se', name: 'Jembatan Selatan · Dermaga', x1: 0, z1: 21, x2: 0, z2: 47, halfW: 3.3, arch: 1.8 },
-  { id: 'bridge-w', name: 'Jembatan Barat · Bazar & Rempah', x1: -21, z1: 0, x2: -47, z2: 0, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-nw', name: 'Jembatan Utara · Pulau Tiongkok', x1: 0, z1: -21, x2: 0, z2: -46, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-ne', name: 'Jembatan Timur · Pulau Jepang', x1: 21, z1: 0, x2: 46, z2: 0, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-se', name: 'Jembatan Selatan · Pulau Indonesia', x1: 0, z1: 21, x2: 0, z2: 47, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-w', name: 'Jembatan Barat · Pulau India', x1: -21, z1: 0, x2: -47, z2: 0, halfW: 3.3, arch: 1.8 },
 ];
 
 export const AVENUE_SPECS = [
   // Pure compass avenues radiating across 4 short arched canal bridges, ending cleanly at each porch/step
-  { id: 'north', label: 'Balai & Kincir', x1: 0, z1: -45, x2: 0, z2: -62.5, halfW: 3.8, tree: 'asia-rain-tree.glb', height: 8.6, step: 11.5, offset: 8.0, skipA: 6.0, skipB: 4.0 },
+  { id: 'north', label: 'Pulau Tiongkok', x1: 0, z1: -45, x2: 0, z2: -62.5, halfW: 3.8, tree: 'asia-bamboo-clump.glb', height: 8.6, step: 11.5, offset: 8.0, skipA: 6.0, skipB: 4.0 },
   { id: 'north-cross', label: null, x1: 0, z1: -58, x2: -46, z2: -58, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.6, step: 11.5, offset: 6.4, skipA: 10.0, skipB: 6.0 },
   { id: 'north-wind', label: null, x1: -46, z1: -58, x2: -46, z2: -92.5, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.8, step: 10.5, offset: 6.2, skipA: 8.0, skipB: 4.0 },
-  { id: 'east', label: 'Tanjung Sakura', x1: 45, z1: 0, x2: 76.5, z2: 0, halfW: 3.6, tree: 'asia-sakura-tree.glb', height: 8.6, step: 12.5, offset: 7.6, skipA: 6.0, skipB: 4.5 },
-  { id: 'south', label: 'Candi & Dermaga', x1: 0, z1: 45, x2: 0, z2: 142, halfW: 3.6, tree: 'asia-coconut-palm.glb', height: 11.0, step: 11.5, offset: 7.2, skipA: 9.5, skipB: 5.0 },
+  { id: 'east', label: 'Pulau Jepang', x1: 45, z1: 0, x2: 76.5, z2: 0, halfW: 3.6, tree: 'asia-sakura-tree.glb', height: 8.6, step: 12.5, offset: 7.6, skipA: 6.0, skipB: 4.5 },
+  { id: 'south', label: 'Pulau Indonesia', x1: 0, z1: 45, x2: 0, z2: 142, halfW: 3.6, tree: 'asia-coconut-palm.glb', height: 11.0, step: 11.5, offset: 7.2, skipA: 9.5, skipB: 5.0 },
   { id: 'south-harbor', label: null, x1: 0, z1: 92, x2: 10.5, z2: 92, halfW: 3.0, tree: 'asia-coconut-palm.glb', height: 10.8, step: 11.5, offset: 6.8, skipA: 12.0, skipB: 12.0 },
-  { id: 'west', label: 'Bazar & Rempah', x1: -45, z1: 0, x2: -114.5, z2: 0, halfW: 3.4, tree: 'asia-mango-tree.glb', height: 7.8, step: 13.5, offset: 7.8, skipA: 12.0, skipB: 4.5 },
-  { id: 'west-culinary', label: null, x1: -78, z1: 0, x2: -78, z2: -16.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.2, step: 12.0, offset: 7.0, skipA: 10.0, skipB: 10.0 },
-  { id: 'west-bazaar', label: null, x1: -94, z1: 0, x2: -94, z2: 26.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.2, skipA: 10.0, skipB: 6.0 },
+  { id: 'west', label: 'Pulau India', x1: -45, z1: 0, x2: -114.5, z2: 0, halfW: 3.4, tree: 'asia-mango-tree.glb', height: 7.8, step: 13.5, offset: 7.8, skipA: 12.0, skipB: 4.5 },
+  { id: 'west-culinary', label: null, x1: -78, z1: 0, x2: -78, z2: -16.5, halfW: 2.8, tree: 'asia-mango-tree.glb', height: 8.2, step: 12.0, offset: 7.0, skipA: 10.0, skipB: 10.0 },
+  { id: 'west-bazaar', label: null, x1: -94, z1: 0, x2: -94, z2: 26.5, halfW: 2.8, tree: 'asia-mango-tree.glb', height: 8.4, step: 12.0, offset: 7.2, skipA: 10.0, skipB: 6.0 },
   { id: 'west-joglo', label: null, x1: -108, z1: 0, x2: -108, z2: -33.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.4, skipA: 10.0, skipB: 6.0 },
 ];
 
 export const PATH_SEGMENTS = AVENUE_SPECS.map(a => [a.x1, a.z1, a.x2, a.z2, a.halfW]);
 
 const FLAT_PLATEAUS = [
-  // West Bazaar arch monument terrace
+  // Pulau India: Gateway of India terrace + Gerbang Kerala entrance terrace
   { x: -94, z: 34, hx: 9.2, hz: 9.2, blend: 8.5, h: 1.95 },
-  // Pendopo Joglo + Gamelan courtyard in NW West quarter
-  { x: -108, z: -40, hx: 9.0, hz: 10.0, blend: 8.5, h: 2.08 },
-  // Candi Bentar gateway apron at South bridge landing
+  { x: -108, z: -38, hx: 6.0, hz: 6.0, blend: 6.5, h: 2.02 },
+  { x: -58, z: 12.5, hx: 6.2, hz: 5.4, blend: 6.5, h: 1.90 },
+  // Pulau Indonesia: Candi Bentar gateway apron + Pendopo Joglo & Gamelan courtyard + Stupa Borobudur terrace
   { x: 0, z: 52, hx: 8.8, hz: 3.8, blend: 6.5, h: 1.85 },
+  { x: -32, z: 104, hx: 10.5, hz: 12.5, blend: 8.5, h: 1.82 },
+  { x: -24, z: 125, hx: 5.2, hz: 5.2, blend: 6.0, h: 1.80 },
+  // Pulau Jepang: Rumah Teh & Kolam Koi Zen garden plateau
+  { x: 111, z: 10, hx: 10.0, hz: 10.0, blend: 8.0, h: 1.94 },
+  // Pulau Tiongkok: Kuil Jing'an + Paviliun Heksagonal + Jembatan Zigzag plateaus
+  { x: 34, z: -84, hx: 10.5, hz: 10.5, blend: 8.5, h: 2.15 },
+  { x: -22, z: -98, hx: 5.8, hz: 5.8, blend: 6.5, h: 2.12 },
+  { x: 8, z: -108, hx: 5.5, hz: 4.5, blend: 6.0, h: 2.10 },
 ];
 
 const SUN_DIR = {
@@ -335,12 +357,15 @@ function samplePathFactor(x, z) {
   return f;
 }
 
-export function isInsideGrandHall(x, z) {
+export function isInsideGrandHall(x, z, y = null) {
+  const hasY = Number.isFinite(y);
   for (const hall of GRAND_HALLS) {
     const { lx, lz } = toHallLocal(hall, x, z);
+    const wallH = hall.id === 'grand-hall' ? 5.6 : 4.8;
     if (
       Math.abs(lx) <= hall.width * 0.5 - 0.35
       && Math.abs(lz) <= hall.depth * 0.5 - 0.35
+      && (!hasY || y < hall.floorH + wallH - 0.55)
     ) {
       return hall;
     }
@@ -451,6 +476,16 @@ export function sampleTerrainHeight(x, z) {
   return h;
 }
 
+function sampleMinGroundY(x, z, r = 0.9) {
+  return Math.min(
+    sampleTerrainHeight(x, z),
+    sampleTerrainHeight(x + r, z),
+    sampleTerrainHeight(x - r, z),
+    sampleTerrainHeight(x, z + r),
+    sampleTerrainHeight(x, z - r),
+  );
+}
+
 function getBridgeEndpoints(br) {
   const yA = Math.max(1.32, sampleTerrainHeight(br.x1, br.z1) + 0.02);
   const yB = Math.max(1.32, sampleTerrainHeight(br.x2, br.z2) + 0.02);
@@ -485,10 +520,53 @@ function resolveZoneName(x, z) {
   return match ? match.name : 'Kota Kanal Nusantara';
 }
 
-export function sampleIslandGround(x, z) {
-  // Elevated polished interior floorboards inside all 6 enlarged walk-in houses
+export function sampleGrandHallRoofY(hall, lx, lz) {
+  const isMain = hall.id === 'grand-hall';
+  const wallH = isMain ? 5.6 : 4.8;
+  const hw0 = (hall.width + 4.4) * 0.5;
+  const hd0 = (hall.depth + 4.0) * 0.5;
+  const ax = Math.abs(lx);
+  const az = Math.abs(lz);
+  if (ax > hw0 || az > hd0) return null;
+
+  // Tier 1 (lower sweeping pagoda roof)
+  const h1 = isMain ? 2.55 : 2.3;
+  const r1 = Math.max(ax / hw0, az / hd0);
+  const t1 = Math.max(0, Math.min(1, (1 - r1) / (1 - 0.58)));
+  let roofY = hall.floorH + wallH + 0.14 + h1 * t1 - 0.24 * Math.sin(t1 * Math.PI);
+
+  // Tier 2 (upper pagoda roof + golden ridge peak)
+  const hw2 = hall.width * 0.36;
+  const hd2 = hall.depth * 0.35;
+  if (ax <= hw2 && az <= hd2) {
+    const r2 = Math.max(ax / hw2, az / hd2);
+    const t2 = Math.max(0, Math.min(1, (1 - r2) / (1 - 0.22)));
+    const y2 = hall.floorH + wallH + (isMain ? 2.48 : 2.25) + 2.15 * t2 - 0.2 * Math.sin(t2 * Math.PI);
+    if (y2 > roofY) roofY = y2;
+  }
+
+  // Observatory hemispherical dome crown
+  if (hall.withDome) {
+    const dr = Math.hypot(lx, lz);
+    if (dr < 3.1) {
+      const domeTop = hall.floorH + wallH + 4.25 + Math.sqrt(Math.max(0, 3.1 * 3.1 - dr * dr));
+      if (domeTop > roofY) roofY = domeTop;
+    }
+  }
+  return roofY;
+}
+
+export function sampleIslandGround(x, z, refY = null) {
+  const hasRefY = Number.isFinite(refY);
+  // Solid walkable roofs + elevated interior floorboards for all 6 enlarged walk-in houses
   for (const hall of GRAND_HALLS) {
     const { lx, lz } = toHallLocal(hall, x, z);
+    const isMain = hall.id === 'grand-hall';
+    const wallH = isMain ? 5.6 : 4.8;
+    const roofY = sampleGrandHallRoofY(hall, lx, lz);
+    if (roofY !== null && hasRefY && refY >= hall.floorH + wallH - 1.15) {
+      return { walkable: true, height: roofY, onRoof: true, zone: { id: hall.id, name: `Atap ${hall.name}` } };
+    }
     if (
       Math.abs(lx) <= hall.width * 0.5 + 0.5
       && Math.abs(lz) <= hall.depth * 0.5 + 2.4
@@ -496,7 +574,12 @@ export function sampleIslandGround(x, z) {
       const insideRoom = Math.abs(lx) <= hall.width * 0.5 && Math.abs(lz) <= hall.depth * 0.5;
       const onPorch = Math.abs(lx) <= hall.doorWidth * 0.78 && lz >= hall.depth * 0.5 && lz <= hall.depth * 0.5 + 2.4;
       if (insideRoom) {
-        return { walkable: true, height: hall.floorH + 0.14, zone: { id: hall.id, name: `Di Dalam ${hall.name}` } };
+        return {
+          walkable: true,
+          height: hall.floorH + 0.14,
+          ceilingY: roofY !== null ? hall.floorH + wallH - 0.15 : null,
+          zone: { id: hall.id, name: `Di Dalam ${hall.name}` },
+        };
       }
       if (onPorch) {
         const t = 1 - Math.max(0, Math.min(1, (lz - hall.depth * 0.5) / 2.4));
@@ -508,6 +591,13 @@ export function sampleIslandGround(x, z) {
   for (const br of BRIDGES) {
     const hit = sampleBridgeSurface(br, x, z);
     if (hit) {
+      if (hasRefY && refY < hit.height - 0.85) {
+        const seaH = sampleTerrainHeight(x, z);
+        if (seaH >= -0.22) {
+          return { walkable: true, height: seaH, ceilingY: hit.height - 0.2, zone: { id: 'terrain', name: resolveZoneName(x, z) } };
+        }
+        return { walkable: false, height: seaH, ceilingY: hit.height - 0.2, zone: { id: 'ocean', name: 'Kanal Kota Festival' } };
+      }
       return { walkable: true, height: hit.height, zone: { id: br.id, name: hit.name } };
     }
   }
@@ -517,8 +607,37 @@ export function sampleIslandGround(x, z) {
     return { walkable: true, height: 1.66, zone: { id: 'pier', name: 'Dermaga Kapal Phinisi' } };
   }
 
+  // Gateway of India walkable raised plinth & front/back stairs on Pulau India (-94, 34)
+  const gdx = Math.abs(x - (-94));
+  const gdz = Math.abs(z - 34);
+  if (gdx <= 7.8 && gdz <= 5.4) {
+    const baseY = sampleTerrainHeight(-94, 34);
+    const stairT = gdz <= 3.1 ? 1 : Math.max(0, 1 - (gdz - 3.1) / 2.3);
+    return {
+      walkable: true,
+      height: baseY + stairT * 0.9,
+      zone: { id: 'west-isle', name: 'Pulau India · Gateway of India' },
+    };
+  }
+
+  // Pendopo Joglo Nusantara solid roof + raised stone plinth on Pulau Indonesia (-32, 104)
+  const jdx = Math.abs(x - (-32));
+  const jdz = Math.abs(z - 104);
+  if (jdx <= 7.8 && jdz <= 8.4) {
+    const baseY = sampleTerrainHeight(-32, 104);
+    if (hasRefY && jdx <= 6.8 && jdz <= 6.8 && refY >= baseY + 3.6) {
+      const rNorm = Math.max(jdx, jdz) / 6.8;
+      const jogloRoofY = baseY + 4.2 + (1 - rNorm) * 5.8;
+      return { walkable: true, height: jogloRoofY, onRoof: true, zone: { id: 'joglo', name: 'Atap Pendopo Joglo · Pulau Indonesia' } };
+    }
+    const stepX = Math.max(0, jdx - 6.7) / 1.1;
+    const stepZ = Math.max(0, jdz - 7.3) / 1.1;
+    const ramp = 1 - Math.min(1, Math.max(stepX, stepZ));
+    return { walkable: true, height: baseY + ramp * 0.56, zone: { id: 'joglo', name: 'Pendopo Joglo · Pulau Indonesia' } };
+  }
+
   const h = sampleTerrainHeight(x, z);
-  if (h >= 0.12) {
+  if (h >= -0.22) {
     return { walkable: true, height: h, zone: { id: 'terrain', name: resolveZoneName(x, z) } };
   }
   return { walkable: false, height: h, zone: { id: 'ocean', name: 'Kanal Kota Festival' } };
@@ -568,8 +687,8 @@ const OVERCAST_SKY_FRAG = /* glsl */`
 
   float sFbm(vec2 p) {
     float v = 0.0;
-    float a = 0.52;
-    for (int i = 0; i < 5; i++) {
+    float a = 0.56;
+    for (int i = 0; i < 3; i++) {
       v += a * sNoise(p);
       p = p * 2.08 + vec2(13.7, 29.3);
       a *= 0.48;
@@ -579,7 +698,7 @@ const OVERCAST_SKY_FRAG = /* glsl */`
 
   float sBillow(vec2 p) {
     float n = sFbm(p);
-    return smoothstep(0.28, 0.86, n * 0.82 + (1.0 - abs(sNoise(p * 2.4) * 2.0 - 1.0)) * 0.24);
+    return smoothstep(0.26, 0.84, n * 1.05);
   }
 
   void main() {
@@ -635,7 +754,7 @@ const OVERCAST_SKY_FRAG = /* glsl */`
     if (d.y > -0.05) {
       float horizonFade = smoothstep(-0.02, 0.09, d.y);
       vec2 ciProj = d.xz / (max(d.y, 0.10) + 0.30);
-      float cirrus = sFbm(vec2(ciProj.x * 0.65 + uTime * 0.008, ciProj.y * 2.2 - uTime * 0.004));
+      float cirrus = sNoise(vec2(ciProj.x * 1.15 + uTime * 0.008, ciProj.y * 3.2 - uTime * 0.004));
       float cirrusMask = smoothstep(0.54, 0.88, cirrus) * (1.0 - smoothstep(0.58, 1.0, ny)) * horizonFade;
       vec3 cirrusCol = mix(uMid, uCloudLight, 0.86) + uSunColor * pow(sd, 3.0) * 0.35;
       baseSky = mix(baseSky, cirrusCol, cirrusMask * (0.28 + 0.16 * (1.0 - isMoon)));
@@ -644,13 +763,13 @@ const OVERCAST_SKY_FRAG = /* glsl */`
       vec2 proj = d.xz / (max(d.y, 0.08) + 0.22);
       vec2 drift = vec2(uTime * 0.012, uTime * 0.006);
       vec2 warp = vec2(
-        sFbm(proj * 0.65 + drift * 0.5),
-        sFbm(proj * 0.65 + vec2(5.2, 1.3) - drift * 0.4)
-      ) * 0.26;
+        sNoise(proj * 0.85 + drift * 0.5),
+        sNoise(proj * 0.85 + vec2(5.2, 1.3) - drift * 0.4)
+      ) * 0.24;
       float density = sBillow(proj * 0.92 + warp + drift);
       vec2 sunStep = normalize(sunDir.xz + vec2(0.0001)) * 0.18;
-      float dTowardSun = sBillow((proj + sunStep) * 0.92 + warp + drift);
-      float litTop = clamp((density - dTowardSun) * 3.4 + 0.58, 0.0, 1.0);
+      float dTowardSun = sNoise((proj + sunStep) * 1.25 + warp + drift);
+      float litTop = clamp((density - dTowardSun) * 2.8 + 0.62, 0.0, 1.0);
       float puffMask = smoothstep(0.42, 0.72, density);
       vec3 shadeCol = mix(uCloudDark, uMid, 0.22);
       vec3 cloudCol = mix(shadeCol, uCloudLight, smoothstep(0.18, 0.88, litTop * 0.78 + (1.0 - ny) * 0.22));
@@ -661,7 +780,7 @@ const OVERCAST_SKY_FRAG = /* glsl */`
 
       // Dreamy glowing horizon cloud sea wrapping behind the volcano silhouette
       float seaBand = smoothstep(0.28, 0.03, d.y) * smoothstep(-0.04, 0.04, d.y);
-      float seaTex = sFbm(vec2(d.x * 2.6 + d.z * 1.7 + uTime * 0.008, d.y * 8.0 + d.z * 0.9 + 1.1));
+      float seaTex = sNoise(vec2(d.x * 3.8 + d.z * 2.5 + uTime * 0.008, d.y * 9.0 + d.z * 1.1 + 1.1));
       float seaMask = seaBand * smoothstep(0.32, 0.78, seaTex + 0.18) * (0.62 - 0.22 * isMoon);
       vec3 seaCol = mix(uHorizon, uCloudLight, 0.65) + uSunColor * pow(sd, 2.5) * 0.35 * (1.0 - isMoon);
       baseSky = mix(baseSky, seaCol, seaMask);
@@ -734,6 +853,7 @@ function createSkyDomeAndStars(scene, preset, initialMood = 'senja') {
     depthWrite: false,
   });
   const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+  skyMesh.layers.enable(REFLECTION_LAYER);
   scene.add(skyMesh);
 
   // Crisp twinkling multi-size, multi-color starfield
@@ -952,6 +1072,7 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
   uniform vec3 uFogColor;
   uniform float uFogDensity;
   uniform float uNight;
+  uniform float uQuality;
 
   varying vec3 vWorldPos;
   varying vec3 vGerstnerNormal;
@@ -1011,11 +1132,17 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
     return texture2D(uHeightMap, uv).r * 10.0 - 3.0;
   }
 
-  // Tri-layer rotated tiling normal map (Three.js MIT waternormals.png) — zero striping or grid repetition
+  // Adaptive multi-layer rotated tiling normal map (1 tap on low, 2 on medium, 3 on high/ultra)
   vec3 sampleWaterNormal(vec2 p, float t) {
     vec2 n1 = texture2D(uNormalMap, p * 0.026 + vec2(t * 0.018, t * 0.012)).rg * 2.0 - 1.0;
+    if (uQuality < 0.25) {
+      return vec3(n1.x * 0.72, n1.y * 0.72, 1.0);
+    }
     mat2 rot1 = mat2(0.7986, -0.6018, 0.6018, 0.7986);
     vec2 n2 = texture2D(uNormalMap, (rot1 * p) * 0.049 + vec2(-t * 0.014, t * 0.022)).rg * 2.0 - 1.0;
+    if (uQuality < 0.75) {
+      return vec3(n1.x * 0.58 + n2.x * 0.36, n1.y * 0.58 + n2.y * 0.36, 1.0);
+    }
     mat2 rot2 = mat2(0.9205, 0.3907, -0.3907, 0.9205);
     vec2 n3 = texture2D(uNormalMap, (rot2 * p) * 0.112 + vec2(t * 0.028, -t * 0.019)).rg * 2.0 - 1.0;
     return vec3(
@@ -1050,21 +1177,17 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
     vec3 waterCol = mix(uDeepColor, uMidColor, clamp(absorb.g, 0.0, 1.0));
     waterCol = mix(waterCol, uShallowColor, clamp(absorb.r * 0.95, 0.0, 1.0));
 
-    // Domain-warped fine chromatic Voronoi caustics across shallow sandy island coves
-    if (depth < 3.1) {
-      vec2 baseUv = xz * 0.82 + N.xz * 0.18;
-      vec2 warp = vec2(
-        vnoise(baseUv * 1.1 + vec2(uTime * 0.22, -uTime * 0.18)),
-        vnoise(baseUv * 1.1 + vec2(4.3 - uTime * 0.16, 1.7 + uTime * 0.21))
-      ) - 0.5;
-      vec2 cUv = baseUv + warp * 0.62;
-      float cR = voronoiCaustic(cUv + vec2(0.028, 0.0), uTime);
-      float cG = voronoiCaustic(cUv, uTime + 0.09);
-      float cB = voronoiCaustic(cUv - vec2(0.028, 0.018), uTime + 0.18);
-      float cFine = voronoiCaustic(cUv * 1.7 + vec2(2.1, -1.4), uTime * 1.15);
-      vec3 caustic = mix(vec3(cR, cG, cB), vec3(cFine), 0.35);
-      float shallowMask = (1.0 - smoothstep(0.10, 2.95, depth)) * (1.0 - uNight * 0.64);
-      waterCol += caustic * uSunColor * shallowMask * 0.24;
+    // Tiered shallow-water caustics (0 Voronoi loops on low, 1 on medium, 2 on high/ultra)
+    if (uQuality >= 0.25 && depth < 3.0) {
+      vec2 cUv = xz * 0.82 + N.xz * 0.24;
+      float cMain = voronoiCaustic(cUv, uTime);
+      vec3 caustic = vec3(cMain);
+      if (uQuality >= 0.75) {
+        float cAlt = voronoiCaustic(cUv * 1.45 + vec2(1.7, -1.1), uTime * 1.12);
+        caustic = mix(vec3(cMain, cMain * 0.98, cAlt), vec3(cAlt), 0.32);
+      }
+      float shallowMask = (1.0 - smoothstep(0.10, 2.9, depth)) * (1.0 - uNight * 0.64);
+      waterCol += caustic * uSunColor * shallowMask * 0.22;
     }
 
     // Subsurface turquoise glow through sunlit wave peaks + directional diffuse
@@ -1096,16 +1219,21 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
     float specSparkle = pow(NdotH, 290.0) * (1.65 - uNight * 0.50);
     col += uSunColor * (specBroad + specSparkle);
 
-    // Organic domain-warped shoreline surf foam + crisp contact lapping ring + crest whitecaps
+    // Organic shoreline surf foam (lightweight analytic wave on low, fbm-warped on medium+)
     float foamAmt = 0.0;
     if (depth < 1.65) {
-      float fBase = fbm2(xz * 0.48 + vec2(uTime * 0.16, -uTime * 0.14));
-      float fFine = vnoise(xz * 1.65 - vec2(uTime * 0.22, uTime * 0.18));
       float edgeMask = 1.0 - smoothstep(0.02, 1.55, depth);
-      float lap = sin(depth * 10.5 - uTime * 1.9 + fBase * 5.6);
-      float shoreFoam = smoothstep(0.32, 0.84, lap) * edgeMask * smoothstep(0.20, 0.72, fBase * 0.7 + fFine * 0.38);
-      float contactFoam = (1.0 - smoothstep(0.0, 0.38, depth)) * smoothstep(0.14, 0.58, fBase * 0.55 + fFine * 0.55);
-      foamAmt = max(shoreFoam * 0.86, contactFoam * 0.94);
+      if (uQuality < 0.25) {
+        float lap = sin(depth * 10.5 - uTime * 1.9 + (xz.x + xz.y) * 0.28);
+        foamAmt = max(smoothstep(0.42, 0.88, lap) * edgeMask * 0.72, (1.0 - smoothstep(0.0, 0.34, depth)) * 0.68);
+      } else {
+        float fBase = fbm2(xz * 0.48 + vec2(uTime * 0.16, -uTime * 0.14));
+        float fFine = vnoise(xz * 1.65 - vec2(uTime * 0.22, uTime * 0.18));
+        float lap = sin(depth * 10.5 - uTime * 1.9 + fBase * 5.6);
+        float shoreFoam = smoothstep(0.32, 0.84, lap) * edgeMask * smoothstep(0.20, 0.72, fBase * 0.7 + fFine * 0.38);
+        float contactFoam = (1.0 - smoothstep(0.0, 0.38, depth)) * smoothstep(0.14, 0.58, fBase * 0.55 + fFine * 0.55);
+        foamAmt = max(shoreFoam * 0.86, contactFoam * 0.94);
+      }
     }
     float whitecap = smoothstep(0.14, 0.26, vWaveHeight + length(tn.xy) * 0.06) * 0.20 * distFade;
     foamAmt = clamp(foamAmt + whitecap, 0.0, 0.92);
@@ -1138,8 +1266,9 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
   const heightMapTex = buildTerrainHeightMapTexture();
   const fallbackNormalTex = createFlatNormalFallback();
   let loadedNormalTex = null;
+  let reflectionEnabled = Boolean(enableReflection);
 
-  const reflectionRT = enableReflection
+  let reflectionRT = reflectionEnabled
     ? new THREE.WebGLRenderTarget(reflSize, reflSize, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
@@ -1151,8 +1280,14 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
 
   const textureMatrix = new THREE.Matrix4();
   const reflCamera = new THREE.PerspectiveCamera();
-  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -waterY + 0.06);
+  reflCamera.layers.set(REFLECTION_LAYER);
+  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -waterY + 0.04);
+  const _clipPlaneView = new THREE.Plane();
+  const _clipVec = new THREE.Vector4();
+  const _qVec = new THREE.Vector4();
   const _camPos = new THREE.Vector3();
+  const _lastReflPos = new THREE.Vector3(9999, 9999, 9999);
+  const _lastReflQuat = new THREE.Quaternion(0, 0, 0, 1);
   const _fwd = new THREE.Vector3();
   const _up = new THREE.Vector3();
   const _tgt = new THREE.Vector3();
@@ -1182,6 +1317,7 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
     uFogColor: { value: new THREE.Color(preset.fog) },
     uFogDensity: { value: 0.00145 },
     uNight: { value: preset.night || 0 },
+    uQuality: { value: 0.5 },
   };
 
   let loadedOuterOceanTex = null;
@@ -1192,7 +1328,7 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
     new Promise(resolve => {
       const loader = new THREE.TextureLoader();
       loader.load(
-        '/landing/media/minigame/world/waternormals.png',
+        '/landing/media/minigame/world/waternormals.webp',
         tex => {
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
@@ -1211,7 +1347,7 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
     new Promise(resolve => {
       const loader = new THREE.TextureLoader();
       loader.load(
-        '/landing/media/minigame/world/ocean-outer-2d.png',
+        '/landing/media/minigame/world/ocean-outer-2d.webp',
         tex => {
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
@@ -1328,22 +1464,24 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
   let isRenderingReflection = false;
   let reflFrame = 0;
   waterMesh.onBeforeRender = (ren, scn, cam) => {
-    if (!reflectionRT || isRenderingReflection || !cam?.isPerspectiveCamera) return;
-    // Update reflection every other frame after initial frame to halve planar GPU cost
-    if (reflFrame > 0 && (reflFrame++ & 1) === 1) return;
-    if (reflFrame === 0) reflFrame = 1;
+    if (!reflectionEnabled || !reflectionRT || isRenderingReflection || !cam?.isPerspectiveCamera) return;
     cam.getWorldPosition(_camPos);
     if (_camPos.y <= waterY + 0.08) {
       uniforms.uHasRefl.value = 0.0;
       return;
     }
+    const moved = _camPos.distanceToSquared(_lastReflPos) > 0.04
+      || Math.abs(cam.quaternion.dot(_lastReflQuat)) < 0.99985;
+    const step = moved ? 3 : 10;
+    if (reflFrame > 0 && (reflFrame++ % step) !== 0) return;
+    if (reflFrame === 0) reflFrame = 1;
+    _lastReflPos.copy(_camPos);
+    _lastReflQuat.copy(cam.quaternion);
 
     isRenderingReflection = true;
     const prevRT = ren.getRenderTarget();
     const prevShadowAuto = ren.shadowMap.autoUpdate;
-    const prevClips = ren.clippingPlanes;
     const prevXr = ren.xr?.enabled;
-    const skippedPrev = reflectionSkip.map(obj => obj?.visible);
 
     try {
       reflCamera.position.set(_camPos.x, 2 * waterY - _camPos.y, _camPos.z);
@@ -1370,11 +1508,27 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
       textureMatrix.multiply(reflCamera.projectionMatrix);
       textureMatrix.multiply(reflCamera.matrixWorldInverse);
 
+      _clipPlaneView.copy(clipPlane).applyMatrix4(reflCamera.matrixWorldInverse);
+      _clipVec.set(_clipPlaneView.normal.x, _clipPlaneView.normal.y, _clipPlaneView.normal.z, _clipPlaneView.constant);
+      const pm = reflCamera.projectionMatrix;
+      _qVec.set(
+        (Math.sign(_clipVec.x) + pm.elements[8]) / pm.elements[0],
+        (Math.sign(_clipVec.y) + pm.elements[9]) / pm.elements[5],
+        -1.0,
+        (1.0 + pm.elements[10]) / pm.elements[14]
+      );
+      const denom = _clipVec.dot(_qVec);
+      if (Math.abs(denom) > 1e-4) {
+        _clipVec.multiplyScalar(2.0 / denom);
+        pm.elements[2] = _clipVec.x;
+        pm.elements[6] = _clipVec.y;
+        pm.elements[10] = _clipVec.z + 1.0;
+        pm.elements[14] = _clipVec.w;
+      }
+
       waterMesh.visible = false;
       horizonOcean.visible = false;
-      reflectionSkip.forEach(obj => { if (obj) obj.visible = false; });
       ren.shadowMap.autoUpdate = false;
-      ren.clippingPlanes = [clipPlane];
       if (ren.xr) ren.xr.enabled = false;
 
       ren.setRenderTarget(reflectionRT);
@@ -1385,9 +1539,7 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
     } finally {
       waterMesh.visible = true;
       horizonOcean.visible = true;
-      reflectionSkip.forEach((obj, i) => { if (obj) obj.visible = skippedPrev[i]; });
       ren.shadowMap.autoUpdate = prevShadowAuto;
-      ren.clippingPlanes = prevClips;
       if (ren.xr && prevXr !== undefined) ren.xr.enabled = prevXr;
       ren.setRenderTarget(prevRT);
       isRenderingReflection = false;
@@ -1431,10 +1583,33 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
     horizonRingMat.dispose();
   }
 
-  return { waterMat, waterTex: heightMapTex, ready, update, dispose };
+  function setReflectionEnabled(flag) {
+    reflectionEnabled = Boolean(flag);
+    if (reflectionEnabled && !reflectionRT) {
+      reflectionRT = new THREE.WebGLRenderTarget(reflSize, reflSize, {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        format: THREE.RGBAFormat,
+        type: THREE.UnsignedByteType,
+        depthBuffer: true,
+      });
+      uniforms.uReflectionTex.value = reflectionRT.texture;
+    }
+    if (!reflectionEnabled) {
+      uniforms.uHasRefl.value = 0.0;
+    } else {
+      reflFrame = 0;
+    }
+  }
+
+  function setQualityTier(presetName = 'medium') {
+    uniforms.uQuality.value = presetName === 'low' ? 0.0 : ((presetName === 'high' || presetName === 'ultra') ? 1.0 : 0.5);
+  }
+
+  return { waterMat, waterTex: heightMapTex, ready, update, dispose, setReflectionEnabled, setQualityTier };
 }
 
-function computeTerrainColorAt(vx, vy, vz, ny, pal, out) {
+function computeTerrainColorAt(vx, vy, vz, ny, pal, out, pathTmp) {
   const mottling = Math.sin(vx * 0.09) * Math.cos(vz * 0.10) * 0.5 + 0.5;
   const fine = Math.sin(vx * 0.28 + vz * 0.26) * 0.5 + 0.5;
   if (vy < -0.45) return out.copy(pal.seabed);
@@ -1447,37 +1622,78 @@ function computeTerrainColorAt(vx, vy, vz, ny, pal, out) {
   if (beachMix > 0) out.lerp(pal.beach, beachMix);
   if (ny < 0.92) out.lerp(pal.cliff, smoothstep(0.92, 0.74, ny) * 0.55);
   const pf = samplePathFactor(vx, vz);
-  if (pf > 0.02) out.lerp(pal.path.clone().lerp(pal.pathDark, fine * 0.35), pf * 0.88);
+  if (pf > 0.02) out.lerp(pathTmp.copy(pal.path).lerp(pal.pathDark, fine * 0.35), pf * 0.88);
   return out;
 }
 
 function createSculptedTerrainGroup(snowUniform = null, groundTex = null) {
   const group = new THREE.Group();
-  // Higher density (1.9 m/vertex) across the compact canal town keeps shorelines razor-crisp
-  const geo = new THREE.PlaneGeometry(420, 420, 220, 220);
-  geo.rotateX(-Math.PI / 2);
-  const pos = geo.getAttribute('position');
-  for (let i = 0; i < pos.count; i++) pos.setY(i, sampleTerrainHeight(pos.getX(i), pos.getZ(i)));
-  pos.needsUpdate = true;
-  geo.computeVertexNormals();
-  const norm = geo.getAttribute('normal');
-  const colors = new Float32Array(pos.count * 3);
+  const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
+  if (snowUniform) enhanceTerrainMaterial(terrainMat, snowUniform, groundTex);
   const pal = {
     seabed: new THREE.Color(0x4b7f8c), wetSand: new THREE.Color(0xcab68b), beach: new THREE.Color(0xe8d7af),
     meadow: new THREE.Color(0x74ae64), sunlitGrass: new THREE.Color(0x8bc26f), moss: new THREE.Color(0x5c9658),
     hilltop: new THREE.Color(0x82b969), cliff: new THREE.Color(0x8d8779), path: new THREE.Color(0xdccdb0), pathDark: new THREE.Color(0xcab999),
   };
   const out = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    computeTerrainColorAt(pos.getX(i), pos.getY(i), pos.getZ(i), norm.getY(i), pal, out);
-    colors[i * 3] = out.r; colors[i * 3 + 1] = out.g; colors[i * 3 + 2] = out.b;
+  const pathTmp = new THREE.Color();
+
+  // Seamless 4x4 terrain tile grid (105m x 105m per tile, analytical normals prevent edge seams)
+  const tilesPerSide = 4;
+  const totalSpan = 420;
+  const tileSpan = totalSpan / tilesPerSide;
+  const segsPerTile = 42;
+  const eps = 1.25;
+  const terrainTiles = [];
+
+  for (let tz = 0; tz < tilesPerSide; tz++) {
+    for (let tx = 0; tx < tilesPerSide; tx++) {
+      const cx = -totalSpan * 0.5 + (tx + 0.5) * tileSpan;
+      const cz = -totalSpan * 0.5 + (tz + 0.5) * tileSpan;
+      const geo = new THREE.PlaneGeometry(tileSpan, tileSpan, segsPerTile, segsPerTile);
+      geo.rotateX(-Math.PI / 2);
+      const pos = geo.getAttribute('position');
+      const norm = geo.getAttribute('normal');
+      const colors = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) {
+        const wx = cx + pos.getX(i);
+        const wz = cz + pos.getZ(i);
+        const wy = sampleTerrainHeight(wx, wz);
+        pos.setY(i, wy);
+        const hL = sampleTerrainHeight(wx - eps, wz);
+        const hR = sampleTerrainHeight(wx + eps, wz);
+        const hD = sampleTerrainHeight(wx, wz - eps);
+        const hU = sampleTerrainHeight(wx, wz + eps);
+        const nx = hL - hR;
+        const ny = 2 * eps;
+        const nz = hD - hU;
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        const nny = ny / nl;
+        norm.setXYZ(i, nx / nl, nny, nz / nl);
+        computeTerrainColorAt(wx, wy, wz, nny, pal, out, pathTmp);
+        colors[i * 3] = out.r; colors[i * 3 + 1] = out.g; colors[i * 3 + 2] = out.b;
+      }
+      pos.needsUpdate = true;
+      norm.needsUpdate = true;
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.computeBoundingSphere();
+
+      const tile = new THREE.Mesh(geo, terrainMat);
+      tile.name = `Terrain_Archipelago_Tile_${tx}_${tz}`;
+      tile.position.set(cx, 0, cz);
+      tile.receiveShadow = true;
+      tile.castShadow = false;
+      tile.layers.enable(REFLECTION_LAYER);
+      group.add(tile);
+      terrainTiles.push({
+        obj: tile,
+        x: cx,
+        y: 1.5,
+        z: cz,
+        radius: Math.hypot(tileSpan * 0.5, tileSpan * 0.5) + 4,
+      });
+    }
   }
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
-  if (snowUniform) enhanceTerrainMaterial(terrainMat, snowUniform, groundTex);
-  const terrainMesh = new THREE.Mesh(geo, terrainMat);
-  terrainMesh.name = 'Terrain_Archipelago'; terrainMesh.receiveShadow = true; terrainMesh.castShadow = false;
-  group.add(terrainMesh);
   // Compact seafloor apron beneath the active lagoon (2D horizon ring covers beyond 192m)
   const seabedMat = new THREE.MeshStandardMaterial({ color: 0x205266, roughness: 1.0, metalness: 0.0 });
   const seabedApron = new THREE.Mesh(new THREE.CircleGeometry(224, 56), seabedMat);
@@ -1494,7 +1710,7 @@ function createSculptedTerrainGroup(snowUniform = null, groundTex = null) {
   foam.rotation.x = -Math.PI / 2; foam.scale.set(23.8, 23.8, 1); foam.position.set(0, -0.01, 0);
   group.add(foam);
   foamRings.push({ mesh: foam, mat: ringMat, rx: 23.8, rz: 23.8, phase: 0 });
-  return { group, foamRings };
+  return { group, foamRings, terrainTiles };
 }
 
 function resolveCircleCollider(c, pos, vel) {
@@ -1535,18 +1751,60 @@ function resolveBoxCollider(c, pos, vel) {
 }
 
 function createColliderWorld() {
-  const colliders = [];
-  const addCircle = (x, z, r, h) => colliders.push({ kind: 'circle', x, z, r: r + PLAYER_RADIUS, h: h ?? sampleTerrainHeight(x, z) + 4.5 });
-  const addBox = (x, z, halfW, halfD, ry = 0, h) => colliders.push({
-    kind: 'box', x, z, hx: halfW, hz: halfD, cos: Math.cos(-ry), sin: Math.sin(-ry),
-    cosInv: Math.cos(ry), sinInv: Math.sin(ry), h: h ?? sampleTerrainHeight(x, z) + 4.5,
-  });
+  const CELL = 16;
+  const grid = new Map();
+  let stamp = 0;
+
+  const cellKey = (cx, cz) => ((cx + 1024) << 12) | (cz + 1024);
+  const insertGrid = (item, minX, maxX, minZ, maxZ) => {
+    const x0 = Math.floor((minX - PLAYER_RADIUS) / CELL);
+    const x1 = Math.floor((maxX + PLAYER_RADIUS) / CELL);
+    const z0 = Math.floor((minZ - PLAYER_RADIUS) / CELL);
+    const z1 = Math.floor((maxZ + PLAYER_RADIUS) / CELL);
+    for (let cx = x0; cx <= x1; cx++) {
+      for (let cz = z0; cz <= z1; cz++) {
+        const k = cellKey(cx, cz);
+        let bucket = grid.get(k);
+        if (!bucket) { bucket = []; grid.set(k, bucket); }
+        bucket.push(item);
+      }
+    }
+  };
+
+  const addCircle = (x, z, r, h, minY = -Infinity) => {
+    const item = { kind: 'circle', x, z, r: r + PLAYER_RADIUS, h: h ?? sampleTerrainHeight(x, z) + 4.5, minY, active: true, _stamp: 0 };
+    insertGrid(item, x - r, x + r, z - r, z + r);
+    return item;
+  };
+  const addBox = (x, z, halfW, halfD, ry = 0, h, minY = -Infinity) => {
+    const c = Math.cos(ry);
+    const s = Math.sin(ry);
+    const extX = Math.abs(c) * halfW + Math.abs(s) * halfD;
+    const extZ = Math.abs(s) * halfW + Math.abs(c) * halfD;
+    const item = {
+      kind: 'box', x, z, hx: halfW, hz: halfD, cos: Math.cos(-ry), sin: Math.sin(-ry),
+      cosInv: c, sinInv: s, h: h ?? sampleTerrainHeight(x, z) + 4.5, minY, active: true, _stamp: 0,
+    };
+    insertGrid(item, x - extX, x + extX, z - extZ, z + extZ);
+    return item;
+  };
   function resolve(pos, vel) {
     for (let pass = 0; pass < 2; pass++) {
-      for (const c of colliders) {
-        if (pos.y >= c.h) continue;
-        if (c.kind === 'circle') resolveCircleCollider(c, pos, vel);
-        else resolveBoxCollider(c, pos, vel);
+      const cx = Math.floor(pos.x / CELL);
+      const cz = Math.floor(pos.z / CELL);
+      stamp += 1;
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oz = -1; oz <= 1; oz++) {
+          const bucket = grid.get(cellKey(cx + ox, cz + oz));
+          if (!bucket) continue;
+          for (let i = 0; i < bucket.length; i++) {
+            const c = bucket[i];
+            if (!c.active || c._stamp === stamp || pos.y >= c.h || pos.y < c.minY) continue;
+            c._stamp = stamp;
+            if (c.kind === 'circle') resolveCircleCollider(c, pos, vel);
+            else resolveBoxCollider(c, pos, vel);
+          }
+        }
       }
     }
   }
@@ -1563,17 +1821,24 @@ function prepareCutoutGroup(obj) {
       : child.material.clone();
     const activeMats = Array.isArray(child.material) ? child.material : [child.material];
     for (const m of activeMats) {
-      m.transparent = true;
+      m.transparent = false;
+      m.depthWrite = true;
       m.opacity = 1;
     }
   });
 }
 
 function setObjectFade(obj, opacity) {
+  const isTransparent = opacity < 0.99;
   obj.traverse(child => {
     if (!child.isMesh || !child.material) return;
     const activeMats = Array.isArray(child.material) ? child.material : [child.material];
     for (const m of activeMats) {
+      if (m.transparent !== isTransparent) {
+        m.transparent = isTransparent;
+        m.depthWrite = !isTransparent;
+        m.needsUpdate = true;
+      }
       m.opacity = opacity;
     }
   });
@@ -1857,16 +2122,17 @@ function buildHallInteriorProps(ctx, isMain, hearthFlames) {
   if (isMain) {
     const mapPlate = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 2.0), new THREE.MeshStandardMaterial({ color: 0x1c4a3b, roughness: 0.5 }));
     mapPlate.position.set(0, 1.22, 0.2);
-    const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), mats.trimGoldMat); orb.position.set(0, 1.72, 0.2);
+    const orb = createGenshinStarMarker({ radius: 0.34, haloScale: 3.1 });
+    orb.position.set(0, 1.76, 0.2);
     grp.add(mapPlate, orb);
     for (const sx of [-1, 1]) {
       propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.1 }).then(c => { c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.6); grp.add(c); }));
       propPromises.push(spawnGlbProp('barrel.glb', { targetHeight: 1.05 }).then(b => { b.position.set(sx * (hw - 4.0), 0.14, -hd + 2.4); grp.add(b); }));
     }
   } else {
-    propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36 }).then(m => { m.position.set(-0.9, 1.18, 0.2); grp.add(m); }));
-    propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36 }).then(m => { m.position.set(0.9, 1.18, 0.2); grp.add(m); }));
-    propPromises.push(spawnGlbProp('bowl-soup.glb', { targetHeight: 0.46 }).then(m => { m.position.set(0, 1.18, 0.2); grp.add(m); }));
+    propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36, cast: false }).then(m => { m.position.set(-0.9, 1.18, 0.2); grp.add(m); }));
+    propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36, cast: false }).then(m => { m.position.set(0.9, 1.18, 0.2); grp.add(m); }));
+    propPromises.push(spawnGlbProp('bowl-soup.glb', { targetHeight: 0.46, cast: false }).then(m => { m.position.set(0, 1.18, 0.2); grp.add(m); }));
     for (const sx of [-1, 1]) propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.0 }).then(c => { c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.4); grp.add(c); }));
   }
   return flame;
@@ -1995,20 +2261,90 @@ function upgradeHallGlbMaterials(root, windowGlowMats, pbr) {
 function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spinningWheels) {
   const { grp, colliders, hall, floorH, wallH, hw, hd, mats, pbr, glowEffects } = ctx;
   const { width: W, depth: D, doorWidth } = hall;
-  const wallT = 0.6;
-  const addBoxCol = (lx, lz, w, d, h = wallH) => {
+  // Exact match to KayKit wall thickness (1.0m centered at ±(hw-0.32) / ±(hd-0.32)) + 4 square corner pillars
+  const wallT = 1.0;
+  const addBoxCol = (lx, lz, w, d, h = wallH, localRy = 0) => {
     const wp = fromHallLocal(hall, lx, lz);
-    colliders.addBox(wp.x, wp.z, w * 0.5, d * 0.5, -(hall.rotY || 0), floorH + h + 0.5);
+    const topH = h >= wallH ? floorH + wallH - 0.18 : floorH + h;
+    colliders.addBox(wp.x, wp.z, w * 0.5, d * 0.5, -((hall.rotY || 0) + localRy), topH);
   };
-  addBoxCol(0, -hd + wallT * 0.5, W, wallT);
-  addBoxCol(-hw + wallT * 0.5, 0, wallT, D);
-  addBoxCol(hw - wallT * 0.5, 0, wallT, D);
+  const addCircCol = (lx, lz, r, h = 2.0) => {
+    const wp = fromHallLocal(hall, lx, lz);
+    colliders.addCircle(wp.x, wp.z, r, floorH + h);
+  };
+  addBoxCol(0, -hd + 0.32, W + 0.36, wallT);
+  addBoxCol(-hw + 0.32, 0, wallT, D + 0.36);
+  addBoxCol(hw - 0.32, 0, wallT, D + 0.36);
   const sideW = (W - doorWidth) * 0.5;
-  addBoxCol(-hw + sideW * 0.5, hd - wallT * 0.5, sideW, wallT);
-  addBoxCol(hw - sideW * 0.5, hd - wallT * 0.5, sideW, wallT);
+  addBoxCol(-hw + sideW * 0.5, hd - 0.32, sideW + 0.18, wallT);
+  addBoxCol(hw - sideW * 0.5, hd - 0.32, sideW + 0.18, wallT);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      addBoxCol(sx * (hw - 0.12), sz * (hd - 0.12), 1.44, 1.44);
+    }
+  }
   addBoxCol(0, -hd + 1.55, 4.1, 2.0, 3.2);
   const tableW = isMain ? 4.8 : 3.8; const tableD = isMain ? 2.8 : 2.4;
   addBoxCol(0, 0.2, tableW, tableD, 1.5);
+
+  // Solid colliders for all interior standing lamps & themed furniture across all 6 Grand Halls
+  addCircCol(-hw + 2.2, hd - 2.6, 0.42, 2.6);
+  addCircCol(hw - 2.2, hd - 2.6, 0.42, 2.6);
+  if (hall.id === 'grand-hall') {
+    for (const lx of [-1.6, 0, 1.6]) {
+      addBoxCol(lx, -1.7, 0.72, 0.78, 1.2);
+      addBoxCol(lx, 2.1, 0.72, 0.78, 1.2);
+    }
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 9.2, -1.4, 3.2, 1.65, 1.3, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 7.4, -4.4, 1.8, 1.55, 1.3, sx * -0.5);
+      addBoxCol(sx * 7.0, -1.4, 1.65, 1.65, 1.4);
+      addBoxCol(sx * 11.4, 2.6, 2.65, 0.78, 2.2, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 7.2, -8.4, 2.45, 1.2, 2.1);
+    }
+    addBoxCol(-10.8, -7.8, 1.65, 1.85, 1.3, 0.45);
+    addBoxCol(10.6, -7.8, 3.3, 1.9, 2.0);
+    addBoxCol(10.2, 6.2, 1.85, 2.0, 2.0, -0.35);
+  } else if (hall.id === 'culinary-house') {
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 6.8, -6.4, 2.2, 2.25, 1.8);
+      addBoxCol(sx * 8.4, -1.6, 2.05, 2.2, 2.0, sx * -Math.PI * 0.5);
+      addCircCol(sx * 5.8, 3.8, 1.42, 1.1);
+      addCircCol(sx * 4.4, 3.8, 0.42, 1.2);
+      addCircCol(sx * 7.2, 3.8, 0.42, 1.2);
+    }
+    addBoxCol(-8.2, -6.4, 1.85, 1.95, 2.0, 0.2);
+    addCircCol(8.4, -6.2, 0.88, 2.2);
+  } else if (hall.id === 'sakura-house') {
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 9.2, 1.8, 2.4, 0.72, 2.0, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 6.8, -6.6, 2.2, 1.1, 2.0);
+    }
+  } else if (hall.id === 'windmill-house') {
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 1.8, 0.2, 0.75, 0.82, 1.2, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 7.8, -5.8, 1.95, 2.05, 2.0, sx * 0.4);
+      addCircCol(sx * 8.2, 2.2, 0.9, 2.2);
+      addBoxCol(sx * 8.2, -1.6, 2.4, 0.72, 2.0, sx * -Math.PI * 0.5);
+    }
+  } else if (hall.id === 'observatory-house') {
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 8.2, -1.4, 2.55, 0.76, 2.1, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 8.2, 2.8, 2.55, 0.76, 2.1, sx * -Math.PI * 0.5);
+      addBoxCol(sx * 6.4, -6.5, 2.3, 1.15, 2.0);
+      addBoxCol(sx * 4.2, 1.6, 1.75, 1.5, 1.3, sx * -0.9);
+    }
+    addBoxCol(-7.8, -6.0, 1.5, 1.7, 1.2, 0.4);
+  } else if (hall.id === 'harbor-house') {
+    for (const sx of [-1, 1]) {
+      addBoxCol(sx * 6.8, -5.8, 1.55, 1.35, 1.1, sx * 0.3);
+      addBoxCol(sx * 8.0, 2.6, 3.3, 1.9, 2.0);
+      addBoxCol(sx * 8.2, -1.8, 1.85, 1.95, 2.0, sx * -0.35);
+      addBoxCol(sx * 1.9, 0.2, 0.75, 0.82, 1.2, sx * -Math.PI * 0.5);
+    }
+    addBoxCol(-7.2, -6.4, 1.6, 1.75, 1.2, 0.5);
+    addBoxCol(6.2, -6.6, 2.3, 0.7, 2.0);
+  }
 
   const flame = new THREE.Mesh(
     new THREE.ConeGeometry(0.65, 1.32, 7),
@@ -2020,9 +2356,54 @@ function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spin
   hearthFlames.push({ flame, light: null, x: flameWorld.x, y: floorH + 1.5, z: flameWorld.z, phase: hall.x * 0.1 });
 
   if (isMain) {
-    const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), mats.trimGoldMat);
-    orb.position.set(0, 1.72, 0.2);
+    const orb = createGenshinStarMarker({ radius: 0.34, haloScale: 3.1 });
+    orb.position.set(0, 1.76, 0.2);
     grp.add(orb);
+  } else if (hall.id === 'observatory-house') {
+    const bookDesk = new THREE.Group();
+    bookDesk.name = 'ObservatoryQuizBook';
+    bookDesk.position.set(0, 1.18, 0.72);
+    const lectern = new THREE.Mesh(
+      new THREE.BoxGeometry(0.92, 0.12, 0.62),
+      new THREE.MeshStandardMaterial({ color: 0x6f4322, roughness: 0.65 }),
+    );
+    lectern.position.y = 0.06;
+    const coverMat = new THREE.MeshStandardMaterial({ color: 0x174538, roughness: 0.45, metalness: 0.2 });
+    const pageMat = new THREE.MeshStandardMaterial({ color: 0xf7ecd2, emissive: 0xffd58a, emissiveIntensity: 0.22, roughness: 0.75 });
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.05, 0.54), coverMat);
+    cover.position.set(0, 0.15, 0.02);
+    cover.rotation.x = 0.18;
+    const leftPage = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.46), pageMat);
+    leftPage.position.set(-0.19, 0.19, 0.02);
+    leftPage.rotation.set(0.18, 0, -0.09);
+    const rightPage = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.46), pageMat);
+    rightPage.position.set(0.19, 0.19, 0.02);
+    rightPage.rotation.set(0.18, 0, 0.09);
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.045, 0.48), mats.trimGoldMat);
+    spine.position.set(0, 0.175, 0.02);
+    spine.rotation.x = 0.18;
+    bookDesk.add(lectern, cover, leftPage, rightPage, spine);
+    grp.add(bookDesk);
+  } else if (hall.id === 'harbor-house') {
+    const parcel = new THREE.Group();
+    parcel.name = 'HarborCourierParcel';
+    parcel.position.set(0, 1.18, 0.72);
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0xb98249, roughness: 0.78 });
+    const ropeMat = new THREE.MeshStandardMaterial({ color: 0xf0d6a2, roughness: 0.65 });
+    const sealMat = new THREE.MeshStandardMaterial({ color: 0xb92f2b, emissive: 0x5c100e, emissiveIntensity: 0.35, roughness: 0.35 });
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.44, 0.56), boxMat);
+    crate.position.y = 0.22;
+    const bandA = new THREE.Mesh(new THREE.BoxGeometry(0.79, 0.46, 0.08), ropeMat);
+    bandA.position.y = 0.22;
+    const bandB = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.46, 0.59), ropeMat);
+    bandB.position.y = 0.22;
+    const waxSeal = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.04, 12), sealMat);
+    waxSeal.position.set(0, 0.46, 0);
+    const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.46, 10), ropeMat);
+    scroll.rotation.z = Math.PI / 2;
+    scroll.position.set(0.56, 0.07, 0.08);
+    parcel.add(crate, bandA, bandB, waxSeal, scroll);
+    grp.add(parcel);
   }
 
   for (const s of [-1, 1]) {
@@ -2061,6 +2442,47 @@ function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spin
   return flame;
 }
 
+function stripHallDoorwayPlanks(glbScene, hall) {
+  const hd = hall.depth * 0.5;
+  const maxAbsX = Math.min(2.45, hall.doorWidth * 0.52);
+  glbScene.updateMatrixWorld(true);
+  const invRoot = new THREE.Matrix4().copy(glbScene.matrixWorld).invert();
+  const toHall = new THREE.Matrix4();
+  const v0 = new THREE.Vector3();
+  const v1 = new THREE.Vector3();
+  const v2 = new THREE.Vector3();
+  glbScene.traverse(obj => {
+    if (!obj.isMesh || !obj.geometry?.attributes?.position) return;
+    const matName = Array.isArray(obj.material) ? obj.material.map(m => m?.name || '').join(',') : (obj.material?.name || '');
+    if (matName !== 'texture') return;
+    const pos = obj.geometry.attributes.position;
+    const idx = obj.geometry.index;
+    if (!idx) return;
+    toHall.multiplyMatrices(invRoot, obj.matrixWorld);
+    const src = idx.array;
+    const kept = [];
+    for (let i = 0; i < src.length; i += 3) {
+      const a = src[i];
+      const b = src[i + 1];
+      const c = src[i + 2];
+      v0.fromBufferAttribute(pos, a).applyMatrix4(toHall);
+      v1.fromBufferAttribute(pos, b).applyMatrix4(toHall);
+      v2.fromBufferAttribute(pos, c).applyMatrix4(toHall);
+      const cx = (v0.x + v1.x + v2.x) / 3;
+      const cy = (v0.y + v1.y + v2.y) / 3;
+      const cz = (v0.z + v1.z + v2.z) / 3;
+      const isStrayDoorPlank = Math.abs(cx) <= maxAbsX && cy >= -0.35 && cy <= 0.65 && cz >= hd + 0.9;
+      if (!isStrayDoorPlank) kept.push(a, b, c);
+    }
+    if (kept.length < src.length) {
+      const next = obj.geometry.clone();
+      next.setIndex(kept);
+      obj.geometry.dispose();
+      obj.geometry = next;
+    }
+  });
+}
+
 /* Enterable grand halls loaded from Blender+KayKit GLBs with procedural PBR upgrade and roof cutouts. */
 function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roofGroups, hearthFlames, spinningWheels, pbr, glowEffects }) {
   const { x, z, width: W, depth: D, floorH } = hall;
@@ -2075,6 +2497,7 @@ function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roof
   const glbPromise = spawnWorldGlbScene(`hall-${hall.id}.glb`)
     .then(glbScene => {
       upgradeHallGlbMaterials(glbScene, windowGlowMats, pbr);
+      stripHallDoorwayPlanks(glbScene, hall);
       const intNode = glbScene.getObjectByName(`Interior_${hall.id}`);
       const cutNode = glbScene.getObjectByName(`Cutout_${hall.id}`);
       if (intNode) while (intNode.children.length) grp.add(intNode.children[0]);
@@ -2181,16 +2604,22 @@ function buildFestivalBridge(parent, colliders, br, windowGlowMats, pbr, glowEff
   buildBridgeDeckAndAbutments(bridgeGrp, spec, mats);
   buildBridgeSideRails(bridgeGrp, spec, mats, pbr, glowEffects);
   parent.add(bridgeGrp);
-  const railOffset = br.halfW + 0.16; const maxH = Math.max(yA, yB) + br.arch + 1.6;
+  const railOffset = br.halfW + 0.16;
+  const maxH = Math.max(yA, yB) + br.arch + 1.6;
+  const railMinY = Math.min(yA, yB) - 0.25;
   const px = -dz / len; const pz = dx / len;
   for (const side of [-1, 1]) {
-    colliders.addBox((br.x1 + br.x2) * 0.5 + px * side * railOffset, (br.z1 + br.z2) * 0.5 + pz * side * railOffset, len * 0.48, 0.18, -ry, maxH);
+    colliders.addBox((br.x1 + br.x2) * 0.5 + px * side * railOffset, (br.z1 + br.z2) * 0.5 + pz * side * railOffset, len * 0.48, 0.18, -ry, maxH, railMinY);
+    const pilingOff = side * (br.halfW - 0.12) * 0.92;
+    for (const pt of [0.2, 0.42, 0.58, 0.8]) {
+      colliders.addCircle(br.x1 + dx * pt + px * pilingOff, br.z1 + dz * pt + pz * pilingOff, 0.28, archY(pt) + 0.1);
+    }
   }
 }
 
 const VILLAGE_BANNER_SPOTS = [
   ['banner-red.glb', 12.5, -12.5, Math.PI / 4], ['banner-green.glb', -12.5, -12.5, -Math.PI / 4],
-  ['banner-red.glb', 12.5, 12.5, -Math.PI / 4], ['banner-green.glb', -12.5, 12.5, Math.PI / 4],
+  ['banner-red.glb', 12.5, 12.5, -Math.PI / 4], ['banner-green.glb', -14.8, 12.2, Math.PI / 4],
   ['banner-red.glb', 9.0, -48.0, 0], ['banner-green.glb', -9.0, -48.0, 0],
   ['banner-red.glb', 48.0, -8.5, Math.PI / 2], ['banner-green.glb', 48.0, 8.5, Math.PI / 2],
   ['banner-red.glb', -48.0, -8.5, Math.PI / 2], ['banner-green.glb', -48.0, 8.5, Math.PI / 2],
@@ -2206,15 +2635,19 @@ function generateAvenueTreeSlots() {
   if (cachedAvenueTreeSlots) return cachedAvenueTreeSlots;
   const slots = [];
   const fixedClear = [
-    [0, 0, 21.0], [-56, -10, 4.8], [-56, 10, 4.6], [-72, 22, 4.8], [-62, 21, 3.8],
-    [-94, 34, 11.4], [-108, -40, 10.6], [-103.5, -29.5, 3.0], [-112.5, -29.5, 3.0],
+    [0, 0, 21.0], [-56, -10, 4.8], [-15, -50, 4.6], [-72, 22, 4.8], [12, 76, 3.8],
+    [-94, 34, 11.4], [-116, 17, 7.6], [-108, -38, 7.6], [-32, 104, 11.0], [-27.5, 93.5, 3.0], [-36.5, 93.5, 3.0], [-20, 104, 3.6],
     [0, 52, 5.2], [52, 0, 5.2], [-146, -24, 4.8],
-    [124, -14, 5.6], [38, -110, 5.2], [-126, 36, 5.2],
-    // District secondary buildings (Pagoda, Lighthouse, Pavilions, Cottages, Warehouse)
-    [98, 26, 8.2], [112, -38, 12.2], [76, 30, 6.8], [80, -36, 7.6],
-    [38, 110, 6.8], [-34, 100, 9.2], [30, 72, 7.4],
-    [36, -86, 7.2], [24, -116, 7.2], [-74, 52, 7.0],
+    [122, -16, 5.6], [38, -110, 5.2], [-126, 36, 5.2], [45, 92, 5.8],
+    // District secondary buildings (Pagoda, Kuil Jing'an, Lighthouse, Pavilions, Cottages)
+    [98, 26, 8.2], [34, -84, 12.2], [76, 30, 6.8], [80, -36, 7.6],
+    [38, 110, 6.8], [34, 72, 8.5],
+    [24, -116, 7.2], [-74, 52, 7.0],
     [-34, 74, 8.5], [-60, -22, 4.2], [18, 114, 4.2],
+    // Konsep 2: 1 Pulau = 1 Negara landmarks (Indonesia, Jepang, Tiongkok, India)
+    [-24, 125, 6.4], [11.5, 110, 4.6], [-32, 93.8, 3.0], [-26.8, 112.8, 3.2], [-37.2, 112.8, 3.4],
+    [114, 14, 7.6], [106, 4.5, 5.2], [58.5, 11.0, 3.6], [63.5, -18.5, 5.5], [69.5, -14.0, 3.2],
+    [0, -51.5, 6.2], [-22, -98, 6.8], [8, -108, 6.0], [-58, 12.5, 7.6],
   ];
   const insideHallZone = (x, z, padX, padBack, padFront) => GRAND_HALLS.some(hl => {
     const { lx, lz } = toHallLocal(hl, x, z);
@@ -2229,7 +2662,8 @@ function generateAvenueTreeSlots() {
     if (LANTERN_COORDS.some(l => Math.hypot(x - l.x, z - l.z) < 3.4)) return;
     if (slots.some(s => Math.hypot(x - s.x, z - s.z) < 5.0)) return;
     const scaleVar = 0.90 + ((idx * 37) % 100) / 420;
-    slots.push({ file, x, z, y: y - 0.16, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
+    const minY = sampleMinGroundY(x, z, 0.95);
+    slots.push({ file, x, z, y: minY - 0.28, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
   };
   let seedIdx = 0;
   for (const av of AVENUE_SPECS) {
@@ -2254,7 +2688,7 @@ function generateAvenueTreeSlots() {
     ['asia-sakura-tree.glb', 48, -16, 8.8], ['asia-sakura-tree.glb', 48, 16, 8.8],
     ['asia-sakura-tree.glb', 68, -28, 9.0], ['asia-sakura-tree.glb', 68, 28, 9.0],
     ['asia-coconut-palm.glb', -17, 48, 11.2], ['asia-coconut-palm.glb', 17, 48, 11.2],
-    ['asia-coconut-palm.glb', -32, 92, 11.2], ['asia-coconut-palm.glb', 32, 92, 11.2],
+    ['asia-coconut-palm.glb', -32, 92, 11.2], ['asia-coconut-palm.glb', 36, 92, 11.2],
     ['asia-mango-tree.glb', -48, -20, 8.2], ['asia-mango-tree.glb', -48, 20, 8.2],
     ['asia-bamboo-clump.glb', -24, -68, 9.0], ['asia-bamboo-clump.glb', -36, -82, 9.2],
     ['asia-bamboo-clump.glb', 28, -78, 8.8], ['asia-bamboo-clump.glb', 44, -92, 9.0],
@@ -2277,16 +2711,17 @@ function generateAvenueTreeSlots() {
     if (SEAT_SPOTS.some(s => Math.hypot(x - s.x, z - s.z) < 3.6)) return false;
     if (slots.some(s => Math.hypot(x - s.x, z - s.z) < 8.4)) return false;
     const scaleVar = 0.84 + ((idx * 53) % 100) / 310;
-    slots.push({ file, x, z, y: y - 0.16, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
+    const minY = sampleMinGroundY(x, z, 0.95);
+    slots.push({ file, x, z, y: minY - 0.28, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
     return true;
   };
   let fSeed = 202612;
   const frand = () => { fSeed = (fSeed * 1664525 + 1013904223) >>> 0; return fSeed / 4294967296; };
   const groves = [
-    { id: 'north-isle', x0: -94, x1: 72, z0: -146, z1: -50, target: 32, pick: r => (r < 0.56 ? ['asia-bamboo-clump.glb', 9.0] : ['asia-rain-tree.glb', 8.8]) },
-    { id: 'east-isle', x0: 48, x1: 158, z0: -78, z1: 72, target: 34, pick: r => (r < 0.82 ? ['asia-sakura-tree.glb', 8.8] : ['asia-bamboo-clump.glb', 8.2]) },
-    { id: 'south-isle', x0: -74, x1: 74, z0: 48, z1: 148, target: 30, pick: r => (r < 0.78 ? ['asia-coconut-palm.glb', 11.2] : ['asia-mango-tree.glb', 8.0]) },
-    { id: 'west-isle', x0: -176, x1: -48, z0: -80, z1: 76, target: 34, pick: r => (r < 0.52 ? ['asia-mango-tree.glb', 8.2] : ['asia-rain-tree.glb', 8.8]) },
+    { id: 'north-isle', x0: -94, x1: 72, z0: -146, z1: -50, target: 18, pick: r => (r < 0.56 ? ['asia-bamboo-clump.glb', 9.0] : ['asia-rain-tree.glb', 8.8]) },
+    { id: 'east-isle', x0: 48, x1: 158, z0: -78, z1: 72, target: 20, pick: r => (r < 0.82 ? ['asia-sakura-tree.glb', 8.8] : ['asia-bamboo-clump.glb', 8.2]) },
+    { id: 'south-isle', x0: -74, x1: 74, z0: 48, z1: 148, target: 18, pick: r => (r < 0.78 ? ['asia-coconut-palm.glb', 11.2] : ['asia-mango-tree.glb', 8.0]) },
+    { id: 'west-isle', x0: -176, x1: -48, z0: -80, z1: 76, target: 20, pick: r => (r < 0.52 ? ['asia-mango-tree.glb', 8.2] : ['asia-rain-tree.glb', 8.8]) },
   ];
   for (const gr of groves) {
     let added = 0;
@@ -2326,12 +2761,12 @@ function buildSignpostTexture(label) {
 function buildHubSignposts(g, colliders, pbr) {
   const postMat = new THREE.MeshStandardMaterial({ color: 0x5c3821, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.88 });
   const capMat = new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.32, metalness: 0.72 });
-  // Place 4 crisp signposts flanking the 4 bridge heads around the central Spawn Island
+  // Place 4 crisp country signposts flanking the 4 bridge heads around the central Spawn Island
   const entries = [
-    { id: 'north', label: 'Balai & Kincir', x: 6.4, z: -16.8 },
-    { id: 'east', label: 'Tanjung Sakura', x: 16.8, z: 6.4 },
-    { id: 'south', label: 'Candi & Dermaga', x: -6.4, z: 16.8 },
-    { id: 'west', label: 'Bazar & Rempah', x: -16.8, z: -6.4 },
+    { id: 'north', label: 'Pulau Tiongkok', x: 6.4, z: -16.8 },
+    { id: 'east', label: 'Pulau Jepang', x: 16.8, z: 6.4 },
+    { id: 'south', label: 'Pulau Indonesia', x: -6.4, z: 16.8 },
+    { id: 'west', label: 'Pulau India', x: -16.8, z: -6.4 },
   ];
   for (const s of entries) {
     const sy = sampleTerrainHeight(s.x, s.z);
@@ -2408,27 +2843,110 @@ function buildAvenueCurbs(g, pbr) {
         dummy.rotation.set(0, ry, 0);
         dummy.rotateX(-Math.atan2(yNext - yPrev, 2.8));
         dummy.updateMatrix();
-        matrices.push(dummy.matrix.clone());
+        matrices.push({ x: px, y: py, z: pz, m: dummy.matrix.clone() });
       }
     }
   }
-  if (!matrices.length) return;
-  const inst = new THREE.InstancedMesh(blockGeo, curbMat, matrices.length);
-  inst.name = 'Asia3D_AvenueCurbs';
-  matrices.forEach((m, idx) => inst.setMatrixAt(idx, m));
-  inst.instanceMatrix.needsUpdate = true;
-  inst.receiveShadow = true;
-  inst.castShadow = false;
-  g.add(inst);
+  if (!matrices.length) return [];
+  const curbsRoot = new THREE.Group();
+  curbsRoot.name = 'Asia3D_AvenueCurbs';
+  g.add(curbsRoot);
+  const CELL = 64;
+  const cells = new Map();
+  for (const item of matrices) {
+    const key = `${Math.floor(item.x / CELL)}_${Math.floor(item.z / CELL)}`;
+    let list = cells.get(key);
+    if (!list) { list = []; cells.set(key, list); }
+    list.push(item);
+  }
+  const cullChunks = [];
+  for (const [key, list] of cells.entries()) {
+    const inst = new THREE.InstancedMesh(blockGeo, curbMat, list.length);
+    inst.name = `AvenueCurbs_${key}`;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    list.forEach((it, idx) => {
+      inst.setMatrixAt(idx, it.m);
+      if (it.x < minX) minX = it.x; if (it.x > maxX) maxX = it.x;
+      if (it.y < minY) minY = it.y; if (it.y > maxY) maxY = it.y;
+      if (it.z < minZ) minZ = it.z; if (it.z > maxZ) maxZ = it.z;
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    inst.receiveShadow = true;
+    inst.castShadow = false;
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+    const rad = Math.hypot((maxX - minX) * 0.5, (maxY - minY) * 0.5, (maxZ - minZ) * 0.5) + 3.0;
+    inst.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad);
+    curbsRoot.add(inst);
+    cullChunks.push({ obj: inst, x: cx, y: cy, z: cz, radius: rad });
+  }
+  return cullChunks;
 }
 
-function buildInstancedAvenueTrees(g, colliders, propPromises) {
+function applyCameraOcclusionDither(mat, occUniforms) {
+  if (!mat || !occUniforms) return;
+  const prevCompile = mat.onBeforeCompile;
+  mat.customProgramCacheKey = () => 'mg-tree-cam-occlude-v1';
+  mat.onBeforeCompile = (shader, renderer) => {
+    if (typeof prevCompile === 'function') prevCompile(shader, renderer);
+    shader.uniforms.uOccCamPos = occUniforms.uOccCamPos;
+    shader.uniforms.uOccPlayerPos = occUniforms.uOccPlayerPos;
+    shader.uniforms.uOccEnabled = occUniforms.uOccEnabled;
+    shader.vertexShader = `varying vec3 vOccWorldPos;\n${shader.vertexShader}`.replace(
+      '#include <project_vertex>',
+      `vec4 occWp = vec4( transformed, 1.0 );
+      #ifdef USE_INSTANCING
+        occWp = instanceMatrix * occWp;
+      #endif
+      occWp = modelMatrix * occWp;
+      vOccWorldPos = occWp.xyz;
+      #include <project_vertex>`,
+    );
+    shader.fragmentShader = `varying vec3 vOccWorldPos;
+uniform vec3 uOccCamPos;
+uniform vec3 uOccPlayerPos;
+uniform float uOccEnabled;
+${shader.fragmentShader}`.replace(
+      '#include <alphatest_fragment>',
+      `#include <alphatest_fragment>
+      if (uOccEnabled > 0.5) {
+        vec3 occSeg = uOccPlayerPos - uOccCamPos;
+        float occLen = max(0.001, length(occSeg));
+        vec3 occDir = occSeg / occLen;
+        vec3 occRel = vOccWorldPos - uOccCamPos;
+        float occProj = dot(occRel, occDir);
+        if (occProj > 0.25 && occProj < occLen + 0.65) {
+          vec3 occClosest = uOccCamPos + occDir * occProj;
+          float occPerp = length(vOccWorldPos - occClosest);
+          float occT = clamp(occProj / occLen, 0.0, 1.0);
+          float occRadius = mix(2.1, 3.4, occT);
+          float occKeep = smoothstep(occRadius * 0.48, occRadius * 1.12, occPerp);
+          if (occKeep < 0.999) {
+            float occNoise = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+            if (occKeep < occNoise) discard;
+          }
+        }
+      }`,
+    );
+  };
+  mat.needsUpdate = true;
+}
+
+const TREE_TRUNK_COLLIDERS = {
+  'asia-coconut-palm.glb': { ox: -0.132, oz: 0.009, r: 0.58 },
+  'asia-sakura-tree.glb': { ox: -0.048, oz: 0.048, r: 0.94 },
+  'asia-rain-tree.glb': { ox: -0.048, oz: 0.048, r: 0.94 },
+  'asia-mango-tree.glb': { ox: -0.001, oz: -0.01, r: 0.78 },
+  'asia-bamboo-clump.glb': { ox: 0.002, oz: 0.046, r: 1.65 },
+};
+
+function buildInstancedAvenueTrees(g, colliders, propPromises, occUniforms = null) {
   const slots = generateAvenueTreeSlots();
   const byFile = new Map();
   for (const s of slots) {
     if (!byFile.has(s.file)) byFile.set(s.file, []);
     byFile.get(s.file).push(s);
-    colliders.addCircle(s.x, s.z, s.file.includes('bamboo') ? 1.1 : 0.62, s.y + s.h);
   }
   const treesRoot = new THREE.Group();
   treesRoot.name = 'Asia3D_AvenueTrees';
@@ -2436,8 +2954,30 @@ function buildInstancedAvenueTrees(g, colliders, propPromises) {
   const dummy = new THREE.Object3D();
   const partMat = new THREE.Matrix4();
   const worldMat = new THREE.Matrix4();
+  const CELL = 64;
+  const treeCullChunks = [];
+  const treeInstEntries = [];
+  const treeCellColliders = [];
 
   for (const [file, list] of byFile.entries()) {
+    const cellGroups = new Map();
+    for (const slot of list) {
+      const key = `${Math.floor(slot.x / CELL)}_${Math.floor(slot.z / CELL)}`;
+      let bucket = cellGroups.get(key);
+      if (!bucket) { bucket = []; cellGroups.set(key, bucket); }
+      bucket.push(slot);
+    }
+    const spec = TREE_TRUNK_COLLIDERS[file] || { ox: 0, oz: 0, r: 0.72 };
+    for (const cellList of cellGroups.values()) {
+      const cols = cellList.map(s => {
+        const c = Math.cos(s.ry);
+        const sn = Math.sin(s.ry);
+        const tx = s.x + (spec.ox * c + spec.oz * sn) * s.h;
+        const tz = s.z + (-spec.ox * sn + spec.oz * c) * s.h;
+        return colliders.addCircle(tx, tz, spec.r, s.y + s.h);
+      });
+      treeCellColliders.push(cols);
+    }
     const p = spawnGlbProp(file, { targetHeight: 1.0, cast: true, receive: true })
       .then(template => {
         template.updateMatrixWorld(true);
@@ -2456,32 +2996,68 @@ function buildInstancedAvenueTrees(g, colliders, propPromises) {
             mat.depthWrite = true;
             mat.side = THREE.DoubleSide;
           }
+          applyCameraOcclusionDither(mat, occUniforms);
           parts.push({ geo, mat });
         });
-        for (const { geo, mat } of parts) {
-          const mName = (mat.name || '').toLowerCase();
-          const isTrunk = mName.includes('bark') || mName.includes('trunk') || mName.includes('wood') || mName.includes('stem');
-          const inst = new THREE.InstancedMesh(geo, mat, list.length);
-          inst.castShadow = !isTrunk;
-          inst.receiveShadow = true;
-          list.forEach((slot, idx) => {
-            dummy.position.set(slot.x, slot.y, slot.z);
-            dummy.rotation.set(0, slot.ry, 0);
-            dummy.scale.setScalar(slot.h);
-            dummy.updateMatrix();
-            worldMat.copy(dummy.matrix);
-            inst.setMatrixAt(idx, worldMat);
-          });
-          inst.instanceMatrix.needsUpdate = true;
-          treesRoot.add(inst);
+        for (const [cellKey, cellList] of cellGroups.entries()) {
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+          for (const slot of cellList) {
+            if (slot.x < minX) minX = slot.x; if (slot.x > maxX) maxX = slot.x;
+            if (slot.y < minY) minY = slot.y; if (slot.y + slot.h > maxY) maxY = slot.y + slot.h;
+            if (slot.z < minZ) minZ = slot.z; if (slot.z > maxZ) maxZ = slot.z;
+          }
+          const cx = (minX + maxX) * 0.5;
+          const cy = (minY + maxY) * 0.5;
+          const cz = (minZ + maxZ) * 0.5;
+          const rad = Math.hypot((maxX - minX) * 0.5, (maxY - minY) * 0.5, (maxZ - minZ) * 0.5) + 6.5;
+          const chunkGroup = new THREE.Group();
+          chunkGroup.name = `TreeChunk_${file.replace(/\.glb$/, '')}_${cellKey}`;
+          for (const { geo, mat } of parts) {
+            const mName = (mat.name || '').toLowerCase();
+            const isTrunk = mName.includes('bark') || mName.includes('trunk') || mName.includes('wood') || mName.includes('stem');
+            const inst = new THREE.InstancedMesh(geo, mat, cellList.length);
+            inst.castShadow = false;
+            inst.receiveShadow = true;
+            cellList.forEach((slot, idx) => {
+              dummy.position.set(slot.x, slot.y, slot.z);
+              dummy.rotation.set(0, slot.ry, 0);
+              dummy.scale.setScalar(slot.h);
+              dummy.updateMatrix();
+              worldMat.copy(dummy.matrix);
+              inst.setMatrixAt(idx, worldMat);
+            });
+            inst.instanceMatrix.needsUpdate = true;
+            inst.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad);
+            chunkGroup.add(inst);
+            treeInstEntries.push({ inst, total: cellList.length, isTrunk });
+          }
+          treesRoot.add(chunkGroup);
+          treeCullChunks.push({ obj: chunkGroup, x: cx, y: cy, z: cz, radius: rad });
         }
       })
       .catch(() => undefined);
     propPromises.push(p);
   }
+  return {
+    chunks: treeCullChunks,
+    applyDetail(density = 1.0, castLeafShadows = false) {
+      const ratio = Math.max(0.45, Math.min(1, Number(density) || 1));
+      for (const entry of treeInstEntries) {
+        entry.inst.count = Math.max(1, Math.round(entry.total * ratio));
+        entry.inst.castShadow = !entry.isTrunk && Boolean(castLeafShadows);
+      }
+      // Keep tree colliders 1:1 with visible instance count so hidden trees never create invisible walls
+      for (const cols of treeCellColliders) {
+        const activeCount = Math.max(1, Math.round(cols.length * ratio));
+        for (let i = 0; i < cols.length; i++) {
+          if (cols[i]) cols[i].active = i < activeCount;
+        }
+      }
+    },
+  };
 }
 const VILLAGE_ROCKS = [
-  ['rock-small.glb', 22, -62, 1.1, 0.8], ['rock-wide.glb', -22, -62, 1.3, 1.0],
+  ['rock-small.glb', 22, -62, 1.1, 0.8], ['rock-wide.glb', -22, -65.5, 1.3, 1.0],
   ['rock-small.glb', 66, 22, 1.3, 0.9], ['rock-wide.glb', -68, -42, 1.35, 1.05],
   ['rock-small.glb', 112, 18, 1.3, 0.9], ['rock-wide.glb', -142, 22, 1.4, 1.1],
   ['rock-small.glb', -24, 118, 1.25, 0.85], ['rock-wide.glb', 26, 118, 1.35, 1.05],
@@ -2493,11 +3069,11 @@ const VILLAGE_FLORA = [
   ['pf-white-clover.glb', 58, 18, 0.48], ['pf-common-daisy.glb', -58, 28, 0.56],
   ['pf-white-clover.glb', 82, -24, 0.48], ['pf-common-daisy.glb', -118, 16, 0.56],
   ['pf-common-daisy.glb', -26, 70, 0.55], ['pf-white-clover.glb', -41, 78, 0.50],
-  ['pf-common-daisy.glb', 88, 12, 0.54], ['pf-white-clover.glb', -84, 24, 0.48],
+  ['pf-common-daisy.glb', 88, 15.5, 0.54], ['pf-white-clover.glb', -84, 24, 0.48],
   ['pf-round-bush.glb', 56, -18, 1.05], ['pf-round-bush.glb', 60, 20, 0.92],
   ['pf-round-bush.glb', -58, -14, 1.02], ['pf-round-bush.glb', -60, 20, 0.96],
   ['pf-round-bush.glb', -26, 65, 0.95], ['pf-round-bush.glb', -44, 68, 1.12],
-  ['pf-round-bush.glb', -16, -66, 1.04], ['pf-round-bush.glb', 16, -66, 1.00],
+  ['pf-round-bush.glb', -21.0, -73.0, 1.04], ['pf-round-bush.glb', 21.0, -73.0, 1.00],
   ['pf-round-bush.glb', 22, 66, 0.96], ['pf-round-bush.glb', 94, -18, 1.02],
   // Stepping stone garden path leading from South avenue to Campfire clearing (-34, 74)
   ['pf-stepping-stone.glb', -8, 70, 0.14], ['pf-stepping-stone.glb', -12.5, 70.8, 0.14],
@@ -2576,19 +3152,14 @@ function buildFountainWaterEffect(g, centerY, pbr) {
   drops.name = 'FountainSpray';
   fGroup.add(drops);
 
-  // Dynamic lights illuminating the fountain, planters, compass rose & Spawn Plaza
-  const fountainLight = new THREE.PointLight(0x9cf2ff, 4.2, 24, 1.15);
-  fountainLight.position.set(0, centerY + 2.8, 0);
-  const plazaWarmLight = new THREE.PointLight(0xffd284, 2.2, 44, 1.05);
-  plazaWarmLight.position.set(0, centerY + 6.8, 0);
-  fGroup.add(fountainLight, plazaWarmLight);
+  const fountainEmitter = { x: 0, y: centerY + 3.4, z: 0, color: 0xbceeff, intensity: 3.4, distance: 34, decay: 1.15 };
 
   return {
+    lightSource: fountainEmitter,
     update(elapsed, camPos = null, nightVal = 0) {
       const n = Math.max(0, Math.min(1, Number(nightVal) || 0));
       const pulse = Math.sin(elapsed * 2.8);
-      fountainLight.intensity = 3.0 + n * 5.8 + pulse * 0.4;
-      plazaWarmLight.intensity = 1.6 + n * 6.8;
+      fountainEmitter.intensity = 2.6 + n * 6.2 + pulse * 0.35;
       plumeHalo.position.y = centerY + 3.65 + Math.sin(elapsed * 4.2) * 0.12;
       plumeHalo.material.opacity = 0.46 + n * 0.28 + pulse * 0.08;
       for (const rp of ripples) {
@@ -2599,6 +3170,7 @@ function buildFountainWaterEffect(g, centerY, pbr) {
       const camDist = camPos ? Math.hypot(camPos.x, camPos.z) : 20;
       const fade = Math.max(0.25, Math.min(1, (camDist - 2.0) / 3.0));
       dropMat.opacity = 0.88 * fade;
+      if (camDist > 75) return;
       for (let i = 0; i < dropCount; i++) {
         const s = seeds[i];
         const t = ((elapsed * s.spd) + s.phase) % 1;
@@ -2649,8 +3221,9 @@ function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
   );
   colliders.addCircle(cx, cz, 1.35, cy + 1.6);
 
-  // 3 Cozy Hearth Log Benches arranged cleanly around the fire facing inward
+  // 3 Cozy Hearth Log Benches arranged cleanly around the fire facing inward (all sittable with E)
   const benchAngles = [0.35, 2.38, -1.65];
+  const campfireSeats = [];
   benchAngles.forEach((ang, idx) => {
     const bx = Math.cos(ang) * 3.35;
     const bz = Math.sin(ang) * 3.35;
@@ -2665,7 +3238,24 @@ function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
         })
         .catch(() => {})
     );
-    colliders.addCircle(cx + bx, cz + bz, 0.9, cy + 0.9);
+    colliders.addCircle(cx + bx, cz + bz, 0.85, cy + 0.9);
+    campfireSeats.push({
+      id: `seat-campfire-${idx + 1}`,
+      kind: 'seat',
+      campfire: true,
+      fireX: cx,
+      fireZ: cz,
+      label: 'Bangku Api Unggun Pulau Indonesia',
+      x: cx + bx,
+      z: cz + bz,
+      y: cy + 0.11,
+      ry: rotY,
+      seatOffset: 0.68,
+      standX: cx + Math.cos(ang) * 4.55,
+      standZ: cz + Math.sin(ang) * 4.55,
+      radius: 2.9,
+      group: campGrp,
+    });
   });
 
   // Explorer Canvas Wall Tent pitched behind the campfire facing the warm hearth
@@ -2704,10 +3294,10 @@ function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
       .catch(() => {})
   );
   propPromises.push(placeProp(g, 'crate.glb', { x: cx - 5.2, z: cz - 1.2, yOffset: 0.06, ry: 0.4, targetHeight: 0.9 }));
+  colliders.addCircle(cx + 4.9, cz - 3.2, 0.48, cy + 2.1);
+  colliders.addBox(cx - 5.2, cz - 1.2, 0.52, 0.52, -0.4, cy + 1.1);
 
-  // Live flickering campfire PointLight + rising golden ember sparks + soft glow halo
-  const fireLight = new THREE.PointLight(0xff8e36, 4.8, 24, 1.25);
-  fireLight.position.set(0, 1.55, 0);
+  const fireEmitter = { x: cx, y: cy + 1.55, z: cz, color: 0xff8e36, intensity: 4.8, distance: 26, decay: 1.25 };
   const fireGlow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: pbr?.lanternGlow || null,
     color: 0xffb357,
@@ -2718,7 +3308,7 @@ function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
   }));
   fireGlow.position.set(0, 1.15, 0);
   fireGlow.scale.set(2.8, 2.8, 1);
-  campGrp.add(fireLight, fireGlow);
+  campGrp.add(fireGlow);
 
   const sparkCount = 42;
   const sparkPos = new Float32Array(sparkCount * 3);
@@ -2743,12 +3333,15 @@ function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
   campGrp.add(sparks);
 
   return {
-    update(elapsed, nightVal = 0) {
+    lightSource: fireEmitter,
+    seats: campfireSeats,
+    update(elapsed, nightVal = 0, camPos = null) {
       const n = Math.max(0, Math.min(1, Number(nightVal) || 0));
       const flick = Math.sin(elapsed * 9.5) * 0.45 + Math.sin(elapsed * 15.2) * 0.25;
-      fireLight.intensity = 3.2 + n * 6.8 + flick;
+      fireEmitter.intensity = 3.2 + n * 6.8 + flick;
       fireGlow.scale.set(2.5 + flick * 0.22, 2.5 + flick * 0.28, 1);
       fireGlow.material.opacity = 0.42 + n * 0.36;
+      if (camPos && Math.hypot(camPos.x - cx, camPos.z - cz) > 80) return;
       for (let i = 0; i < sparkCount; i++) {
         const s = sparkSeeds[i];
         const t = (elapsed * s.spd + s.phase) % 1;
@@ -2852,11 +3445,14 @@ function buildCentralPlazaShowcase(g, colliders, pbr, windowGlowMats, propPromis
         })
         .catch(() => {})
     );
+    colliders.addCircle(lx, lz, 0.52, cy + 2.4);
+    // Leave SW Bedug Nusantara (-11, 11) corner completely clear of overlapping planters & bushes
+    if (sx === -1 && sz === 1) continue;
     // Compact flower planter tucked tangentially outside the stone lanterns on brick paving (leaves jade ring 100% open)
     const px = sx * 8.95;
     const pz = sz * 8.95;
     propPromises.push(
-      spawnGlbProp('pf-flower-planter.glb', { targetHeight: 0.85, cast: true, receive: true })
+      spawnGlbProp('pf-flower-planter.glb', { targetHeight: 0.85, cast: false, receive: true })
         .then(m => {
           m.name = `Asia3D_PF_FlowerPlanter_${idx}`;
           m.position.set(px, cy - 0.01, pz);
@@ -2869,7 +3465,7 @@ function buildCentralPlazaShowcase(g, colliders, pbr, windowGlowMats, propPromis
     const hx = sx * 11.4;
     const hz = sz * 11.4;
     propPromises.push(
-      spawnGlbProp('pf-azalea-hedge.glb', { targetHeight: 1.05, cast: true, receive: true })
+      spawnGlbProp('pf-azalea-hedge.glb', { targetHeight: 1.05, cast: false, receive: true })
         .then(m => {
           m.name = `Asia3D_PF_AzaleaHedge_${idx}`;
           m.position.set(hx, cy - 0.01, hz);
@@ -2878,8 +3474,8 @@ function buildCentralPlazaShowcase(g, colliders, pbr, windowGlowMats, propPromis
         })
         .catch(() => {})
     );
-    colliders.addCircle(lx, lz, 0.52, cy + 2.4);
     colliders.addCircle(px, pz, 0.95, cy + 1.0);
+    colliders.addBox(hx, hz, 1.05, 0.52, -(faceAng + Math.PI * 0.5), cy + 1.15);
   }
 
   // 3. 4 Bridgehead Overhead Festival Lantern Arches (wide, airy, zero sightline blocking)
@@ -3089,15 +3685,29 @@ function buildSouthernHarborPier(g, colliders, pbr, windowGlowMats, propPromises
   pierGrp.add(cranePost, craneArm, craneLine);
 
   // Stacked cargo crates & barrels cleanly along pier edges (center lane stays open!)
-  propPromises.push(placeProp(g, 'crate.glb', { x: -1.95, z: 156.2, y: deckTopY - 0.01, ry: 0.25, targetHeight: 1.05 }));
-  propPromises.push(placeProp(g, 'crate.glb', { x: -1.9, z: 154.9, y: deckTopY - 0.01, ry: -0.15, targetHeight: 0.85 }));
-  propPromises.push(placeProp(g, 'barrel.glb', { x: 2.05, z: 155.2, y: deckTopY - 0.01, ry: 0.4, targetHeight: 1.0 }));
-  propPromises.push(placeProp(g, 'barrel.glb', { x: 1.95, z: 146.5, y: deckTopY - 0.01, ry: 1.2, targetHeight: 0.95 }));
-  propPromises.push(placeProp(g, 'crate.glb', { x: -1.95, z: 143.0, y: deckTopY - 0.01, ry: 0.1, targetHeight: 0.9 }));
+  const pierCargo = [
+    ['crate.glb', -1.95, 156.2, 0.25, 1.05],
+    ['crate.glb', -1.9, 154.9, -0.15, 0.85],
+    ['barrel.glb', 2.05, 155.2, 0.4, 1.0],
+    ['barrel.glb', 1.95, 146.5, 1.2, 0.95],
+    ['crate.glb', -1.95, 143.0, 0.1, 0.9],
+  ];
+  for (const [f, cx, cz, cry, ch] of pierCargo) {
+    propPromises.push(placeProp(g, f, { x: cx, z: cz, y: deckTopY - 0.01, ry: cry, targetHeight: ch }));
+    colliders.addCircle(cx, cz, 0.52, deckTopY + ch + 0.15);
+  }
+  // Solid colliders for pier pilings, lantern posts, cargo davit crane & side railings
+  for (const pz of pilingZ) {
+    for (const sx of [-halfW + 0.15, halfW - 0.15]) {
+      colliders.addCircle(sx, pz, 0.34, deckTopY + 2.5);
+    }
+  }
+  colliders.addCircle(2.35, 158.6, 0.32, deckTopY + 4.1);
 
   // Polyfork wooden rope railings lining both pier sides
   for (const sx of [-3.12, 3.12]) {
     for (const rz of [141.5, 152.2]) {
+      colliders.addBox(sx, rz, 0.28, 3.6, 0, deckTopY + 1.35);
       propPromises.push(
         spawnGlbProp('pf-pier-railing.glb', { targetHeight: 1.25, cast: true, receive: true })
           .then(m => {
@@ -3151,9 +3761,11 @@ function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr, windowGl
   const baseFountainFx = buildFountainWaterEffect(g, centerY, pbr);
   const campfireFx = buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects);
   const fountainFx = {
+    lightSources: [baseFountainFx.lightSource, campfireFx.lightSource],
+    campfireSeats: campfireFx.seats || [],
     update(elapsed, camPos = null, nightVal = 0) {
       baseFountainFx.update(elapsed, camPos, nightVal);
-      campfireFx.update(elapsed, nightVal);
+      campfireFx.update(elapsed, nightVal, camPos);
     },
   };
   propPromises.push(
@@ -3201,7 +3813,7 @@ function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr, windowGl
   return fountainFx;
 }
 
-function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects) {
+function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects, spinningWheels = null) {
   const addAsiaProp = async (file, opts, colFn = null) => {
     try {
       const m = await spawnGlbProp(file, {
@@ -3213,6 +3825,7 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
       const baseY = opts.y != null ? opts.y : sampleTerrainHeight(opts.x, opts.z);
       m.position.set(opts.x, baseY + (opts.yOffset || 0), opts.z);
       m.rotation.y = opts.ry || 0;
+      if (opts.onModel) opts.onModel(m);
       g.add(m);
       if (colFn) colFn(baseY);
     } catch {
@@ -3220,37 +3833,99 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
     }
   };
 
-  // Candi Bentar gateway framing the southern bridge landing
+  // Candi Bentar gateway framing the southern bridge landing (with warm evening uplight halos)
   propPromises.push(addAsiaProp('asia-split-gate.glb', { x: 0, z: 52, yOffset: -0.08, ry: 0, targetHeight: 8.6 }, by => {
     colliders.addBox(-3.6, 52, 1.3, 1.4, 0, by + 8.6);
     colliders.addBox(3.6, 52, 1.3, 1.4, 0, by + 8.6);
-  }));
-
-  // Pendopo Joglo pavilion in the West cultural district
-  propPromises.push(addAsiaProp('asia-joglo.glb', { x: -108, z: -40, yOffset: -0.1, ry: 0, targetHeight: 7.4 }, by => {
-    for (const sx of [-4.2, 4.2]) {
-      for (const sz of [-3.6, 3.6]) {
-        colliders.addCircle(-108 + sx, -40 + sz, 0.45, by + 4.0);
-      }
+    for (const [sx, ph] of [[-2.9, 0.3], [2.9, 1.4]]) {
+      addWarmHalo(g, glowEffects, pbr.lanternGlow, sx, by + 2.5, 51.2, {
+        scale: 4.4, color: 0xffbe64, baseSprite: 0.52, poolRadius: 4.8, poolY: by + 0.10, basePool: 0.34, phase: ph,
+      });
     }
   }));
 
-  // Sudut Gamelan Jawa flanking the front apron of Pendopo Joglo
-  propPromises.push(addAsiaProp('asia-gambang.glb', { x: -103.5, z: -29.5, yOffset: -0.02, ry: 0.18, targetHeight: 1.05 }, by => {
-    colliders.addBox(-103.5, -29.5, 1.15, 0.55, 0.18, by + 1.2);
-  }));
-  propPromises.push(addAsiaProp('asia-saron.glb', { x: -112.5, z: -29.5, yOffset: -0.02, ry: -0.18, targetHeight: 0.88 }, by => {
-    colliders.addBox(-112.5, -29.5, 0.95, 0.45, -0.18, by + 1.1);
+  // Pendopo Joglo Nusantara on Pulau Indonesia (South-West cultural terrace, taller airy roof + solid pillars)
+  propPromises.push(addAsiaProp('asia-joglo.glb', { x: -32, z: 104, yOffset: -0.08, ry: 0, targetHeight: 10.6 }, by => {
+    const outerX = [-6.35, -2.12, 2.12, 6.35];
+    const outerZ = [-6.85, 6.85];
+    for (const sx of outerX) {
+      for (const sz of outerZ) colliders.addCircle(-32 + sx, 104 + sz, 0.34, by + 5.2);
+    }
+    for (const sx of [-6.35, 6.35]) {
+      for (const sz of [-2.3, 2.3]) colliders.addCircle(-32 + sx, 104 + sz, 0.34, by + 5.2);
+    }
+    for (const sx of [-2.12, 2.12]) {
+      for (const sz of [-2.3, 2.3]) colliders.addCircle(-32 + sx, 104 + sz, 0.38, by + 6.4);
+    }
   }));
 
-  // Bubble tea stand facing Kedai Ramen across the West culinary entrance
-  propPromises.push(addAsiaProp('asia-bubble-tea.glb', { x: -56, z: 10, yOffset: -0.04, ry: -Math.PI * 0.5, targetHeight: 3.4 }, by => {
-    colliders.addBox(-56, 10, 1.5, 1.2, -Math.PI * 0.5, by + 3.4);
+  // Sudut Gamelan Jawa around Pendopo Joglo is spawned interactively inside buildToyboxProps() so every instrument can be played!
+
+  // Stupa Borobudur landmark on Pulau Indonesia South-West stone terrace
+  propPromises.push(addAsiaProp('asia-borobudur-stupa.glb', { x: -24, z: 125, yOffset: -0.04, ry: 0.28, targetHeight: 5.8 }, by => {
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xa69f90, roughness: 0.94 });
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(6.6, 1.8, 6.6), pMat);
+    plinth.name = 'Asia3D_BorobudurPlinth';
+    plinth.position.set(-24, by - 0.88, 125);
+    plinth.receiveShadow = true;
+    g.add(plinth);
+    colliders.addCircle(-24, 125, 3.15, by + 5.8);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -24, by + 3.2, 125, {
+      scale: 5.4, color: 0xffc470, baseSprite: 0.44, poolRadius: 6.4, poolY: by + 0.12, basePool: 0.30, phase: 0.7,
+    });
   }));
 
-  // Parked Nusantara becak beside Kios Suvenir on the West boulevard
-  propPromises.push(addAsiaProp('asia-becak.glb', { x: -62, z: 21, yOffset: -0.03, ry: 0.5, targetHeight: 1.95 }, by => {
-    colliders.addBox(-62, 21, 1.0, 1.3, 0.5, by + 1.95);
+  // Traditional Nusantara Delman parked beside the South Harbor avenue on Pulau Indonesia
+  propPromises.push(addAsiaProp('asia-delman.glb', { x: 11.5, z: 110, yOffset: -0.03, ry: -0.35, targetHeight: 2.35 }, by => {
+    colliders.addBox(11.5, 110, 1.0, 2.2, 0.35, by + 2.35);
+  }));
+
+  // Bubble tea stand on Pulau Tiongkok entrance (warm wooden festival stall)
+  propPromises.push(addAsiaProp('asia-bubble-tea.glb', {
+    x: -15,
+    z: -50,
+    yOffset: -0.04,
+    ry: Math.PI * 0.15,
+    targetHeight: 3.4,
+    onModel(model) {
+      model.traverse(child => {
+        if (!child.isMesh || !child.material) return;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        const next = mats.map(orig => {
+          const name = orig?.name || '';
+          if (name === 'lavender') {
+            const m = orig.clone();
+            m.color.setHex(0x7c4a27);
+            m.map = pbr.timber.map;
+            m.bumpMap = pbr.timber.bumpMap;
+            m.bumpScale = 0.03;
+            m.roughness = 0.82;
+            return m;
+          }
+          if (name === 'pink') {
+            const m = orig.clone();
+            m.color.setHex(0xa23724);
+            m.roughness = 0.7;
+            return m;
+          }
+          if (name === 'cap_white') {
+            const m = orig.clone();
+            m.color.setHex(0xf0e4cc);
+            m.roughness = 0.74;
+            return m;
+          }
+          return orig;
+        });
+        child.material = Array.isArray(child.material) ? next : next[0];
+      });
+    },
+  }, by => {
+    colliders.addBox(-15, -50, 1.5, 1.2, -(Math.PI * 0.15), by + 3.4);
+  }));
+
+  // Parked Nusantara becak beside the avenue on Pulau Indonesia
+  propPromises.push(addAsiaProp('asia-becak.glb', { x: 12, z: 76, yOffset: -0.03, ry: -0.55, targetHeight: 1.95 }, by => {
+    colliders.addBox(12, 76, 1.0, 1.3, 0.55, by + 1.95);
   }));
 
   // Gateway of India Monumental Arch (replaces concrete Monas spire on West Bazaar terrace)
@@ -3261,7 +3936,11 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
     skirt.position.set(-94, by - 1.32, 34);
     skirt.receiveShadow = true;
     g.add(skirt);
-    colliders.addBox(-94, 34, 6.2, 3.6, 0, by + 13.5);
+    // 4 solid masonry piers leaving the grand central arch & both side arches open to walk through
+    colliders.addBox(-100.62, 34, 0.78, 2.6, 0, by + 13.5);
+    colliders.addBox(-97.15, 34, 1.1, 2.9, 0, by + 13.5);
+    colliders.addBox(-90.85, 34, 1.1, 2.9, 0, by + 13.5);
+    colliders.addBox(-87.38, 34, 0.78, 2.6, 0, by + 13.5);
     addWarmHalo(g, glowEffects, pbr.lanternGlow, -94, by + 4.8, 34, {
       scale: 7.4, color: 0xffc26b, baseSprite: 0.56, poolRadius: 11.0, poolY: by + 0.14, basePool: 0.36, phase: 0.6,
     });
@@ -3272,7 +3951,7 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
 
   // Khan el-Khalili Brass Lantern Bazaar Stall (West Spice & Lantern Quarter, open arch facing East/SE boulevard)
   propPromises.push(addAsiaProp('pf-khan-bazaar.glb', { x: -80, z: 14, yOffset: -0.05, ry: Math.PI * 0.55, targetHeight: 5.2 }, by => {
-    colliders.addBox(-80, 14, 1.8, 2.8, Math.PI * 0.55, by + 5.2);
+    colliders.addBox(-80, 14, 1.8, 2.8, -(Math.PI * 0.55), by + 5.2);
     addWarmHalo(g, glowEffects, pbr.lanternGlow, -78.8, by + 2.5, 14.4, {
       scale: 4.8, color: 0xffb852, baseSprite: 0.72, poolRadius: 6.2, poolY: by + 0.1, basePool: 0.46, phase: 0.5,
     });
@@ -3331,18 +4010,18 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
     });
   }));
 
-  // Golden Jing'an Temple complex (East-North coastal garden) + warm courtyard & spire lights
-  propPromises.push(addAsiaProp('pf-jing-an-temple.glb', { x: 112, z: -38, yOffset: -0.10, ry: -Math.PI * 0.5, targetHeight: 13.5 }, by => {
-    addPlinth(112, -38, 17.5, 17.5, by);
-    colliders.addBox(112, -38, 8.6, 8.6, 0, by + 13.5);
-    addWarmHalo(g, glowEffects, pbr.lanternGlow, 108, by + 3.4, -38, {
+  // Golden Jing'an Temple complex on Pulau Tiongkok (North-East ridge beside Octagonal Pagoda)
+  propPromises.push(addAsiaProp('pf-jing-an-temple.glb', { x: 34, z: -84, yOffset: -0.10, ry: -0.22, targetHeight: 13.5 }, by => {
+    addPlinth(34, -84, 17.5, 17.5, by);
+    colliders.addBox(34, -84, 8.6, 8.6, 0.22, by + 13.5);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 34, by + 3.4, -79, {
       scale: 6.8, color: 0xffbf5e, baseSprite: 0.58, poolRadius: 10.0, poolY: by + 0.16, basePool: 0.38, phase: 0.4,
     });
-    addWarmHalo(g, glowEffects, pbr.lanternGlow, 115, by + 8.6, -42, { scale: 5.0, color: 0xffd175, baseSprite: 0.56, phase: 1.8 });
-    addWarmHalo(g, glowEffects, pbr.lanternGlow, 112, by + 12.2, -38, { scale: 4.2, color: 0xffe08a, baseSprite: 0.48, phase: 2.5 });
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 37, by + 8.6, -86, { scale: 5.0, color: 0xffd175, baseSprite: 0.56, phase: 1.8 });
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 34, by + 12.2, -84, { scale: 4.2, color: 0xffe08a, baseSprite: 0.48, phase: 2.5 });
   }));
 
-  // Mumbai Paan & Chai Kiosk (West culinary boulevard near Monas — warm pendant counter lamp)
+  // Mumbai Paan & Chai Kiosk (Pulau India — warm pendant counter lamp)
   propPromises.push(addAsiaProp('pf-mumbai-chai-kiosk.glb', { x: -64, z: 34, yOffset: -0.04, ry: Math.PI * 0.15, targetHeight: 3.4 }, by => {
     colliders.addBox(-64, 34, 1.5, 1.2, Math.PI * 0.15, by + 3.4);
     const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff0c4, emissive: 0xffb347, emissiveIntensity: 1.6, roughness: 0.3 });
@@ -3355,13 +4034,162 @@ function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, g
     });
   }));
 
+  // Konsep 2 · Pulau Jepang: Rumah Teh Taman, Kolam Koi Sakura & Kuil Jizo Kyoto
+  propPromises.push(addAsiaProp('pf-japanese-teahouse.glb', { x: 114, z: 14, yOffset: -0.06, ry: -Math.PI * 0.62, targetHeight: 5.4 }, by => {
+    addPlinth(114, 14, 7.6, 7.6, by);
+    colliders.addBox(114, 14, 3.65, 3.65, Math.PI * 0.62, by + 5.4);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 112.5, by + 2.4, 12.6, {
+      scale: 4.4, color: 0xffbe68, baseSprite: 0.62, poolRadius: 5.6, poolY: by + 0.12, basePool: 0.36, phase: 0.6,
+    });
+  }));
+  propPromises.push(addAsiaProp('pf-japanese-koi-pond.glb', { x: 106, z: 4.5, yOffset: -0.02, ry: 0.35, targetHeight: 1.15 }, by => {
+    colliders.addBox(106, 4.5, 2.65, 1.85, -0.35, by + 0.65);
+  }));
+  propPromises.push(addAsiaProp('pf-kyoto-jizo-shrine.glb', { x: 58.5, z: 11.0, yOffset: -0.03, ry: -Math.PI * 0.75, targetHeight: 2.35 }, by => {
+    colliders.addBox(58.5, 11.0, 0.72, 0.68, Math.PI * 0.75, by + 2.4);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 58.5, by + 1.35, 11.0, {
+      scale: 2.4, color: 0xffc068, baseSprite: 0.64, poolRadius: 2.4, poolY: by + 0.08, basePool: 0.32, phase: 1.4,
+    });
+  }));
+
+  // Konsep 2 · Pulau Tiongkok: Gerbang Paifang, Paviliun Heksagonal & Jembatan Zigzag
+  propPromises.push(addAsiaProp('pf-chinese-paifang.glb', { x: 0, z: -51.5, yOffset: -0.06, ry: 0, targetHeight: 8.6 }, by => {
+    colliders.addCircle(-4.1, -51.5, 0.72, by + 8.6);
+    colliders.addCircle(4.1, -51.5, 0.72, by + 8.6);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 0, by + 5.6, -51.5, {
+      scale: 5.0, color: 0xffb852, baseSprite: 0.56, poolRadius: 6.2, poolY: by + 0.12, basePool: 0.34, phase: 0.3,
+    });
+  }));
+  propPromises.push(addAsiaProp('pf-chinese-pavilion.glb', { x: -22, z: -98, yOffset: -0.06, ry: 0.25, targetHeight: 6.4 }, by => {
+    addPlinth(-22, -98, 6.8, 6.8, by);
+    colliders.addCircle(-22, -98, 3.1, by + 6.4);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -22, by + 2.8, -98, {
+      scale: 4.6, color: 0xffae4a, baseSprite: 0.60, poolRadius: 5.8, poolY: by + 0.12, basePool: 0.36, phase: 1.1,
+    });
+  }));
+  propPromises.push(addAsiaProp('pf-chinese-zigzag-bridge.glb', { x: 8, z: -108, yOffset: 0.02, ry: 0.35, targetHeight: 2.2 }, by => {
+    const pondMat = new THREE.MeshStandardMaterial({ color: 0x2a6f74, roughness: 0.18, metalness: 0.15 });
+    const pond = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.10, 24), pondMat);
+    pond.name = 'Asia3D_PF_LotusPond';
+    pond.scale.set(1.15, 1, 0.78);
+    pond.rotation.y = 0.35;
+    pond.position.set(8, by + 0.03, -108);
+    pond.receiveShadow = true;
+    g.add(pond);
+    colliders.addBox(8, -108, 2.55, 1.15, -0.35, by + 2.2);
+  }));
+
+  // Konsep 2 · Pulau India: Gerbang Kerala Tradisional di tepi jalur masuk jembatan barat
+  propPromises.push(addAsiaProp('asia-kerala-gatehouse.glb', { x: -58, z: 12.5, yOffset: -0.06, ry: Math.PI * 0.85, targetHeight: 8.2 }, by => {
+    addPlinth(-58, 12.5, 8.6, 6.8, by);
+    colliders.addBox(-58, 12.5, 4.1, 3.2, -(Math.PI * 0.85), by + 8.2);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -57.2, by + 2.8, 10.6, {
+      scale: 4.8, color: 0xffc062, baseSprite: 0.62, poolRadius: 6.0, poolY: by + 0.12, basePool: 0.36, phase: 1.6,
+    });
+  }));
+
+  // Jantar Mantar Jaipur (Samrat Yantra Giant Sundial + Spinning Brass Armillary Sphere) on Pulau India
+  {
+    const jx = -116;
+    const jz = 17;
+    const jy = sampleTerrainHeight(jx, jz);
+    const jmGrp = new THREE.Group();
+    jmGrp.name = 'Asia3D_JantarMantarMonument';
+    jmGrp.position.set(jx, jy, jz);
+    jmGrp.rotation.y = Math.PI * 0.14;
+
+    const terraMat = new THREE.MeshStandardMaterial({ color: 0xc65b3c, map: pbr.stone.map, roughness: 0.82 });
+    const ochreMat = new THREE.MeshStandardMaterial({ color: 0xdca468, map: pbr.stone.map, roughness: 0.78 });
+    const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.48 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xe8ba52, roughness: 0.28, metalness: 0.78 });
+
+    // Stepped Jaipur sandstone & marble terrace plinth
+    const baseLow = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.4, 5.8), terraMat);
+    baseLow.position.y = -0.35;
+    baseLow.receiveShadow = true;
+    const baseTop = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.36, 5.0), marbleMat);
+    baseTop.position.y = 0.52;
+    baseTop.receiveShadow = true;
+    jmGrp.add(baseLow, baseTop);
+
+    // Iconic Samrat Yantra triangular gnomon ramp rising 7.6m high
+    const triShape = new THREE.Shape();
+    triShape.moveTo(-2.4, 0);
+    triShape.lineTo(2.2, 0);
+    triShape.lineTo(-2.4, 6.8);
+    triShape.closePath();
+    const gnomonGeo = new THREE.ExtrudeGeometry(triShape, { depth: 0.88, bevelEnabled: false });
+    gnomonGeo.translate(0, 0, -0.44);
+    const gnomon = new THREE.Mesh(gnomonGeo, terraMat);
+    gnomon.position.set(0, 0.7, -0.6);
+    gnomon.castShadow = true;
+    gnomon.receiveShadow = true;
+    jmGrp.add(gnomon);
+
+    // White marble staircase hypotenuse edge + summit chhatri cupola
+    const rampEdge = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.22, 0.98), marbleMat);
+    rampEdge.position.set(-0.08, 4.12, -0.6);
+    rampEdge.rotation.z = -Math.atan2(6.8, 4.6);
+    jmGrp.add(rampEdge);
+
+    const towerCap = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.72, 0.22, 8), marbleMat);
+    towerCap.position.set(-2.05, 7.55, -0.6);
+    const cupolaDome = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), ochreMat);
+    cupolaDome.position.set(-2.05, 8.32, -0.6);
+    const finial = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.52, 8), brassMat);
+    finial.position.set(-2.05, 9.12, -0.6);
+    jmGrp.add(towerCap, cupolaDome, finial);
+    for (let pi = 0; pi < 4; pi++) {
+      const ang = (pi * Math.PI) / 2 + Math.PI / 4;
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.78, 6), marbleMat);
+      pil.position.set(-2.05 + Math.cos(ang) * 0.44, 7.98, -0.6 + Math.sin(ang) * 0.44);
+      jmGrp.add(pil);
+    }
+
+    // Twin curved marble quadrant sundial arcs flanking the gnomon
+    for (const side of [-1, 1]) {
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.22, 8, 18, Math.PI * 0.54), marbleMat);
+      arc.position.set(0.35, 2.8, -0.6 + side * 1.48);
+      arc.rotation.z = Math.PI * 1.08;
+      arc.castShadow = true;
+      jmGrp.add(arc);
+      const support = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.35, 0.46), ochreMat);
+      support.position.set(0.45, 1.38, -0.6 + side * 1.48);
+      jmGrp.add(support);
+    }
+
+    // Pedestal + Slowly Rotating Golden Brass Armillary Sphere in front
+    const armBase = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.7, 1.15, 10), marbleMat);
+    armBase.position.set(1.9, 1.25, 1.35);
+    const armPivot = new THREE.Group();
+    armPivot.position.set(1.9, 2.65, 1.35);
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.06, 8, 28), brassMat);
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.055, 8, 28), brassMat);
+    ringB.rotation.y = Math.PI / 2;
+    const ringC = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.05, 8, 24), brassMat);
+    ringC.rotation.x = Math.PI / 2.6;
+    const coreSun = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 12, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffe494, emissive: 0xffb63b, emissiveIntensity: 1.2, roughness: 0.25 }),
+    );
+    armPivot.add(ringA, ringB, ringC, coreSun);
+    jmGrp.add(armBase, armPivot);
+    if (spinningWheels) spinningWheels.push({ pivot: armPivot, axis: 'y', speed: 0.45 });
+
+    g.add(jmGrp);
+    colliders.addBox(jx, jz, 3.7, 3.0, -Math.PI * 0.14, jy + 9.2);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, jx + 1.6, jy + 2.7, jz + 1.4, {
+      scale: 4.8, color: 0xffc468, baseSprite: 0.62, poolRadius: 6.4, poolY: jy + 0.14, basePool: 0.36, phase: 0.8,
+    });
+  }
+
   // 6 Stone Tōrō Trail Lanterns softly guiding night walks to Campfire, Pagoda & Jing'an Temple
   const trailGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff0c4, emissive: 0xffb347, emissiveIntensity: 1.5, roughness: 0.3 });
   windowGlowMats.push(trailGlowMat);
   const trailSpots = [
-    [-14, 72], [-24, 74],   // To Wilayah Campfire
-    [88, 14], [94, 21],     // To Five-Storey Pagoda
-    [100, -18], [106, -28], // To Jing'an Temple
+    [-14, 72], [-24, 74],   // To Wilayah Campfire (Pulau Indonesia)
+    [88, 14], [94, 21],     // To Five-Storey Pagoda (Pulau Jepang)
+    [22, -74], [26, -80],   // To Kuil Jing'an (Pulau Tiongkok)
   ];
   trailSpots.forEach(([tx, tz], idx) => {
     const ty = sampleTerrainHeight(tx, tz);
@@ -3490,7 +4318,7 @@ function buildDistrictBuildings(g, colliders, pbr, windowGlowMats) {
     const fin = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), goldMat);
     fin.position.y = 6.0; grp.add(fin);
     g.add(grp);
-    colliders.addBox(x, z, 3.4, 3.4, ry, by + 6.0);
+    colliders.addBox(x, z, 3.4, 3.4, -ry, by + 6.0);
   };
 
   // 4. Cozy Timber-and-Plaster Cottage / Warehouse
@@ -3523,22 +4351,19 @@ function buildDistrictBuildings(g, colliders, pbr, windowGlowMats) {
     roof.scale.set(w / Math.max(w, d) * 1.12, 1, d / Math.max(w, d) * 1.12);
     roof.position.y = 0.4 + h + 1.25; roof.castShadow = true; roof.receiveShadow = true; grp.add(roof);
     g.add(grp);
-    colliders.addBox(x, z, w * 0.5 + 0.4, d * 0.5 + 0.5, ry, by + h + 3.2);
+    colliders.addBox(x, z, w * 0.5 + 0.4, d * 0.5 + 0.5, -ry, by + h + 3.2);
   };
 
-  // East Island (Tanjung Sakura) — companions around Polyfork Five-Storey Pagoda & Jing'an Temple
+  // Pulau Jepang (Timur) — pure Japanese tea gazebo & tea house around Five-Storey Pagoda
   addPavilion('Landmark_GazeboTehTimur', 76, 30, 0x265445, 0.25);
   addCottage('Cottage_PondokTehUtara', 80, -36, 7.6, 5.8, 3.6, 0x7c2d37, -0.2);
 
-  // South Island (Dermaga Jalur Sutra) — Warehouse & Coastal Cottage (Polyfork Harbour Lighthouse sits at 38, 110)
-  addCottage('Cottage_GudangRempah', -34, 100, 10.6, 6.8, 4.0, 0x8c3f26, 0.22);
-  addCottage('Cottage_PondokPelaut', 30, 72, 7.2, 5.6, 3.4, 0x2d586e, -0.35);
+  // Pulau Indonesia (Selatan) — Coastal Spice Warehouse flanking Harbor Lighthouse (Pendopo Joglo sits at -32, 104)
+  addCottage('Cottage_GudangRempah', 34, 72, 8.2, 6.0, 3.6, 0x8c3f26, -0.35);
 
-  // North Island (Bukit Balai & Kincir) — Eastern Pavilion (Polyfork Octagonal Pagoda sits at 24, -116)
-  addPavilion('Landmark_PendopoTimurUtara', 36, -86, 0x214a3e, -0.15);
-
-  // West Island (Bazar & Observatorium) — extra Bazaar Market Pavilion
+  // Pulau India (Barat) — Bazaar Pavilion & NW Jantar Mantar Garden Pavilion
   addPavilion('Landmark_PaviliunPasarBarat', -74, 52, 0x9b3b24, 0.1);
+  addPavilion('Landmark_PaviliunJantarMantar', -108, -38, 0xa14a26, 0);
 }
 
 function buildDistrictDecoProps(g, colliders, propPromises) {
@@ -3551,11 +4376,11 @@ function buildDistrictDecoProps(g, colliders, propPromises) {
     ['barrel.glb', 83, -22, 0, 1.0, 0.45, 0.45], ['fence.glb', 124, -10, Math.PI / 2, 1.25, 0.4, 1.7],
     ['fence.glb', 124, 10, Math.PI / 2, 1.25, 0.4, 1.7], ['banner-red.glb', 76, -12, Math.PI / 2, 2.7, 0.4, 0.4],
     ['banner-red.glb', 76, 12, Math.PI / 2, 2.7, 0.4, 0.4],
-    // North Balai & Kincir Highland: hedges, trail supply booth, fences & barrels
+    // Pulau Tiongkok (Utara): hedges, trail supply booth, fences & barrels
     ['stall-green.glb', -24, -110, 0.35, 3.7, 1.7, 1.4],
-    ['hedge.glb', -14, -60, 0, 1.3, 1.8, 0.7], ['hedge.glb', 14, -60, 0, 1.3, 1.8, 0.7],
-    ['cart.glb', 26, -86, -0.4, 1.65, 1.0, 0.75], ['crate.glb', 22, -88, 0.2, 1.0, 0.55, 0.55],
-    ['barrel.glb', -20, -112, 0, 1.0, 0.45, 0.45], ['crate.glb', -54, -92, 0.4, 1.05, 0.55, 0.55],
+    ['hedge.glb', -19.5, -67.5, 0, 1.3, 1.8, 0.7], ['hedge.glb', 19.5, -67.5, 0, 1.3, 1.8, 0.7],
+    ['cart.glb', 20, -86, -0.4, 1.65, 1.0, 0.75], ['crate.glb', 18, -90, 0.2, 1.0, 0.55, 0.55],
+    ['barrel.glb', -20, -112, 0, 1.0, 0.45, 0.45], ['crate.glb', -60.5, -92, 0.4, 1.05, 0.55, 0.55],
     ['fence.glb', -62, -116, 0.5, 1.25, 1.7, 0.4], ['fence.glb', 30, -114, -0.35, 1.25, 1.7, 0.4],
     ['banner-green.glb', 22, -96, 0.2, 2.7, 0.4, 0.4], ['banner-red.glb', -32, -88, -0.3, 2.7, 0.4, 0.4],
     // South Harbor Market: twin dockside stalls, cargo stacks, carts & railings
@@ -3595,7 +4420,7 @@ function buildDistrictDecoProps(g, colliders, propPromises) {
       return;
     }
     propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry, targetHeight: h }));
-    colliders.addBox(x, z, hx, hz, ry, y + h);
+    colliders.addBox(x, z, hx, hz, -ry, y + h);
   });
   const floraPairs = [
     ['flowers.glb', 62, -26], ['flowers.glb', 88, -32], ['flowers.glb', 92, 28], ['flowers.glb', 114, -22],
@@ -3606,9 +4431,11 @@ function buildDistrictDecoProps(g, colliders, propPromises) {
     ['rock-wide.glb', -42, 118], ['rock-small.glb', 44, 114], ['rock-wide.glb', -144, 28], ['rock-small.glb', -118, -56],
   ];
   floraPairs.forEach(([file, x, z], i) => {
-    if (sampleTerrainHeight(x, z) < 1.4) return;
+    const ty = sampleTerrainHeight(x, z);
+    if (ty < 1.4) return;
     const isRock = file.startsWith('rock');
     propPromises.push(placeProp(g, file, { x, z, yOffset: isRock ? -0.14 : -0.06, ry: i * 1.15, targetHeight: isRock ? 1.25 : 0.28, cast: isRock }));
+    if (isRock) colliders.addCircle(x, z, file === 'rock-wide.glb' ? 1.05 : 0.78, ty + 1.25);
   });
 }
 
@@ -3819,12 +4646,13 @@ function buildHorizonMountainRange(scene, preset) {
     grp.add(m);
   });
 
+  enableReflectionLayer(grp);
   scene.add(grp);
 
   const ready = Promise.all([
-    loadLayerTex('/landing/media/minigame/world/mtn-hero-volcano.png'),
-    loadLayerTex('/landing/media/minigame/world/mtn-coastal-hills.png'),
-    loadLayerTex('/landing/media/minigame/world/mtn-distant-alpine.png'),
+    loadLayerTex('/landing/media/minigame/world/mtn-hero-volcano.webp'),
+    loadLayerTex('/landing/media/minigame/world/mtn-coastal-hills.webp'),
+    loadLayerTex('/landing/media/minigame/world/mtn-distant-alpine.webp'),
   ]).then(([heroTex, coastalTex, alpineTex]) => {
     heroMats.forEach(m => { m.uniforms.uMap.value = heroTex; });
     coastalMats.forEach(m => { m.uniforms.uMap.value = coastalTex; });
@@ -3852,25 +4680,28 @@ function buildHorizonMountainRange(scene, preset) {
   return { ready, update };
 }
 
-function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects) {
+function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects, occUniforms = null) {
   const g = new THREE.Group(); g.name = 'Archipelago_Structures'; parent.add(g);
   const propPromises = [];
   for (const br of BRIDGES) buildFestivalBridge(g, colliders, br, windowGlowMats, pbr, glowEffects);
   const hallInteractables = GRAND_HALLS.map(h => buildEnterableGrandHall(g, colliders, h, { windowGlowMats, roofGroups, hearthFlames, spinningWheels, pbr, glowEffects }));
   hallInteractables.forEach(h => { if (h.ready) propPromises.push(h.ready); });
   const fountainFx = placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr, windowGlowMats, glowEffects);
-  placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects);
+  placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects, spinningWheels);
   buildDistrictBuildings(g, colliders, pbr, windowGlowMats);
   buildDistrictDecoProps(g, colliders, propPromises, pbr);
-  buildAvenueCurbs(g, pbr);
+  const curbChunks = buildAvenueCurbs(g, pbr);
   buildHubSignposts(g, colliders, pbr);
-  buildInstancedAvenueTrees(g, colliders, propPromises);
+  const treeBundle = buildInstancedAvenueTrees(g, colliders, propPromises, occUniforms);
   VILLAGE_ROCKS.forEach(([file, x, z, h, r], i) => {
     propPromises.push(placeProp(g, file, { x, z, yOffset: -0.14, ry: i * 0.9, targetHeight: h }));
     colliders.addCircle(x, z, r, sampleTerrainHeight(x, z) + h);
   });
-  VILLAGE_FLORA.forEach(([file, x, z, h], i) => propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry: i * 0.85, targetHeight: h, cast: false })));
-  return { group: g, hallInteractables, fountainFx, ready: Promise.allSettled(propPromises) };
+  VILLAGE_FLORA.forEach(([file, x, z, h], i) => {
+    propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry: i * 0.85, targetHeight: h, cast: false }));
+    if (file === 'pf-round-bush.glb') colliders.addCircle(x, z, 0.68, sampleTerrainHeight(x, z) + h);
+  });
+  return { group: g, hallInteractables, fountainFx, curbChunks, treeChunks: treeBundle.chunks, applyTreeDetail: treeBundle.applyDetail, ready: Promise.allSettled(propPromises) };
 }
 
 function buildRamenStall3D(colliders, pbr, glowEffects) {
@@ -3904,24 +4735,24 @@ function buildRamenStall3D(colliders, pbr, glowEffects) {
     const seq = ++dishSeq;
     while (dishStage.children.length) dishStage.remove(dishStage.children[0]);
     if (!stepColors.length) {
-      return spawnGlbProp('bowl-broth.glb', { targetHeight: 0.42 }).then(m => { if (seq === dishSeq) dishStage.add(m); });
+      return spawnGlbProp('bowl-broth.glb', { targetHeight: 0.42, cast: false }).then(m => { if (seq === dishSeq) dishStage.add(m); });
     }
     const baseFile = stepColors.length >= 2 ? 'bowl-soup.glb' : 'bowl-broth.glb';
-    void spawnGlbProp(baseFile, { targetHeight: 0.46, tint: stepColors[0], tintStrength: 0.25 }).then(m => { if (seq === dishSeq) dishStage.add(m); });
+    void spawnGlbProp(baseFile, { targetHeight: 0.46, tint: stepColors[0], tintStrength: 0.25, cast: false }).then(m => { if (seq === dishSeq) dishStage.add(m); });
     if (stepColors.length >= 2) {
-      void spawnGlbProp('cup-tea.glb', { targetHeight: 0.34 }).then(m => {
+      void spawnGlbProp('cup-tea.glb', { targetHeight: 0.34, cast: false }).then(m => {
         if (seq !== dishSeq) return;
         m.position.set(0.62, 0, 0.12);
         dishStage.add(m);
       });
     }
     if (stepColors.length >= 3) {
-      void spawnGlbProp('egg-half.glb', { targetHeight: 0.22 }).then(m => {
+      void spawnGlbProp('egg-half.glb', { targetHeight: 0.22, cast: false }).then(m => {
         if (seq !== dishSeq) return;
         m.position.set(0.12, 0.34, 0.05);
         dishStage.add(m);
       });
-      void spawnGlbProp('chopsticks.glb', { targetHeight: 0.16 }).then(m => {
+      void spawnGlbProp('chopsticks.glb', { targetHeight: 0.16, cast: false }).then(m => {
         if (seq !== dishSeq) return;
         m.position.set(0, 0.06, 0.48);
         m.rotation.y = hasEtiquetteOk ? 0 : 0.7;
@@ -3964,11 +4795,11 @@ function buildSouvenirKiosk3D(colliders) {
 
   const p1 = spawnGlbProp('stall-green.glb', { targetHeight: 3.85 }).then(stall => group.add(stall));
   colliders.addBox(x, z, 1.8, 1.5, 0, y + 3.85);
-  const p2 = spawnGlbProp('cash-register.glb', { targetHeight: 0.56 }).then(reg => {
+  const p2 = spawnGlbProp('cash-register.glb', { targetHeight: 0.56, cast: false }).then(reg => {
     reg.position.set(-0.92, 1.05, 0.15);
     group.add(reg);
   });
-  const p3 = spawnGlbProp('food-box.glb', { targetHeight: 0.46 }).then(box => {
+  const p3 = spawnGlbProp('food-box.glb', { targetHeight: 0.46, cast: false }).then(box => {
     box.position.set(0.92, 1.05, -0.1);
     group.add(box);
   });
@@ -4009,7 +4840,7 @@ function buildSouvenirKiosk3D(colliders) {
     for (let i = 0; i < capped; i++) {
       const angle = i * 1.75;
       const rad = i < 4 ? 0.14 : 0.34;
-      void spawnGlbProp('coin-gold.glb', { targetHeight: 0.22 }).then(coin => {
+      void spawnGlbProp('coin-gold.glb', { targetHeight: 0.22, cast: false }).then(coin => {
         if (seq !== coinSeq) return;
         coin.rotation.x = Math.PI / 2;
         coin.position.set(Math.cos(angle) * rad, 0.08 + Math.floor(i / 5) * 0.06, Math.sin(angle) * rad);
@@ -4053,7 +4884,7 @@ function stepGlbNpcMotion(npc, state, dt, focusPos) {
   const distPlayer = focusPos ? Math.hypot(focusPos.x - npc.x, focusPos.z - npc.z) : 99;
   if (distPlayer < 6.4 && focusPos) {
     turnGroupYawToward(npc.group, Math.atan2(focusPos.x - npc.x, focusPos.z - npc.z), dt * 6);
-    state.setAnim('emote-yes');
+    state.setAnim('idle');
     return;
   }
   if (!state.patrol) { state.setAnim('idle'); return; }
@@ -4081,11 +4912,8 @@ function buildGlbNpc(colliders, spec) {
   group.position.set(x, y, z); group.rotation.y = ry;
   const hasPatrol = Array.isArray(patrol) && patrol.length >= 2;
   if (!hasPatrol) colliders.addCircle(x, z, 0.42, y + 2.1);
-  const marker = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.18, 0),
-    new THREE.MeshStandardMaterial({ color: 0xffcf6e, emissive: 0xebad57, emissiveIntensity: 0.75, roughness: 0.25 }),
-  );
-  marker.position.y = 2.6; group.add(marker);
+  const marker = createGenshinStarMarker({ radius: 0.24, haloScale: 3.4 });
+  marker.position.y = 2.65; group.add(marker);
   const state = {
     mixer: null, loadedRef: null, activeAnim: 'idle', patrolIdx: 0,
     pauseTimer: 0.8 + (Math.abs(x) % 2.4), patrol: hasPatrol ? patrol : null,
@@ -4097,18 +4925,35 @@ function buildGlbNpc(colliders, spec) {
   const npc = {
     id, kind: customKind, role, label, x, z, y, radius: 3.8, group, marker, ready, patrolling: hasPatrol,
     update: (dt, focusPos) => stepGlbNpcMotion(npc, state, dt, focusPos),
-    cameraPose: () => {
+    faceToward: (tx, tz) => {
+      const yaw = Math.atan2(tx - npc.x, tz - npc.z);
+      if (Number.isFinite(yaw)) npc.group.rotation.y = yaw;
+      state.setAnim('idle');
+    },
+    cameraPose: (playerPos = null) => {
+      if (playerPos && Math.hypot(playerPos.x - npc.x, playerPos.z - npc.z) < 9.5) {
+        const dx = playerPos.x - npc.x;
+        const dz = playerPos.z - npc.z;
+        const len = Math.hypot(dx, dz) || 1;
+        const ux = dx / len;
+        const uz = dz / len;
+        const px = -uz;
+        const pz = ux;
+        const mx = (npc.x + playerPos.x) * 0.5;
+        const mz = (npc.z + playerPos.z) * 0.5;
+        return {
+          position: new THREE.Vector3(mx + px * 4.5, npc.y + 1.68, mz + pz * 4.5),
+          lookAt: new THREE.Vector3(mx, npc.y + 1.18, mz),
+        };
+      }
       const rawFwd = Number(npc.group?.rotation?.y);
       const fwd = Number.isFinite(rawFwd) ? rawFwd : 0;
       const fx = Math.sin(fwd);
       const fz = Math.cos(fwd);
       const rx = Math.cos(fwd);
       const rz = -Math.sin(fwd);
-      const camX = npc.x + fx * 3.15 + rx * 0.55;
-      let camZ = npc.z + fz * 3.15 + rz * 0.55;
-      if (id === 'npc-nara' && camZ > -6.1) camZ = -6.1;
       return {
-        position: new THREE.Vector3(camX, npc.y + 1.48, camZ),
+        position: new THREE.Vector3(npc.x + fx * 3.15 + rx * 0.55, npc.y + 1.48, npc.z + fz * 3.15 + rz * 0.55),
         lookAt: new THREE.Vector3(npc.x + rx * 0.42, npc.y + 1.12, npc.z + rz * 0.42),
       };
     },
@@ -4180,6 +5025,9 @@ function buildArtifactNode(idx, x, z, title) {
 
   const bobGroup = new THREE.Group();
   const ready = spawnGlbProp('chest.glb', { targetHeight: 0.88 }).then(chest => bobGroup.add(chest));
+  const starHint = createGenshinStarMarker({ radius: 0.23, haloScale: 3.3 });
+  starHint.position.y = 1.38;
+  bobGroup.add(starHint);
   group.add(bobGroup);
 
   const ring = new THREE.Mesh(
@@ -4661,11 +5509,12 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
   const brass = new THREE.MeshStandardMaterial({ color: 0xe3a844, roughness: 0.28, metalness: 0.72 });
   const wood = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.82 });
 
-  // 1. Hero Twin-Masted Indonesian Phinisi Schooner + Harbor Armada
+  // 1. Hero Sailing Galleon + Harbor Armada (Polyfork CC BY 4.0 GLB Fleet)
   const boatGrp = new THREE.Group();
-  boatGrp.position.set(3.5, -0.06, 174.5);
+  boatGrp.position.set(3.5, -0.18, 174.5);
   boatGrp.rotation.y = Math.PI * 0.44;
-  const heroPhinisi = buildHeroPhinisiShip(pbr, windowGlowMats);
+  const heroPhinisi = new THREE.Group();
+  heroPhinisi.name = 'Asia3D_PF_HeroShip';
   boatGrp.add(heroPhinisi);
 
   // Polyfork CC BY 4.0 River Boat flanking Southern Harbor Pier (West side)
@@ -4686,21 +5535,50 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
   rowboat.position.set(-33.5, -0.10, 18.0);
   rowboat.rotation.y = 0.65;
 
-  const jukungE = buildPerahuJukung(0x8e2c22, 0xf2d084, pbr, windowGlowMats);
-  jukungE.name = 'Asia3D_PerahuJukung_E';
-  jukungE.position.set(15.2, -0.08, 152.5);
+  // Polyfork CC BY 4.0 Felucca lateen sailboat flanking Southern Harbor Pier (East side)
+  const jukungE = new THREE.Group();
+  jukungE.name = 'Asia3D_PF_FeluccaSouth';
+  jukungE.position.set(15.2, -0.14, 152.5);
   jukungE.rotation.y = -0.52;
 
-  // Distant red-sailed Asian merchant junk anchored in East-South bay
-  const junkShip = buildAsianJunkShip(pbr, windowGlowMats);
-  junkShip.position.set(92.0, -0.08, 134.0);
-  junkShip.rotation.y = -Math.PI * 0.62;
+  // Polyfork CC BY 4.0 tall lateen sailboat anchored off Pulau Tiongkok North-East bay
+  const junkShip = new THREE.Group();
+  junkShip.name = 'Asia3D_PF_FeluccaNorth';
+  junkShip.position.set(66.0, -0.14, -122.0);
+  junkShip.rotation.y = Math.PI * 0.28;
 
   const fleetGroup = new THREE.Group();
   fleetGroup.name = 'Asia3D_HarborFleet';
   fleetGroup.add(riverBoat, yakatabune, rowboat, jukungE, junkShip);
 
+  // Solid hull colliders so swimmers and players cannot clip through ships or boats
+  colliders.addBox(3.5, 174.5, 3.3, 12.2, -(Math.PI * 0.44), 7.5);
+  colliders.addBox(-14.5, 148.5, 2.2, 5.2, -0.42, 4.8);
+  colliders.addBox(34.5, 22.5, 2.4, 5.4, 0.78, 4.6);
+  colliders.addBox(-33.5, 18.0, 1.35, 2.8, -0.65, 2.4);
+  colliders.addBox(15.2, 152.5, 1.7, 3.6, 0.52, 3.5);
+  colliders.addBox(66.0, -122.0, 2.2, 6.2, -(Math.PI * 0.28), 6.5);
+
   const fleetReady = Promise.allSettled([
+    spawnGlbProp('pf-pirate-galleon.glb', { targetHeight: 14.5, cast: true, receive: true }).then(m => {
+      m.position.y = -0.85;
+      enableReflectionLayer(m);
+      heroPhinisi.add(m);
+      addWarmHalo(heroPhinisi, glowEffects, pbr.lanternGlow, 0, 5.0, -9.2, { scale: 4.4, color: 0xffbc5e, baseSprite: 0.74, phase: 0.2 });
+      addWarmHalo(heroPhinisi, glowEffects, pbr.lanternGlow, 0, 3.6, 7.2, { scale: 3.4, color: 0xffcc70, baseSprite: 0.62, phase: 1.5 });
+    }),
+    spawnGlbProp('pf-felucca.glb', { targetHeight: 6.4, cast: true, receive: true }).then(m => {
+      m.position.y = -0.25;
+      enableReflectionLayer(m);
+      jukungE.add(m);
+      addWarmHalo(jukungE, glowEffects, pbr.lanternGlow, 0, 1.25, 2.1, { scale: 2.2, color: 0xffb85c, baseSprite: 0.64, phase: 0.8 });
+    }),
+    spawnGlbProp('pf-felucca.glb', { targetHeight: 10.8, cast: true, receive: true }).then(m => {
+      m.position.y = -0.45;
+      enableReflectionLayer(m);
+      junkShip.add(m);
+      addWarmHalo(junkShip, glowEffects, pbr.lanternGlow, 0, 2.1, 3.4, { scale: 3.2, color: 0xffa84c, baseSprite: 0.70, phase: 1.9 });
+    }),
     spawnGlbProp('pf-river-boat.glb', { targetHeight: 4.8, cast: true, receive: true }).then(m => {
       riverBoat.add(m);
       const bowLampMat = new THREE.MeshStandardMaterial({ color: 0xffebb8, emissive: 0xffb347, emissiveIntensity: 1.6, roughness: 0.25 });
@@ -4713,10 +5591,6 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
     }),
     spawnGlbProp('pf-yakatabune-boat.glb', { targetHeight: 4.4, cast: true, receive: true }).then(m => {
       yakatabune.add(m);
-      // Warm crimson-amber eave lantern halos + 1 live PointLight reflecting onto East Sakura canal!
-      const eaveLight = new THREE.PointLight(0xff9b42, 5.2, 18, 1.3);
-      eaveLight.position.set(0, 2.8, 0);
-      yakatabune.add(eaveLight);
       for (const [lx, lz, ph] of [[-1.65, -2.2, 0.2], [1.65, -2.2, 0.9], [-1.65, 2.0, 1.6], [1.65, 2.0, 2.3]]) {
         addWarmHalo(yakatabune, glowEffects, pbr.lanternGlow, lx, 2.25, lz, {
           scale: 2.7, color: 0xff8d4f, baseSprite: 0.76, phase: ph,
@@ -4731,13 +5605,14 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
 
   items.push({
     id: 'toy-boat', kind: 'toybox', label: 'Perahu Layar Phinisi Nusantara',
+    nonInteractive: true,
     x: 0, z: 162, y: 1.5, radius: 7.5,
     group: boatGrp, animMesh: heroPhinisi, extraFleet: fleetGroup, fleetBoats: [riverBoat, yakatabune, rowboat, jukungE, junkShip],
     pulse: 0, ready: fleetReady,
   });
 
-  // 2. Gong Nusantara (West district — CC BY 4.0 Asia 3D Assets)
-  const gx = -114, gz = 18, gy = sampleTerrainHeight(gx, gz);
+  // 2. Gong Nusantara (Pulau Indonesia beside Pendopo Joglo — CC BY 4.0 Asia 3D Assets)
+  const gx = -20, gz = 104, gy = sampleTerrainHeight(gx, gz);
   const gongGrp = new THREE.Group();
   gongGrp.name = 'Asia3D_GongNusantara';
   gongGrp.position.set(gx, gy, gz);
@@ -4768,6 +5643,36 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
   gongGrp.add(wave);
   items.push({ id: 'toy-gong', kind: 'toybox', label: 'Gong Nusantara', x: gx, z: gz, y: gy, radius: 3.8, group: gongGrp, animMesh: gongModel, wave, pulse: 0, ready: gongReady });
 
+  // 2b. 5 Alat Musik Gamelan Jawa interaktif di sekitar Pendopo Joglo (Pulau Indonesia)
+  const gamelanSpecs = [
+    { id: 'toy-gambang', label: 'Gambang Jawa', file: 'asia-gambang.glb', x: -27.5, z: 93.5, ry: 0.18, targetHeight: 1.05, cw: 1.15, cd: 0.55, ch: 1.2 },
+    { id: 'toy-saron', label: 'Saron Perunggu', file: 'asia-saron.glb', x: -36.5, z: 93.5, ry: -0.18, targetHeight: 0.88, cw: 0.95, cd: 0.45, ch: 1.1 },
+    { id: 'toy-kendang', label: 'Kendang Jawa', file: 'asia-kendang.glb', x: -32.0, z: 93.8, ry: 0, targetHeight: 0.92, cw: 1.15, cd: 0.55, ch: 1.05 },
+    { id: 'toy-bonang', label: 'Bonang Barung', file: 'asia-bonang.glb', x: -26.8, z: 112.8, ry: Math.PI - 0.18, targetHeight: 0.78, cw: 1.5, cd: 0.7, ch: 0.95 },
+    { id: 'toy-kenong', label: 'Kenong Jawa', file: 'asia-kenong.glb', x: -37.2, z: 112.8, ry: Math.PI + 0.18, targetHeight: 0.80, cw: 1.85, cd: 0.7, ch: 0.95 },
+  ];
+  for (const gs of gamelanSpecs) {
+    const iy = sampleTerrainHeight(gs.x, gs.z);
+    const grp = new THREE.Group();
+    grp.name = `Asia3D_${gs.id}`;
+    grp.position.set(gs.x, iy - 0.02, gs.z);
+    grp.rotation.y = gs.ry;
+    colliders.addBox(gs.x, gs.z, gs.cw, gs.cd, -gs.ry, iy + gs.ch);
+    const modelSlot = new THREE.Group();
+    grp.add(modelSlot);
+    const ready = spawnGlbProp(gs.file, { targetHeight: gs.targetHeight, cast: true, receive: true })
+      .then(m => modelSlot.add(m))
+      .catch(() => {});
+    const instWave = new THREE.Mesh(
+      new THREE.RingGeometry(0.65, 0.82, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffd175, side: THREE.DoubleSide, transparent: true, opacity: 0 }),
+    );
+    instWave.rotation.x = -Math.PI / 2;
+    instWave.position.y = 0.12;
+    grp.add(instWave);
+    items.push({ id: gs.id, kind: 'toybox', label: gs.label, x: gs.x, z: gs.z, y: iy, radius: 3.4, group: grp, animMesh: modelSlot, wave: instWave, pulse: 0, ready });
+  }
+
   // 3. Teleskop Observasi (West district near Observatory)
   const tx = -128, tz = -22, ty = sampleTerrainHeight(tx, tz);
   const teleGrp = new THREE.Group();
@@ -4778,50 +5683,31 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
   const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 1.25, 10), brass);
   tube.rotation.z = 1.22;
   tube.position.y = 1.4;
-  teleGrp.add(tripod, tube);
+  const scopeMarker = createGenshinStarMarker({ radius: 0.22, haloScale: 2.8 });
+  scopeMarker.position.y = 2.35;
+  teleGrp.add(tripod, tube, scopeMarker);
   items.push({ id: 'toy-telescope', kind: 'telescope', label: 'Teleskop Observasi Asia', x: tx, z: tz, y: ty, radius: 3.6, group: teleGrp, animMesh: tube, pulse: 0 });
 
-  // 4. Kucing Kuil Maneki-neko (East Sakura district)
-  const cx = 68, cz = -20, cy = sampleTerrainHeight(cx, cz);
+  // 4. Kucing Kuil (Pulau Jepang — Polyfork CC BY 4.0 Sacred Temple Cat on shrine plinth)
+  const cx = 69.5, cz = -14.0, cy = sampleTerrainHeight(cx, cz);
   const catGrp = new THREE.Group();
+  catGrp.name = 'Asia3D_PF_TempleCat';
   catGrp.position.set(cx, cy, cz);
-  catGrp.rotation.y = -0.35;
-  colliders.addCircle(cx, cz, 0.55, cy + 1.65);
-  const white = new THREE.MeshStandardMaterial({ color: 0xfaf4e4, roughness: 0.45 });
-  const red = new THREE.MeshStandardMaterial({ color: 0xb93829, roughness: 0.5 });
-  const darkInk = new THREE.MeshStandardMaterial({ color: 0x26201c, roughness: 0.6 });
-  const stoneBase = new THREE.MeshStandardMaterial({ color: 0x6f716e, roughness: 0.88 });
-  const catPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.64, 0.24, 12), stoneBase);
-  catPlinth.position.y = 0.12;
-  const catBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.34, 6, 12), white);
-  catBody.position.y = 0.62;
-  const catHead = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), white);
-  catHead.position.y = 1.06;
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 8, 16), red);
-  collar.rotation.x = Math.PI / 2;
-  collar.position.y = 0.86;
-  const catBell = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), brass);
-  catBell.position.set(0, 0.82, 0.24);
-  const paw = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.26, 4, 8), white);
-  paw.position.set(0.26, 1.02, 0.16);
-  paw.rotation.z = -0.22;
-  const earGeo = new THREE.ConeGeometry(0.11, 0.22, 6);
-  const earInnerGeo = new THREE.ConeGeometry(0.06, 0.13, 6);
-  for (const s of [-1, 1]) {
-    const ear = new THREE.Mesh(earGeo, white);
-    ear.position.set(s * 0.17, 1.32, 0);
-    ear.rotation.z = -s * 0.28;
-    const earIn = new THREE.Mesh(earInnerGeo, red);
-    earIn.position.set(s * 0.17, 1.31, 0.045);
-    earIn.rotation.z = -s * 0.28;
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), darkInk);
-    eye.position.set(s * 0.1, 1.09, 0.25);
-    catGrp.add(ear, earIn, eye);
-  }
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), red);
-  nose.position.set(0, 1.03, 0.27);
-  catGrp.add(catPlinth, catBody, catHead, collar, catBell, paw, nose);
-  items.push({ id: 'toy-cat', kind: 'toybox', label: 'Kucing Kuil Maneki-neko', x: cx, z: cz, y: cy, radius: 3.6, group: catGrp, animMesh: catGrp, pulse: 0 });
+  catGrp.rotation.y = -0.55;
+  colliders.addCircle(cx, cz, 0.75, cy + 1.65);
+  const stoneBase = new THREE.MeshStandardMaterial({ color: 0x7c7b75, roughness: 0.88 });
+  const catPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.28, 8), stoneBase);
+  catPlinth.position.y = 0.14;
+  catPlinth.castShadow = true;
+  catPlinth.receiveShadow = true;
+  catGrp.add(catPlinth);
+  const catReady = spawnGlbProp('pf-sacred-temple-cat.glb', { targetHeight: 1.15, cast: true, receive: true })
+    .then(m => {
+      m.position.y = 0.27;
+      catGrp.add(m);
+    })
+    .catch(() => {});
+  items.push({ id: 'toy-cat', kind: 'toybox', label: 'Kucing Kuil Maneki-neko', x: cx, z: cz, y: cy, radius: 3.6, group: catGrp, animMesh: catGrp, pulse: 0, ready: catReady });
 
   // 5. Lonceng Angin (North Windmill district)
   const wx = -34, wz = -92, wy = sampleTerrainHeight(wx, wz);
@@ -4839,16 +5725,16 @@ function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
 }
 
 export const LANTERN_COORDS = [
-  { x: 10.5, z: 10.5, region: 'Pulau Tengah Tenggara' },
-  { x: -10.5, z: 10.5, region: 'Pulau Tengah Barat Daya' },
-  { x: -50.0, z: -18.0, region: 'Pasar Kuliner' },
-  { x: 48.0, z: -12.0, region: 'Gerbang Jembatan Sakura' },
-  { x: -78.0, z: 22.0, region: 'Kios Suvenir' },
-  { x: -102.0, z: 10.0, region: 'Gerbang Bazar Barat' },
-  { x: 76.0, z: -18.0, region: 'Tanjung Sakura & Teh' },
-  { x: -116.0, z: -16.0, region: 'Observatorium Barat' },
-  { x: -24.0, z: -78.0, region: 'Bukit Balai & Kincir' },
-  { x: 16.0, z: 72.0, region: 'Dermaga Jalur Sutra' },
+  { x: 10.5, z: 10.5, region: 'Alun-Alun Tenggara' },
+  { x: -15.6, z: 6.2, region: 'Alun-Alun Barat Daya' },
+  { x: -50.0, z: -18.0, region: 'Pulau India · Pasar Rempah' },
+  { x: 48.0, z: -12.0, region: 'Pulau Jepang · Gerbang Torii' },
+  { x: -78.0, z: 22.0, region: 'Pulau India · Kios Suvenir' },
+  { x: -102.0, z: 10.0, region: 'Pulau India · Gerbang Bazar' },
+  { x: 76.0, z: -18.0, region: 'Pulau Jepang · Tanjung Sakura' },
+  { x: -116.0, z: -16.0, region: 'Pulau India · Observatorium' },
+  { x: -24.0, z: -78.0, region: 'Pulau Tiongkok · Bukit Bambu' },
+  { x: 16.0, z: 72.0, region: 'Pulau Indonesia · Dermaga Nusantara' },
 ];
 
 export const ARTIFACT_COORDS = [
@@ -4936,7 +5822,7 @@ function createCloudsAndSnow(scene, preset) {
     renderOrder: 1,
   });
   const snowTex = createSnowflakeTexture();
-  const gpuSnow = createGpuSnowPoints(scene, snowTex, 1050);
+  const gpuSnow = createGpuSnowPoints(scene, snowTex, 1350);
 
   return {
     cloudMat: fgClouds.cloudMat,
@@ -4978,6 +5864,7 @@ function createTerrainGouacheTextures(maxAniso = 4) {
     uSoilNrm: { value: soilNrm },
     uSandNrm: { value: sandNrm },
     uHasGroundTex: { value: 0.0 },
+    uTerrainNrm: { value: 1.0 },
   };
   const loaded = [];
   const loader = new THREE.TextureLoader();
@@ -4998,12 +5885,12 @@ function createTerrainGouacheTextures(maxAniso = 4) {
   });
 
   const ready = Promise.all([
-    loadOne('/landing/media/minigame/world/ground-grass.png', uniforms.uGrassMap, true),
-    loadOne('/landing/media/minigame/world/ground-soil.png', uniforms.uSoilMap, true),
-    loadOne('/landing/media/minigame/world/ground-sand.png', uniforms.uSandMap, true),
-    loadOne('/landing/media/minigame/world/ground-grass-nrm.png', uniforms.uGrassNrm, false),
-    loadOne('/landing/media/minigame/world/ground-soil-nrm.png', uniforms.uSoilNrm, false),
-    loadOne('/landing/media/minigame/world/ground-sand-nrm.png', uniforms.uSandNrm, false),
+    loadOne('/landing/media/minigame/world/ground-grass.webp', uniforms.uGrassMap, true),
+    loadOne('/landing/media/minigame/world/ground-soil.webp', uniforms.uSoilMap, true),
+    loadOne('/landing/media/minigame/world/ground-sand.webp', uniforms.uSandMap, true),
+    loadOne('/landing/media/minigame/world/ground-grass-nrm.webp', uniforms.uGrassNrm, false),
+    loadOne('/landing/media/minigame/world/ground-soil-nrm.webp', uniforms.uSoilNrm, false),
+    loadOne('/landing/media/minigame/world/ground-sand-nrm.webp', uniforms.uSandNrm, false),
   ]).then(results => {
     if (results.every(Boolean)) uniforms.uHasGroundTex.value = 1.0;
     return results.every(Boolean);
@@ -5035,6 +5922,7 @@ function enhanceTerrainMaterial(mat, snowUniform, groundTex = null) {
       shader.uniforms.uSoilNrm = { value: f };
       shader.uniforms.uSandNrm = { value: f };
       shader.uniforms.uHasGroundTex = { value: 0.0 };
+      shader.uniforms.uTerrainNrm = { value: 1.0 };
     }
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
@@ -5055,6 +5943,7 @@ uniform sampler2D uGrassNrm;
 uniform sampler2D uSoilNrm;
 uniform sampler2D uSandNrm;
 uniform float uHasGroundTex;
+uniform float uTerrainNrm;
 varying vec3 vMgWPos;
 varying vec3 vMgWNorm;
 float mgHash(vec2 p) {
@@ -5167,7 +6056,7 @@ vec3 mgSampleDual(sampler2D tex, vec2 xz, float scale, float blendNoise) {
   }
 }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-if (uHasGroundTex > 0.5 && vMgWPos.y > 0.05) {
+if (uHasGroundTex > 0.5 && uTerrainNrm > 0.5 && vMgWPos.y > 0.05) {
   float nM = mgNoise(vMgWPos.xz * 0.085);
   float gW = smoothstep(0.82, 0.94, vMgWNorm.y) * smoothstep(1.15, 1.55, vMgWPos.y);
   float bW = 1.0 - smoothstep(0.65, 1.45, vMgWPos.y);
@@ -5229,8 +6118,8 @@ function isSnowdriftBlocked(x, z, clearZones) {
 function buildSnowClearZones() {
   const zones = [
     [0, 0, 23.0], [0, -10, 3.8], [-56, -10, 5.8], [-72, 22, 5.8], [52, 0, 5.8],
-    [0, 52, 9.5], [-108, -40, 11.5], [-103.5, -29.5, 3.2], [-112.5, -29.5, 3.2],
-    [-56, 10, 4.6], [-62, 21, 3.8], [-94, 34, 13.5], [-114, 18, 4.2],
+    [0, 52, 9.5], [-32, 104, 11.5], [-27.5, 93.5, 3.2], [-36.5, 93.5, 3.2], [-20, 104, 4.2],
+    [-15, -50, 4.6], [12, 76, 3.8], [-94, 34, 13.5], [-116, 17, 8.0], [34, -84, 12.0],
   ];
   for (const s of SEAT_SPOTS) zones.push([s.x, s.z, 4.4]);
   for (const l of LANTERN_COORDS) zones.push([l.x, l.z, 4.0]);
@@ -5246,7 +6135,7 @@ function buildSnowClearZones() {
   return zones;
 }
 
-function createSnowdrifts(scene) {
+function createSnowdrifts(scene, colliders = null, occUniforms = null) {
   // Replace lumpy white SphereGeometry blobs with curated Polyfork CC BY 4.0 winter assets
   const group = new THREE.Group();
   group.name = 'WinterShowcase_Props';
@@ -5258,35 +6147,57 @@ function createSnowdrifts(scene) {
     // Campfire clearing winter storytelling (firewood stack + snowman)
     ['pf-snow-logs.glb', -28.0, 72.8, 0.4, 1.15],
     ['pf-snowman.glb', -39.0, 69.5, 0.75, 2.0],
-    // North Highland (Balai & Kincir) — mini snow fort + snow-laden spruces
-    ['pf-snow-fort.glb', 16.5, -67.0, -0.35, 1.85],
+    // Pulau Tiongkok (Utara) — mini snow fort + snow-laden spruces
+    ['pf-snow-fort.glb', 22.5, -70.0, -0.35, 1.85],
     ['pf-snow-spruce.glb', -24.0, -72.0, 0.3, 7.6],
-    ['pf-snow-spruce.glb', 26.0, -76.0, 1.4, 8.2],
-    ['pf-snow-spruce.glb', 34.0, -104.0, 2.1, 7.4],
-    ['pf-snow-spruce.glb', -54.0, -112.0, 0.8, 8.6],
-    // East Sakura winter contrast (spruces + snowman)
+    ['pf-snow-spruce.glb', 20.0, -102.0, 1.4, 8.2],
+    ['pf-snow-spruce.glb', 48.0, -102.0, 2.1, 7.4],
+    ['pf-snow-spruce.glb', -62.0, -116.0, 0.8, 8.6],
+    // Pulau Jepang (Timur) — spruces + snowman
     ['pf-snowman.glb', 62.5, 12.0, -1.8, 1.95],
     ['pf-snow-spruce.glb', 82.0, 38.0, 0.5, 8.0],
     ['pf-snow-spruce.glb', 112.0, 14.0, 1.7, 7.5],
     ['pf-snow-spruce.glb', 96.0, -22.0, 2.6, 8.4],
-    // West Bazaar & Observatory winter corner
+    // Pulau India (Barat) — winter corner
     ['pf-snowman.glb', -84.5, 28.5, 0.45, 2.0],
     ['pf-snow-spruce.glb', -116.0, 26.0, 0.9, 8.2],
     ['pf-snow-spruce.glb', -126.0, -24.0, 2.2, 8.6],
-    // South Harbor winter pines & firewood by spice warehouse
-    ['pf-snow-logs.glb', -27.5, 96.5, -0.5, 1.15],
+    // Pulau Indonesia (Selatan) — winter pines & firewood
+    ['pf-snow-logs.glb', -44.0, 96.0, -0.5, 1.15],
     ['pf-snow-spruce.glb', 26.0, 118.0, 0.4, 7.8],
-    ['pf-snow-spruce.glb', -42.0, 112.0, 1.9, 8.0],
+    ['pf-snow-spruce.glb', -42.0, 118.0, 1.9, 8.0],
   ];
 
+  const SNOW_RADII = {
+    'pf-snow-spruce.glb': 1.15,
+    'pf-snowman.glb': 0.72,
+    'pf-snow-logs.glb': 0.85,
+    'pf-snow-fort.glb': 1.45,
+  };
+  const snowColliders = [];
   const promises = specs.map(([file, x, z, ry, targetHeight], idx) => {
-    const y = sampleTerrainHeight(x, z);
+    const y = file === 'pf-snow-spruce.glb' ? sampleMinGroundY(x, z, 0.85) : sampleTerrainHeight(x, z);
     if (y < 1.35) return Promise.resolve();
+    const col = colliders?.addCircle?.(x, z, SNOW_RADII[file] || 0.9, y + targetHeight);
+    if (col) snowColliders.push(col);
+    const yOff = file === 'pf-snow-spruce.glb' ? -0.2 : -0.04;
     return spawnGlbProp(file, { targetHeight, cast: true, receive: true })
       .then(m => {
         m.name = `WinterPF_${idx}_${file.replace(/\.glb$/, '')}`;
-        m.position.set(x, y - 0.04, z);
+        m.position.set(x, y + yOff, z);
         m.rotation.y = ry;
+        if (file === 'pf-snow-spruce.glb' && occUniforms) {
+          m.traverse(child => {
+            if (!child.isMesh || !child.material) return;
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            const next = mats.map(orig => {
+              const cloned = orig.clone();
+              applyCameraOcclusionDither(cloned, occUniforms);
+              return cloned;
+            });
+            child.material = Array.isArray(child.material) ? next : next[0];
+          });
+        }
         group.add(m);
       })
       .catch(() => {});
@@ -5297,7 +6208,9 @@ function createSnowdrifts(scene) {
     maxCount: specs.length,
     ready: Promise.allSettled(promises),
     setCoverage(ratio = 0) {
-      group.visible = (Number(ratio) || 0) > 0.15;
+      const vis = (Number(ratio) || 0) > 0.15;
+      group.visible = vis;
+      for (const col of snowColliders) col.active = vis;
     },
   };
 }
@@ -5356,15 +6269,17 @@ function scatterMeadowSlots(paletteCount) {
     return Math.abs(lx) <= h.width * 0.5 + 2.8 && Math.abs(lz) <= h.depth * 0.5 + 3.4;
   });
   const clearPts = [
-    [-34, 74, 8.2],    // Campfire clearing
-    [-94, 34, 9.6],    // Gateway of India plinth
-    [-108, -40, 9.4],  // Pendopo Joglo courtyard
-    [98, 26, 6.4],     // Five-Storey Pagoda plinth
-    [112, -38, 10.6],  // Jing'an Temple plinth
-    [24, -116, 5.2],   // Octagonal Pagoda plinth
-    [38, 110, 5.6],    // Harbour Lighthouse base
-    [-80, 14, 4.2],    // Khan el-Khalili stall
-    [-64, 34, 3.6],    // Mumbai Chai kiosk
+    [-34, 74, 8.2],    // Campfire clearing (Pulau Indonesia)
+    [-94, 34, 9.6],    // Gateway of India plinth (Pulau India)
+    [-116, 17, 7.6],   // Jantar Mantar sundial observatory monument (Pulau India)
+    [-32, 104, 10.2],  // Pendopo Joglo courtyard (Pulau Indonesia)
+    [98, 26, 6.4],     // Five-Storey Pagoda plinth (Pulau Jepang)
+    [34, -84, 10.6],   // Jing'an Temple plinth (Pulau Tiongkok)
+    [24, -116, 5.2],   // Octagonal Pagoda plinth (Pulau Tiongkok)
+    [38, 110, 5.6],    // Harbour Lighthouse base (Pulau Indonesia)
+    [-80, 14, 4.2],    // Bazaar stall (Pulau India)
+    [-64, 34, 3.6],    // Mumbai Chai kiosk (Pulau India)
+    [-108, -38, 5.6],  // Jantar Mantar pavilion (Pulau India)
   ];
   const isClear = (x, z) => Math.hypot(x, z) < 22.5 || nearHallApron(x, z) || samplePathFactor(x, z) > 0.22 || clearPts.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr);
 
@@ -5403,8 +6318,6 @@ function createLivingMeadow(scene, snowUniform = null) {
   const flowerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0, side: THREE.DoubleSide });
   const flowerPalette = [0xffcf52, 0xfff7d6, 0xffb3cf, 0xc9b2ff, 0xff9a72].map(hex => new THREE.Color(hex));
   const { grassSlots, flowerSlots } = scatterMeadowSlots(flowerPalette.length);
-  const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, grassSlots.length);
-  const flowerInst = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerSlots.length);
   const dummy = new THREE.Object3D(); const tintTmp = new THREE.Color();
   const islandTint = {
     'east-isle': [0xdff2c8, 0xbfe6a8, 0xf2e2de],
@@ -5412,29 +6325,96 @@ function createLivingMeadow(scene, snowUniform = null) {
     'west-isle': [0xeef2a8, 0xd2e08e, 0xf5ebb4],
     'south-isle': [0xc2eb9e, 0x9cd886, 0xdbf0a8],
   };
-  grassSlots.forEach(([x, y, z, s, ry, islId], idx) => {
-    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.set(s, s * (0.82 + (idx % 5) * 0.10), s); dummy.updateMatrix();
-    grassInst.setMatrixAt(idx, dummy.matrix);
-    const pal = islandTint[islId] || [0xd9f2a8, 0xbce692, 0xffffff];
-    tintTmp.setHex(pal[idx % pal.length]);
-    grassInst.setColorAt(idx, tintTmp);
-  });
-  grassInst.instanceMatrix.needsUpdate = true; if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true; grassInst.receiveShadow = true;
-  flowerSlots.forEach(([x, y, z, s, ry, cIdx], idx) => {
-    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
-    flowerInst.setMatrixAt(idx, dummy.matrix); flowerInst.setColorAt(idx, flowerPalette[cIdx]);
-  });
-  flowerInst.instanceMatrix.needsUpdate = true; if (flowerInst.instanceColor) flowerInst.instanceColor.needsUpdate = true;
-  scene.add(grassInst, flowerInst);
+
+  // Partition grass and flowers into 64m spatial chunks so off-screen sectors frustum-cull tightly
+  const CELL = 64;
+  const grassByCell = new Map();
+  for (const slot of grassSlots) {
+    const key = `${Math.floor(slot[0] / CELL)}_${Math.floor(slot[2] / CELL)}`;
+    let list = grassByCell.get(key);
+    if (!list) { list = []; grassByCell.set(key, list); }
+    list.push(slot);
+  }
+  const grassMeshes = [];
+  const cullChunks = [];
+  for (const [key, slots] of grassByCell.entries()) {
+    const inst = new THREE.InstancedMesh(grassGeo, grassMat, slots.length);
+    inst.name = `MeadowGrass_${key}`;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    slots.forEach(([x, y, z, s, ry, islId], idx) => {
+      dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.set(s, s * (0.82 + (idx % 5) * 0.10), s); dummy.updateMatrix();
+      inst.setMatrixAt(idx, dummy.matrix);
+      const pal = islandTint[islId] || [0xd9f2a8, 0xbce692, 0xffffff];
+      tintTmp.setHex(pal[idx % pal.length]);
+      inst.setColorAt(idx, tintTmp);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+    inst.receiveShadow = true;
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5 + 0.3;
+    const cz = (minZ + maxZ) * 0.5;
+    const rad = Math.hypot((maxX - minX) * 0.5, (maxY - minY) * 0.5, (maxZ - minZ) * 0.5) + 2.0;
+    inst.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad);
+    scene.add(inst);
+    grassMeshes.push({ mesh: inst, total: slots.length });
+    cullChunks.push({ obj: inst, x: cx, y: cy, z: cz, radius: rad });
+  }
+
+  const flowerByCell = new Map();
+  for (const slot of flowerSlots) {
+    const key = `${Math.floor(slot[0] / CELL)}_${Math.floor(slot[2] / CELL)}`;
+    let list = flowerByCell.get(key);
+    if (!list) { list = []; flowerByCell.set(key, list); }
+    list.push(slot);
+  }
+  const flowerMeshes = [];
+  let flowersHiddenBySnow = false;
+  for (const [key, slots] of flowerByCell.entries()) {
+    const inst = new THREE.InstancedMesh(flowerGeo, flowerMat, slots.length);
+    inst.name = `MeadowFlowers_${key}`;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    slots.forEach(([x, y, z, s, ry, cIdx], idx) => {
+      dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
+      inst.setMatrixAt(idx, dummy.matrix); inst.setColorAt(idx, flowerPalette[cIdx]);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5 + 0.3;
+    const cz = (minZ + maxZ) * 0.5;
+    const rad = Math.hypot((maxX - minX) * 0.5, (maxY - minY) * 0.5, (maxZ - minZ) * 0.5) + 2.0;
+    inst.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad);
+    scene.add(inst);
+    flowerMeshes.push({ mesh: inst, total: slots.length });
+    cullChunks.push({ obj: inst, x: cx, y: cy, z: cz, radius: rad, isForceHidden: () => flowersHiddenBySnow });
+  }
+
   return {
-    grassInst,
-    flowerInst,
+    grassInst: grassMeshes[0]?.mesh || null,
+    grassMeshes: grassMeshes.map(g => g.mesh),
+    flowerInst: flowerMeshes[0]?.mesh || null,
+    flowerMeshes: flowerMeshes.map(f => f.mesh),
+    cullChunks,
     update(elapsed) {
       windUniform.value = elapsed;
       const snowHide = Math.max(0, Math.min(1, ((snowUniform?.value ?? 0) - 0.35) / 0.4));
-      flowerInst.visible = snowHide < 0.7;
+      flowersHiddenBySnow = snowHide >= 0.7;
+      if (flowersHiddenBySnow) {
+        for (const fm of flowerMeshes) fm.mesh.visible = false;
+      }
     },
-    setDensity(ratio = 1.0) { const r = Math.max(0.15, Math.min(1, Number(ratio) || 1)); grassInst.count = Math.round(grassSlots.length * r); flowerInst.count = Math.round(flowerSlots.length * r); },
+    setDensity(ratio = 1.0) {
+      const r = Math.max(0.15, Math.min(1, Number(ratio) || 1));
+      for (const gm of grassMeshes) gm.mesh.count = Math.round(gm.total * r);
+      for (const fm of flowerMeshes) fm.mesh.count = Math.round(fm.total * r);
+    },
   };
 }
 
@@ -5458,7 +6438,7 @@ export function createFestivalWorld3D({
   const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy?.() || 1);
   const resolveDpr = scaleVal => {
     const nativeDpr = window.devicePixelRatio || 1;
-    if (scaleVal === 'auto' || scaleVal == null) return Math.min(1.25, nativeDpr);
+    if (scaleVal === 'auto' || scaleVal == null) return Math.min(1.0, nativeDpr);
     const num = Number(scaleVal) || 1.0;
     return Math.min(2.5, Math.max(0.6, Math.min(nativeDpr, 2) * num));
   };
@@ -5475,7 +6455,9 @@ export function createFestivalWorld3D({
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = EXPOSURE_BY_MOOD[currentSkyMood] ?? 1.0;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
 
   const handleCtxLost = event => {
     event.preventDefault();
@@ -5553,10 +6535,9 @@ export function createFestivalWorld3D({
 
   const fillLight = new THREE.DirectionalLight(FILL_COLOR_BY_MOOD[currentSkyMood] ?? 0x8ea8d4, preset.fillInt);
   fillLight.position.set(-34, 28, -28);
-  const lanternLightPool = Array.from({ length: 4 }, () => new THREE.PointLight(0xffb357, 0, 30, 1.4));
-  const doorwaySpillLight = new THREE.PointLight(0xffaf58, 0, 30, 1.35);
-  const nearestHearthLight = new THREE.PointLight(0xff9b42, 0, 28, 1.45);
-  scene.add(hemiLight, sunLight, sunLight.target, fillLight, nearestHearthLight, doorwaySpillLight, ...lanternLightPool);
+  // Single consolidated 4-PointLight proximity pool (serves fountain, campfire, yakatabune, hearths, doorways & lanterns)
+  const dynamicLightPool = Array.from({ length: 4 }, () => new THREE.PointLight(0xffb357, 0, 30, 1.35));
+  scene.add(hemiLight, sunLight, sunLight.target, fillLight, ...dynamicLightPool);
 
   const pbr = createWorldPbrTextures();
   const snowUniform = { value: (currentWeather === 'berawan' && currentSnowEnabled) ? (graphics?.snowAmount ?? 0.85) : 0 };
@@ -5566,12 +6547,17 @@ export function createFestivalWorld3D({
   const atmosphere = createCloudsAndSnow(scene, preset);
   const groundTex = createTerrainGouacheTextures(maxAniso);
   const livingMeadow = createLivingMeadow(scene, snowUniform);
-  const reflSkip = [livingMeadow.grassInst, livingMeadow.flowerInst];
-  const reflRes = (graphics?.preset ?? 'high') === 'medium' ? 256 : 320;
-  const ocean = createAnimatedOcean(scene, preset, (graphics?.preset ?? 'high') !== 'low', reflSkip, reflRes);
-  const snowdrifts = createSnowdrifts(scene);
-
+  const reflSkip = [...livingMeadow.grassMeshes, ...livingMeadow.flowerMeshes];
+  const initPreset = graphics?.preset ?? 'medium';
+  const reflRes = initPreset === 'ultra' ? 320 : 256;
+  const ocean = createAnimatedOcean(scene, preset, initPreset === 'high' || initPreset === 'ultra', reflSkip, reflRes);
+  const treeOccludeUniforms = {
+    uOccCamPos: { value: new THREE.Vector3(0, 10, 30) },
+    uOccPlayerPos: { value: new THREE.Vector3(0, 3, 12) },
+    uOccEnabled: { value: 0 },
+  };
   const colliders = createColliderWorld();
+  const snowdrifts = createSnowdrifts(scene, colliders, treeOccludeUniforms);
   const spinningWheels = [];
   const windowGlowMats = [];
   const roofGroups = [];
@@ -5585,20 +6571,27 @@ export function createFestivalWorld3D({
   scene.add(mountedWorldRoot);
   const sculptedTerrain = createSculptedTerrainGroup(snowUniform, groundTex);
   mountedWorldRoot.add(sculptedTerrain.group);
-  const village = populateBigVillage(mountedWorldRoot, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects);
+  for (const tileEntry of sculptedTerrain.terrainTiles) cullables.push(tileEntry);
+  for (const meadowEntry of livingMeadow.cullChunks) cullables.push(meadowEntry);
+  const village = populateBigVillage(mountedWorldRoot, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects, treeOccludeUniforms);
   const hallInteractables = village.hallInteractables;
+  for (const curbEntry of village.curbChunks) cullables.push(curbEntry);
 
-  const museumExhibits = createMuseumExhibits(scene, GRAND_HALLS[0], foundArtifactIds);
+  const museumExhibits = createMuseumExhibits(scene, GRAND_HALLS[0], foundArtifactIds, colliders);
   const sparkRun = createSparkGlideRun(scene, sampleTerrainHeight);
   const fireworks = createFestivalFireworks(scene);
   const fauna = createLivingFauna(scene);
-  const catapults = createCatapults(scene, colliders, sampleIslandGround);
+  const questBeacon = createQuestWaypointBeacon(scene, sampleIslandGround);
+  const sealPillars = createFestivalSealPillars(scene, sampleTerrainHeight);
+  const worldRelics = createFestivalWorldRelics(scene, sampleTerrainHeight);
+  const stormFx = createStormEffects(scene);
+  const catapults = createCatapults(scene, colliders, sampleIslandGround, spawnGlbProp);
   const oceanBoundary = createOceanBoundaryRing(scene, OCEAN_BOUNDARY_RADIUS);
   const seatBundle = createSittableSeats(scene, colliders, sampleIslandGround, spawnGlbProp);
-  const seats = seatBundle.seats;
-  seats.forEach(s => {
+  seatBundle.seats.forEach(s => {
     cullables.push({ obj: s.group, x: s.x, y: s.y + 0.6, z: s.z, radius: 3.0 });
   });
+  const seats = [...seatBundle.seats, ...(village.fountainFx?.campfireSeats || [])];
   catapults.items.forEach(c => {
     cullables.push({ obj: c.group, x: c.x, y: c.y + 1.5, z: c.z, radius: 6.0 });
   });
@@ -5627,18 +6620,78 @@ export function createFestivalWorld3D({
     const mergeResult = mergeStaticWorldByIslandAndMaterial(mountedWorldRoot, {
       islands: ISLANDS,
       keepPredicate,
+      cellSize: 64,
     });
-    for (const [islandId, grp] of mergeResult.islandGroups.entries()) {
-      const isl = ISLANDS.find(item => item.id === islandId) || ISLANDS[0];
+    const tmpBox = new THREE.Box3();
+    const tmpSphere = new THREE.Sphere();
+    for (const grp of mergeResult.islandGroups.values()) {
+      enableReflectionLayer(grp);
+      tmpBox.setFromObject(grp);
+      if (tmpBox.isEmpty()) continue;
+      tmpBox.getBoundingSphere(tmpSphere);
       cullables.push({
         obj: grp,
-        x: isl.x,
-        y: isl.baseH + 6,
-        z: isl.z,
-        radius: Math.max(isl.rx, isl.rz) + 34,
-        isIslandChunk: true,
+        x: tmpSphere.center.x,
+        y: tmpSphere.center.y,
+        z: tmpSphere.center.z,
+        radius: Math.max(4, tmpSphere.radius + 2),
       });
     }
+    // Register all spatial tree chunks in cullables & apply active density/shadow tier
+    for (const treeEntry of village.treeChunks) cullables.push(treeEntry);
+    village.applyTreeDetail?.(gfxState.detailDensity, gfxState.shadowQuality === 'high' || gfxState.shadowQuality === 'ultra');
+    renderer.shadowMap.needsUpdate = true;
+    // Enable planar reflections & distance/frustum culling for all 6 Grand Halls
+    for (const h of hallInteractables) {
+      const hallMeta = GRAND_HALLS.find(item => item.id === h.hallId);
+      if (!hallMeta || !h.group) continue;
+      enableReflectionLayer(h.group);
+      cullables.push({
+        obj: h.group,
+        x: hallMeta.x,
+        y: hallMeta.floorH + 5,
+        z: hallMeta.z,
+        radius: Math.max(hallMeta.width, hallMeta.depth) * 0.78 + 4,
+      });
+    }
+    // Register all individual Asia3D_* landmarks, lanterns, planters, banners, pier & campfire props in cullables
+    const registeredAsia = new Set();
+    mountedWorldRoot.traverse(obj => {
+      if (!obj.name.startsWith('Asia3D_')) return;
+      if (obj.name === 'Asia3D_AvenueTrees' || obj.name === 'Asia3D_AvenueCurbs') return;
+      let p = obj.parent;
+      while (p) { if (registeredAsia.has(p)) return; p = p.parent; }
+      registeredAsia.add(obj);
+      if (!obj.name.includes('FlowerPlanter') && !obj.name.includes('AzaleaHedge')) {
+        enableReflectionLayer(obj);
+      }
+      tmpBox.setFromObject(obj);
+      if (tmpBox.isEmpty()) return;
+      tmpBox.getBoundingSphere(tmpSphere);
+      cullables.push({
+        obj,
+        x: tmpSphere.center.x,
+        y: tmpSphere.center.y,
+        z: tmpSphere.center.z,
+        radius: Math.max(2.5, tmpSphere.radius + 1.5),
+      });
+    });
+    // Register each winter snowdrift prop individually
+    snowdrifts.ready.then(() => {
+      snowdrifts.mesh.updateMatrixWorld(true);
+      for (const child of snowdrifts.mesh.children) {
+        tmpBox.setFromObject(child);
+        if (tmpBox.isEmpty()) continue;
+        tmpBox.getBoundingSphere(tmpSphere);
+        cullables.push({
+          obj: child,
+          x: tmpSphere.center.x,
+          y: tmpSphere.center.y,
+          z: tmpSphere.center.z,
+          radius: Math.max(2.5, tmpSphere.radius + 1.5),
+        });
+      }
+    });
     perfStats.mergedSourceMeshes = mergeResult.stats.sourceMeshes;
     perfStats.mergedDrawCalls = mergeResult.stats.mergedDrawCalls;
     setTextureAnisotropyByPreset(mountedWorldRoot, gfxState.preset, maxAniso);
@@ -5651,11 +6704,7 @@ export function createFestivalWorld3D({
   cullables.push({ obj: souvenirKiosk.group, x: souvenirKiosk.x, y: souvenirKiosk.y + 2, z: souvenirKiosk.z, radius: 6.5 });
 
   const npcs = [
-    buildGlbNpc(colliders, { x: 0, z: -9.5, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Kota Kanal', id: 'npc-nara', role: 'guide', ry: 0 }),
-    buildGlbNpc(colliders, { x: -64.0, z: 12.0, glbFile: 'char-witness-0.glb', label: 'Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'villager', ry: 0.4, patrol: [[-64, 12], [-76, 10], [-74, 28], [-60, 26]] }),
-    buildGlbNpc(colliders, { x: -12.0, z: 76.0, glbFile: 'char-witness-1.glb', label: 'Nakhoda Dermaga', id: 'npc-witness-1', role: 'villager', ry: 0.8, patrol: [[-12, 76], [8, 76], [8, 106], [-18, 104]] }),
-    buildGlbNpc(colliders, { x: 58.0, z: -14.0, glbFile: 'char-witness-2.glb', label: 'Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'villager', ry: -0.9, patrol: [[58, -14], [66, -24], [74, -8], [56, 12]] }),
-    buildGlbNpc(colliders, { x: -112.0, z: -14.0, glbFile: 'char-witness-3.glb', label: 'Kurator Observatorium', id: 'npc-witness-3', role: 'villager', ry: 1.1, patrol: [[-112, -14], [-122, -18], [-118, 12], [-102, -12]] }),
+    buildGlbNpc(colliders, { x: 2.4, z: 8.4, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Alun-Alun', id: 'npc-nara', role: 'guide', ry: -0.35 }),
     ...OUTER_NPC_SPECS.map(s => buildGlbNpc(colliders, {
       x: s.x, z: s.z, glbFile: s.file, label: s.label, id: s.id, role: s.kind, ry: s.ry, customKind: s.kind, patrol: s.patrol || null,
     })),
@@ -5683,10 +6732,42 @@ export function createFestivalWorld3D({
     return node;
   });
 
-  const extraToyboxes = createExtraToyboxes(scene, colliders, sampleTerrainHeight);
+  const extraToyboxes = createExtraToyboxes(scene, colliders, sampleTerrainHeight, spawnGlbProp);
+  const hallSet = new Set(hallInteractables);
   const toyboxes = [...buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects), ...extraToyboxes, ...hallInteractables];
-  toyboxes.forEach(t => { if (t.extraFleet) scene.add(t.extraFleet); });
-  toyboxes.forEach(t => { if (!t.group.parent) scene.add(t.group); });
+  toyboxes.forEach(t => {
+    if (t.extraFleet) {
+      enableReflectionLayer(t.extraFleet);
+      scene.add(t.extraFleet);
+      for (const boat of (t.fleetBoats || [])) {
+        cullables.push({
+          obj: boat,
+          x: boat.position.x,
+          y: boat.position.y + 2.5,
+          z: boat.position.z,
+          radius: 12,
+        });
+      }
+    }
+  });
+  toyboxes.forEach(t => {
+    if (t.id === 'toy-boat') enableReflectionLayer(t.group);
+    if (!t.group.parent) scene.add(t.group);
+    if (!hallSet.has(t) && t.group) {
+      cullables.push({
+        obj: t.group,
+        x: t.x,
+        y: (t.y || 1) + 2,
+        z: t.z,
+        radius: t.id === 'toy-boat' ? 16 : 6.5,
+      });
+    }
+  });
+
+  const landmarkPlaques = createLandmarkPlaques(scene, sampleTerrainHeight, LANDMARK_LORE, colliders);
+  landmarkPlaques.items.forEach(p => {
+    cullables.push({ obj: p.group, x: p.x, y: p.y + 1.4, z: p.z, radius: 4.5 });
+  });
 
   const skyLanterns = [];
   const skyLanternGeo = new THREE.CylinderGeometry(0.28, 0.22, 0.56, 8);
@@ -5728,7 +6809,7 @@ export function createFestivalWorld3D({
     const isSnowWeather = currentWeather === 'berawan' && currentSnowEnabled;
     const snowRatio = isSnowWeather ? Math.max(0, Math.min(1, Number(gfxState.snowAmount ?? 0.85))) : 0;
     snowUniform.value = snowRatio;
-    atmosphere.setSnowAmount(snowRatio * (0.4 + 0.6 * (gfxState.detailDensity || 1)));
+    atmosphere.setSnowAmount(snowRatio * (0.55 + 0.45 * (gfxState.detailDensity || 1)));
     snowdrifts.setCoverage(snowRatio * (gfxState.detailDensity || 1));
   }
 
@@ -5739,6 +6820,7 @@ export function createFestivalWorld3D({
     renderer.setSize(lastSizeW, lastSizeH, false);
 
     const sq = gfxState.shadowQuality || 'medium';
+    const prevShadowEnabled = renderer.shadowMap.enabled;
     if (sq === 'off') {
       renderer.shadowMap.enabled = false;
       sunLight.castShadow = false;
@@ -5758,6 +6840,13 @@ export function createFestivalWorld3D({
       sunLight.shadow.camera.bottom = -shadowBound;
       sunLight.shadow.camera.updateProjectionMatrix();
     }
+    if (prevShadowEnabled !== renderer.shadowMap.enabled) {
+      scene.traverse(obj => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) m.needsUpdate = true;
+      });
+    }
 
     const vd = Math.max(120, Math.min(640, Number(gfxState.viewDistance) || 320));
     camera.far = Math.max(1100, vd + 360);
@@ -5767,8 +6856,16 @@ export function createFestivalWorld3D({
     if (ocean.waterMat.uniforms?.uFogDensity) ocean.waterMat.uniforms.uFogDensity.value = fogD;
 
     livingMeadow.setDensity(gfxState.detailDensity);
+    const highShadows = sq === 'high' || sq === 'ultra';
+    village.applyTreeDetail?.(gfxState.detailDensity, highShadows);
+    ocean.setReflectionEnabled(gfxState.preset === 'high' || gfxState.preset === 'ultra');
+    ocean.setQualityTier(gfxState.preset);
+    if (groundTex.uniforms?.uTerrainNrm) {
+      groundTex.uniforms.uTerrainNrm.value = gfxState.preset === 'low' ? 0.0 : 1.0;
+    }
     syncWeatherSnow();
     if (mountedWorldRoot) setTextureAnisotropyByPreset(mountedWorldRoot, gfxState.preset, maxAniso);
+    renderer.shadowMap.needsUpdate = true;
 
     if (!gfxState.backCull) {
       for (const c of cullables) {
@@ -5787,6 +6884,8 @@ export function createFestivalWorld3D({
     ...npcs,
     ...lanterns,
     ...artifacts,
+    ...worldRelics.groundInteractables,
+    ...landmarkPlaques.items,
     ...toyboxes,
   ];
   let targetSky = resolveSkyPreset();
@@ -5806,6 +6905,7 @@ export function createFestivalWorld3D({
   let fpsFrames = 0;
   let ambientLanternTimer = 0;
   let sparkCollectCb = null;
+  let airRelicCb = null;
 
   function updateViewCulling(focusPos) {
     perfStats.totalObjects = cullables.length;
@@ -5837,7 +6937,7 @@ export function createFestivalWorld3D({
       const dxP = c.x - px;
       const dzP = c.z - pz;
       const distP = Math.hypot(dxP, dzP);
-      if (distP < (c.isIslandChunk ? c.radius + 14 : 18 + c.radius * 0.4)) {
+      if (distP < 6 + Math.min(8, c.radius * 0.16)) {
         c.obj.visible = true;
         vis++;
         continue;
@@ -5870,15 +6970,18 @@ export function createFestivalWorld3D({
     perfStats.culledObjects = culled;
   }
 
+  let skySettled = false;
   function setSkyMood(mood) {
     currentSkyMood = ['pagi', 'senja', 'malam'].includes(mood) ? mood : 'senja';
     targetSky = resolveSkyPreset();
+    skySettled = false;
     updateSkyEnvironment(targetSky);
   }
 
   function setWeatherMode(mode) {
     currentWeather = ['berawan', 'cerah'].includes(mode) ? mode : 'berawan';
     targetSky = resolveSkyPreset();
+    skySettled = false;
     updateSkyEnvironment(targetSky);
     syncWeatherSnow();
   }
@@ -5893,6 +6996,7 @@ export function createFestivalWorld3D({
     if (nextMood !== undefined) currentSkyMood = ['pagi', 'senja', 'malam'].includes(nextMood) ? nextMood : 'senja';
     if (nextSnow !== undefined) currentSnowEnabled = Boolean(nextSnow);
     targetSky = resolveSkyPreset();
+    skySettled = false;
     updateSkyEnvironment(targetSky);
     syncWeatherSnow();
   }
@@ -5900,30 +7004,63 @@ export function createFestivalWorld3D({
   function updateRoofCutouts(focusPos, dt) {
     if (!focusPos) return;
     const px = focusPos.x;
+    const py = focusPos.y;
     const pz = focusPos.z;
     for (const entry of roofGroups) {
       const h = entry.hall;
-      const inside = Math.abs(px - h.x) <= h.width * 0.54 && Math.abs(pz - h.z) <= h.depth * 0.56;
+      const wallH = h.id === 'grand-hall' ? 5.6 : 4.8;
+      const { lx, lz } = toHallLocal(h, px, pz);
+      const inside = Math.abs(lx) <= h.width * 0.54
+        && Math.abs(lz) <= h.depth * 0.56
+        && py < h.floorH + wallH - 0.55;
       const goal = inside ? 0.0 : 1.0;
-      if (Math.abs(entry.opacity - goal) > 0.02) {
+      if (Math.abs(entry.opacity - goal) > 0.004) {
         entry.opacity += (goal - entry.opacity) * Math.min(1, dt * 9);
-        entry.roofGrp.visible = entry.opacity > 0.05;
+        if (Math.abs(entry.opacity - goal) <= 0.008) entry.opacity = goal;
+        entry.roofGrp.visible = entry.opacity > 0.04;
         if (entry.roofGrp.visible) setObjectFade(entry.roofGrp, entry.opacity);
       }
     }
   }
 
+  const topLights = Array.from({ length: dynamicLightPool.length }, () => ({
+    dist: Infinity, x: 0, y: 0, z: 0, color: 0xffb357, intensity: 0, distance: 30, decay: 1.35,
+  }));
+  const yakatabuneEmitter = { x: 34.5, y: 2.8, z: 22.5, color: 0xff9b42, distance: 20, decay: 1.3 };
+
+  function considerPoolLight(dist, x, y, z, color, intensity, distance, decay) {
+    if (intensity <= 0.02 || dist >= 64) return;
+    let worstIdx = 0;
+    let worstDist = topLights[0].dist;
+    for (let i = 1; i < topLights.length; i++) {
+      if (topLights[i].dist > worstDist) {
+        worstDist = topLights[i].dist;
+        worstIdx = i;
+      }
+    }
+    if (dist < worstDist) {
+      const slot = topLights[worstIdx];
+      slot.dist = dist;
+      slot.x = x; slot.y = y; slot.z = z;
+      slot.color = color;
+      slot.intensity = intensity;
+      slot.distance = distance;
+      slot.decay = decay;
+    }
+  }
+
   function stepHearthAndLanternLights(focusPos, elapsed) {
-    let bestHearth = null; let bestHearthDist = 36; let bestFlicker = 1;
+    for (let i = 0; i < topLights.length; i++) topLights[i].dist = Infinity;
+
     for (const hf of hearthFlames) {
       const flicker = 0.88 + Math.sin(elapsed * 9.5 + hf.phase) * 0.14 + Math.cos(elapsed * 15.2 + hf.phase) * 0.08;
       hf.flame.scale.set(0.95 + (flicker - 0.9) * 0.6, flicker, 0.95 + (flicker - 0.9) * 0.6);
       if (hf.light) { hf.light.intensity = 3.2 * flicker; continue; }
-      const dh = focusPos ? Math.hypot(focusPos.x - hf.x, focusPos.z - hf.z) : 999;
-      if (dh < bestHearthDist) { bestHearthDist = dh; bestHearth = hf; bestFlicker = flicker; }
+      if (focusPos) {
+        const dh = Math.hypot(focusPos.x - hf.x, focusPos.z - hf.z);
+        if (dh < 36) considerPoolLight(dh * 0.8, hf.x, hf.y, hf.z, 0xff9b42, 4.2 * flicker, 28, 1.45);
+      }
     }
-    nearestHearthLight.intensity = bestHearth ? 4.2 * bestFlicker : 0;
-    if (bestHearth) nearestHearthLight.position.set(bestHearth.x, bestHearth.y, bestHearth.z);
 
     const glowMood = 0.42 + nightFactor * 0.68;
     for (const ge of glowEffects) {
@@ -5934,7 +7071,26 @@ export function createFestivalWorld3D({
       if (ge.pool) ge.pool.material.opacity = Math.min(0.85, ge.basePool * glowMood * pulse);
     }
 
-    const litList = [];
+    if (focusPos) {
+      const sceneSources = village.fountainFx?.lightSources || [];
+      for (let i = 0; i < sceneSources.length; i++) {
+        const src = sceneSources[i];
+        const ds = Math.hypot(focusPos.x - src.x, focusPos.z - src.z);
+        considerPoolLight(ds, src.x, src.y, src.z, src.color, src.intensity, src.distance, src.decay);
+      }
+      const dyk = Math.hypot(focusPos.x - yakatabuneEmitter.x, focusPos.z - yakatabuneEmitter.z);
+      considerPoolLight(dyk, yakatabuneEmitter.x, yakatabuneEmitter.y, yakatabuneEmitter.z, yakatabuneEmitter.color, 2.2 + nightFactor * 4.2, yakatabuneEmitter.distance, yakatabuneEmitter.decay);
+
+      let bestHall = null; let bestHDist = 42;
+      for (const h of GRAND_HALLS) {
+        const dh = Math.hypot(focusPos.x - h.x, focusPos.z - (h.z + h.depth * 0.5 + 1.8));
+        if (dh < bestHDist) { bestHDist = dh; bestHall = h; }
+      }
+      if (bestHall) {
+        considerPoolLight(bestHDist * 0.9, bestHall.x, bestHall.floorH + 3.0, bestHall.z + bestHall.depth * 0.5 + 2.6, 0xffaf58, 1.6 + nightFactor * 5.8, 30, 1.35);
+      }
+    }
+
     for (const l of lanterns) {
       if (!l.isLit()) {
         l.glowSprite.material.opacity = 0;
@@ -5948,32 +7104,22 @@ export function createFestivalWorld3D({
       l.lightPool.material.opacity = (0.16 + nightFactor * 0.32) * pulse;
       if (focusPos) {
         const dl = Math.hypot(focusPos.x - l.x, focusPos.z - l.z);
-        if (dl < 58) litList.push({ l, dl, pulse });
+        if (dl < 58) considerPoolLight(dl, l.x, l.y + 2.25, l.z, 0xffb357, (2.8 + nightFactor * 2.2) * pulse, 30, 1.4);
       }
-    }
-    litList.sort((a, b) => a.dl - b.dl);
-    for (let i = 0; i < lanternLightPool.length; i++) {
-      const pt = lanternLightPool[i];
-      const pick = litList[i];
-      if (!pick) { pt.intensity = 0; continue; }
-      pt.position.set(pick.l.x, pick.l.y + 2.25, pick.l.z);
-      pt.intensity = (2.8 + nightFactor * 2.2) * pick.pulse;
     }
 
-    if (focusPos) {
-      let bestHall = null; let bestHDist = 42;
-      for (const h of GRAND_HALLS) {
-        const dx = focusPos.x - h.x;
-        const dz = focusPos.z - (h.z + h.depth * 0.5 + 1.8);
-        const dh = Math.hypot(dx, dz);
-        if (dh < bestHDist) { bestHDist = dh; bestHall = h; }
+    for (let i = 0; i < dynamicLightPool.length; i++) {
+      const pt = dynamicLightPool[i];
+      const slot = topLights[i];
+      if (!Number.isFinite(slot.dist)) {
+        pt.intensity = 0;
+        continue;
       }
-      if (bestHall) {
-        doorwaySpillLight.position.set(bestHall.x, bestHall.floorH + 3.0, bestHall.z + bestHall.depth * 0.5 + 2.6);
-        doorwaySpillLight.intensity = 1.6 + nightFactor * 5.8;
-      } else {
-        doorwaySpillLight.intensity = 0;
-      }
+      pt.position.set(slot.x, slot.y, slot.z);
+      pt.color.setHex(slot.color);
+      pt.distance = slot.distance;
+      pt.decay = slot.decay;
+      pt.intensity = slot.intensity;
     }
   }
 
@@ -6002,8 +7148,15 @@ export function createFestivalWorld3D({
       if (t.pulse <= 0) return;
       t.pulse = Math.max(0, t.pulse - dt * 1.8);
       if (t.id === 'toy-gong' && t.wave) { t.wave.scale.setScalar(1 + (1 - t.pulse) * 3.6); t.wave.material.opacity = t.pulse * 0.85; t.animMesh.rotation.z = Math.sin(elapsed * 26) * t.pulse * 0.12; }
+      else if (t.id === 'toy-gambang' || t.id === 'toy-saron' || t.id === 'toy-kendang' || t.id === 'toy-bonang' || t.id === 'toy-kenong') {
+        if (t.wave) { t.wave.scale.setScalar(1 + (1 - t.pulse) * 2.8); t.wave.material.opacity = t.pulse * 0.8; }
+        t.animMesh.scale.setScalar(1 + Math.sin(t.pulse * Math.PI * 3) * 0.07 * t.pulse);
+      }
       else if (t.id === 'toy-cat') t.animMesh.position.y = t.y + Math.sin(t.pulse * Math.PI) * 0.85;
-      else if (t.id === 'toy-chime' || t.id === 'toy-bell') t.animMesh.rotation.z = Math.sin(elapsed * 14) * t.pulse * 0.55;
+      else if (t.id === 'toy-chime' || t.id === 'toy-bell') {
+        t.animMesh.rotation.z = Math.sin(elapsed * 14) * t.pulse * 0.22;
+        if (t.strikerMesh) t.strikerMesh.rotation.z = -Math.sin(elapsed * 14) * t.pulse * 0.35;
+      }
       else if (t.id === 'toy-bedug') t.animMesh.scale.setScalar(1 + Math.sin(t.pulse * Math.PI * 3) * 0.08 * t.pulse);
       else if (t.id === 'toy-prayer-wheel') t.animMesh.rotation.y += dt * 12 * t.pulse;
     });
@@ -6012,6 +7165,10 @@ export function createFestivalWorld3D({
       if (sl.life <= 0) { scene.remove(sl.mesh); skyLanterns.splice(i, 1); }
     }
   }
+
+  let lastShadowX = 9999;
+  let lastShadowZ = 9999;
+  let shadowFrameCount = 0;
 
   function update(dt, elapsed, focusPos = null) {
     fpsAccum += dt; fpsFrames += 1;
@@ -6024,55 +7181,86 @@ export function createFestivalWorld3D({
     }
 
     const blend = Math.min(1, dt * 2.4);
-    sunDirGoal.set(targetSky.sunDir.x, targetSky.sunDir.y, targetSky.sunDir.z).normalize();
-    sunDirCur.lerp(sunDirGoal, blend).normalize();
-    if (focusPos && sunLight.castShadow) {
-      snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, shadowBound, sunDirCur);
+    if (!skySettled) {
+      sunDirGoal.set(targetSky.sunDir.x, targetSky.sunDir.y, targetSky.sunDir.z).normalize();
+      sunDirCur.lerp(sunDirGoal, blend).normalize();
+      tmpColor.setHex(targetSky.fog);
+      scene.background.lerp(tmpColor, blend);
+      scene.fog.color.lerp(tmpColor, blend);
+      tmpColor.setHex(targetSky.sun);
+      sunLight.color.lerp(tmpColor, blend);
+      sunLight.intensity += (targetSky.sunInt - sunLight.intensity) * blend;
+      tmpColor.setHex(targetSky.hemiSky);
+      hemiLight.color.lerp(tmpColor, blend);
+      tmpColor.setHex(targetSky.hemiGnd);
+      hemiLight.groundColor.lerp(tmpColor, blend);
+      hemiLight.intensity += (targetSky.hemiInt - hemiLight.intensity) * blend;
+      tmpColor.setHex(FILL_COLOR_BY_MOOD[currentSkyMood] ?? 0x8ea8d4);
+      fillLight.color.lerp(tmpColor, blend);
+      fillLight.intensity += (targetSky.fillInt - fillLight.intensity) * blend;
+      const goalExp = EXPOSURE_BY_MOOD[currentSkyMood] ?? 1.0;
+      renderer.toneMappingExposure += (goalExp - renderer.toneMappingExposure) * blend;
+      const fgMat = atmosphere.cloudFgMat;
+      const bgMat = atmosphere.cloudBgMat;
+      tmpColor.setHex(targetSky.cloudForeground);
+      fgMat.color.lerp(tmpColor, blend);
+      tmpColor.setHex(targetSky.cloudForegroundEmissive);
+      fgMat.emissive.lerp(tmpColor, blend);
+      fgMat.opacity += ((targetSky.cloudFgOpacity ?? 1) - fgMat.opacity) * blend;
+      tmpColor.setHex(targetSky.cloudBackground);
+      bgMat.color.lerp(tmpColor, blend);
+      tmpColor.setHex(targetSky.cloudBackgroundEmissive);
+      bgMat.emissive.lerp(tmpColor, blend);
+      bgMat.opacity += ((targetSky.cloudBgOpacity ?? 0.9) - bgMat.opacity) * blend;
+      nightFactor += (targetSky.night - nightFactor) * blend;
+      const winGlow = 0.55 + nightFactor * 1.85;
+      for (const mat of windowGlowMats) mat.emissiveIntensity = winGlow;
+      if (
+        Math.abs(targetSky.night - nightFactor) < 0.002
+        && Math.abs(targetSky.sunInt - sunLight.intensity) < 0.005
+        && Math.abs(goalExp - renderer.toneMappingExposure) < 0.002
+        && sunDirCur.distanceToSquared(sunDirGoal) < 0.0001
+      ) {
+        skySettled = true;
+      }
     }
-    tmpColor.setHex(targetSky.fog);
-    scene.background.lerp(tmpColor, blend);
-    scene.fog.color.lerp(tmpColor, blend);
-    tmpColor.setHex(targetSky.sun);
-    sunLight.color.lerp(tmpColor, blend);
-    sunLight.intensity += (targetSky.sunInt - sunLight.intensity) * blend;
-    tmpColor.setHex(targetSky.hemiSky);
-    hemiLight.color.lerp(tmpColor, blend);
-    tmpColor.setHex(targetSky.hemiGnd);
-    hemiLight.groundColor.lerp(tmpColor, blend);
-    hemiLight.intensity += (targetSky.hemiInt - hemiLight.intensity) * blend;
-    tmpColor.setHex(FILL_COLOR_BY_MOOD[currentSkyMood] ?? 0x8ea8d4);
-    fillLight.color.lerp(tmpColor, blend);
-    fillLight.intensity += (targetSky.fillInt - fillLight.intensity) * blend;
-    const goalExp = EXPOSURE_BY_MOOD[currentSkyMood] ?? 1.0;
-    renderer.toneMappingExposure += (goalExp - renderer.toneMappingExposure) * blend;
-    const fgMat = atmosphere.cloudFgMat;
-    const bgMat = atmosphere.cloudBgMat;
-    tmpColor.setHex(targetSky.cloudForeground);
-    fgMat.color.lerp(tmpColor, blend);
-    tmpColor.setHex(targetSky.cloudForegroundEmissive);
-    fgMat.emissive.lerp(tmpColor, blend);
-    fgMat.opacity += ((targetSky.cloudFgOpacity ?? 1) - fgMat.opacity) * blend;
-    tmpColor.setHex(targetSky.cloudBackground);
-    bgMat.color.lerp(tmpColor, blend);
-    tmpColor.setHex(targetSky.cloudBackgroundEmissive);
-    bgMat.emissive.lerp(tmpColor, blend);
-    bgMat.opacity += ((targetSky.cloudBgOpacity ?? 0.9) - bgMat.opacity) * blend;
+    if (focusPos && sunLight.castShadow) {
+      shadowFrameCount += 1;
+      const movedShadow = Math.hypot(focusPos.x - lastShadowX, focusPos.z - lastShadowZ) > 0.05;
+      if (!skySettled || movedShadow || shadowFrameCount % 6 === 0) {
+        snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, shadowBound, sunDirCur);
+        lastShadowX = focusPos.x;
+        lastShadowZ = focusPos.z;
+        renderer.shadowMap.needsUpdate = true;
+      }
+    }
 
-    nightFactor += (targetSky.night - nightFactor) * blend;
-    skyDome.update(targetSky, blend, nightFactor, elapsed, targetSky.skyCloudOpacity ?? 0.6, currentSkyMood);
+    skyDome.update(targetSky, skySettled ? 0 : blend, nightFactor, elapsed, targetSky.skyCloudOpacity ?? 0.6, currentSkyMood);
     atmosphere.update(dt, elapsed, focusPos, currentDpr);
-    ocean.update(dt, elapsed, targetSky, blend, nightFactor);
-    mountainRange.update(targetSky, blend, nightFactor);
+    ocean.update(dt, elapsed, targetSky, skySettled ? 0 : blend, nightFactor);
+    if (!skySettled) mountainRange.update(targetSky, blend, nightFactor);
     livingMeadow.update(elapsed);
     village.fountainFx?.update(elapsed, camera.position, nightFactor);
     museumExhibits.update(elapsed);
     sparkRun.update(dt, elapsed, focusPos, sparkCollectCb);
     fireworks.update(dt);
     fauna.update(dt, elapsed);
+    questBeacon.update(elapsed, focusPos);
+    sealPillars.update(elapsed);
+    worldRelics.update(elapsed, focusPos, airRelicCb);
+    landmarkPlaques.update(elapsed);
+    stormFx.update(dt, elapsed, camera.position);
     catapults.update(dt, elapsed, focusPos, catapultCb);
     oceanBoundary.update(elapsed);
     updateViewCulling(focusPos);
     updateRoofCutouts(focusPos, dt);
+    if (focusPos) {
+      treeOccludeUniforms.uOccCamPos.value.copy(camera.position);
+      treeOccludeUniforms.uOccPlayerPos.value.set(focusPos.x, focusPos.y + 1.35, focusPos.z);
+      treeOccludeUniforms.uOccEnabled.value = 1;
+    } else {
+      treeOccludeUniforms.uOccEnabled.value = 0;
+    }
 
     if (focusPos && currentSkyMood === 'malam') {
       ambientLanternTimer += dt;
@@ -6083,8 +7271,6 @@ export function createFestivalWorld3D({
     } else {
       ambientLanternTimer = 0;
     }
-    const winGlow = 0.55 + nightFactor * 1.85;
-    for (const mat of windowGlowMats) mat.emissiveIntensity = winGlow;
     stepHearthAndLanternLights(focusPos, elapsed);
     stepActorsAndToyboxes(dt, elapsed, focusPos);
   }
@@ -6093,6 +7279,7 @@ export function createFestivalWorld3D({
     let best = null;
     let bestDist = Infinity;
     for (const item of interactables) {
+      if (item.nonInteractive) continue;
       if (item.kind === 'artifact' && item.isFound()) continue;
       const d = Math.hypot(px - item.x, pz - item.z);
       if (d <= item.radius && d < bestDist) {
@@ -6127,10 +7314,16 @@ export function createFestivalWorld3D({
   }
 
   function telescopePoseFor(target) {
+    const look = target?.lookAt || [0, 8, 0];
+    if (Array.isArray(target?.camPos) && target.camPos.length === 3) {
+      return {
+        position: new THREE.Vector3(target.camPos[0], target.camPos[1], target.camPos[2]),
+        lookAt: new THREE.Vector3(look[0], look[1], look[2]),
+      };
+    }
     const tx = -128;
     const tz = -22;
-    const ty = sampleTerrainHeight(tx, tz) + 2.6;
-    const look = target?.lookAt || [0, 8, 0];
+    const ty = sampleTerrainHeight(tx, tz) + 16;
     return {
       position: new THREE.Vector3(tx, ty, tz),
       lookAt: new THREE.Vector3(look[0], look[1], look[2]),
@@ -6217,6 +7410,23 @@ export function createFestivalWorld3D({
     applyAtmosphere,
     launchSkyLanterns,
     launchFireworks: (x = 0, z = 32) => fireworks.launch(x, z),
+    setQuestWaypoint: (x, z, colorHex) => questBeacon.setTarget(x, z, colorHex),
+    clearQuestWaypoint: () => questBeacon.clear(),
+    setQuestWaypointHidden: flag => questBeacon.setCutsceneHidden(flag),
+    syncFestivalSeals: (seals, collectedRelics) => sealPillars.sync(seals, collectedRelics),
+    syncFestivalRelics: (collectedRelics, unlockFlags) => worldRelics.sync(collectedRelics, unlockFlags),
+    setCutsceneShowcaseRelic: relicId => worldRelics.setShowcaseRelic(relicId),
+    setAltarStormPhase: (mode, progress) => sealPillars.setStormPhase(mode, progress),
+    setStormMode: flag => stormFx.setActive(flag),
+    triggerStormFlash: () => stormFx.triggerFlash(),
+    faceNpc: (npcId, tx, tz) => {
+      const n = npcs.find(item => item.id === npcId);
+      n?.faceToward?.(tx, tz);
+    },
+    setAirRelicCallback: fn => { airRelicCb = fn; },
+    relics: worldRelics.items,
+    landmarkPlaques: landmarkPlaques.items,
+    syncReadLandmarks: ids => landmarkPlaques.syncRead(ids),
     syncMuseumArtifacts: ids => museumExhibits.syncFound(ids),
     setSparkCallback: fn => { sparkCollectCb = fn; },
     setCatapultCallback: fn => { catapultCb = fn; },

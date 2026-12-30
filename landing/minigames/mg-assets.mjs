@@ -75,6 +75,12 @@ const PACK_MAP = {
   'asia-sakura-tree.glb': 'props',
   'asia-coconut-palm.glb': 'props',
   'asia-bamboo-clump.glb': 'props',
+  'asia-borobudur-stupa.glb': 'props',
+  'asia-delman.glb': 'props',
+  'asia-kendang.glb': 'props',
+  'asia-bonang.glb': 'props',
+  'asia-kenong.glb': 'props',
+  'asia-kerala-gatehouse.glb': 'props',
   'pf-five-storey-pagoda.glb': 'props',
   'pf-octagonal-pagoda.glb': 'props',
   'pf-jing-an-temple.glb': 'props',
@@ -105,9 +111,28 @@ const PACK_MAP = {
   'pf-snow-spruce.glb': 'props',
   'pf-snow-logs.glb': 'props',
   'pf-snow-fort.glb': 'props',
+  'pf-bangasa-umbrella.glb': 'props',
+  'pf-war-drum-frame.glb': 'props',
+  'pf-traction-trebuchet.glb': 'props',
+  'pf-temple-bell-pavilion.glb': 'props',
+  'pf-sacred-temple-cat.glb': 'props',
+  'pf-pirate-galleon.glb': 'props',
+  'pf-felucca.glb': 'props',
+  'pf-japanese-teahouse.glb': 'props',
+  'pf-japanese-koi-pond.glb': 'props',
+  'pf-kyoto-jizo-shrine.glb': 'props',
+  'pf-chinese-paifang.glb': 'props',
+  'pf-chinese-pavilion.glb': 'props',
+  'pf-chinese-zigzag-bridge.glb': 'props',
 };
 
 export const MINIGAME_PRELOAD_LIST = [
+  { name: 'hall-grand-hall.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
+  { name: 'hall-culinary-house.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
+  { name: 'hall-sakura-house.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
+  { name: 'hall-windmill-house.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
+  { name: 'hall-observatory-house.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
+  { name: 'hall-harbor-house.glb', kind: 'static', stage: 'Memuat 6 Balai Nusantara...' },
   { name: 'asia-split-gate.glb', kind: 'static', stage: 'Memuat Candi Bentar & Pendopo Joglo...' },
   { name: 'asia-joglo.glb', kind: 'static', stage: 'Memuat Candi Bentar & Pendopo Joglo...' },
   { name: 'asia-gong.glb', kind: 'static', stage: 'Memuat gamelan, becak & kios boba...' },
@@ -127,6 +152,7 @@ export const MINIGAME_PRELOAD_LIST = [
   { name: 'pf-flower-planter.glb', kind: 'static', stage: 'Memuat pagoda, kuil & lentera Polyfork...' },
   { name: 'pf-azalea-hedge.glb', kind: 'static', stage: 'Memuat pagoda, kuil & lentera Polyfork...' },
   { name: 'pf-stone-lantern.glb', kind: 'static', stage: 'Memuat pagoda, kuil & lentera Polyfork...' },
+  { name: 'pf-bangasa-umbrella.glb', kind: 'static', stage: 'Memuat payung Bangasa & aksesori...' },
   { name: 'pf-torii-gate.glb', kind: 'static', stage: 'Memuat pagoda, kuil & lentera Polyfork...' },
   { name: 'pf-pier-railing.glb', kind: 'static', stage: 'Memuat perahu & pagar dermaga...' },
   { name: 'pf-yakatabune-boat.glb', kind: 'static', stage: 'Memuat perahu & pagar dermaga...' },
@@ -150,14 +176,7 @@ export const MINIGAME_PRELOAD_LIST = [
   { name: 'pf-snow-spruce.glb', kind: 'static', stage: 'Memuat properti salju musim dingin...' },
   { name: 'pf-snow-logs.glb', kind: 'static', stage: 'Memuat properti salju musim dingin...' },
   { name: 'pf-snow-fort.glb', kind: 'static', stage: 'Memuat properti salju musim dingin...' },
-  { name: 'planks.glb', kind: 'static', stage: 'Memuat dermaga & alun-alun kepulauan 2x...' },
   { name: 'fountain.glb', kind: 'static', stage: 'Memuat air mancur alun-alun...' },
-  { name: 'wall-wood.glb', kind: 'static', stage: 'Memuat rumah kayu festival...' },
-  { name: 'wall-wood-door.glb', kind: 'static', stage: 'Memuat rumah kayu festival...' },
-  { name: 'wall-wood-window-shutters.glb', kind: 'static', stage: 'Memuat rumah kayu festival...' },
-  { name: 'roof-gable-detail.glb', kind: 'static', stage: 'Memuat atap rumah desa...' },
-  { name: 'windmill.glb', kind: 'static', stage: 'Memuat kincir angin & kincir air...' },
-  { name: 'watermill.glb', kind: 'static', stage: 'Memuat kincir angin & kincir air...' },
   { name: 'stall-red.glb', kind: 'static', stage: 'Memuat Kedai Ramen & Kios Suvenir...' },
   { name: 'stall-green.glb', kind: 'static', stage: 'Memuat Kedai Ramen & Kios Suvenir...' },
   { name: 'stall-bench.glb', kind: 'static', stage: 'Memuat bangku & kios pasar...' },
@@ -176,16 +195,11 @@ export const MINIGAME_PRELOAD_LIST = [
   { name: 'hedge.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
   { name: 'fence.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
   { name: 'tree.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
-  { name: 'tree-high.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
-  { name: 'tree-high-round.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
-  { name: 'tree-crooked.glb', kind: 'static', stage: 'Memuat taman, pagar & pepohonan...' },
   { name: 'rock-small.glb', kind: 'static', stage: 'Memuat bebatuan & bunga pulau...' },
   { name: 'rock-wide.glb', kind: 'static', stage: 'Memuat bebatuan & bunga pulau...' },
   { name: 'flowers.glb', kind: 'static', stage: 'Memuat bebatuan & bunga pulau...' },
-  { name: 'grass.glb', kind: 'static', stage: 'Memuat bebatuan & bunga pulau...' },
   { name: 'cart.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
   { name: 'cart-high.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
-  { name: 'ship-medium.glb', kind: 'static', stage: 'Memuat kapal & peti artefak...' },
   { name: 'chest.glb', kind: 'static', stage: 'Memuat kapal & peti artefak...' },
   { name: 'crate.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
   { name: 'barrel.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
@@ -293,7 +307,7 @@ export function preloadStaticTemplate(name) {
   if (!templateCache.has(name)) {
     // Fetch the buffer ourselves: three's FileLoader streaming fetch gets aborted intermittently in Chromium.
     const promise = fetchGlbBuffer(name)
-      .then(({ buffer, url }) => getLoader().parseAsync(buffer.slice(0), url.slice(0, url.lastIndexOf('/') + 1)))
+      .then(({ buffer, url }) => getLoader().parseAsync(buffer, url.slice(0, url.lastIndexOf('/') + 1)))
       .then(gltf => {
         if (session !== assetSessionId) {
           disposeObject3D(gltf.scene);
@@ -394,7 +408,7 @@ export async function loadAnimatedGlbCharacter(name, { targetHeight = 2.05 } = {
     actions.set(clip.name, mixer.clipAction(clip));
   }
   let currentName = '';
-  const play = (clipName, fadeSec = 0.16) => {
+  const play = (clipName, fadeSec = 0.16, { warp = false } = {}) => {
     const chosen = actions.has(clipName) ? clipName : (actions.has('idle') ? 'idle' : null);
     if (!chosen || chosen === currentName) return;
     const next = actions.get(chosen);
@@ -403,11 +417,15 @@ export async function loadAnimatedGlbCharacter(name, { targetHeight = 2.05 } = {
     next.setEffectiveTimeScale(1);
     next.setEffectiveWeight(1);
     next.play();
-    if (prev && prev !== next) prev.crossFadeTo(next, fadeSec, false);
+    if (prev && prev !== next) prev.crossFadeTo(next, fadeSec, Boolean(warp));
     currentName = chosen;
   };
+  const setTimeScale = scale => {
+    const active = currentName ? actions.get(currentName) : null;
+    if (active) active.setEffectiveTimeScale(Math.max(0.25, Math.min(2.0, Number(scale) || 1)));
+  };
   play('idle', 0);
-  return { holder, mixer, actions, play };
+  return { holder, mixer, actions, play, setTimeScale };
 }
 
 export function clearMinigameAssetCache() {

@@ -6,6 +6,7 @@ import {
   WORLD_SPAN,
 } from './mg-world-3d.mjs';
 import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
+import { getLocale } from '../i18n.mjs';
 
 const MAP_SPAN = Math.max(410, OCEAN_BOUNDARY_RADIUS * 2.18);
 const HALF_SPAN = MAP_SPAN * 0.5;
@@ -99,10 +100,14 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     });
   }
 
+  let cachedCssSize = 0;
   function draw({ playerPos, facingYaw = 0, lanterns = [], litIds = [], activeCourier = null, activeQuest = null, force = false }) {
     if (!ctx || !canvas || !playerPos) return;
-    const rect = canvas.getBoundingClientRect();
-    const size = Math.max(96, Math.round(rect.width || 168));
+    if (!cachedCssSize || force) {
+      const rect = canvas.getBoundingClientRect();
+      cachedCssSize = Math.max(96, Math.round(rect.width || 168));
+    }
+    const size = cachedCssSize;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const backing = Math.round(size * dpr);
     if (canvas.width !== backing || canvas.height !== backing) {
@@ -111,15 +116,16 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const loc = getLocale();
     const pin = resolveMinimapPin({ activeCourier, customPin, activeQuest });
-    const hash = computeMinimapHash({
+    const hash = `${computeMinimapHash({
       litCount: litIds.length,
       pin,
       playerPos,
       facingYaw,
       cssSize: size,
       dpr,
-    });
+    })}|${loc}`;
     if (
       !force
       && hash === lastHash
@@ -283,7 +289,7 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     ctx.font = 'bold 8.5px "DM Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('U', size * 0.5, 12);
+    ctx.fillText(loc === 'en' ? 'N' : 'U', size * 0.5, 12);
     ctx.restore();
   }
 

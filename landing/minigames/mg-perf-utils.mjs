@@ -8,9 +8,9 @@ const GPU_SNOW_VERT = /* glsl */`
   varying float vAlpha;
 
   void main() {
-    float span = 140.0;
-    float halfSpan = 70.0;
-    float heightSpan = 30.0;
+    float span = 68.0;
+    float halfSpan = 34.0;
+    float heightSpan = 22.0;
 
     float vy = aSeed.x;
     float swayAmp = aSeed.y;
@@ -19,7 +19,7 @@ const GPU_SNOW_VERT = /* glsl */`
 
     float rx = mod(position.x + uTime * 0.85 - uFocusXZ.x + halfSpan, span) - halfSpan;
     float rz = mod(position.z + uTime * 0.25 - uFocusXZ.y + halfSpan, span) - halfSpan;
-    float ry = mod(position.y - uTime * vy, heightSpan) + 0.4;
+    float ry = mod(position.y - uTime * vy, heightSpan) + 0.35;
 
     rx += sin(uTime * swayFreq + phase) * swayAmp;
     rz += cos(uTime * swayFreq * 0.8 + phase) * swayAmp * 0.7;
@@ -27,10 +27,10 @@ const GPU_SNOW_VERT = /* glsl */`
     vec3 worldPos = vec3(uFocusXZ.x + rx, ry, uFocusXZ.y + rz);
     vec4 mvPos = viewMatrix * vec4(worldPos, 1.0);
     float dist = max(1.0, -mvPos.z);
-    gl_PointSize = clamp((uPointScale * 220.0) / dist, 1.5, 16.0);
-    float edgeFade = 1.0 - smoothstep(46.0, 69.0, max(abs(rx), abs(rz)));
-    float groundFade = smoothstep(0.3, 1.8, ry);
-    vAlpha = edgeFade * groundFade * 0.92;
+    gl_PointSize = clamp((uPointScale * 255.0) / dist, 2.0, 18.0);
+    float edgeFade = 1.0 - smoothstep(23.0, 33.5, max(abs(rx), abs(rz)));
+    float groundFade = smoothstep(0.25, 1.5, ry);
+    vAlpha = edgeFade * groundFade * 0.95;
     gl_Position = projectionMatrix * mvPos;
   }
 `;
@@ -57,11 +57,11 @@ export function createGpuSnowPoints(scene, snowTex, snowCount = 1050) {
     return rng / 4294967296;
   };
   for (let i = 0; i < snowCount; i++) {
-    positions[i * 3] = (nextRand() - 0.5) * 140;
-    positions[i * 3 + 1] = nextRand() * 30;
-    positions[i * 3 + 2] = (nextRand() - 0.5) * 140;
-    seeds[i * 4] = 2.0 + nextRand() * 2.1;
-    seeds[i * 4 + 1] = 0.55 + nextRand() * 1.1;
+    positions[i * 3] = (nextRand() - 0.5) * 68;
+    positions[i * 3 + 1] = nextRand() * 22;
+    positions[i * 3 + 2] = (nextRand() - 0.5) * 68;
+    seeds[i * 4] = 1.9 + nextRand() * 2.0;
+    seeds[i * 4 + 1] = 0.45 + nextRand() * 0.95;
     seeds[i * 4 + 2] = 0.75 + nextRand() * 1.25;
     seeds[i * 4 + 3] = nextRand() * Math.PI * 2;
   }
@@ -74,9 +74,9 @@ export function createGpuSnowPoints(scene, snowTex, snowCount = 1050) {
   const uniforms = {
     uTime: { value: 0 },
     uFocusXZ: { value: new THREE.Vector2(0, 0) },
-    uPointScale: { value: 0.58 },
+    uPointScale: { value: 0.78 },
     uSnowTex: { value: snowTex },
-    uColor: { value: new THREE.Color(0xf4f9ff) },
+    uColor: { value: new THREE.Color(0xf6fbff) },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms,
@@ -103,7 +103,7 @@ export function createGpuSnowPoints(scene, snowTex, snowCount = 1050) {
     update(elapsed, focusPos, pixelRatio = 1) {
       if (activeCount <= 0) return;
       uniforms.uTime.value = elapsed;
-      uniforms.uPointScale.value = 0.56 * Math.min(1.6, Math.max(0.75, pixelRatio));
+      uniforms.uPointScale.value = 0.78 * Math.min(1.6, Math.max(0.85, pixelRatio));
       if (focusPos) uniforms.uFocusXZ.value.set(focusPos.x, focusPos.z);
     },
   };
@@ -190,7 +190,7 @@ export function createInstancedClouds(scene, preset, cloudSeeds, options = {}) {
         cl.z = Math.sin(a) * r;
       }
       accum += dt;
-      if (accum >= 0.032) {
+      if (accum >= 0.08) {
         accum = 0;
         writeMatrices(elapsed);
       }
@@ -307,7 +307,7 @@ function resolveTopNodeName(obj, stopAt) {
   return cur?.name || obj.name || '';
 }
 
-export function mergeStaticWorldByIslandAndMaterial(worldRoot, { islands = [], keepPredicate = null } = {}) {
+export function mergeStaticWorldByIslandAndMaterial(worldRoot, { islands = [], keepPredicate = null, cellSize = 0 } = {}) {
   worldRoot.updateMatrixWorld(true);
   const skipSet = new Set();
   worldRoot.traverse(obj => {
@@ -327,7 +327,9 @@ export function mergeStaticWorldByIslandAndMaterial(worldRoot, { islands = [], k
     if (!posAttr || posAttr.count === 0) return;
 
     obj.getWorldPosition(wp);
-    const islandId = classifyIslandBucket(wp.x, wp.z, islands);
+    const islandId = cellSize > 0
+      ? `c_${Math.floor(wp.x / cellSize)}_${Math.floor(wp.z / cellSize)}`
+      : classifyIslandBucket(wp.x, wp.z, islands);
     const topName = resolveTopNodeName(obj, worldRoot);
     const castShadow = SHADOW_CASTER_TOP_RE.test(topName) && !topName.includes('Interior');
     const hasUv = Boolean(obj.geometry.getAttribute('uv'));
@@ -846,14 +848,63 @@ function buildLanternGlowTexture(size = 128) {
   return finishTexture(c, { srgb: true, repeat: false });
 }
 
+let cachedPbrCanvases = null;
+
+function wrapCanvasSet(set) {
+  const out = {};
+  for (const [k, entry] of Object.entries(set)) {
+    out[k] = finishTexture(entry.canvas, entry.opts);
+  }
+  return out;
+}
+
 export function createWorldPbrTextures() {
-  const plaster = buildPlasterSet(256);
-  const roofTile = buildRoofTileSet(512);
-  const timber = buildTimberSet(512);
-  const stone = buildStoneSet(512);
-  const carpet = buildCarpetSet(256);
-  const shojiWindow = buildShojiWindowSet(256);
-  const lanternGlow = buildLanternGlowTexture(128);
+  if (!cachedPbrCanvases) {
+    const plaster = buildPlasterSet(256);
+    const roofTile = buildRoofTileSet(256);
+    const timber = buildTimberSet(256);
+    const stone = buildStoneSet(256);
+    const carpet = buildCarpetSet(256);
+    const shojiWindow = buildShojiWindowSet(256);
+    const lanternGlow = buildLanternGlowTexture(128);
+    cachedPbrCanvases = {
+      plaster: { map: { canvas: plaster.map.image, opts: { srgb: true } }, bumpMap: { canvas: plaster.bumpMap.image, opts: {} }, roughnessMap: { canvas: plaster.roughnessMap.image, opts: {} } },
+      roofTile: { map: { canvas: roofTile.map.image, opts: { srgb: true } }, bumpMap: { canvas: roofTile.bumpMap.image, opts: {} }, roughnessMap: { canvas: roofTile.roughnessMap.image, opts: {} } },
+      timber: { map: { canvas: timber.map.image, opts: { srgb: true } }, bumpMap: { canvas: timber.bumpMap.image, opts: {} }, roughnessMap: { canvas: timber.roughnessMap.image, opts: {} } },
+      stone: { map: { canvas: stone.map.image, opts: { srgb: true } }, bumpMap: { canvas: stone.bumpMap.image, opts: {} }, roughnessMap: { canvas: stone.roughnessMap.image, opts: {} } },
+      carpet: { map: { canvas: carpet.map.image, opts: { srgb: true } }, bumpMap: { canvas: carpet.bumpMap.image, opts: {} } },
+      shojiWindow: { map: { canvas: shojiWindow.map.image, opts: { srgb: true, repeat: false } }, emissiveMap: { canvas: shojiWindow.emissiveMap.image, opts: { srgb: true, repeat: false } } },
+      lanternGlow: { canvas: lanternGlow.image, opts: { srgb: true, repeat: false } },
+    };
+    const all = [
+      plaster.map, plaster.bumpMap, plaster.roughnessMap,
+      roofTile.map, roofTile.bumpMap, roofTile.roughnessMap,
+      timber.map, timber.bumpMap, timber.roughnessMap,
+      stone.map, stone.bumpMap, stone.roughnessMap,
+      carpet.map, carpet.bumpMap,
+      shojiWindow.map, shojiWindow.emissiveMap,
+      lanternGlow,
+    ];
+    return {
+      plaster,
+      roofTile,
+      timber,
+      stone,
+      carpet,
+      shojiWindow,
+      lanternGlow,
+      dispose() {
+        for (const tex of all) tex.dispose?.();
+      },
+    };
+  }
+  const plaster = wrapCanvasSet(cachedPbrCanvases.plaster);
+  const roofTile = wrapCanvasSet(cachedPbrCanvases.roofTile);
+  const timber = wrapCanvasSet(cachedPbrCanvases.timber);
+  const stone = wrapCanvasSet(cachedPbrCanvases.stone);
+  const carpet = wrapCanvasSet(cachedPbrCanvases.carpet);
+  const shojiWindow = wrapCanvasSet(cachedPbrCanvases.shojiWindow);
+  const lanternGlow = finishTexture(cachedPbrCanvases.lanternGlow.canvas, cachedPbrCanvases.lanternGlow.opts);
   const all = [
     plaster.map, plaster.bumpMap, plaster.roughnessMap,
     roofTile.map, roofTile.bumpMap, roofTile.roughnessMap,
