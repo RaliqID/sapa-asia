@@ -93,7 +93,7 @@ function buildCandidates(t, countryName, weakestRegion) {
     desk: (t.completedTopics || 0) < (t.totalTopics || 36) ? {
       id: 'step-desk', category: 'language', stage: isEn ? 'Language Room' : 'Ruang Bahasa',
       title: isEn ? `Complete 1 language topic (${t.completedTopics || 0}/${t.totalTopics || 36})` : `Lanjut 1 topik bahasa (${t.completedTopics || 0}/${t.totalTopics || 36})`,
-      detail: isEn ? 'Listen to native audio and practice a short dialogue.' : 'Dengar audio asli dan coba dialog singkat.',
+      detail: isEn ? 'Listen to audio and try a short dialogue.' : 'Dengar audio asli dan coba dialog singkat.',
       actionLabel: isEn ? 'Open' : 'Buka', target: 'desk',
     } : null,
     quest: (t.questConqueredCount || 0) < 48 ? {
@@ -206,7 +206,7 @@ export function buildGreetingText({ streak, srsDue, completedSteps, totalSteps }
     if (totalSteps > 0 && completedSteps >= totalSteps) return 'All steps for today are complete. Check your trail in the Calendar.';
     if (srsDue > 0) return `${srsDue} phrases are waiting for review today.`;
     if (streak > 0) return `Your ${streak}-day streak is active. Keep it going with one short session.`;
-    return 'Ordered automatically from your language, quest, and atlas progress.';
+    return 'Auto-ordered from language, quest, and atlas progress.';
   }
   if (totalSteps > 0 && completedSteps >= totalSteps) return 'Semua langkah hari ini tuntas. Cek jejakmu di Kalender.';
   if (srsDue > 0) return `Ada ${srsDue} frasa menunggu diulas hari ini.`;

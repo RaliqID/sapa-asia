@@ -1,5 +1,15 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Misi · Sync Push Raditya (`7975fdd..d7976b6`) & Fix EN `1280×720` Coach Step Clip (`S6`) · update: 2026-12-30
+
+**Goal**: Mengintegrasikan 6 commit terbaru Raditya (`7975fdd..d7976b6`: transisi Ruang Bahasa/Kalender/Asisten, single-viewport Ask Nara, bottom sheet Atlas mobile, simetri drawer Profil ID/EN, HUD mobile Pulau 3D + Sprint/Fullscreen + Android Super Low), menutup regresi pemotongan baris ke-3 `coach-en-1280` akibat wrap 2 baris pada single-viewport `100dvh`, dan memverifikasi ulang seluruh gerbang kualitas.
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| S6 | **Fast-Forward Pull `9e405f7..d7976b6` (6 commit) + Audit Visual + Fix Clip `coach-en-1280`** | orchestrator | ✅ Done (STOP-GATE) | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, **`128/128` tes PASS**, `48/48` `dist/`, `0` rahasia); `uislop_scan` strict **`0/100`** (`dashboard-journal-coach.css`, `dashboard-profile-drawer.css`, `dashboard-language.css`, `dashboard-inspector.css`); Playwright `task-13573` (`5/5` viewport: `ovf=0, hDiff=0, clippedSteps=0, clippedChips=0, lowContrast=[], hiddenLeaks=0, errs=[]`); `coach-en-1280.png` diverifikasi visual utuh 3 langkah tanpa potong. |
+
+---
+
 ## Misi · Post-Sync Audit, Server LRU Gzip Cache + Static ETag/304 & Topbar Search Fix (`P1`–`P2`) · update: 2026-12-30
 
 **Goal**: Memastikan status push terbaru Raditya (`629ca03`, `989eb0e`, `4536f47`), mengaudit `BAKED_VOICE_CLIPS`, mempercepat muat ulang 169 modul `.mjs`/`.css`/`.json` dengan LRU gzip cache + `ETag/304` (sambil menjaga `no-store` pada GeoJSON ketat, HTML, dan `/api/*`), serta menutup pemotongan placeholder kotak pencarian topbar (`Search · Ctrl+`) di `1280px` `EN` & `1440px` `ID`.
