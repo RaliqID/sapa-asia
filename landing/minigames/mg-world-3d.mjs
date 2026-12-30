@@ -2687,7 +2687,7 @@ function generateAvenueTreeSlots() {
     ['asia-rain-tree.glb', -18, -48, 8.8], ['asia-rain-tree.glb', 18, -48, 8.8],
     ['asia-sakura-tree.glb', 48, -16, 8.8], ['asia-sakura-tree.glb', 48, 16, 8.8],
     ['asia-sakura-tree.glb', 68, -28, 9.0], ['asia-sakura-tree.glb', 68, 28, 9.0],
-    ['asia-coconut-palm.glb', -17, 48, 11.2], ['asia-coconut-palm.glb', 17, 48, 11.2],
+    ['asia-coconut-palm.glb', -17, 56, 11.2], ['asia-coconut-palm.glb', 17, 48, 11.2],
     ['asia-coconut-palm.glb', -32, 92, 11.2], ['asia-coconut-palm.glb', 36, 92, 11.2],
     ['asia-mango-tree.glb', -48, -20, 8.2], ['asia-mango-tree.glb', -48, 20, 8.2],
     ['asia-bamboo-clump.glb', -24, -68, 9.0], ['asia-bamboo-clump.glb', -36, -82, 9.2],

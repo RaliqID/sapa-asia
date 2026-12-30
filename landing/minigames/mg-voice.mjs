@@ -25,8 +25,25 @@ function checkGeminiVoiceCap() {
   return capsVoicePromise;
 }
 
+const BAKED_VOICE_CLIPS = new Set([
+  'kitchen-IDN-done', 'kitchen-IDN-req', 'kitchen-JPN-done', 'kitchen-JPN-req',
+  'kitchen-KOR-done', 'kitchen-KOR-req', 'kitchen-SAU-done', 'kitchen-SAU-req',
+  'kitchen-THA-done', 'kitchen-THA-req', 'kitchen-VNM-done', 'kitchen-VNM-req',
+  'nara-deduction', 'nara-retry', 'nara-welcome', 'nara-win',
+  'shop-CHN', 'shop-IDN', 'shop-IND', 'shop-JPN', 'shop-KOR', 'shop-MYS',
+  'shop-SAU', 'shop-SGP', 'shop-THA', 'shop-TUR', 'shop-UZB', 'shop-VNM', 'shop-paid',
+  'witness-0-intro', 'witness-0-polite', 'witness-0-rude',
+  'witness-1-intro', 'witness-1-polite', 'witness-1-rude',
+  'witness-2-intro', 'witness-2-polite', 'witness-2-rude',
+  'witness-3-intro', 'witness-3-polite', 'witness-3-rude',
+]);
+
+export function hasBakedVoiceClip(clipId) {
+  return Boolean(clipId && BAKED_VOICE_CLIPS.has(clipId));
+}
+
 function bakedClipUrl(clipId) {
-  if (!clipId || !/^[a-zA-Z0-9_-]+$/.test(clipId)) return '';
+  if (!hasBakedVoiceClip(clipId) || !/^[a-zA-Z0-9_-]+$/.test(clipId)) return '';
   return new URL(`../media/minigame/voices/${clipId}.mp3`, import.meta.url).href;
 }
 

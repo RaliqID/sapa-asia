@@ -147,21 +147,41 @@ function buildAvatarAccessories() {
   slot.add(kiteGlider);
   map.set('kite-glider', kiteGlider);
 
-  // 5. Mantel Kurator Sapa Asia (emerald-brass shoulder cape hugging chibi torso cleanly outside shirt/belt)
+  // 5. Mantel Kurator Sapa Asia (layered emerald-brass shoulder cape clearly draped behind chibi back)
   const curatorCape = new THREE.Group();
-  const capeBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.35, 0.58, 0.74, 14, 1, true, Math.PI * 0.62, Math.PI * 0.76),
-    new THREE.MeshStandardMaterial({ color: 0x163d31, side: THREE.DoubleSide, roughness: 0.72 }),
+  const capeOuterMat = new THREE.MeshStandardMaterial({ color: 0x154336, side: THREE.DoubleSide, roughness: 0.68 });
+  const capeInnerMat = new THREE.MeshStandardMaterial({ color: 0x8f2d2c, side: THREE.DoubleSide, roughness: 0.78 });
+  const capeGoldMat = new THREE.MeshStandardMaterial({ color: 0xeab654, metalness: 0.62, roughness: 0.32 });
+  const capeMantle = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.36, 0.48, 0.22, 16, 1, true, Math.PI * 0.42, Math.PI * 1.16),
+    capeOuterMat,
   );
-  capeBody.position.set(0, -0.36, -0.06);
-  capeBody.rotation.x = 0.14;
-  const clasp = new THREE.Mesh(
-    new THREE.TorusGeometry(0.35, 0.044, 8, 18),
-    new THREE.MeshStandardMaterial({ color: 0xeab654, metalness: 0.55, roughness: 0.35 }),
+  capeMantle.position.set(0, -0.06, -0.04);
+  const capeDrape = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.38, 0.62, 0.76, 16, 1, true, Math.PI * 0.64, Math.PI * 0.72),
+    capeOuterMat,
   );
+  capeDrape.position.set(0, -0.44, -0.14);
+  capeDrape.rotation.x = 0.26;
+  const capeLining = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.365, 0.595, 0.72, 14, 1, true, Math.PI * 0.66, Math.PI * 0.68),
+    capeInnerMat,
+  );
+  capeLining.position.set(0, -0.44, -0.12);
+  capeLining.rotation.x = 0.26;
+  const capeHem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.60, 0.635, 0.085, 16, 1, true, Math.PI * 0.64, Math.PI * 0.72),
+    capeGoldMat,
+  );
+  capeHem.position.set(0, -0.78, -0.235);
+  capeHem.rotation.x = 0.26;
+  const clasp = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.042, 8, 20), capeGoldMat);
   clasp.rotation.x = Math.PI / 2;
-  clasp.position.set(0, 0.02, 0.0);
-  curatorCape.add(capeBody, clasp);
+  clasp.position.set(0, 0.04, -0.01);
+  const brooch = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), capeGoldMat);
+  brooch.scale.set(1.0, 1.2, 0.55);
+  brooch.position.set(0, 0.02, 0.34);
+  curatorCape.add(capeMantle, capeDrape, capeLining, capeHem, clasp, brooch);
   curatorCape.visible = false;
   slot.add(curatorCape);
   map.set('curator-cape', curatorCape);

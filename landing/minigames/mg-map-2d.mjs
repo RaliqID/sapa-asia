@@ -313,22 +313,23 @@ function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
   const { showHouses, visitedHouses, selectedPoiId, clampedZoom, locale = 'id' } = opts;
   const tr = s => (locale === 'en' ? translateString(s, 'en') : s);
   const stalls = [
-    { id: 'ramen', x: -56, z: -10, label: tr('Kedai Jamuan'), sub: tr('Pulau India · Dapur Rempah'), color: '#e66a45' },
-    { id: 'shop', x: -72, z: 22, label: tr('Kios Suvenir'), sub: tr('Pulau India · 24 Mata Uang'), color: '#39b88b' },
-    { id: 'telescope', x: -128, z: -22, label: tr('Teleskop Barat'), sub: tr('Pulau India · Observatorium'), color: '#60b6ff' },
-    { id: 'harbor', x: 0, z: 162, label: tr('Dermaga Phinisi'), sub: tr('Pulau Indonesia · Misi Kurir'), color: '#e09a46' },
-    { id: 'joglo', x: -32, z: 104, label: tr('Pendopo Joglo'), sub: tr('Pulau Indonesia · Gamelan & Gong'), color: '#d49a47' },
-    { id: 'campfire', x: -34, z: 74, label: tr('Api Unggun'), sub: tr('Pulau Indonesia · Kemah Pesisir'), color: '#ff8a4c' },
-    { id: 'gateway', x: -94, z: 34, label: 'Gateway of India', sub: tr('Pulau India · Monumen Utama'), color: '#e6b355' },
-    { id: 'khan-bazaar', x: -80, z: 14, label: tr('Bazar Rempah'), sub: tr('Pulau India · Lentera & Chai'), color: '#f2c86b' },
-    { id: 'pagoda-5', x: 98, z: 26, label: tr('Pagoda 5 Tingkat'), sub: tr('Pulau Jepang · Tanjung Sakura'), color: '#d96a6a' },
-    { id: 'jingan', x: 34, z: -84, label: tr("Kuil Jing'an"), sub: tr('Pulau Tiongkok · Taman Utara'), color: '#ecc34b' },
-    { id: 'pagoda-oct', x: 24, z: -116, label: tr('Pagoda Oktagonal'), sub: tr('Pulau Tiongkok · Bukit Bambu'), color: '#68b0ab' },
-    { id: 'lighthouse', x: 38, z: 110, label: tr('Mercusuar'), sub: tr('Pulau Indonesia · Pantai Selatan'), color: '#e06d53' },
+    { id: 'ramen', x: -56, z: -10, tpX: -56, tpZ: -5.5, label: tr('Kedai Jamuan'), sub: tr('Pulau India · Dapur Rempah'), color: '#e66a45' },
+    { id: 'shop', x: -72, z: 22, tpX: -72, tpZ: 16.5, label: tr('Kios Suvenir'), sub: tr('Pulau India · 24 Mata Uang'), color: '#39b88b' },
+    { id: 'telescope', x: -128, z: -22, tpX: -124, tpZ: -22, label: tr('Teleskop Barat'), sub: tr('Pulau India · Observatorium'), color: '#60b6ff' },
+    { id: 'jantar-mantar', x: -116, z: 17, tpX: -109.5, tpZ: 15, label: 'Jantar Mantar', sub: tr('Pulau India · Jam Matahari Jaipur'), color: '#e89b48' },
+    { id: 'harbor', x: 0, z: 162, tpX: 0, tpZ: 152, label: tr('Dermaga Phinisi'), sub: tr('Pulau Indonesia · Misi Kurir'), color: '#e09a46' },
+    { id: 'joglo', x: -32, z: 104, tpX: -21.5, tpZ: 104, label: tr('Pendopo Joglo'), sub: tr('Pulau Indonesia · Gamelan & Gong'), color: '#d49a47' },
+    { id: 'campfire', x: -34, z: 74, tpX: -27.5, tpZ: 74, label: tr('Api Unggun'), sub: tr('Pulau Indonesia · Kemah Pesisir'), color: '#ff8a4c' },
+    { id: 'gateway', x: -94, z: 34, tpX: -94, tpZ: 26, label: 'Gateway of India', sub: tr('Pulau India · Monumen Utama'), color: '#e6b355' },
+    { id: 'khan-bazaar', x: -80, z: 14, tpX: -80, tpZ: 7.5, label: tr('Bazar Rempah'), sub: tr('Pulau India · Lentera & Chai'), color: '#f2c86b' },
+    { id: 'pagoda-5', x: 98, z: 26, tpX: 91, tpZ: 22, label: tr('Pagoda 5 Tingkat'), sub: tr('Pulau Jepang · Tanjung Sakura'), color: '#d96a6a' },
+    { id: 'jingan', x: 34, z: -84, tpX: 21, tpZ: -84, label: tr("Kuil Jing'an"), sub: tr('Pulau Tiongkok · Taman Utara'), color: '#ecc34b' },
+    { id: 'pagoda-oct', x: 24, z: -116, tpX: 17.5, tpZ: -112, label: tr('Pagoda Oktagonal'), sub: tr('Pulau Tiongkok · Bukit Bambu'), color: '#68b0ab' },
+    { id: 'lighthouse', x: 38, z: 110, tpX: 32, tpZ: 114, label: tr('Mercusuar'), sub: tr('Pulau Indonesia · Pantai Selatan'), color: '#e06d53' },
   ];
   for (const st of stalls) {
     const [sx, sy] = toPx(st.x, st.z); const isSel = selectedPoiId === st.id;
-    hitPois.push({ id: st.id, kind: 'station', x: sx, y: sy, wx: st.x, wz: st.z, r: 16, label: st.label, sub: st.sub });
+    hitPois.push({ id: st.id, kind: 'station', x: sx, y: sy, wx: st.tpX ?? st.x, wz: st.tpZ ?? st.z, r: 16, label: st.label, sub: st.sub });
     ctx.fillStyle = st.color; ctx.strokeStyle = isSel ? '#fff3a8' : '#11251e'; ctx.lineWidth = isSel ? 2.5 : 1.5;
     ctx.beginPath(); ctx.arc(sx, sy, isSel ? 6.8 : 5.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     if (clampedZoom >= 1.28 || isSel) {
