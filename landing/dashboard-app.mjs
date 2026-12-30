@@ -265,6 +265,7 @@ function createStage04Controller({ dom, getUserId, pulau }) {
     retry.className = 'mg04-mode-tab';
     retry.textContent = 'Coba lagi';
     retry.addEventListener('click', () => {
+      soundEngine.playSfx('click');
       globeLoad = null;
       void ensureGlobe().then(inst => {
         if (inst && active && mode === 'globe') inst.onActivate?.();
@@ -314,6 +315,7 @@ function createStage04Controller({ dom, getUserId, pulau }) {
   const onModeBarClick = (event) => {
     const tab = event.target.closest?.('[data-mg-mode]');
     if (!tab) return;
+    soundEngine.playSfx('click');
     setMode(tab.dataset.mgMode);
   };
 
@@ -329,6 +331,7 @@ function createStage04Controller({ dom, getUserId, pulau }) {
     else if (event.key === 'End') nextIndex = tabs.length - 1;
     event.preventDefault();
     const tab = tabs[nextIndex];
+    soundEngine.playSfx('click');
     setMode(tab.dataset.mgMode);
     tab.focus({ preventScroll: true });
   };

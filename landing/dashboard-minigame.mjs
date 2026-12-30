@@ -2992,15 +2992,45 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     renderHudOverlay();
   }
 
+  function resolveButtonClickVariant(btn) {
+    if (!btn) return 'default';
+    if (
+      btn.matches('.mg-close-btn, .mg-back-btn, [data-mg-close], [data-mg-exit], [data-mg-confirm-stay], [data-mg-cancel-courier], [data-mg-exit-photo], [data-mg-reset-cancel], [data-mg-clear-tray]')
+    ) return 'back';
+    if (
+      btn.matches('.mg-btn--primary, .mg-photo-btn--primary, [data-mg-trigger-finale], [data-mg-claim-quest], [data-mg-claim-daily], [data-mg-claim-ach], [data-mg-pay-now], [data-mg-start-courier], [data-mg-do-reset]')
+    ) return 'primary';
+    return 'default';
+  }
+
   function handleRootClick(event) {
     music.unlockAndPlay();
     sfx.unlock?.();
+    const btn = event.target?.closest?.('button') || null;
+    const isCutsceneBtn = Boolean(btn?.closest?.('[data-mg-cutscene]'));
+    const beforeCount = sfx.getPlayCount?.() ?? 0;
+    try {
+      dispatchRootClick(event, btn);
+    } finally {
+      if (btn && !btn.disabled && !isCutsceneBtn) {
+        const afterCount = sfx.getPlayCount?.() ?? 0;
+        const lastAt = sfx.getLastPlayAt?.() ?? 0;
+        const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        if (afterCount === beforeCount && (now - lastAt) > 55) {
+          sfx.playClick(resolveButtonClickVariant(btn));
+        }
+      }
+    }
+  }
+
+  function dispatchRootClick(event, btn) {
     if (activeModal?.type === 'confirm-exit' && event.target?.matches?.('[data-mg-modal]')) {
+      sfx.playClick('back');
       cancelExitConfirm();
       return;
     }
     if (activeModal?.type === 'confirm-reset' && event.target?.matches?.('[data-mg-modal]')) {
-      sfx.playClick();
+      sfx.playClick('back');
       openPause('reset');
       return;
     }
@@ -3008,7 +3038,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       ambienceOpen = false;
       renderHudOverlay();
     }
-    const btn = event.target.closest('button');
     if (!btn) return;
 
     if (btn.matches('[data-mg-toggle-ambience]')) {

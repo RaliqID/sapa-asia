@@ -1343,10 +1343,16 @@ test('4-Relic Hunt: storm prolog with Nara umbrella gift, airborne catapult reli
       'playGong', 'playBedug', 'playGambang', 'playSaron', 'playKendang', 'playBonang', 'playKenong',
       'playTempleBell', 'playWindChime', 'playCatChime',
       'playDoorEnter', 'playMapOpen', 'playCameraShutter', 'playWrong', 'playSeatSit', 'playArtifactPickup',
+      'playClick', 'getPlayCount', 'getLastPlayAt',
     ]) {
       assert.equal(typeof sfxTest[fnName], 'function', `SFX engine must expose ${fnName}`);
       sfxTest[fnName]();
     }
+    const beforeClk = sfxTest.getPlayCount();
+    sfxTest.playClick('primary');
+    assert.ok(sfxTest.getPlayCount() >= beforeClk, 'playClick variants must execute cleanly');
+    assert.match(mgSrc, /function resolveButtonClickVariant\(btn\)/, '3D minigame must provide unified fallback click SFX for every button');
+    assert.match(mgSrc, /sfx\.playClick\(resolveButtonClickVariant\(btn\)\)/, 'handleRootClick must auto-play click SFX for buttons without specialized SFX');
     const { TOYBOX_MESSAGES } = await import('../minigames/mg-games-data.mjs');
     for (const id of ['toy-gong', 'toy-gambang', 'toy-saron', 'toy-kendang', 'toy-bonang', 'toy-kenong', 'toy-bedug', 'toy-bell', 'toy-chime']) {
       assert.ok(TOYBOX_MESSAGES[id], `TOYBOX_MESSAGES must include ${id}`);

@@ -786,7 +786,10 @@ export function createCutsceneController({
         });
       }
     }
-    el.querySelector('[data-mg-cine-skip]')?.addEventListener('click', () => finish(true));
+    el.querySelector('[data-mg-cine-skip]')?.addEventListener('click', () => {
+      getSfx?.()?.playClick?.('back');
+      finish(true);
+    });
     el.querySelector('[data-mg-cine-next]')?.addEventListener('click', () => advance());
     el.querySelector('[data-mg-cine-gift-ok]')?.addEventListener('click', () => advance());
     el.querySelectorAll('[data-mg-cine-lang]').forEach(btn => {
@@ -918,7 +921,7 @@ export function createCutsceneController({
       active.showingGiftModal = false;
       getSfx?.()?.playChime?.();
     } else {
-      getSfx?.()?.playClick?.();
+      getSfx?.()?.playClick?.('primary');
     }
     stopAudio();
     if (active.index < active.script.shots.length - 1) startShot(active.index + 1);

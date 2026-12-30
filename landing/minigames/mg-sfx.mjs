@@ -32,11 +32,20 @@ export function createFestivalSfxEngine() {
   let glideWindOn = false;
   let enabled = true;
   let volume = 1.0;
+  let playCount = 0;
+  let lastPlayAt = 0;
+  let lastClickAt = 0;
   let gambangIdx = 0;
   let saronIdx = 0;
   let kendangBeat = 0;
   let bonangIdx = 0;
   let kenongIdx = 0;
+
+  const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const markPlay = () => {
+    playCount += 1;
+    lastPlayAt = nowMs();
+  };
 
   function perceptualScale() {
     return Math.pow(Math.max(0, Math.min(1, volume)), 1.35);
@@ -89,6 +98,7 @@ export function createFestivalSfxEngine() {
     filterType = 'lowpass',
     q = 1.0,
   } = {}) {
+    markPlay();
     withAudio(ac => {
       const t0 = ac.currentTime + delay;
       const osc = ac.createOscillator();
@@ -128,6 +138,7 @@ export function createFestivalSfxEngine() {
     endFreq = freq,
     q = 1.2,
   } = {}) {
+    markPlay();
     withAudio(ac => {
       if (!noiseBuffer) return;
       const t0 = ac.currentTime + delay;
@@ -573,11 +584,31 @@ export function createFestivalSfxEngine() {
       });
     },
 
-    playClick() {
-      // Soft wooden/ceramic tactile UI tap
-      tone({ freq: 580, endFreq: 780, type: 'sine', dur: 0.04, gain: 0.085, attack: 0.002 });
-      noise({ dur: 0.022, gain: 0.055, filterType: 'bandpass', freq: 1950, q: 2.0, attack: 0.002 });
+    playClick(variant = 'default') {
+      const now = nowMs();
+      if (now - lastClickAt < 35) return;
+      lastClickAt = now;
+      if (variant === 'back') {
+        // Warm lower wooden knock for close/back/cancel/skip actions
+        tone({ freq: 520, endFreq: 360, type: 'triangle', dur: 0.068, gain: 0.22, attack: 0.002, filterFreq: 1900 });
+        noise({ dur: 0.022, gain: 0.12, filterType: 'bandpass', freq: 1650, q: 1.8, attack: 0.002 });
+        return;
+      }
+      if (variant === 'primary') {
+        // Crisp uplifting two-note chime-tap for primary confirm/action buttons
+        tone({ freq: 640, endFreq: 880, type: 'triangle', dur: 0.065, gain: 0.24, attack: 0.002, filterFreq: 2600 });
+        tone({ freq: 1174.66, endFreq: 1318.51, type: 'sine', dur: 0.075, gain: 0.14, delay: 0.024, attack: 0.003 });
+        noise({ dur: 0.02, gain: 0.13, filterType: 'bandpass', freq: 2450, q: 2.0, attack: 0.002 });
+        return;
+      }
+      // Crisp wooden-ceramic tactile UI tap clearly audible over festival BGM
+      tone({ freq: 660, endFreq: 940, type: 'triangle', dur: 0.062, gain: 0.24, attack: 0.002, filterFreq: 2400 });
+      tone({ freq: 1320, type: 'sine', dur: 0.048, gain: 0.11, attack: 0.002 });
+      noise({ dur: 0.022, gain: 0.15, filterType: 'bandpass', freq: 2350, q: 2.0, attack: 0.002 });
     },
+
+    getPlayCount: () => playCount,
+    getLastPlayAt: () => lastPlayAt,
 
     unlock() {
       const ac = ensureAudio();
