@@ -275,6 +275,8 @@ function collectAuthPageDom() {
     regOtpResend: byId('reg-otp-resend'),
     regBack4: byId('reg-back-4'),
     loginWebsite: byId('login-website'),
+    loginTotpWrap: byId('login-totp-wrap'),
+    loginTotpInput: byId('login-totp'),
     regWebsite: byId('reg-website'),
     regEmailQuestion: byId('reg-email-question'),
     regSummaryPill: byId('reg-summary-pill'),
@@ -597,7 +599,7 @@ async function submitRegisterStep({ dom, state, validateStep1, validateStep2, se
   enterDashboard();
 }
 
-function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
+function bindAuthFormEvents(dom, state, { syncHeights, setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
   const validateStep1 = () => {
     if ((dom.regNameInput?.value || '').trim().length >= 2) return true;
     showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error'); dom.regNameInput?.focus(); return false;
@@ -639,8 +641,24 @@ function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice
     event.preventDefault();
     const formData = new FormData(dom.panelLogin);
     const email = String(formData.get('email') || '').trim().toLowerCase();
-    const res = await serverLogin({ email, password: String(formData.get('password') || ''), website: dom.loginWebsite?.value || '' });
+    const totpCode = dom.loginTotpWrap && !dom.loginTotpWrap.hidden
+      ? String(dom.loginTotpInput?.value || '').replace(/\D+/g, '').slice(0, 6)
+      : '';
+    const res = await serverLogin({
+      email,
+      password: String(formData.get('password') || ''),
+      totpCode,
+      website: dom.loginWebsite?.value || '',
+    });
     if (res.ok) { enterDashboard(); return; }
+    if (res.data?.requires2fa) {
+      if (dom.loginTotpWrap) dom.loginTotpWrap.hidden = false;
+      syncHeights();
+      requestAnimationFrame(() => syncHeights());
+      dom.loginTotpInput?.focus({ preventScroll: true });
+      showNotice(res.data.error || res.data.message || 'Masukkan kode 6 digit Authenticator.', res.status === 202 ? 'info' : 'error');
+      return;
+    }
     if (res.data?.requiresVerification) {
       state.pendingEmail = res.data.email || email;
       if (dom.regEmailInput) dom.regEmailInput.value = state.pendingEmail;
@@ -650,6 +668,13 @@ function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice
       showNotice(res.data.error, 'info'); return;
     }
     showNotice(res.data?.error || 'Email atau kata sandi belum cocok.', 'error');
+  }, { signal });
+  document.getElementById('login-email')?.addEventListener('input', () => {
+    if (dom.loginTotpWrap && !dom.loginTotpWrap.hidden) {
+      dom.loginTotpWrap.hidden = true;
+      if (dom.loginTotpInput) dom.loginTotpInput.value = '';
+      syncHeights();
+    }
   }, { signal });
   dom.panelRegister?.addEventListener('submit', async event => {
     event.preventDefault();
@@ -720,13 +745,13 @@ async function mountAuthPage() {
   const enterDashboard = () => {
     if (state.navigating) return;
     state.navigating = true;
-    showNotice('Paspor tercap · Membuka Dashboard Sapa Asia…', 'success');
+    showNotice(nextUrl.startsWith('/admin') ? 'Membuka Console Pengurus Sapa Asia…' : 'Paspor tercap · Membuka Dashboard Sapa Asia…', 'success');
     if (state.currentMode !== 'login' || state.regStep !== 3) { state.regStep = 3; desk?.sync(); }
     desk?.stamp();
     window.setTimeout(() => { location.href = nextUrl; }, motion.matches ? 40 : 560);
   };
 
-  bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal });
+  bindAuthFormEvents(dom, state, { syncHeights, setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal });
   bindResetFormEvents(dom, state, { setResetStep, switchTab, showNotice, startCooldownBtn, signal });
   switchTab(state.currentMode, { focusInput: false, animate: false });
   window.addEventListener('resize', syncHeights, { passive: true, signal });

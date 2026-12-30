@@ -1,5 +1,5 @@
 import { rmSync, writeFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -526,7 +526,18 @@ async function serveStaticPreviewRoute(pathname, request, response) {
     encoding = atlasEncoding(request.headers['accept-encoding']) === 'gzip' ? 'gzip' : 'identity';
   }
   try {
-    let body = await readFile(new URL(file, import.meta.url));
+    const fileUrl = new URL(file, import.meta.url);
+    const supportsEtag = isCacheableBinaryAsset(contentType) || isStrictAtlas || pathname === '/landing/world-elevation.json';
+    if (supportsEtag && !request.headers.range) {
+      const meta = await stat(fileUrl);
+      const etag = `W/"${meta.size}-${Math.floor(meta.mtimeMs)}"`;
+      response.setHeader('ETag', etag);
+      if (request.headers['if-none-match'] === etag) {
+        response.writeHead(304).end();
+        return;
+      }
+    }
+    let body = await readFile(fileUrl);
     if (file === 'auth.html') {
       const googleClientId = await resolveGoogleClientId();
       if (googleClientId) body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');

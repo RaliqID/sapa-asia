@@ -145,6 +145,19 @@ const COPY = {
       colActor: 'Subjek / IP',
       colDetail: 'Detail',
       emptyAudit: 'Tidak ada entri log audit yang cocok dengan filter saat ini.',
+      totpTitle: 'Autentikasi 2 Faktor (TOTP RFC 6238)',
+      totpDesc: 'Lindungi akun Owner/Pengurus dengan kode 6 digit dari Google Authenticator, Authy, atau Bitwarden.',
+      totpOff: 'Belum Aktif',
+      totpOn: 'Aktif',
+      totpStartBtn: 'Siapkan 2FA Authenticator',
+      totpSecretLabel: 'Kunci Rahasia Manual (Base32)',
+      totpCopyBtn: 'Salin Kunci',
+      totpCodePh: 'Kode 6 digit',
+      totpEnableBtn: 'Verifikasi & Aktifkan 2FA',
+      totpCancelBtn: 'Batal',
+      totpDisablePh: 'Kata sandi saat ini untuk konfirmasi',
+      totpDisableBtn: 'Nonaktifkan 2FA',
+      totpActiveNote: 'Aktif sejak',
     },
     sessions: {
       headTitle: 'Daftar Sesi Aktif Server',
@@ -335,6 +348,19 @@ const COPY = {
       colActor: 'Subject / IP',
       colDetail: 'Detail',
       emptyAudit: 'No audit log entries match your current filter.',
+      totpTitle: 'Two-Factor Auth (TOTP RFC 6238)',
+      totpDesc: 'Protect this Owner/Admin account with 6-digit codes from Google Authenticator, Authy, or Bitwarden.',
+      totpOff: 'Inactive',
+      totpOn: 'Active',
+      totpStartBtn: 'Set Up 2FA Authenticator',
+      totpSecretLabel: 'Manual Secret Key (Base32)',
+      totpCopyBtn: 'Copy Key',
+      totpCodePh: '6-digit code',
+      totpEnableBtn: 'Verify & Enable 2FA',
+      totpCancelBtn: 'Cancel',
+      totpDisablePh: 'Current password to confirm',
+      totpDisableBtn: 'Disable 2FA',
+      totpActiveNote: 'Active since',
     },
     sessions: {
       headTitle: 'Active Server Sessions',
@@ -719,7 +745,47 @@ export function renderUsersHtml({ locale, users, filters }) {
     </section>`;
 }
 
-export function renderSecurityHtml({ locale, security, audit, auditFilters }) {
+function renderTotpBlockHtml(s, security, pendingTotp, locale) {
+  const tf = security?.twoFactor || { enabled: false, enabledAt: '', provider: 'local' };
+  if (tf.enabled) {
+    return `
+      <div class="adm-field-stack">
+        <div class="adm-toolbar">
+          <span class="adm-pill adm-pill--ok">${escapeHtml(s.totpOn)}</span>
+          ${tf.enabledAt ? `<small class="adm-muted">${escapeHtml(s.totpActiveNote)} ${escapeHtml(formatRelativeTime(tf.enabledAt, locale))}</small>` : ''}
+        </div>
+        <form id="adm-2fa-disable-form" class="adm-toolbar">
+          ${tf.provider !== 'google' ? `<input id="adm-2fa-disable-pw" class="adm-input adm-search" type="password" autocomplete="current-password" placeholder="${escapeHtml(s.totpDisablePh)}" required>` : ''}
+          <button type="submit" class="adm-btn adm-btn--sm adm-btn--danger">${escapeHtml(s.totpDisableBtn)}</button>
+        </form>
+      </div>`;
+  }
+  if (pendingTotp?.secret) {
+    return `
+      <form id="adm-2fa-enable-form" class="adm-field-stack">
+        <div class="adm-field">
+          <label>${escapeHtml(s.totpSecretLabel)}</label>
+          <div class="adm-toolbar">
+            <code class="adm-code" id="adm-2fa-secret-text">${escapeHtml(pendingTotp.formattedSecret || pendingTotp.secret)}</code>
+            <button type="button" class="adm-btn adm-btn--sm" id="adm-2fa-copy-btn">${escapeHtml(s.totpCopyBtn)}</button>
+          </div>
+          <small>URI: <code class="adm-code">${escapeHtml(pendingTotp.otpauthUri)}</code></small>
+        </div>
+        <div class="adm-toolbar">
+          <input id="adm-2fa-code" class="adm-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="${escapeHtml(s.totpCodePh)}" required>
+          <button type="submit" class="adm-btn adm-btn--sm adm-btn--primary">${escapeHtml(s.totpEnableBtn)}</button>
+          <button type="button" class="adm-btn adm-btn--sm" id="adm-2fa-cancel-btn">${escapeHtml(s.totpCancelBtn)}</button>
+        </div>
+      </form>`;
+  }
+  return `
+    <div class="adm-toolbar">
+      <span class="adm-pill">${escapeHtml(s.totpOff)}</span>
+      <button type="button" class="adm-btn adm-btn--sm adm-btn--primary" id="adm-2fa-setup-btn">${escapeHtml(s.totpStartBtn)}</button>
+    </div>`;
+}
+
+export function renderSecurityHtml({ locale, security, audit, auditFilters, pendingTotp = null }) {
   const t = getAdminCopy(locale);
   const s = t.security;
   const checks = (security?.checks || []).map(c => `
@@ -756,10 +822,16 @@ export function renderSecurityHtml({ locale, security, audit, auditFilters }) {
         <div class="adm-section-head"><div><h2>${escapeHtml(s.postureTitle)}</h2><p>${escapeHtml(s.postureDesc)}</p></div></div>
         <ul class="adm-list">${checks}</ul>
       </section>
-      <section class="adm-section">
-        <div class="adm-section-head"><div><h2>${escapeHtml(s.lockoutsTitle)}</h2><p>${escapeHtml(s.lockoutsDesc)}</p></div></div>
-        ${lockouts}
-      </section>
+      <div class="adm-field-stack">
+        <section class="adm-section">
+          <div class="adm-section-head"><div><h2>${escapeHtml(s.totpTitle)}</h2><p>${escapeHtml(s.totpDesc)}</p></div></div>
+          ${renderTotpBlockHtml(s, security, pendingTotp, locale)}
+        </section>
+        <section class="adm-section">
+          <div class="adm-section-head"><div><h2>${escapeHtml(s.lockoutsTitle)}</h2><p>${escapeHtml(s.lockoutsDesc)}</p></div></div>
+          ${lockouts}
+        </section>
+      </div>
     </div>
 
     <section class="adm-section">

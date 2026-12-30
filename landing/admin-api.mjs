@@ -7,7 +7,14 @@ import {
   normalizeRole,
   normalizeStatus,
   validateAdminPasswordStrength,
+  verifyPassword,
 } from './auth-api.mjs';
+import {
+  buildOtpAuthUri,
+  formatTotpSecret,
+  generateTotpSecret,
+  verifyTotpCode,
+} from './totp.mjs';
 
 const ADMIN_BODY_LIMIT = 16_384;
 const CRITICAL_EVENTS = new Set([
@@ -35,6 +42,8 @@ const WARNING_EVENTS = new Set([
   'admin_user_suspended',
   'admin_role_changed',
   'admin_settings_updated',
+  'login_2fa_failed',
+  'admin_2fa_disabled',
 ]);
 
 function respond(response, status, body, headers = {}, method = 'GET') {
@@ -263,22 +272,80 @@ function buildOverviewPayload(ctx, runtime, readContentHealth) {
   };
 }
 
-function buildSecurityPosture(ctx, runtime) {
+function buildSecurityPosture(ctx, runtime, actor) {
+  const totp = actor?.user?.totp;
   return {
     ok: true,
     lockouts: ctx.getActiveLockouts(),
+    twoFactor: {
+      enabled: Boolean(totp?.enabled),
+      enabledAt: totp?.enabledAt || '',
+      hasPending: Boolean(actor?.user?.pendingTotp?.secret),
+      provider: actor?.user?.provider || 'local',
+    },
     checks: [
       { id: 'scrypt', label: 'Scrypt Password Hashing (64-byte + unique salt)', active: true, severity: 'ok' },
       { id: 'httponly', label: 'HttpOnly + SameSite=Lax Session Cookies', active: true, severity: 'ok' },
       { id: 'csrf', label: 'Per-Session Anti-CSRF Token (X-CSRF-Token) + Origin Guard', active: true, severity: 'ok' },
       { id: 'atomic', label: 'Atomic Auth Store Writes (0600 temp + rename)', active: true, severity: 'ok' },
-      { id: 'audit', label: 'Append-Only Masked Security Audit Trail', active: Boolean(ctx.getAuditLogPath()), severity: ctx.getAuditLogPath() ? 'ok' : 'warn' },
+      { id: 'audit', label: 'Append-Only Masked Security Audit Trail + Auto-Rotation', active: Boolean(ctx.getAuditLogPath()), severity: ctx.getAuditLogPath() ? 'ok' : 'warn' },
       { id: 'csp', label: 'Strict Admin CSP (object-src none, frame-ancestors none, no unsafe-eval)', active: true, severity: 'ok' },
+      { id: 'totp', label: 'Two-Factor TOTP (RFC 6238) on Current Staff Account', active: Boolean(totp?.enabled), severity: totp?.enabled ? 'ok' : 'info' },
       { id: 'smtp', label: `Email OTP Transport (${ctx.getDeliveryMode()})`, active: ctx.getDeliveryMode() !== 'local-terminal', severity: ctx.getDeliveryMode() !== 'local-terminal' ? 'ok' : 'warn' },
       { id: 'google', label: 'Google Identity OAuth Verification', active: ctx.getGoogleConfigured(), severity: ctx.getGoogleConfigured() ? 'ok' : 'info' },
       { id: 'ai', label: 'Nara AI Connector Configured', active: Boolean(runtime.naraStudyAi), severity: runtime.naraStudyAi ? 'ok' : 'info' },
     ],
   };
+}
+
+async function handleTotpAction(ctx, actor, action, request, response, ip) {
+  const user = actor.user;
+  const now = ctx.nowFn();
+  if (action === 'setup') {
+    const secret = generateTotpSecret(20);
+    user.pendingTotp = { secret, createdAt: now };
+    ctx.store.persist();
+    ctx.audit('admin_2fa_setup_started', { ip, email: user.email });
+    return respond(response, 200, {
+      ok: true,
+      secret,
+      formattedSecret: formatTotpSecret(secret),
+      otpauthUri: buildOtpAuthUri({ secret, email: user.email }),
+    });
+  }
+  const body = await readAdminBody(ctx, request, response);
+  if (!body) return;
+  if (action === 'enable') {
+    const pending = user.pendingTotp;
+    if (!pending?.secret || now - Number(pending.createdAt || 0) > 15 * 60 * 1000) {
+      return respond(response, 400, { error: 'Sesi penyiapan 2FA sudah kedaluwarsa. Mulai penyiapan ulang.' });
+    }
+    const checked = verifyTotpCode(pending.secret, body.code, { nowMs: now });
+    if (!checked.ok) {
+      return respond(response, 400, { error: 'Kode Authenticator 6 digit belum cocok. Pastikan jam perangkat sinkron.' });
+    }
+    user.totp = {
+      enabled: true,
+      secret: pending.secret,
+      enabledAt: new Date(now).toISOString(),
+      lastUsedStep: checked.step,
+    };
+    delete user.pendingTotp;
+    ctx.store.persist();
+    ctx.audit('admin_2fa_enabled', { ip, email: user.email });
+    return respond(response, 200, { ok: true, enabled: true, enabledAt: user.totp.enabledAt });
+  }
+  if (action === 'disable') {
+    if (user.provider !== 'google' && user.passHash && !verifyPassword(String(body.password ?? ''), user.passHash)) {
+      return respond(response, 403, { error: 'Kata sandi saat ini tidak cocok untuk menonaktifkan 2FA.' });
+    }
+    delete user.totp;
+    delete user.pendingTotp;
+    ctx.store.persist();
+    ctx.audit('admin_2fa_disabled', { ip, email: user.email });
+    return respond(response, 200, { ok: true, enabled: false });
+  }
+  return respond(response, 404, { error: 'Aksi 2FA tidak ditemukan.' });
 }
 
 async function readAdminBody(ctx, request, response) {
@@ -728,8 +795,14 @@ export function createAdminHandler(ctx, runtime = {}) {
       return handleAuditLogsGet(ctx, parsedUrl, response);
     }
     if (pathname === '/api/admin/security' && request.method === 'GET') {
-      if (!requireAdmin(request, response)) return;
-      return respond(response, 200, buildSecurityPosture(ctx, runtime));
+      const actor = requireAdmin(request, response);
+      return actor ? respond(response, 200, buildSecurityPosture(ctx, runtime, actor)) : undefined;
+    }
+    const totpMatch = /^\/api\/admin\/security\/2fa\/(setup|enable|disable)$/.exec(pathname);
+    if (totpMatch) {
+      if (request.method !== 'POST') return respond(response, 405, { error: 'Gunakan POST.' }, { Allow: 'POST' });
+      const actor = requireAdmin(request, response, { mutate: true });
+      return actor ? handleTotpAction(ctx, actor, totpMatch[1], request, response, ip) : undefined;
     }
     if (pathname === '/api/admin/security/unlock' && request.method === 'POST') {
       const actor = requireAdmin(request, response, { mutate: true });

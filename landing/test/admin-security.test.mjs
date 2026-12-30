@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { startPreviewServer } from '../preview.mjs';
+import { base32Decode, base32Encode, buildOtpAuthUri, computeTotpCode, verifyTotpCode } from '../totp.mjs';
 
 function cookieHeader(response) {
   const raw = response.headers.get('set-cookie') || '';
@@ -261,6 +262,120 @@ test('owner bootstrap, RBAC hierarchy, CSRF, suspension, maintenance, banner & C
     assert.equal(okDel.status, 200);
     const listAfter = await (await fetch(`${origin}/api/admin/users`, { headers: { Cookie: ownerCookie } })).json();
     assert.equal(listAfter.users.some(u => u.email === 'budi@gmail.com'), false);
+  } finally {
+    await srv.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('RFC 6238 TOTP 2FA, audit log auto-rotation, private totp.mjs & HTTP ETag/304', async () => {
+  // Base32 + RFC 6238 round-trip sanity
+  const raw = Buffer.from('12345678901234567890', 'ascii');
+  const encoded = base32Encode(raw);
+  assert.equal(base32Decode(encoded).toString('ascii'), '12345678901234567890');
+  const code0 = computeTotpCode(encoded, 100);
+  assert.match(code0, /^\d{6}$/);
+  assert.equal(verifyTotpCode(encoded, code0, { nowMs: 100 * 30_000 }).ok, true);
+  assert.equal(verifyTotpCode(encoded, code0, { nowMs: 100 * 30_000, lastUsedStep: 100 }).ok, false);
+  assert.match(buildOtpAuthUri({ secret: encoded, email: 'owner@gmail.com' }), /^otpauth:\/\/totp\//);
+
+  const dir = mkdtempSync(join(tmpdir(), 'sapa-adm-2fa-'));
+  const storePath = join(dir, 'auth-store.json');
+  const auditLogPath = join(dir, 'audit.log');
+  let clock = 1_760_000_000_000;
+  const srv = await startPreviewServer({
+    port: 0,
+    authOptions: {
+      storePath,
+      auditLogPath,
+      auditMaxBytes: 320,
+      ownerEmail: 'owner2fa@gmail.com',
+      ownerPassword: 'Owner2faStrong#2026!',
+      ownerName: 'Owner 2FA',
+      nowFn: () => clock,
+      logLocal: () => {},
+    },
+  });
+  const origin = new URL(srv.url).origin;
+
+  try {
+    // 1. totp.mjs must never be served publicly
+    assert.equal((await fetch(`${origin}/landing/totp.mjs`)).status, 404);
+
+    // 2. ETag + 304 Not Modified on static asset
+    const r1 = await fetch(`${origin}/landing/world-elevation.json`);
+    assert.equal(r1.status, 200);
+    const etag = r1.headers.get('etag');
+    assert.ok(etag, 'ETag header must be set on cacheable static data');
+    const r2 = await fetch(`${origin}/landing/world-elevation.json`, { headers: { 'If-None-Match': etag } });
+    assert.equal(r2.status, 304);
+    assert.equal((await r2.text()).length, 0);
+
+    // 3. Owner logs in and sets up TOTP 2FA
+    const login1 = await postJson(origin, '/api/auth/login', {
+      email: 'owner2fa@gmail.com', password: 'Owner2faStrong#2026!',
+    });
+    assert.equal(login1.status, 200);
+    const cookie = cookieHeader(login1);
+    const me = await (await fetch(`${origin}/api/auth/me`, { headers: { Cookie: cookie } })).json();
+    const csrf = me.csrfToken;
+
+    const setupRes = await postJson(origin, '/api/admin/security/2fa/setup', {}, {
+      Cookie: cookie, 'X-CSRF-Token': csrf,
+    });
+    assert.equal(setupRes.status, 200);
+    const setupJson = await setupRes.json();
+    assert.ok(setupJson.secret && setupJson.otpauthUri.startsWith('otpauth://totp/'));
+
+    // Wrong code cannot enable 2FA
+    const badEnable = await postJson(origin, '/api/admin/security/2fa/enable', { code: '000000' }, {
+      Cookie: cookie, 'X-CSRF-Token': csrf,
+    });
+    assert.equal(badEnable.status, 400);
+
+    // Valid code enables 2FA
+    const step1 = Math.floor(clock / 1000 / 30);
+    const validCode1 = computeTotpCode(setupJson.secret, step1);
+    const okEnable = await postJson(origin, '/api/admin/security/2fa/enable', { code: validCode1 }, {
+      Cookie: cookie, 'X-CSRF-Token': csrf,
+    });
+    assert.equal(okEnable.status, 200);
+
+    // Login without 2FA code -> 202 requires2fa (no session cookie!)
+    const need2fa = await postJson(origin, '/api/auth/login', {
+      email: 'owner2fa@gmail.com', password: 'Owner2faStrong#2026!',
+    });
+    assert.equal(need2fa.status, 202);
+    assert.equal(need2fa.headers.get('set-cookie'), null);
+    assert.equal((await need2fa.json()).requires2fa, true);
+
+    // Replay of same TOTP code used during enable -> 401
+    const replay2fa = await postJson(origin, '/api/auth/login', {
+      email: 'owner2fa@gmail.com', password: 'Owner2faStrong#2026!', totpCode: validCode1,
+    });
+    assert.equal(replay2fa.status, 401);
+
+    // Next 30s step code succeeds -> 200 + Set-Cookie
+    clock += 31_000;
+    const validCode2 = computeTotpCode(setupJson.secret, Math.floor(clock / 1000 / 30));
+    const okLogin2fa = await postJson(origin, '/api/auth/login', {
+      email: 'owner2fa@gmail.com', password: 'Owner2faStrong#2026!', totpCode: validCode2,
+    });
+    assert.equal(okLogin2fa.status, 200);
+    assert.ok(cookieHeader(okLogin2fa));
+
+    // Disable 2FA requires valid current password
+    const badDisable = await postJson(origin, '/api/admin/security/2fa/disable', { password: 'WrongPassword!' }, {
+      Cookie: cookie, 'X-CSRF-Token': csrf,
+    });
+    assert.equal(badDisable.status, 403);
+    const okDisable = await postJson(origin, '/api/admin/security/2fa/disable', { password: 'Owner2faStrong#2026!' }, {
+      Cookie: cookie, 'X-CSRF-Token': csrf,
+    });
+    assert.equal(okDisable.status, 200);
+
+    // 4. Audit log rotated automatically after exceeding auditMaxBytes (320 bytes)
+    assert.equal(existsSync(`${auditLogPath}.1`), true);
   } finally {
     await srv.close();
     rmSync(dir, { recursive: true, force: true });

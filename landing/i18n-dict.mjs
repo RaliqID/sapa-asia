@@ -1062,6 +1062,8 @@ export const UI_ATTR_EN = Object.freeze({
   'Console Owner Sapa Asia': 'Sapa Asia Owner Console',
   'Console Pengurus Sapa Asia': 'Sapa Asia Admin Console',
   'Kelola pengguna, keamanan, log audit & situs': 'Manage users, security, audit logs & site',
+  'Kode Authenticator (2FA)': 'Authenticator Code (2FA)',
+  'Masukkan 6 digit dari aplikasi Authenticator untuk akun pengurus ini.': 'Enter the 6-digit code from your Authenticator app for this staff account.',
 });
 
 export const UI_REGEX_EN = Object.freeze([

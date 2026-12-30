@@ -45,6 +45,7 @@ const state = {
   users: [],
   userFilters: { q: '', role: 'all', status: 'all' },
   security: null,
+  pendingTotp: null,
   audit: null,
   auditFilters: { q: '', severity: 'all' },
   sessions: [],
@@ -245,7 +246,13 @@ function renderActiveSection() {
     return;
   }
   if (state.section === 'security') {
-    els.main.innerHTML = renderSecurityHtml({ locale: state.locale, security: state.security, audit: state.audit, auditFilters: state.auditFilters });
+    els.main.innerHTML = renderSecurityHtml({
+      locale: state.locale,
+      security: state.security,
+      audit: state.audit,
+      auditFilters: state.auditFilters,
+      pendingTotp: state.pendingTotp,
+    });
     bindSecurityEvents();
     return;
   }
@@ -341,6 +348,40 @@ function bindSecurityEvents() {
       showToast(res.ok ? (state.locale === 'en' ? 'Lockout cleared.' : 'Lockout dibuka.') : (res.data?.error || 'Error'), !res.ok);
       if (res.ok) await refreshOverviewAndCurrent();
     });
+  });
+  document.getElementById('adm-2fa-setup-btn')?.addEventListener('click', async () => {
+    const res = await apiFetch('/api/admin/security/2fa/setup', { method: 'POST', body: {} });
+    if (!res.ok) { showToast(res.data?.error || 'Error', true); return; }
+    state.pendingTotp = res.data;
+    renderActiveSection();
+  });
+  document.getElementById('adm-2fa-cancel-btn')?.addEventListener('click', () => {
+    state.pendingTotp = null;
+    renderActiveSection();
+  });
+  document.getElementById('adm-2fa-copy-btn')?.addEventListener('click', async () => {
+    const text = state.pendingTotp?.secret || '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(state.locale === 'en' ? 'Secret key copied.' : 'Kunci rahasia disalin.');
+    } catch {
+      showToast(text);
+    }
+  });
+  document.getElementById('adm-2fa-enable-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const code = document.getElementById('adm-2fa-code')?.value?.trim() || '';
+    const res = await apiFetch('/api/admin/security/2fa/enable', { method: 'POST', body: { code } });
+    showToast(res.ok ? (state.locale === 'en' ? '2FA TOTP enabled.' : '2FA Authenticator aktif.') : (res.data?.error || 'Error'), !res.ok);
+    if (res.ok) { state.pendingTotp = null; await refreshOverviewAndCurrent(); }
+  });
+  document.getElementById('adm-2fa-disable-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = document.getElementById('adm-2fa-disable-pw')?.value || '';
+    const res = await apiFetch('/api/admin/security/2fa/disable', { method: 'POST', body: { password } });
+    showToast(res.ok ? (state.locale === 'en' ? '2FA TOTP disabled.' : '2FA Authenticator dinonaktifkan.') : (res.data?.error || 'Error'), !res.ok);
+    if (res.ok) { state.pendingTotp = null; await refreshOverviewAndCurrent(); }
   });
 }
 

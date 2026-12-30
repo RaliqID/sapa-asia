@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hashPassword, normalizeRole, validateAdminPasswordStrength } from '../landing/auth-api.mjs';
+import { hashPassword, normalizeRole, validateAdminPasswordStrength, validatePasswordStrength } from '../landing/auth-api.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
 const defaultStorePath = join(repoRoot, '.local', 'auth-store.json');
@@ -67,7 +67,7 @@ function run() {
     const name = String(flags.name || 'Owner Sapa Asia').trim();
     const password = String(flags.password || '');
     const role = normalizeRole(flags.role || 'owner');
-    const pw = validateAdminPasswordStrength(password);
+    const pw = flags['allow-basic-password'] ? validatePasswordStrength(password) : validateAdminPasswordStrength(password);
     if (!pw.ok) { console.error(`Error: ${pw.error}`); process.exit(1); }
     const nowIso = new Date().toISOString();
     const existing = data.users[email];
@@ -119,7 +119,17 @@ function run() {
     return;
   }
 
-  console.error('Perintah: status | create --email --name --password [--role owner|admin] | promote --email [--role owner|admin|user] | reset-password --email --password');
+  if (cmd === 'disable-2fa') {
+    const user = data.users[email];
+    if (!user) { console.error(`Error: akun ${email} tidak ditemukan.`); process.exit(1); }
+    delete user.totp;
+    delete user.pendingTotp;
+    saveStore(storePath, data);
+    console.log(`OK · 2FA TOTP untuk ${email} dinonaktifkan.`);
+    return;
+  }
+
+  console.error('Perintah: status | create --email --name --password [--role owner|admin] | promote --email [--role owner|admin|user] | reset-password --email --password | disable-2fa --email');
   process.exit(1);
 }
 

@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { detectEmailDelivery, sendVerificationEmail } from './smtp-client.mjs';
 import { sanitizeProgressPayload } from './progression.mjs';
+import { verifyTotpCode } from './totp.mjs';
 
 const COOKIE_NAME = 'sapa_sid';
 const VALID_ROLES = new Set(['user', 'admin', 'owner']);
@@ -323,12 +324,14 @@ function publicUser(user) {
     emailVerified: Boolean(user.verified),
     role: normalizeRole(user.role),
     status: normalizeStatus(user.status),
+    totpEnabled: Boolean(user.totp?.enabled),
   };
 }
 
 export function createAuthHandler({
   storePath = null,
   auditLogPath = null,
+  auditMaxBytes = 2 * 1024 * 1024,
   sessionSecret = '',
   gmailOnly = true,
   minFillMs = 1200,
@@ -419,6 +422,13 @@ export function createAuthHandler({
     });
     try {
       mkdirSync(dirname(auditLogPath), { recursive: true });
+      if (auditMaxBytes > 0 && existsSync(auditLogPath)) {
+        try {
+          if (statSync(auditLogPath).size >= auditMaxBytes) {
+            renameSync(auditLogPath, `${auditLogPath}.1`);
+          }
+        } catch { /* ignore rotation race */ }
+      }
       appendFileSync(auditLogPath, `${entry}\n`, { encoding: 'utf8', mode: 0o600 });
     } catch {
       // Best-effort append-only audit log.
@@ -1018,11 +1028,35 @@ export function createAuthHandler({
           email,
         });
       }
+      if (user.totp?.enabled && user.totp.secret) {
+        const totpCode = String(body.totpCode ?? '').replace(/\D+/g, '').slice(0, 6);
+        if (!totpCode) {
+          return respond(response, 202, {
+            ok: false,
+            requires2fa: true,
+            email,
+            message: 'Masukkan kode 6 digit dari aplikasi Authenticator Anda untuk melanjutkan.',
+          });
+        }
+        const checked = verifyTotpCode(user.totp.secret, totpCode, {
+          nowMs: nowFn(),
+          lastUsedStep: Number(user.totp.lastUsedStep ?? -1),
+        });
+        if (!checked.ok) {
+          const fail = recordLoginFailure(lockKey);
+          audit('login_2fa_failed', { ip, email, detail: `count=${fail.count}` });
+          return respond(response, 401, {
+            error: 'Kode Authenticator 6 digit salah atau sudah terpakai.',
+            requires2fa: true,
+          });
+        }
+        user.totp.lastUsedStep = checked.step;
+      }
       loginFailures.delete(lockKey);
       user.lastLoginAt = new Date(nowFn()).toISOString();
       store.persist();
       const cookie = createSession(user.id, request);
-      audit('login_success', { ip, email, detail: `role=${normalizeRole(user.role)}` });
+      audit('login_success', { ip, email, detail: `role=${normalizeRole(user.role)}${user.totp?.enabled ? ',2fa=1' : ''}` });
       return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
     }
 

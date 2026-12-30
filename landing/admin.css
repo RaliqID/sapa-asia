@@ -766,6 +766,8 @@ html[data-theme="dark"] .adm-btn--danger:hover:not(:disabled) {
   border-radius: 6px;
   background: var(--adm-surface-alt);
   color: var(--adm-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Lists (Top learners, Audit preview, Security posture) */
@@ -816,12 +818,18 @@ html[data-theme="dark"] .adm-btn--danger:hover:not(:disabled) {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+}
+
+.adm-field-stack > .adm-section:last-child {
+  flex: 1 1 auto;
 }
 
 .adm-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .adm-field label {

@@ -114,6 +114,11 @@
               </div>
               <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter" required>
             </div>
+            <div id="login-totp-wrap" class="field" hidden>
+              <label for="login-totp">Kode Authenticator (2FA)</label>
+              <input id="login-totp" name="totpCode" class="otp-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+              <small class="field-hint">Masukkan 6 digit dari aplikasi Authenticator untuk akun pengurus ini.</small>
+            </div>
             <button class="auth-submit" type="submit">Masuk ke Dashboard →</button>
           </form>
 
