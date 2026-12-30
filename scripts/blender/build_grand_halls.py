@@ -328,11 +328,11 @@ def build_pagoda_roof(hall, roof_mat, trim_mat, timber_mat, col, parent):
 
 
 def add_shoji_pane(name, tx, ty, tz, w, h, ry, shoji_mat, col, parent):
-    """Add a glowing shoji lattice panel with exact 0..1 UVs nestled inside a KayKit window frame."""
+    """Add a glowing shoji lattice panel with exact 0..1 UVs nestled flush inside a KayKit window frame."""
     mesh = bpy.data.meshes.new(f"{name}_Mesh")
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
-    bmesh.ops.scale(bm, vec=Vector((w, 0.08, h)), verts=bm.verts)
+    bmesh.ops.scale(bm, vec=Vector((w, 0.18, h)), verts=bm.verts)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     uv_layer = bm.loops.layers.uv.verify()
     for f in bm.faces:
@@ -629,15 +629,15 @@ def build_hall_glb(hall):
 
     # Crisp timber plank floor slab (replaces 40+ high-tri tiled floor meshes; upgraded with pbr.timber in Three.js)
     create_box(f"{hall['id']}_WoodFloor", (W - 0.1, D - 0.1, 0.18), to_blender(0.0, 0.04, 0.0), mats["floor"], int_col, parent=root_int, bevel=0.0, tile_m=2.1)
-    stairs_path = os.path.join(DUNGEON, "stairs_wood_decorated.gltf.glb")
-    lib.place(stairs_path, f"{hall['id']}_PorchStairs", 0.0, hd + 1.55, int_col, ty=-0.06, ry=0.0, scale=(1.25, 0.45, 0.14), parent=root_int)
 
-    # Modular KayKit walls (back, left, right) + recessed glowing shoji windows
+    # Modular KayKit walls (back, left, right) + flush recessed glowing shoji windows
     w_plain = os.path.join(DUNGEON, "wall.gltf.glb")
     w_win = os.path.join(DUNGEON, "wall_window_open.gltf.glb")
     w_arch = os.path.join(DUNGEON, "wall_arched.gltf.glb")
     w_shelf = os.path.join(DUNGEON, "wall_shelves.gltf.glb")
-    w_pillar = os.path.join(DUNGEON, "wall_pillar.gltf.glb")
+    corner_col = os.path.join(DUNGEON, "pillar.gltf.glb")
+    win_cy = 0.06 + 1.98 * wall_sy
+    win_h = 1.88 * wall_sy
 
     for ix in range(cols_x):
         lx = -hw + step_x * (ix + 0.5)
@@ -652,25 +652,27 @@ def build_hall_glb(hall):
         lib.place(wf, f"WallL_{iz}", -hw + 0.32, lz, int_col, ty=0.06, ry=math.pi * 0.5, scale=(wall_sz, 1.0, wall_sy), parent=root_int)
         lib.place(wf, f"WallR_{iz}", hw - 0.32, lz, int_col, ty=0.06, ry=-math.pi * 0.5, scale=(wall_sz, 1.0, wall_sy), parent=root_int)
         if has_win:
-            add_shoji_pane(f"ShojiL_{iz}", -hw - 0.18, wall_h * 0.45, lz, 1.32, 1.92, math.pi * 0.5, mats["shoji"], int_col, root_int)
-            add_shoji_pane(f"ShojiR_{iz}", hw + 0.18, wall_h * 0.45, lz, 1.32, 1.92, -math.pi * 0.5, mats["shoji"], int_col, root_int)
+            side_win_w = 1.48 * wall_sz
+            add_shoji_pane(f"ShojiL_{iz}", -hw + 0.32, win_cy, lz, side_win_w, win_h, math.pi * 0.5, mats["shoji"], int_col, root_int)
+            add_shoji_pane(f"ShojiR_{iz}", hw - 0.32, win_cy, lz, side_win_w, win_h, -math.pi * 0.5, mats["shoji"], int_col, root_int)
 
     for sx in (-1, 1):
         for sz in (-1, 1):
-            lib.place(w_pillar, f"Corner_{sx}_{sz}", sx * (hw - 0.2), sz * (hd - 0.2), int_col, ty=0.06, scale=(1.18, 1.18, wall_sy), parent=root_int)
+            lib.place(corner_col, f"Corner_{sx}_{sz}", sx * (hw - 0.12), sz * (hd - 0.12), int_col, ty=0.06, scale=(0.95, 0.95, wall_sy), parent=root_int)
 
     # Front wall cutout wings flanking EXACT open doorWidth
     side_w = (W - door_w) * 0.5
     front_tiles = max(1, int(round(side_w / 4.0)))
     ft_step = side_w / front_tiles
+    ft_scale = ft_step / 4.0
     for sx in (-1, 1):
         for fi in range(front_tiles):
             lx = sx * (door_w * 0.5 + ft_step * (fi + 0.5))
             use_win = fi == front_tiles // 2
             lib.place(w_win if use_win else w_plain, f"WallF_{sx}_{fi}", lx, hd - 0.32, cut_col, ty=0.06, ry=math.pi,
-                      scale=(ft_step / 4.0, 1.0, wall_sy), parent=root_cut)
+                      scale=(ft_scale, 1.0, wall_sy), parent=root_cut)
             if use_win:
-                add_shoji_pane(f"ShojiF_{sx}_{fi}", lx, wall_h * 0.45, hd + 0.21, 1.32, 1.92, 0.0, mats["shoji"], cut_col, root_cut)
+                add_shoji_pane(f"ShojiF_{sx}_{fi}", lx, win_cy, hd - 0.32, 1.48 * ft_scale, win_h, 0.0, mats["shoji"], cut_col, root_cut)
 
     # Entrance portal columns, lintel, sign board, mounted banners & torches
     create_box(f"{hall['id']}_PortalLintel", (door_w + 1.1, 0.92, 0.92), to_blender(0.0, wall_h - 0.36, hd - 0.28), mats["timber"], cut_col, parent=root_cut, bevel=0.06)

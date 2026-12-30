@@ -41,3 +41,16 @@ Included assets (landing/media/minigame/props/):
 - pf-snow-fort.glb           <- Kids' Snow Fort by Polyfork (https://polyfork.dev/asset/kids-snow-fort-c31153), CC BY 4.0
 - pf-santa-sleigh-seated.glb <- Composed in Blender from Santa (https://polyfork.dev/asset/santa-base, reposed seated gripping reins) and Santa's Sleigh (https://polyfork.dev/asset/santa-s-sleigh-f1a047) by Polyfork, CC BY 4.0
 - pf-reindeer-run.glb        <- Reindeer (Run clip only) by Polyfork (https://polyfork.dev/asset/reindeer-base), CC BY 4.0
+- pf-bangasa-umbrella.glb    <- Bangasa Paper Umbrella by Polyfork (https://polyfork.dev/asset/bangasa-paper-umbrella-402f7b), CC BY 4.0
+- pf-war-drum-frame.glb      <- War Drum on a Frame by Polyfork (https://polyfork.dev/asset/war-drum-on-a-5fdf9d), CC BY 4.0
+- pf-traction-trebuchet.glb  <- Traction Trebuchet by Polyfork (https://polyfork.dev/asset/traction-trebuchet-1e5d18), CC BY 4.0
+- pf-temple-bell-pavilion.glb <- Temple Bell Pavilion by Polyfork (https://polyfork.dev/asset/temple-bell-pavilion-d71264), CC BY 4.0
+- pf-sacred-temple-cat.glb   <- Sacred Temple Cat by Polyfork (https://polyfork.dev/asset/sacred-temple-cat-26b72c, animation clips stripped in Blender), CC BY 4.0
+- pf-pirate-galleon.glb      <- Pirate Galleon by Polyfork (https://polyfork.dev/asset/pirate-galleon-2e9aea), CC BY 4.0
+- pf-felucca.glb             <- Felucca by Polyfork (https://polyfork.dev/asset/felucca-2c30f8), CC BY 4.0
+- pf-japanese-teahouse.glb   <- Japanese Garden Teahouse Pavilion by Polyfork (https://polyfork.dev/asset/japanese-garden-teahouse-pavilion-c85692), CC BY 4.0
+- pf-japanese-koi-pond.glb   <- Japanese Koi Pond by Polyfork (https://polyfork.dev/asset/japanese-koi-pond-78d204), CC BY 4.0
+- pf-kyoto-jizo-shrine.glb   <- Kyoto Street-Corner Jizo Shrine by Polyfork (https://polyfork.dev/asset/kyoto-street-corner-jizo-3befb3), CC BY 4.0
+- pf-chinese-paifang.glb     <- Chinese Paifang Archway by Polyfork (https://polyfork.dev/asset/chinese-paifang-archway-8a9e41), CC BY 4.0
+- pf-chinese-pavilion.glb    <- Chinese Hexagonal Pavilion by Polyfork (https://polyfork.dev/asset/chinese-hexagonal-pavilion-09d04e), CC BY 4.0
+- pf-chinese-zigzag-bridge.glb <- Chinese Zigzag Bridge by Polyfork (https://polyfork.dev/asset/chinese-zigzag-bridge-d8519e), CC BY 4.0
