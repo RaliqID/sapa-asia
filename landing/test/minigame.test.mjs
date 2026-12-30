@@ -1314,6 +1314,10 @@ test('4-Relic Hunt: storm prolog with Nara umbrella gift, airborne catapult reli
   assert.ok(underBridge.ceilingY > 2.0, 'Under-bridge sample exposes underside ceilingY');
   assert.match(worldSrc, /pos\.y < c\.minY/, 'Collider world must respect minY so overhead bridge rails do not block swimmers');
   assert.match(worldSrc, /colliders\.addBox\([\s\S]*?railMinY\)/, 'Bridge side rail colliders must elevate above canal water with railMinY');
+  // 3D minigame UI stays isolated from Dashboard Dark Mode
+  const mgCssSrc = await readFile(new URL('../dashboard-minigame.css', import.meta.url), 'utf8');
+  assert.equal(/html\[data-theme="dark"\]\s+\.mg-/.test(mgCssSrc), false, '3D minigame (.mg-*) must remain independent of Dashboard Dark Mode');
+  assert.match(mgCssSrc, /\.mg-stage\s*\{[\s\S]*?color-scheme:\s*light;[\s\S]*?--surface:\s*#ffffff;/, '.mg-stage must pin its own isolated game theme tokens');
   const gwCenter = sampleIslandGround(-94, 34);
   assert.equal(gwCenter.walkable, true, 'Gateway of India central archway must be walkable');
   assert.match(worldSrc, /colliders\.addBox\(-97\.15,\s*34,/, 'Gateway of India must split into 4 pier colliders leaving all 3 archways open');
@@ -1355,6 +1359,56 @@ test('4-Relic Hunt: storm prolog with Nara umbrella gift, airborne catapult reli
     }
     const enCompass = computeCompassState({ camYaw: 0, playerPos: { x: 0, z: 0 }, target: { x: 0, z: -50 } });
     assert.equal(enCompass.dirShort, 'N', 'Compass short direction must switch to N in English mode');
+
+    // Audit regression: 100% English loading screen, GPU warmup, tips, roles & telescope highlights
+    const { MINIGAME_PRELOAD_LIST } = await import('../minigames/mg-assets.mjs');
+    const { TELESCOPE_TARGETS } = await import('../minigames/mg-games-data.mjs');
+    for (const stage of new Set(MINIGAME_PRELOAD_LIST.map(p => p.stage))) {
+      assert.notEqual(translateString(stage, 'en'), stage, `Preload stage must translate in EN: ${stage}`);
+    }
+    for (const dynStage of [
+      'Menyiapkan pengunduhan aset 3D...',
+      'Mendeteksi perangkat & menyiapkan dunia 3D...',
+      'Menunggu seluruh prop, NPC, kursi & karakter 3D...',
+      'Mengunggah tekstur & memanaskan shader GPU 360°...',
+      'Mengunggah tekstur GPU (4/10)...',
+      'Memanaskan kamera & bayangan (2/6)...',
+      'Kepulauan Festival 3D siap!',
+      'Grafis Siap',
+      'Membelah awan kembali ke Pulau Festival...',
+      'Pemandu Pulau Festival',
+      'Penjaga Bazar Asia',
+      'Kesatria Gerbang Timur',
+      'Alun-Alun & Pulau Indonesia',
+      'Pulau India · Jam Matahari Jaipur',
+      'Barat · Kuis India, Jantar Mantar & Teleskop',
+      'Tips: Nyalakan 10 lentera festival untuk melihat kembang api malam dan membuka lentera emas.',
+      'Tips: Gunakan tombol Ganti Karakter di pojok kiri atas untuk mencoba 6 tokoh penjelajah.',
+      'Tips: Naiki 5 katapel antar pulau, lalu tahan Spasi di udara untuk meluncur dengan Payung Bangasa.',
+      'Tips: Kunjungi 6 rumah besar untuk membuka prestasi Tamu Kehormatan.',
+    ]) {
+      assert.notEqual(translateString(dynStage, 'en'), dynStage, `Loading/UI string must translate in EN: ${dynStage}`);
+    }
+    for (const sc of TELESCOPE_TARGETS) {
+      assert.notEqual(translateString(sc.highlight, 'en'), sc.highlight, `Telescope highlight must translate in EN: ${sc.highlight}`);
+    }
+    assert.match(mgSrc, /Festival <em>Island<\/em>/, 'Loading screen title must render "Festival Island" in EN mode');
+    assert.match(mgSrc, /stageEl\.textContent = trUi\(stage\)/, 'updateLoadingUi must translate loading stages synchronously');
+
+    // Audit regression: 2D Map safe tpX/tpZ offsets, dynamic quest pin, Jantar Mantar POI, palm dry land, zero audio 404s, 3D curator-cape
+    const map2dSrc = await readFile(new URL('../minigames/mg-map-2d.mjs', import.meta.url), 'utf8');
+    assert.match(map2dSrc, /id:\s*'jantar-mantar'/, '2D map must include Jantar Mantar POI');
+    assert.match(map2dSrc, /wx:\s*st\.tpX \?\? st\.x,\s*wz:\s*st\.tpZ \?\? st\.z/, '2D map fast-travel must use safe tpX/tpZ offsets');
+    assert.match(mgSrc, /activeQuest:\s*mapActiveQuest/, '2D map must pass dynamically resolved quest target coords');
+    assert.match(worldSrc, /\['asia-coconut-palm\.glb',\s*-17,\s*56,/, 'South-West coconut palm must sit on dry land (-17, 56)');
+    assert.equal(sampleIslandGround(-17, 56).walkable, true, 'South-West coconut palm spot (-17, 56) must be dry walkable ground');
+    assert.match(charSrc, /capeMantle[\s\S]*?capeHem/, '3D curator-cape accessory must render layered mantle & brass hem');
+    const { hasBakedVoiceClip } = await import('../minigames/mg-voice.mjs');
+    assert.equal(hasBakedVoiceClip('kitchen-IDN-req'), true, 'Existing baked voice clip must be allowed');
+    assert.equal(hasBakedVoiceClip('shop-JPN'), true, 'Existing baked shop clip must be allowed');
+    assert.equal(hasBakedVoiceClip('nara-intro'), false, 'Missing NPC intro clip must not trigger HTTP 404');
+    assert.equal(hasBakedVoiceClip('kitchen-IND-req'), false, 'Missing kitchen clip must not trigger HTTP 404');
+    assert.equal(hasBakedVoiceClip('shop-PHL'), false, 'Missing shop clip must not trigger HTTP 404');
   } finally {
     applyLocale('id', { persist: false });
   }

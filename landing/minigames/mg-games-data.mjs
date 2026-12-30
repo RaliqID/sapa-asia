@@ -1285,12 +1285,12 @@ export const LANDMARK_LORE = [
     facts: [
       'Jantar Mantar Jaipur memiliki Samrat Yantra — jam matahari batu terbesar di dunia setinggi 27 meter dengan ketelitian hingga 2 detik!',
       'Matematikawan dan astronom India kuno seperti Aryabhata (abad ke-5 M) telah menghitung rotasi Bumi dan panjang tahun surya dengan sangat akurat.',
-      'Jangan lupa intip Teleskop kuningan bertanda bintang emas di bukit sebelah utara rumah ini untuk meneropong ke-5 pulau!',
+      'Jangan lupa intip Teleskop kuningan bertanda bintang emas di bukit sebelah utara rumah ini untuk meneropong 4 pulau negara & Alun-Alun Sapa Asia!',
     ],
     factsEn: [
       'Jaipur\'s Jantar Mantar houses the Samrat Yantra — the world\'s largest stone sundial at 27 meters tall, accurate to 2 seconds!',
       'Ancient Indian astronomer-mathematicians such as Aryabhata (5th century CE) accurately calculated Earth\'s rotation and the solar year.',
-      'Try the brass Telescope marked with a golden star on the hill just north of this hall to zoom across all 5 islands!',
+      'Try the brass Telescope marked with a golden star on the hill just north of this hall to zoom across all 4 nation islands & Sapa Asia Plaza!',
     ],
   },
 ];

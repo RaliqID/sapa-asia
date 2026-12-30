@@ -1004,34 +1004,40 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     return checkAutoUnlockAchievements(next);
   }
 
+  function trUi(text) {
+    const raw = String(text ?? '');
+    return getLocale() === 'en' ? translateString(raw, 'en') : raw;
+  }
+
   function renderShell() {
+    const isEn = getLocale() === 'en';
     root.innerHTML = `
       <div class="mg-stage" data-mg-stage>
-        <canvas class="mg-canvas" data-mg-canvas aria-label="Dunia 3D Third-Person Pulau Festival Asia"></canvas>
+        <canvas class="mg-canvas" data-mg-canvas aria-label="${escapeHtml(trUi('Dunia 3D Third-Person Pulau Festival Asia'))}"></canvas>
         <div class="mg-loading" data-mg-loading role="status" aria-live="polite">
           <img class="mg-loading-bg" src="/landing/media/minigame/world/festival-loading-bg.webp" width="1280" height="720" alt="" fetchpriority="high">
           <div class="mg-loading-scrim" aria-hidden="true"></div>
           <div class="mg-loading-ui">
             <div class="mg-loading-top">
-              <button type="button" class="mg-round-hud-btn mg-loading-back" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
+              <button type="button" class="mg-round-hud-btn mg-loading-back" data-mg-exit aria-label="${escapeHtml(trUi('Kembali ke dashboard'))}" title="${escapeHtml(trUi('Kembali'))}">
                 ${SVG_BACK}
               </button>
-              <span class="mg-loading-folio">Sapa Asia · 5 Pulau Budaya</span>
+              <span class="mg-loading-folio">${escapeHtml(trUi('Sapa Asia · 5 Pulau Budaya'))}</span>
             </div>
             <div class="mg-loading-bottom">
               <div class="mg-loading-copy">
-                <h2 class="mg-loading-mark">Pulau <em>Festival</em></h2>
-                <p class="mg-loading-tip" data-mg-load-tip>Tips: ${escapeHtml(LOADING_TIPS[0])}</p>
+                <h2 class="mg-loading-mark">${isEn ? 'Festival <em>Island</em>' : 'Pulau <em>Festival</em>'}</h2>
+                <p class="mg-loading-tip" data-mg-load-tip>${escapeHtml(trUi(`Tips: ${LOADING_TIPS[0]}`))}</p>
               </div>
               <div class="mg-loading-progress">
                 <div class="mg-load-meta">
-                  <span class="mg-load-stage" data-mg-load-stage>Menyiapkan pulau dan karakter 3D...</span>
+                  <span class="mg-load-stage" data-mg-load-stage>${escapeHtml(trUi('Menyiapkan pulau dan karakter 3D...'))}</span>
                   <strong data-mg-load-pct>0%</strong>
                 </div>
-                <div class="mg-load-bar" role="progressbar" aria-label="Kemajuan memuat dunia 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-load-bar>
+                <div class="mg-load-bar" role="progressbar" aria-label="${escapeHtml(trUi('Kemajuan memuat dunia 3D'))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-load-bar>
                   <div class="mg-load-fill" data-mg-load-fill style="width: 0%"></div>
                 </div>
-                <span class="mg-load-count" data-mg-load-count>0 / ${MINIGAME_PRELOAD_LIST.length} aset 3D</span>
+                <span class="mg-load-count" data-mg-load-count>${escapeHtml(trUi(`0 / ${MINIGAME_PRELOAD_LIST.length} aset 3D`))}</span>
               </div>
             </div>
           </div>
@@ -1069,10 +1075,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
               ${SVG_SAPA_MARK}
               <span>Sapa Asia</span>
             </div>
-            <span class="mg-cloud-kicker" data-mg-cloud-kicker>Sedang · Bayangan 1K</span>
-            <strong class="mg-cloud-title" data-mg-cloud-title>Menerapkan Pengaturan Grafis...</strong>
-            <span class="mg-cloud-sub" data-mg-cloud-sub>Menyesuaikan resolusi, bayangan dan jarak pandang</span>
-            <div class="mg-cloud-bar" role="progressbar" aria-label="Kemajuan menerapkan grafis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-cloud-bar>
+            <span class="mg-cloud-kicker" data-mg-cloud-kicker>${escapeHtml(trUi('Sedang · Bayangan 1K'))}</span>
+            <strong class="mg-cloud-title" data-mg-cloud-title>${escapeHtml(trUi('Menerapkan Pengaturan Grafis...'))}</strong>
+            <span class="mg-cloud-sub" data-mg-cloud-sub>${escapeHtml(trUi('Menyesuaikan resolusi, bayangan dan jarak pandang'))}</span>
+            <div class="mg-cloud-bar" role="progressbar" aria-label="${escapeHtml(trUi('Kemajuan menerapkan grafis'))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-cloud-bar>
               <div class="mg-cloud-bar-fill" data-mg-cloud-fill style="width: 0%"></div>
             </div>
           </div>
@@ -1085,6 +1091,21 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     `;
   }
 
+  function syncLoadingShellLocale() {
+    const isEn = getLocale() === 'en';
+    const markEl = root.querySelector('.mg-loading-mark');
+    if (markEl) markEl.innerHTML = isEn ? 'Festival <em>Island</em>' : 'Pulau <em>Festival</em>';
+    const folioEl = root.querySelector('.mg-loading-folio');
+    if (folioEl) folioEl.textContent = trUi('Sapa Asia · 5 Pulau Budaya');
+    const backBtn = root.querySelector('.mg-loading-back');
+    if (backBtn) {
+      backBtn.setAttribute('aria-label', trUi('Kembali ke dashboard'));
+      backBtn.setAttribute('title', trUi('Kembali'));
+    }
+    const barEl = root.querySelector('[data-mg-load-bar]');
+    if (barEl) barEl.setAttribute('aria-label', trUi('Kemajuan memuat dunia 3D'));
+  }
+
   function updateLoadingUi({ percent = 0, loaded = 0, total = MINIGAME_PRELOAD_LIST.length, stage = 'Memuat aset 3D...' } = {}) {
     const pct = Math.max(0, Math.min(100, Math.round(percent)));
     const fill = root.querySelector('[data-mg-load-fill]');
@@ -1095,8 +1116,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (fill) fill.style.width = `${pct}%`;
     if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
     if (pctEl) pctEl.textContent = `${pct}%`;
-    if (countEl) countEl.textContent = `${loaded} / ${total} aset 3D`;
-    if (stageEl && stage) stageEl.textContent = stage;
+    if (countEl) countEl.textContent = trUi(`${loaded} / ${total} aset 3D`);
+    if (stageEl && stage) stageEl.textContent = trUi(stage);
   }
 
   async function finishLoadingOverlay(loading) {
@@ -1853,8 +1874,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const setStep = (pct, title, sub) => {
       if (fill) fill.style.width = `${pct}%`;
       if (bar) bar.setAttribute('aria-valuenow', String(pct));
-      if (titleEl && title) titleEl.textContent = title;
-      if (subEl && sub) subEl.textContent = sub;
+      if (titleEl && title) titleEl.textContent = trUi(title);
+      if (subEl && sub) subEl.textContent = trUi(sub);
     };
     const previousGfx = { ...getStore().graphics };
     let clouds = [];
@@ -1864,7 +1885,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (curtain) {
         curtain.hidden = false;
         curtain.classList.remove('is-opening', 'is-loading', 'is-closed');
-        if (kickerEl) kickerEl.textContent = formatGraphicsSummary(nextGfx);
+        if (kickerEl) kickerEl.textContent = trUi(formatGraphicsSummary(nextGfx));
         setStep(12, 'Menerapkan Grafis', 'Menyiapkan awan dan perubahan kualitas...');
         if (!reducedMotion.matches) {
           clouds = populateTransitionClouds(backHost, frontHost);
@@ -1901,7 +1922,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       applied = nextGraphics;
       const saved = persistStore({ ...getStore(), graphics: nextGraphics });
       pendingGraphics = { ...saved.graphics };
-      if (kickerEl) kickerEl.textContent = formatGraphicsSummary(saved.graphics);
+      if (kickerEl) kickerEl.textContent = trUi(formatGraphicsSummary(saved.graphics));
       setStep(78, 'Menyiapkan Pulau Festival', 'Merender ulang rumput 3D, bayangan dan jarak pandang...');
       await wait(220);
       if (!active) return;
@@ -2380,6 +2401,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     }
     const store = getStore();
     const activeQ = getActiveQuest(store);
+    const activeCoords = activeQ && !activeQ.complete ? resolveQuestDynamicCoords(store, activeQ) : null;
+    const mapActiveQuest = activeQ && !activeQ.complete && activeCoords
+      ? { ...activeQ, targetX: activeCoords.x, targetZ: activeCoords.z }
+      : null;
     // Draw in CSS pixel space so text/markers stay razor-sharp on retina displays
     const proxyCanvas = {
       width: cssW,
@@ -2395,7 +2420,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       litIds: store.litLanterns,
       visitedHouses: store.visitedHouses || [],
       npcs: world?.npcs || [],
-      activeQuest: activeQ && !activeQ.claimed ? activeQ : null,
+      activeQuest: mapActiveQuest,
       activeCourier,
       customPin: minimap?.getPin?.() || null,
       filters: mapFilters,
@@ -4831,9 +4856,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (hud) hud.hidden = true;
     if (loading) {
       loading.hidden = false;
+      syncLoadingShellLocale();
       const tipEl = root.querySelector('[data-mg-load-tip]');
       if (tipEl) {
-        tipEl.textContent = `Tips: ${LOADING_TIPS[loadingTipIdx % LOADING_TIPS.length]}`;
+        tipEl.textContent = trUi(`Tips: ${LOADING_TIPS[loadingTipIdx % LOADING_TIPS.length]}`);
         loadingTipIdx += 1;
       }
     }
@@ -5034,7 +5060,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       });
       resizeObs.observe(stage);
 
-      updateLoadingUi({ percent: 100, loaded: MINIGAME_PRELOAD_LIST.length, total: MINIGAME_PRELOAD_LIST.length, stage: 'Kepulauan Festival 3D 2x siap!' });
+      updateLoadingUi({ percent: 100, loaded: MINIGAME_PRELOAD_LIST.length, total: MINIGAME_PRELOAD_LIST.length, stage: 'Kepulauan Festival 3D siap!' });
       await new Promise(resolve => window.setTimeout(resolve, reducedMotion.matches ? 0 : 180));
       if (epoch !== mountEpoch || !active) {
         loading3D = false;
@@ -5186,6 +5212,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           stLoc.voiceLang = nextLocale;
           persistStore(stLoc);
         }
+        syncLoadingShellLocale();
         if (!active) return;
         renderHudOverlay();
         syncCompassUi(true);

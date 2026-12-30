@@ -144,7 +144,7 @@ export function renderTelescopeModal(modal, store) {
         `).join('')}
       </div>
       <p class="mg-copy"><strong>${escapeHtml(target.highlight)}</strong> — ${escapeHtml(target.fact)}</p>
-      <p class="mg-muted">Klik tombol arah di atas untuk meneropong landmark di ke-5 pulau (+XP &amp; membuka segel Astrolab / Mantel Kurator).</p>
+      <p class="mg-muted">Klik tombol arah di atas untuk meneropong landmark di seluruh kepulauan (+XP &amp; membuka aksesori Mantel Kurator).</p>
       <div class="mg-sheet-foot">
         <button type="button" class="mg-btn mg-btn--ghost" data-mg-scope-target="${(idx + 1) % TELESCOPE_TARGETS.length}">Putar Arah Berikutnya</button>
         <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Turun dari Teleskop</button>

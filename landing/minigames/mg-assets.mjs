@@ -204,11 +204,11 @@ export const MINIGAME_PRELOAD_LIST = [
   { name: 'crate.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
   { name: 'barrel.glb', kind: 'static', stage: 'Memuat kapal, menara & peti artefak...' },
   { name: 'char-player.glb', kind: 'char', stage: 'Memuat karakter penjelajah 3D...' },
-  { name: 'char-nara.glb', kind: 'char', stage: 'Memuat Nara & 4 saksi detektif...' },
-  { name: 'char-witness-0.glb', kind: 'char', stage: 'Memuat Nara & 4 saksi detektif...' },
-  { name: 'char-witness-1.glb', kind: 'char', stage: 'Memuat Nara & 4 saksi detektif...' },
-  { name: 'char-witness-2.glb', kind: 'char', stage: 'Memuat Nara & 4 saksi detektif...' },
-  { name: 'char-witness-3.glb', kind: 'char', stage: 'Memuat Nara & 4 saksi detektif...' },
+  { name: 'char-nara.glb', kind: 'char', stage: 'Memuat Nara & penjaga pulau...' },
+  { name: 'char-witness-0.glb', kind: 'char', stage: 'Memuat Nara & penjaga pulau...' },
+  { name: 'char-witness-1.glb', kind: 'char', stage: 'Memuat Nara & penjaga pulau...' },
+  { name: 'char-witness-2.glb', kind: 'char', stage: 'Memuat Nara & penjaga pulau...' },
+  { name: 'char-witness-3.glb', kind: 'char', stage: 'Memuat Nara & penjaga pulau...' },
 ];
 
 const TEXTURE_KEYS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'alphaMap', 'bumpMap', 'lightMap'];

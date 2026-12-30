@@ -32,7 +32,7 @@ export const FAST_TRAVEL_STATIONS = [
   { id: 'shop', label: 'Pulau India · Kios Suvenir & Bazar', game: 'Barat · Gateway of India & 24 Mata Uang', x: -72.0, z: 12.0, yaw: 0 },
   { id: 'sakura-house', label: 'Pulau Jepang · Rumah Teh Sakura (Walk-In)', game: 'Timur · Gerbang Torii, Pagoda & Upacara Teh', x: 70.0, z: 0.0, yaw: -Math.PI / 2 },
   { id: 'windmill-house', label: 'Pulau Tiongkok · Balai Kincir (Walk-In)', game: 'Utara · Hutan Bambu & Spark Run', x: -46.0, z: -86.0, yaw: Math.PI },
-  { id: 'observatory-house', label: 'Pulau India · Rumah Astronom (Walk-In)', game: 'Barat · Teleskop & Katapel India', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
+  { id: 'observatory-house', label: 'Pulau India · Rumah Astronom (Walk-In)', game: 'Barat · Kuis India, Jantar Mantar & Teleskop', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
   { id: 'harbor-house', label: 'Pulau Indonesia · Rumah Nakhoda (Walk-In)', game: 'Selatan · Candi Bentar, Joglo & Phinisi', x: 4.0, z: 92.0, yaw: -Math.PI / 2 },
   { id: 'catapult-plaza', label: 'Katapel Alun-Alun Sapa Asia', game: 'Lontar terbang ke Pulau Jepang', x: 10.5, z: 6.8, yaw: -Math.PI / 2 },
   { id: 'catapult-sakura', label: 'Katapel Pulau Jepang', game: 'Lontar terbang ke Pulau Tiongkok', x: 118.0, z: -14.0, yaw: -Math.PI / 2 },
