@@ -103,6 +103,8 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
   let cachedCssSize = 0;
   function draw({ playerPos, facingYaw = 0, lanterns = [], litIds = [], activeCourier = null, activeQuest = null, force = false }) {
     if (!ctx || !canvas || !playerPos) return;
+    if (!Number.isFinite(playerPos.x) || !Number.isFinite(playerPos.z)) return;
+    const safeYaw = Number.isFinite(facingYaw) ? facingYaw : 0;
     if (!cachedCssSize || force) {
       const rect = canvas.getBoundingClientRect();
       cachedCssSize = Math.max(96, Math.round(rect.width || 168));
@@ -122,7 +124,7 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
       litCount: litIds.length,
       pin,
       playerPos,
-      facingYaw,
+      facingYaw: safeYaw,
       cssSize: size,
       dpr,
     })}|${loc}`;
@@ -130,13 +132,13 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
       !force
       && hash === lastHash
       && Math.hypot(playerPos.x - lastX, playerPos.z - lastZ) < 0.85
-      && Math.abs(facingYaw - lastYaw) < 0.08
+      && Math.abs(safeYaw - lastYaw) < 0.08
     ) {
       return;
     }
     lastX = playerPos.x;
     lastZ = playerPos.z;
-    lastYaw = facingYaw;
+    lastYaw = safeYaw;
     lastHash = hash;
 
     ctx.clearRect(0, 0, size, size);
@@ -258,7 +260,7 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     const [ux, uy] = toPx(playerPos.x, playerPos.z, size);
     ctx.save();
     ctx.translate(ux, uy);
-    ctx.rotate(-facingYaw + Math.PI);
+    ctx.rotate(-safeYaw + Math.PI);
     ctx.fillStyle = 'rgba(255, 249, 230, 0.22)';
     ctx.beginPath();
     ctx.arc(0, 0, 8.5, 0, Math.PI * 2);

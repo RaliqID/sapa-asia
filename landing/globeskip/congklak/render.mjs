@@ -485,6 +485,79 @@ function drawSweepFx(ctx, frame, palette) {
   }
 }
 
+function drawMovePreview(ctx, preview, palette, time) {
+  if (!preview || preview.landingRing < 0) return;
+  const from = getPitCenter(preview.pit);
+  const to = getRingCenter(preview.landingRing);
+  const isExtra = preview.extraTurn;
+  const isCapture = preview.capturedSeeds > 0;
+  const accent = isExtra ? palette.highlight : isCapture ? palette.capture : palette.badgeText;
+  const pulse = 0.5 + Math.sin(time * 6.5) * 0.5;
+
+  ctx.save();
+  // Smooth dashed trajectory arc from selected pit to final landing spot
+  const midX = (from.x + to.x) / 2;
+  const midY = Math.min(from.y, to.y) - (Math.abs(from.x - to.x) > 220 ? 96 : 62);
+  ctx.lineWidth = 3.2;
+  ctx.setLineDash([8, 7]);
+  ctx.lineDashOffset = -time * 28;
+  ctx.strokeStyle = accent;
+  ctx.globalAlpha = 0.85;
+  ctx.beginPath();
+  ctx.moveTo(from.x, from.y);
+  ctx.quadraticCurveTo(midX, midY, to.x, to.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Highlight opposite pit when a capture happens
+  if (isCapture && preview.captureOpposite >= 0) {
+    const opp = getPitCenter(preview.captureOpposite);
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = palette.capture;
+    ctx.globalAlpha = 0.55 + pulse * 0.35;
+    ellipsePath(ctx, opp.x, opp.y, PIT_RADIUS + 7, PIT_RADIUS + 7);
+    ctx.stroke();
+  }
+
+  // Pulsing halo on landing pit or store
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = accent;
+  ctx.globalAlpha = 0.62 + pulse * 0.32;
+  if (preview.landingKind === 'store') {
+    roundRectPath(ctx, to.x - STORE_W / 2 - 4, to.y - STORE_H / 2 - 4, STORE_W + 8, STORE_H + 8, 50);
+  } else {
+    ellipsePath(ctx, to.x, to.y, PIT_RADIUS + 8 + pulse * 2, PIT_RADIUS + 8 + pulse * 2);
+  }
+  ctx.stroke();
+
+  // Compact floating callout tag at midpoint
+  const tagText = isExtra
+    ? translateString('EKSTRA')
+    : isCapture
+      ? `+${preview.capturedSeeds + 1} ${translateString('BIJI')}`
+      : preview.storeGain > 0
+        ? `+${preview.storeGain}`
+        : '';
+  if (tagText) {
+    const tx = (from.x + 2 * midX + to.x) / 4;
+    const ty = Math.max(44, (from.y + 2 * midY + to.y) / 4 - 16);
+    ctx.font = '800 13px "JetBrains Mono", ui-monospace, monospace';
+    const tw = Math.max(66, ctx.measureText(tagText).width + 20);
+    ctx.globalAlpha = 0.96;
+    ctx.fillStyle = palette.badgeBg;
+    roundRectPath(ctx, tx - tw / 2, ty - 13, tw, 26, 13);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = accent;
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tagText, tx, ty + 0.5);
+  }
+  ctx.restore();
+}
+
 function drawBanner(ctx, banner, palette, time) {
   if (!banner) return;
   const age = time - banner.startedAt;
@@ -584,6 +657,9 @@ export class CongklakRenderer {
     if (state) {
       drawStores(ctx, state, scene, palette, time, cached);
       drawPits(ctx, state, scene, palette, time, cached);
+      if (scene.preview && scene.interactive && !scene.frame) {
+        drawMovePreview(ctx, scene.preview, palette, time);
+      }
       if (scene.frame) {
         drawFlyingSeed(ctx, scene.frame, palette);
         drawCaptureFx(ctx, scene.frame, palette, time);

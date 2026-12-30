@@ -1,6 +1,6 @@
 import { onLocaleChange } from './i18n.mjs';
 import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
-import { loadDossierLanguageCourse } from './language-courses.mjs';
+import { buildExtraCountryMeta, loadDossierLanguageCourse } from './language-courses.mjs';
 import { getPureDialogue, isRtlLang, normalizeDialogueLine } from './language-dialogues.mjs';
 import {
   PASS_ACCURACY_PCT,
@@ -73,6 +73,24 @@ function loadTopicProgress(userId) {
         dialogue,
         completed: Boolean(raw?.completed || (listen && build && dialogue)),
       };
+    }
+  }
+  if (stored && typeof stored === 'object') {
+    for (const extraId of Object.keys(stored)) {
+      if (result[extraId]) continue;
+      result[extraId] = {};
+      for (const tid of TOPIC_IDS) {
+        const raw = stored[extraId]?.[tid];
+        const listen = Boolean(raw?.listen);
+        const build = Boolean(raw?.build);
+        const dialogue = Boolean(raw?.dialogue);
+        result[extraId][tid] = {
+          listen,
+          build,
+          dialogue,
+          completed: Boolean(raw?.completed || (listen && build && dialogue)),
+        };
+      }
     }
   }
   return result;
@@ -163,6 +181,9 @@ export function createLanguageRoom({
     loadingLangId: null,
     loadError: null,
     audioSlow: false,
+    extraRegion: 'Semua',
+    extraQuery: '',
+    extraStatus: 'all',
     srsFilter: 'Semua',
     srsMode: 'flip',
     srsIndex: 0,
@@ -318,16 +339,70 @@ export function createLanguageRoom({
     render();
   }
 
+  function getExtraCatalog() {
+    const coreIds = new Set(deskLanguageCatalog.map(l => l.id));
+    return (getCatalog?.() || [])
+      .filter(c => c && c.id && !coreIds.has(c.id))
+      .map(c => buildExtraCountryMeta(c))
+      .filter(Boolean)
+      .sort((a, b) => a.countryName.localeCompare(b.countryName));
+  }
+
+  function renderExtraCardsHtml(extraCatalog) {
+    const q = String(state.extraQuery || '').trim().toLowerCase();
+    const region = state.extraRegion || 'Semua';
+    const status = state.extraStatus || 'all';
+    const filtered = extraCatalog.filter(item => {
+      if (region !== 'Semua' && item.region !== region) return false;
+      const done = countCompletedTopics(item.id);
+      if (status === 'done' && done < TOPIC_IDS.length) return false;
+      if (status === 'todo' && done >= TOPIC_IDS.length) return false;
+      if (q) {
+        const hay = `${item.countryName} ${item.languageName} ${item.region} ${item.preview?.reading || ''} ${item.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (!filtered.length) {
+      return `
+        <div class="rb-extra-empty">
+          <p>Tidak ada negara yang cocok dengan pencarianmu.</p>
+          <button type="button" class="rb-filter-chip" id="rb-extra-reset">Atur ulang filter</button>
+        </div>`;
+    }
+    return filtered.map(item => {
+      const done = countCompletedTopics(item.id);
+      const loading = state.loadingLangId === item.id;
+      const mastered = done >= TOPIC_IDS.length;
+      return `
+        <article class="rb-soon-card rb-soon-card--live rb-extra-card${mastered ? ' is-mastered' : ''}">
+          <div class="rb-soon-top">
+            <span class="rb-soon-native" data-i18n-skip>${escapeHtml(item.nativeName)}</span>
+            <div class="rb-soon-tools">
+              ${item.preview?.script ? `<button type="button" class="rb-soon-audio" data-speak-preview="${escapeHtml(item.id)}" aria-label="Dengar sapaan ${escapeHtml(item.languageName)}" title="Dengar sapaan">${SPEAKER_ICON}</button>` : ''}
+              <span class="rb-soon-tag is-live">${loading ? 'Memuat…' : mastered ? '✓ 3/3 Tuntas' : `${done}/3 Topik`}</span>
+            </div>
+          </div>
+          <button type="button" class="rb-soon-open" data-open-lang="${escapeHtml(item.id)}" ${loading ? 'disabled' : ''}>
+            <strong class="rb-soon-name">${escapeHtml(item.countryName)}</strong>
+            <span class="rb-soon-country">${escapeHtml(item.languageName)} · ${escapeHtml(item.region)}</span>
+            <span class="rb-soon-cta">${loading ? 'Menyiapkan materi…' : done > 0 ? 'Lanjutkan kursus →' : 'Mulai 3 topik →'}</span>
+          </button>
+        </article>`;
+    }).join('');
+  }
+
   async function openLanguage(countryId, { autoLesson = false } = {}) {
     const id = String(countryId || '').toUpperCase();
     if (!expeditionCountriesById.has(id)) {
-      const meta = deskLanguageCatalog.find(item => item.id === id);
+      const meta = deskLanguageCatalog.find(item => item.id === id)
+        || getExtraCatalog().find(item => item.id === id);
       if (!meta) return;
       state.loadingLangId = id;
       state.loadError = null;
       render();
       try {
-        const loaded = await loadDossierLanguageCourse(id);
+        const loaded = await loadDossierLanguageCourse(id, meta);
         state.loadingLangId = null;
         if (!loaded) {
           state.loadError = `Materi kursus ${meta.languageName} belum tersedia.`;
@@ -376,11 +451,31 @@ export function createLanguageRoom({
     return `<button type="button" class="rb-speed-pill${active ? ' is-active' : ''}" data-rb-slow-toggle aria-pressed="${active ? 'true' : 'false'}" title="${active ? 'Kembali ke kecepatan normal' : 'Putar lebih lambat (0.75x) untuk belajar pelafalan'}">${active ? '0.75×' : '1.0×'}</button>`;
   }
 
+  function getExtraSummary() {
+    const extraCatalog = getExtraCatalog();
+    let bonusCompleted = 0;
+    let bonusCountriesDone = 0;
+    for (const item of extraCatalog) {
+      const done = countCompletedTopics(item.id);
+      bonusCompleted += done;
+      if (done >= TOPIC_IDS.length) bonusCountriesDone += 1;
+    }
+    return {
+      bonusCompleted,
+      bonusTotal: extraCatalog.length * TOPIC_IDS.length,
+      bonusCountriesDone,
+      bonusCountriesTotal: extraCatalog.length,
+    };
+  }
+
   function renderLobby() {
     const summary = getSummary();
+    const extraSummary = getExtraSummary();
     const mobile = Boolean(isMobile?.());
     const readyCatalog = deskLanguageCatalog.filter(l => l.available);
     const soonCatalog = deskLanguageCatalog.filter(l => !l.available);
+    const extraCatalog = getExtraCatalog();
+    const extraRegions = ['Semua', 'Asia Timur', 'Asia Tenggara', 'Asia Selatan', 'Asia Tengah', 'Asia Barat'];
 
     return `
       <div class="rb-shell rb-shell--lobby">
@@ -415,6 +510,12 @@ export function createLanguageRoom({
                   <span class="rb-stat-label">XP Bahasa</span>
                   <strong>${summary.totalXp} XP</strong>
                 </div>
+                ${extraSummary.bonusCountriesTotal > 0 ? `
+                <div class="rb-stat-divider" aria-hidden="true"></div>
+                <div class="rb-stat-item" data-test="rb-bonus-stat">
+                  <span class="rb-stat-label">Bonus 36 negara</span>
+                  <strong>${extraSummary.bonusCompleted} / ${extraSummary.bonusTotal}</strong>
+                </div>` : ''}
               </div>
             </div>
           </div>
@@ -511,7 +612,7 @@ export function createLanguageRoom({
                 return `
                 <article class="rb-soon-card rb-soon-card--live${mastered ? ' is-mastered' : ''}">
                   <div class="rb-soon-top">
-                    <span class="rb-soon-native">${escapeHtml(item.nativeName)}</span>
+                    <span class="rb-soon-native" data-i18n-skip>${escapeHtml(item.nativeName)}</span>
                     <div class="rb-soon-tools">
                       ${item.preview?.script ? `<button type="button" class="rb-soon-audio" data-speak-preview="${escapeHtml(item.id)}" aria-label="Dengar sapaan ${escapeHtml(item.languageName)}" title="Dengar sapaan">${SPEAKER_ICON}</button>` : ''}
                       <span class="rb-soon-tag is-live">${loading ? 'Memuat…' : mastered ? '✓ 3/3 Tuntas' : `${done}/3 Topik`}</span>
@@ -526,6 +627,33 @@ export function createLanguageRoom({
               }).join('')}
             </div>
           </section>
+
+          ${extraCatalog.length ? `
+          <section class="rb-section rb-section--extra" id="rb-extra-section" aria-labelledby="rb-extra-heading">
+            <div class="rb-section-head">
+              <div>
+                <h2 class="rb-section-title" id="rb-extra-heading">${extraCatalog.length} Negara Asia Lainnya · Kursus Dossier Lengkap</h2>
+                <p class="rb-section-sub">Seluruh negara Asia lainnya aktif penuh dari dossier terverifikasi (3 topik, audio sapaan, latihan, dan dialog).</p>
+              </div>
+              <div class="rb-lobby-filters" role="group" aria-label="Saring status kursus bahasa">
+                ${[['all', 'Semua'], ['todo', 'Belum tuntas'], ['done', 'Sudah tuntas']].map(([fk, fl]) => (
+                  `<button type="button" class="rb-filter-chip${(state.extraStatus || 'all') === fk ? ' is-active' : ''}" data-extra-status="${fk}">${fl}</button>`
+                )).join('')}
+              </div>
+            </div>
+            <div class="rb-extra-toolbar">
+              <div class="rb-extra-regions" role="group" aria-label="Saring negara berdasarkan kawasan">
+                ${extraRegions.map(r => {
+                  const cnt = r === 'Semua' ? extraCatalog.length : extraCatalog.filter(i => i.region === r).length;
+                  return `<button type="button" class="rb-filter-chip${(state.extraRegion || 'Semua') === r ? ' is-active' : ''}" data-extra-region="${escapeHtml(r)}">${escapeHtml(r)} (${cnt})</button>`;
+                }).join('')}
+              </div>
+              <input type="search" id="rb-extra-search" class="rb-extra-search" value="${escapeHtml(state.extraQuery || '')}" placeholder="Cari negara atau bahasa..." aria-label="Cari negara atau bahasa...">
+            </div>
+            <div class="rb-soon-grid" id="rb-extra-grid">
+              ${renderExtraCardsHtml(extraCatalog)}
+            </div>
+          </section>` : ''}
         </div>
       </div>
     `;
@@ -1126,11 +1254,55 @@ export function createLanguageRoom({
     container.querySelector('#rb-nara-guide')?.addEventListener('click', () => onStartTour?.());
     container.querySelector('#rb-open-srs')?.addEventListener('click', () => openSrsDeck());
     container.querySelectorAll('[data-soon-filter]').forEach(btn => btn.addEventListener('click', () => { state.soonFilter = btn.dataset.soonFilter || 'all'; render(); }));
+    container.querySelectorAll('[data-extra-status]').forEach(btn => btn.addEventListener('click', () => { state.extraStatus = btn.dataset.extraStatus || 'all'; render(); }));
+    container.querySelectorAll('[data-extra-region]').forEach(btn => btn.addEventListener('click', () => { state.extraRegion = btn.dataset.extraRegion || 'Semua'; render(); }));
+    const extraGrid = container.querySelector('#rb-extra-grid');
+    const extraSearch = container.querySelector('#rb-extra-search');
+    const bindExtraCards = () => {
+      extraGrid?.querySelector('#rb-extra-reset')?.addEventListener('click', () => {
+        state.extraRegion = 'Semua';
+        state.extraStatus = 'all';
+        state.extraQuery = '';
+        render();
+      });
+      extraGrid?.querySelectorAll('[data-speak-preview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = getExtraCatalog().find(entry => entry.id === btn.dataset.speakPreview);
+          if (item?.preview?.script) speak?.(item.preview.script, item.preview.lang || 'en-US', btn, playRate());
+        });
+      });
+      extraGrid?.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.openLang)));
+    };
+    extraSearch?.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && extraSearch.value) {
+        ev.preventDefault();
+        extraSearch.value = '';
+        state.extraQuery = '';
+        if (extraGrid) {
+          extraGrid.innerHTML = renderExtraCardsHtml(getExtraCatalog());
+          bindExtraCards();
+        }
+      }
+    });
+    extraSearch?.addEventListener('input', () => {
+      state.extraQuery = extraSearch.value;
+      if (extraGrid) {
+        extraGrid.innerHTML = renderExtraCardsHtml(getExtraCatalog());
+        bindExtraCards();
+      }
+    });
     container.querySelectorAll('[data-speak-preview]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const item = deskLanguageCatalog.find(entry => entry.id === btn.dataset.speakPreview);
+        const item = deskLanguageCatalog.find(entry => entry.id === btn.dataset.speakPreview)
+          || getExtraCatalog().find(entry => entry.id === btn.dataset.speakPreview);
         if (item?.preview?.script) speak?.(item.preview.script, item.preview.lang || 'en-US', btn, playRate());
       });
+    });
+    extraGrid?.querySelector('#rb-extra-reset')?.addEventListener('click', () => {
+      state.extraRegion = 'Semua';
+      state.extraStatus = 'all';
+      state.extraQuery = '';
+      render();
     });
     container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.openLang)));
   }

@@ -195,7 +195,7 @@ test('Render: target potong manual bergeser mengikuti sisa potongan', () => {
 
 test('Katalog dan rute mengganti Kuis Bentuk dengan Sushi Master', () => {
   const ids = GAMES_CATALOG.map((g) => g.id);
-  assert.equal(ids.length, 7);
+  assert.equal(ids.length, 8);
   assert.ok(ids.includes('sushi-master'));
   assert.ok(!ids.includes('country-outline-quiz'));
   const entry = GAMES_CATALOG.find((g) => g.id === 'sushi-master');

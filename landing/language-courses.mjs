@@ -214,25 +214,48 @@ export function registerLanguageCourse(course) {
   return course;
 }
 
+export function buildExtraCountryMeta(countryObj) {
+  const id = String(countryObj?.id || '').toUpperCase();
+  const fact = ASIA_FACTS[id];
+  if (!id || !fact) return null;
+  const languageLabel = fact.language || countryObj.name || id;
+  return {
+    id,
+    languageName: languageLabel.startsWith('Bahasa ') ? languageLabel : `Bahasa ${languageLabel}`,
+    nativeName: fact.script || languageLabel,
+    countryName: countryObj.name || id,
+    region: countryObj.region || '',
+    available: false,
+    extra: true,
+    preview: {
+      script: fact.script || '',
+      reading: fact.reading || '',
+      meaning: fact.meaning || 'Sapaan lokal',
+      lang: fact.lang || 'en-US',
+      context: fact.etiquette || '',
+    },
+  };
+}
+
 onLocaleChange(() => {
   courseCache.clear();
-  for (const id of DOSSIER_LANGUAGE_IDS) {
-    if (expeditionCountriesById.get(id)?.fromDossier) {
-      expeditionCountriesById.delete(id);
-      const idx = expeditionCountries.findIndex(c => c.id === id);
-      if (idx >= 0) expeditionCountries.splice(idx, 1);
+  for (let i = expeditionCountries.length - 1; i >= 0; i -= 1) {
+    const c = expeditionCountries[i];
+    if (c?.fromDossier) {
+      expeditionCountriesById.delete(c.id);
+      expeditionCountries.splice(i, 1);
     }
   }
 });
 
-export async function loadDossierLanguageCourse(countryId) {
+export async function loadDossierLanguageCourse(countryId, extraMeta = null) {
   const id = String(countryId || '').toUpperCase();
   const locale = getLocale();
   const cacheKey = `${locale}:${id}`;
   const existing = expeditionCountriesById.get(id);
   if (existing && (!existing.fromDossier || existing.locale === locale)) return existing;
   if (courseCache.has(cacheKey)) return courseCache.get(cacheKey);
-  const meta = deskLanguageCatalog.find(item => item.id === id);
+  const meta = deskLanguageCatalog.find(item => item.id === id) || extraMeta || buildExtraCountryMeta({ id, name: id });
   if (!meta) return null;
 
   const task = (async () => {

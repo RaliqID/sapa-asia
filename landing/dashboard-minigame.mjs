@@ -508,6 +508,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   const joyState = { pointerId: null, originX: 0, originY: 0, dx: 0, dy: 0 };
   const dragCam = { pointerId: null, lastX: 0, lastY: 0 };
   let touchSprintOn = false;
+  let touchGlobalBound = false;
 
   function clearMovementInputs() {
     keysDown.clear();
@@ -4698,53 +4699,59 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (touchBox) touchBox.hidden = false;
 
     bindCanvasDrag(canvas);
-    window.addEventListener('pointermove', e => {
-      const liveCanvas = root.querySelector('[data-mg-canvas]');
-      if (dragCam.pointerId === e.pointerId && controller) {
-        const dragMask = (photoMode || pauseOpen) ? 3 : 2;
-        if (e.pointerType === 'mouse' && (e.buttons & dragMask) === 0) {
-          dragCam.pointerId = null;
-          liveCanvas?.classList.remove('is-orbiting');
-          return;
+    if (!touchGlobalBound) {
+      touchGlobalBound = true;
+      window.addEventListener('pointermove', e => {
+        if (!active) return;
+        const liveCanvas = root.querySelector('[data-mg-canvas]');
+        const liveKnob = root.querySelector('[data-mg-joy-knob]');
+        if (dragCam.pointerId === e.pointerId && controller) {
+          const dragMask = (photoMode || pauseOpen) ? 3 : 2;
+          if (e.pointerType === 'mouse' && (e.buttons & dragMask) === 0) {
+            dragCam.pointerId = null;
+            liveCanvas?.classList.remove('is-orbiting');
+            return;
+          }
+          const dx = e.clientX - dragCam.lastX;
+          const dy = e.clientY - dragCam.lastY;
+          dragCam.lastX = e.clientX;
+          dragCam.lastY = e.clientY;
+          const st = getStore();
+          const { dYaw, dPitch } = computeCameraOrbitDelta(dx, dy, {
+            sensitivity: st.cameraSensitivity,
+            invertY: st.invertY,
+          });
+          controller.orbitBy(dYaw, dPitch);
         }
-        const dx = e.clientX - dragCam.lastX;
-        const dy = e.clientY - dragCam.lastY;
-        dragCam.lastX = e.clientX;
-        dragCam.lastY = e.clientY;
-        const st = getStore();
-        const { dYaw, dPitch } = computeCameraOrbitDelta(dx, dy, {
-          sensitivity: st.cameraSensitivity,
-          invertY: st.invertY,
-        });
-        controller.orbitBy(dYaw, dPitch);
-      }
-      if (joyState.pointerId === e.pointerId && knob) {
-        const rx = e.clientX - joyState.originX;
-        const ry = e.clientY - joyState.originY;
-        const maxR = 38;
-        const dist = Math.hypot(rx, ry);
-        const scale = dist > maxR ? maxR / dist : 1;
-        const cx = rx * scale;
-        const cy = ry * scale;
-        joyState.dx = cx / maxR;
-        joyState.dy = cy / maxR;
-        knob.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      }
-    });
-    const endPointer = e => {
-      if (dragCam.pointerId === e.pointerId) {
-        dragCam.pointerId = null;
-        root.querySelector('[data-mg-canvas]')?.classList.remove('is-orbiting');
-      }
-      if (joyState.pointerId === e.pointerId) {
-        joyState.pointerId = null;
-        joyState.dx = 0;
-        joyState.dy = 0;
-        if (knob) knob.style.transform = 'translate3d(0, 0, 0)';
-      }
-    };
-    window.addEventListener('pointerup', endPointer);
-    window.addEventListener('pointercancel', endPointer);
+        if (joyState.pointerId === e.pointerId && liveKnob) {
+          const rx = e.clientX - joyState.originX;
+          const ry = e.clientY - joyState.originY;
+          const maxR = 38;
+          const dist = Math.hypot(rx, ry);
+          const scale = dist > maxR ? maxR / dist : 1;
+          const cx = rx * scale;
+          const cy = ry * scale;
+          joyState.dx = cx / maxR;
+          joyState.dy = cy / maxR;
+          liveKnob.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        }
+      });
+      const endPointer = e => {
+        if (dragCam.pointerId === e.pointerId) {
+          dragCam.pointerId = null;
+          root.querySelector('[data-mg-canvas]')?.classList.remove('is-orbiting');
+        }
+        if (joyState.pointerId === e.pointerId) {
+          joyState.pointerId = null;
+          joyState.dx = 0;
+          joyState.dy = 0;
+          const liveKnob = root.querySelector('[data-mg-joy-knob]');
+          if (liveKnob) liveKnob.style.transform = 'translate3d(0, 0, 0)';
+        }
+      };
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
+    }
 
     joy?.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -5328,12 +5335,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       root.addEventListener('click', handleRootClick);
       root.addEventListener('input', handleRootInput);
       window.addEventListener('keydown', e => {
-        sfx.unlock?.();
+        if (active) sfx.unlock?.();
         onKeyDown(e);
       });
       window.addEventListener('keyup', onKeyUp);
       window.addEventListener('blur', clearMovementInputs);
       window.addEventListener('pointerdown', () => {
+        if (!active) return;
         music.unlockAndPlay();
         sfx.unlock?.();
       }, { capture: true, passive: true });
@@ -5341,7 +5349,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         if (document.hidden) {
           clearMovementInputs();
           sfx.setGlidingWind(false);
-        } else {
+        } else if (active) {
           music.unlockAndPlay();
           sfx.unlock?.();
         }

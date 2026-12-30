@@ -1,4 +1,5 @@
-import { iconHtml } from '../icons.mjs';
+import { hubArtHtml, iconHtml } from '../icons.mjs';
+import { getLocale } from '../../i18n.mjs';
 import { escapeHtml } from '../shell.mjs';
 import {
   ACHIEVEMENT_BY_ID,
@@ -94,6 +95,7 @@ export function renderMenuPanel({ state, storageStatus, errorNotice }) {
       ${renderStorageNotice(storageStatus, errorNotice)}
       <div class="congklak-hero">
         <div class="congklak-hero-copy">
+          <span class="congklak-kicker">PERMAINAN PAPAN NUSANTARA · 7 × 7</span>
           <h1 class="congklak-title">Congklak Challenge</h1>
           <p class="congklak-lead">Sebar 98 biji di 14 lubang dan 2 lumbung. Kejar giliran ekstra, tangkap biji di lubang seberang, dan taklukkan AI Minimax atau lawan di satu layar.</p>
           <div class="congklak-menu-primary">
@@ -114,23 +116,38 @@ export function renderMenuPanel({ state, storageStatus, errorNotice }) {
               <span>Tutorial</span>
             </button>
           </div>
+          <div class="congklak-quick-strip" role="group" aria-label="Main cepat 1 klik">
+            <button type="button" class="congklak-quick-btn" data-congklak-action="quick-ai" data-test="congklak-quick-ai">
+              ${iconHtml('play', 'h-3.5 w-3.5')}
+              <span>Cepat: Lawan AI</span>
+            </button>
+            <button type="button" class="congklak-quick-btn" data-congklak-action="quick-local" data-test="congklak-quick-local">
+              ${iconHtml('compass', 'h-3.5 w-3.5')}
+              <span>Cepat: 2 Pemain</span>
+            </button>
+          </div>
         </div>
-        <div class="congklak-menu-stats">
-          <div class="congklak-stat-card">
-            <span>Total Laga</span>
-            <strong>${s.gamesPlayed}</strong>
+        <div class="congklak-menu-showcase">
+          <div class="congklak-menu-board" aria-hidden="true">
+            ${hubArtHtml('congklak-challenge')}
           </div>
-          <div class="congklak-stat-card">
-            <span>Kemenangan</span>
-            <strong>${s.wins} (${getWinRate(s)}%)</strong>
-          </div>
-          <div class="congklak-stat-card">
-            <span>Lumbung Terbaik</span>
-            <strong>${s.bestStore}</strong>
-          </div>
-          <div class="congklak-stat-card">
-            <span>Pencapaian</span>
-            <strong>${unlocked}/${ACHIEVEMENTS.length}</strong>
+          <div class="congklak-menu-stats">
+            <div class="congklak-stat-card">
+              <span>Total Laga</span>
+              <strong>${s.gamesPlayed}</strong>
+            </div>
+            <div class="congklak-stat-card">
+              <span>Kemenangan</span>
+              <strong>${s.wins} (${getWinRate(s)}%)</strong>
+            </div>
+            <div class="congklak-stat-card">
+              <span>Lumbung Terbaik</span>
+              <strong>${s.bestStore}</strong>
+            </div>
+            <div class="congklak-stat-card">
+              <span>Pencapaian</span>
+              <strong>${unlocked}/${ACHIEVEMENTS.length}</strong>
+            </div>
           </div>
         </div>
       </div>
@@ -283,6 +300,7 @@ export function renderPlayingPanel({
   hint,
   settings,
   notice,
+  movePreviews = {},
 }) {
   const shown = displayState || game;
   const p1Label = mode === 'local' ? 'Pemain 1' : 'Kamu';
@@ -302,19 +320,29 @@ export function renderPlayingPanel({
   const humanTurn =
     !animating && !paused && handoverPlayer === null && !game.finished && (mode === 'local' || game.turn === 0);
   const legal = humanTurn ? new Set(getLegalMoves(game)) : new Set();
+  const showBadges = Boolean(humanTurn && (settings.showHints || mode === 'practice'));
   const rowOffset = mode === 'local' && game.turn === 1 ? PITS_PER_SIDE : 0;
   const pitButtons = Array.from({ length: PITS_PER_SIDE }, (_, i) => {
     const pit = rowOffset + i;
     const count = shown.pits[pit] ?? 0;
     const enabled = legal.has(pit);
     const labelNum = i + 1;
+    const prev = showBadges ? movePreviews[pit] : null;
+    const tagHtml = prev?.extraTurn
+      ? '<span class="congklak-pit-tag is-extra">EKSTRA</span>'
+      : prev?.capturedSeeds > 0
+        ? `<span class="congklak-pit-tag is-capture">+${prev.capturedSeeds + 1}</span>`
+        : '';
     return `
-      <button type="button" class="congklak-pit-btn ${hint?.pit === pit ? 'is-hint' : ''}" data-congklak-pit="${pit}" data-test="congklak-pit-${pit}" ${enabled ? '' : 'disabled'}>
+      <button type="button" class="congklak-pit-btn ${hint?.pit === pit ? 'is-hint' : ''} ${prev?.extraTurn ? 'has-extra' : prev?.capturedSeeds > 0 ? 'has-capture' : ''}" data-congklak-pit="${pit}" data-test="congklak-pit-${pit}" ${enabled ? '' : 'disabled'}>
+        ${tagHtml}
         <span class="congklak-pit-key">${labelNum}</span>
         <strong>${count}</strong>
       </button>
     `;
   }).join('');
+  const s0Pct = Math.round((shown.stores[0] / TOTAL_SEEDS) * 100);
+  const s1Pct = Math.round((shown.stores[1] / TOTAL_SEEDS) * 100);
 
   const canHint = (settings.showHints || mode === 'practice') && humanTurn && !game.finished;
   const historyRows = game.history
@@ -343,7 +371,11 @@ export function renderPlayingPanel({
           <span class="congklak-score-badge" data-test="congklak-store-0">${shown.stores[0]}</span>
         </div>
         <div class="congklak-turn-center">
-          <span class="congklak-turn-badge" data-test="congklak-turn-label">${escapeHtml(turnText)}</span>
+          <span class="congklak-turn-badge ${humanTurn ? 'is-you' : animating ? 'is-busy' : ''}" data-test="congklak-turn-label">${escapeHtml(turnText)}</span>
+          <div class="congklak-tug-bar" aria-hidden="true">
+            <span class="congklak-tug-p0" style="width:${s0Pct}%"></span>
+            <span class="congklak-tug-p1" style="width:${s1Pct}%"></span>
+          </div>
           <span class="congklak-seed-check" data-test="congklak-seed-total">Langkah ${shown.moveCount} · ${totalSeeds(shown)}/${TOTAL_SEEDS} biji</span>
         </div>
         <div class="congklak-player-card ${shown.turn === 1 && !shown.finished ? 'is-active' : ''}" data-test="congklak-p1-card">
@@ -377,7 +409,7 @@ export function renderPlayingPanel({
           </button>
           <button type="button" class="congklak-btn congklak-btn-sm" data-congklak-action="toggle-pause" data-test="congklak-pause-btn">
             ${iconHtml('pause', 'h-4 w-4')}
-            <span>${paused ? 'Lanjut' : 'Jeda'}</span>
+            <span data-i18n-skip>${paused ? (getLocale() === 'en' ? 'Resume' : 'Lanjut') : (getLocale() === 'en' ? 'Pause' : 'Jeda')}</span>
           </button>
         </div>
       </div>

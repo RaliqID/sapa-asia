@@ -382,28 +382,43 @@ export class RouteHopView {
     const hadHost = this.globeHost && this.root.contains(this.globeHost);
     if (!hadHost) this.destroy();
 
+    const isEn = getLocale() === 'en';
+    const progressPct = Math.round((ev.completedLegsCount / ev.legEvaluations.length) * 100);
+    const tierNow = ev.overallEfficiencyPct >= 88 ? (isEn ? 'Gold' : 'Emas') : ev.overallEfficiencyPct >= 70 ? (isEn ? 'Silver' : 'Perak') : (isEn ? 'Bronze' : 'Perunggu');
     this.root.innerHTML = `
       <main class="flex-1" data-test="moto-route-game">
         <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-6 sm:px-4">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#0b0b0b] bg-[#fffdf5] px-3 py-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="gt-chip gt-chip-voltage text-[10px]" data-test="journey-mode-badge">
-                ${this.mode === 'daily' ? `HARIAN #${this.journey.dayNumber}` : 'RELAY ACAK BEBAS'}
-              </span>
-              <h1 class="gt-display text-2xl leading-none text-[#0b0b0b] sm:text-3xl" data-test="ride-route-title">
-                ${escapeHtml(cur.startCity.name)} → ${escapeHtml(cur.targetCity.name)}
-              </h1>
-              <span class="gt-chip bg-[#f4efe2] text-[10px]">${difficultyLabel(cur.ride.difficulty)} · MAKS ${formatKm(cur.maxHopKm)}</span>
+          <div class="rh-flight-deck mb-3 rounded-[14px] border border-[#15352b] px-4 py-3 text-[#faf4e4]">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-2">
+                <span class="rh-ticket-badge" data-test="journey-mode-badge">
+                  ${this.mode === 'daily' ? (isEn ? `DAILY #${this.journey.dayNumber}` : `HARIAN #${this.journey.dayNumber}`) : (isEn ? 'FREE RELAY' : 'RELAY ACAK BEBAS')}
+                </span>
+                <h1 class="gt-display text-2xl leading-none text-[#faf4e4] sm:text-3xl" data-test="ride-route-title">
+                  ${escapeHtml(cur.startCity.name)} <span class="rh-route-arrow" aria-hidden="true">→</span> ${escapeHtml(cur.targetCity.name)}
+                </h1>
+                <span class="rh-meta-chip">${difficultyLabel(cur.ride.difficulty)} · ${isEn ? 'MAX' : 'MAKS'} ${formatKm(cur.maxHopKm)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${
+                  this.mode === 'random'
+                    ? `<button type="button" data-gs-rh-action="daily" data-test="back-to-daily-btn" class="gt-btn gt-btn-sm bg-[#eab354] px-3 py-1 text-xs font-bold text-[#12261f]">${isEn ? 'Daily Relay' : 'Relay Harian'}</button>`
+                    : `<button type="button" data-gs-rh-action="random" data-test="sidebar-new-route-btn" class="rh-deck-btn">${isEn ? 'New Random Route' : 'Rute Acak Baru'}</button>`
+                }
+                <button type="button" data-gs-rh-action="rules" class="rh-deck-btn ${this.rulesMode === 'challenge' ? 'is-active' : ''}">
+                  ${this.rulesMode === 'challenge' ? (isEn ? 'Challenge Rules' : 'Aturan Tantangan') : (isEn ? 'Standard Rules' : 'Aturan Standar')}
+                </button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${
-                this.mode === 'random'
-                  ? `<button type="button" data-gs-rh-action="daily" data-test="back-to-daily-btn" class="gt-btn gt-btn-sm bg-[#ffe600] px-2.5 py-1 text-xs text-[#0b0b0b]">Relay Harian</button>`
-                  : `<button type="button" data-gs-rh-action="random" data-test="sidebar-new-route-btn" class="gt-btn gt-btn-sm bg-[#fffdf5] px-2.5 py-1 text-xs text-[#0b0b0b]">Rute Acak Baru</button>`
-              }
-              <button type="button" data-gs-rh-action="rules" class="gt-btn gt-btn-sm px-2.5 py-1 text-xs ${this.rulesMode === 'challenge' ? 'bg-[#0b0b0b] text-[#ffe600]' : 'bg-[#f4efe2] text-[#0b0b0b]'}">
-                ${this.rulesMode === 'challenge' ? 'Aturan Tantangan' : 'Aturan Standar'}
-              </button>
+            <div class="rh-telemetry-row mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <div class="rh-progress-wrap flex min-w-[160px] flex-1 items-center gap-2">
+                <div class="rh-progress-track" role="progressbar" aria-valuenow="${ev.completedLegsCount}" aria-valuemin="0" aria-valuemax="${ev.legEvaluations.length}" aria-label="${isEn ? 'Relay progress' : 'Progres relay'}">
+                  <span class="rh-progress-fill" style="width:${progressPct}%"></span>
+                </div>
+                <span class="rh-stops-label gt-mono text-[11px] font-bold">${ev.completedLegsCount}/${ev.legEvaluations.length} ${isEn ? 'stops' : 'pos'}</span>
+              </div>
+              <span class="gt-mono text-[11px]">${isEn ? 'Par' : 'Jarak ideal'}: <strong>${formatKm(this.journey.totalDirectKm)}</strong></span>
+              <span class="gt-mono text-[11px]">${isEn ? 'Eff.' : 'Efisiensi'}: <strong>${ev.overallEfficiencyPct}%</strong> (${tierNow})</span>
             </div>
           </div>
 

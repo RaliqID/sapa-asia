@@ -13,6 +13,7 @@ import { CollectionView } from './collection-view.mjs';
 import { GlobeHuntView, RouteHopView } from './games-batch1.mjs';
 import { CityGuesserView, FlagQuizView } from './games-batch2.mjs';
 import { CongklakView } from './congklak/view.mjs';
+import { GrandmateChessView } from './chess/view.mjs';
 import { PpoppiView } from './ppoppi/view.mjs';
 import { SushiMasterView } from './sushi/view.mjs';
 import { isSfxEnabled, playTick, subscribeSfx, toggleSfx } from './sfx.mjs';
@@ -35,6 +36,7 @@ const VALID_ROUTES = new Set([
   'sushi-master',
   'flag-map-quiz',
   'congklak-challenge',
+  'grandmate-chess',
   'collection',
 ]);
 
@@ -518,7 +520,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
         <main class="flex-1">
           <div class="mx-auto w-full max-w-6xl px-3 py-10 sm:px-4">
             <div class="gt-card bg-[#fffdf5] p-6 text-center">
-              <p class="gt-mono text-xs font-bold uppercase text-[#555249]">Memuat peta Asia Natural Earth 50m offline &amp; 7 minigame...</p>
+              <p class="gt-mono text-xs font-bold uppercase text-[#555249]">Memuat peta Asia Natural Earth 50m offline &amp; 8 minigame...</p>
             </div>
           </div>
         </main>
@@ -545,6 +547,7 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
     else if (route === 'sushi-master') activeView = new SushiMasterView(mainHost, opts);
     else if (route === 'flag-map-quiz') activeView = new FlagQuizView(mainHost, opts);
     else if (route === 'congklak-challenge') activeView = new CongklakView(mainHost, opts);
+    else if (route === 'grandmate-chess') activeView = new GrandmateChessView(mainHost, opts);
     else if (route === 'collection') activeView = new CollectionView(mainHost, opts);
 
     activeView?.render();
@@ -567,6 +570,22 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
   }
 
   const onRootClick = (event) => {
+    const filterBtn = event.target.closest?.('[data-hub-filter]');
+    if (filterBtn) {
+      event.preventDefault();
+      playTick();
+      const mode = filterBtn.dataset.hubFilter || 'all';
+      rootEl.querySelectorAll('[data-hub-filter]').forEach((btn) => {
+        const active = btn.dataset.hubFilter === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      rootEl.querySelectorAll('.hub-card[data-cta-kind]').forEach((card) => {
+        card.hidden = mode !== 'all' && card.dataset.ctaKind !== mode;
+      });
+      return;
+    }
+
     const navBtn = event.target.closest?.('[data-gs-nav]');
     if (navBtn) {
       event.preventDefault();

@@ -19,6 +19,7 @@ import {
   getLegalMoves,
   isLegalMove,
   pitToRing,
+  previewMove,
 } from './engine.mjs';
 import {
   renderMenuPanel,
@@ -94,6 +95,8 @@ export class CongklakView {
 
     this.onRootClick = (e) => this.handleClick(e);
     this.onRootInput = (e) => this.handleInput(e);
+    this.onRootOver = (e) => this.handlePitHover(e);
+    this.onRootOut = (e) => this.handlePitLeave(e);
     this.onKeyDown = (e) => this.handleKeyDown(e);
     this.onCanvasMove = (e) => this.handleCanvasMove(e);
     this.onCanvasClick = (e) => this.handleCanvasClick(e);
@@ -111,6 +114,8 @@ export class CongklakView {
     this.detachCanvas();
     this.root.removeEventListener('click', this.onRootClick);
     this.root.removeEventListener('input', this.onRootInput);
+    this.root.removeEventListener('pointerover', this.onRootOver);
+    this.root.removeEventListener('pointerout', this.onRootOut);
     window.removeEventListener('keydown', this.onKeyDown);
     this.audio.destroy();
     this.root.innerHTML = '';
@@ -173,6 +178,10 @@ export class CongklakView {
         : interactive
           ? getLegalMoves(state)
           : [];
+    const preview =
+      interactive && this.screen === 'playing' && this.hoverPit >= 0 && state && isLegalMove(state, this.hoverPit)
+        ? previewMove(state, this.hoverPit)
+        : null;
     this.renderer.draw(
       {
         palette: theme.palette,
@@ -181,6 +190,7 @@ export class CongklakView {
         legalPits,
         hoverPit: interactive ? this.hoverPit : -1,
         hintPit: this.hint?.pit ?? -1,
+        preview,
         targetPit:
           this.screen === 'tutorial' && !this.tutorialDone
             ? (TUTORIAL_STEPS[this.tutorialStep]?.targetPit ?? -1)
@@ -240,6 +250,8 @@ export class CongklakView {
     if (isFresh) {
       this.root.addEventListener('click', this.onRootClick);
       this.root.addEventListener('input', this.onRootInput);
+      this.root.addEventListener('pointerover', this.onRootOver);
+      this.root.addEventListener('pointerout', this.onRootOut);
       window.addEventListener('keydown', this.onKeyDown);
     }
 
@@ -257,6 +269,12 @@ export class CongklakView {
         state: this.state,
       });
     } else if (this.screen === 'playing') {
+      const movePreviews = {};
+      if (this.game && !this.game.finished && !this.animating && !this.paused && this.handoverPlayer === null && (this.mode === 'local' || this.game.turn === 0)) {
+        for (const p of getLegalMoves(this.game)) {
+          movePreviews[p] = previewMove(this.game, p);
+        }
+      }
       bodyHtml = renderPlayingPanel({
         game: this.game,
         displayState: this.displayState,
@@ -268,6 +286,7 @@ export class CongklakView {
         hint: this.hint,
         settings: this.state.settings,
         notice: this.notice,
+        movePreviews,
       });
     } else if (this.screen === 'tutorial') {
       bodyHtml = renderTutorialPanel({
@@ -366,6 +385,29 @@ export class CongklakView {
     }
     this.hoverPit = -1;
     if (prevHover !== -1) this.drawNow();
+  }
+
+  handlePitHover(event) {
+    if (this.screen !== 'playing' || this.animating || this.paused || this.handoverPlayer !== null || !this.game) return;
+    const btn = event.target?.closest?.('[data-congklak-pit]');
+    if (!btn || btn.disabled) return;
+    const pit = Number(btn.dataset.congklakPit);
+    const canHuman = this.mode === 'local' || this.game.turn === 0;
+    if (canHuman && isLegalMove(this.game, pit) && this.hoverPit !== pit) {
+      this.hoverPit = pit;
+      this.drawNow();
+    }
+  }
+
+  handlePitLeave(event) {
+    if (this.screen !== 'playing') return;
+    const btn = event.target?.closest?.('[data-congklak-pit]');
+    if (!btn) return;
+    if (event.relatedTarget && btn.contains(event.relatedTarget)) return;
+    if (this.hoverPit !== -1) {
+      this.hoverPit = -1;
+      this.drawNow();
+    }
   }
 
   handleCanvasClick(event) {
@@ -495,6 +537,19 @@ export class CongklakView {
       this.screen = 'mode';
       this.notice = '';
       this.render();
+      return;
+    }
+    if (action === 'quick-ai') {
+      this.audio.playSfx('click');
+      this.selectedMode = 'ai';
+      this.selectedDifficulty = this.selectedDifficulty || 'medium';
+      this.startMatch('ai', this.selectedDifficulty);
+      return;
+    }
+    if (action === 'quick-local') {
+      this.audio.playSfx('click');
+      this.selectedMode = 'local';
+      this.startMatch('local', this.selectedDifficulty);
       return;
     }
     if (action === 'open-settings') {

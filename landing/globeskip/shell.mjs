@@ -93,6 +93,19 @@ export const GAMES_CATALOG = [
     feature: false,
     ctaKind: 'unlimited',
   },
+  {
+    id: 'grandmate-chess',
+    shortTitle: 'Catur',
+    title: 'Grandmate Chess',
+    subtitle: 'Catur klasik 8 × 8 · 7 kepribadian bot',
+    description:
+      'Main catur klasik 8 × 8 melawan 7 kepribadian bot Grandmate bergaya unik, mode 2 pemain lokal, atau 6 teka-teki taktik warisan Asia dari Chaturanga hingga Catur.',
+    badge: '8 × 8 · 7 BOT & PUZZLE',
+    icon: 'chess',
+    dailyKey: null,
+    feature: true,
+    ctaKind: 'unlimited',
+  },
 ];
 
 const CONTINENT_LABELS = {
@@ -170,6 +183,7 @@ export function sourceLabel(source) {
     ppoppi: 'PPOPPI',
     'flag-map-quiz': 'Kuis Peta Bendera',
     'congklak-challenge': 'Congklak Challenge',
+    'grandmate-chess': 'Grandmate Chess',
   };
   return map[source] ?? source ?? '';
 }
@@ -292,10 +306,25 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
 export function renderHubView({ dailyProgress }) {
   const dateIso = todayIso();
   const dayNum = dayNumberFromIso(dateIso);
+  const doneCount = dailyProgress?.completedCount ?? 0;
+  const dailyTotal = GAMES_CATALOG.filter((g) => g.ctaKind === 'daily').length;
+  const unlimitedTotal = GAMES_CATALOG.length - dailyTotal;
+  const dailyPct = dailyTotal > 0 ? Math.round((doneCount / dailyTotal) * 100) : 0;
 
   return `
     <main class="flex-1">
       <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-8 sm:px-4">
+        <div class="hub-toolbar" data-test="hub-toolbar">
+          <div class="hub-filter-group" role="group" aria-label="Filter jenis minigame">
+            <button type="button" class="hub-filter-btn is-active" data-hub-filter="all" aria-pressed="true">Semua (${GAMES_CATALOG.length})</button>
+            <button type="button" class="hub-filter-btn" data-hub-filter="daily" aria-pressed="false">Harian (${dailyTotal})</button>
+            <button type="button" class="hub-filter-btn" data-hub-filter="unlimited" aria-pressed="false">Tanpa Batas (${unlimitedTotal})</button>
+          </div>
+          <div class="hub-daily-meter" aria-label="Progres misi harian">
+            <span class="hub-daily-label">${doneCount}/${dailyTotal} Harian</span>
+            <span class="hub-daily-track" aria-hidden="true"><span class="hub-daily-fill" style="width:${dailyPct}%"></span></span>
+          </div>
+        </div>
         <div class="hub-grid" data-test="games-hub-grid">
           ${GAMES_CATALOG.map((g, idx) => {
             const isDone = g.dailyKey && dailyProgress?.completedMap?.[g.dailyKey];
@@ -308,7 +337,7 @@ export function renderHubView({ dailyProgress }) {
             const index = String(idx + 1).padStart(2, '0');
             if (g.feature) {
               return `
-                <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}"
+                <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}" data-cta-kind="${g.ctaKind}"
                   class="hub-card hub-card--feature group cursor-pointer text-left">
                   <div class="hub-card-main">
                     <div class="hub-card-head">
@@ -330,7 +359,7 @@ export function renderHubView({ dailyProgress }) {
               `;
             }
             return `
-              <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}"
+              <button type="button" data-gs-nav="${g.id}" data-test="game-card-${g.id}" data-game="${g.id}" data-cta-kind="${g.ctaKind}"
                 class="hub-card group cursor-pointer text-left">
                 <div class="hub-card-main">
                   <div class="hub-card-head">
@@ -343,7 +372,7 @@ export function renderHubView({ dailyProgress }) {
                 <div class="hub-card-art">${hubArtHtml(g.id)}</div>
                 <div class="hub-card-foot">
                   <span class="gt-mono hub-card-meta">${escapeHtml(footerLabel)}</span>
-                  <span class="gt-btn gt-btn-sm gt-card-play hub-play">Main</span>
+                  <span class="gt-btn gt-btn-sm gt-card-play hub-play">${isDone ? 'Main lagi' : 'Main'}</span>
                 </div>
               </button>
             `;

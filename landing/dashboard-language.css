@@ -3514,3 +3514,65 @@ html[data-theme="dark"] .rb-srs-analytics-row > .rb-srs-panel {
     border-left-color: #2b4a3e;
   }
 }
+
+.rb-section--extra {
+  margin-top: 28px;
+}
+.rb-extra-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.rb-extra-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rb-extra-search {
+  width: min(100%, 260px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5cab0;
+  background: #fffdf5;
+  color: #163026;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.rb-extra-search:focus {
+  border-color: #1f5c45;
+  box-shadow: 0 0 0 3px rgb(31 92 69 / 0.14);
+}
+.rb-extra-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px dashed #cfc3a6;
+  color: #4f5f57;
+}
+html[data-theme="dark"] .rb-extra-search {
+  background: #142821;
+  border-color: #325547;
+  color: #f4eee1;
+}
+html[data-theme="dark"] .rb-extra-search:focus {
+  border-color: #ebad57;
+  box-shadow: 0 0 0 3px rgb(235 173 87 / 0.22);
+}
+html[data-theme="dark"] .rb-extra-empty {
+  border-color: #325547;
+  color: #c4d8cf;
+}
+@media (max-width: 640px) {
+  .rb-extra-search {
+    width: 100%;
+  }
+}

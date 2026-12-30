@@ -39,3 +39,4 @@ Semua aset visual dan audio untuk **PPOPPI** dibuat secara prosedural/orisinal (
 | Musik latar pentatonik Korea & 12 efek suara (click, start, scratch, pause, resume, crack, warning, antiSkip, shatter, extract, victory, unlock) | Disintesis orisinal di `landing/globeskip/ppoppi/audio.mjs` (WebAudio) | Tim Sapa Asia | Milik proyek |
 | Ikon SVG PPOPPI | Digambar orisinal sebagai SVG inline di `landing/globeskip/icons.mjs` | Tim Sapa Asia | Milik proyek |
 | Ikon kit Kaleng Dalgona (64x64 PNG) | Dibuat orisinal untuk `landing/globeskip/kit/dalgona-tin.png` | Tim Sapa Asia | Milik proyek |
+| Bidak SVG & profil bot Grandmate Chess | Diporting orisinal dari proyek lokal `grandmate` (`pieces.tsx`, `profiles.ts`) | Tim Sapa Asia (Raliq Hidayat) | Milik proyek |

@@ -306,6 +306,34 @@ export function simulateMove(state, pit) {
   return sowCore(state, pit, false).state;
 }
 
+export function previewMove(state, pit) {
+  if (!isLegalMove(state, pit)) return null;
+  const player = state.turn;
+  const result = sowCore(state, pit, true);
+  const lastStep = result.path.at(-1) || null;
+  let landingRing = -1;
+  if (lastStep?.kind === 'store') {
+    landingRing = lastStep.store === 0 ? STORE0_RING : STORE1_RING;
+  } else if (lastStep?.kind === 'pit' && Number.isInteger(lastStep.pit)) {
+    landingRing = pitToRing(lastStep.pit);
+  }
+  const lastCaptureEvent = [...(result.events || [])].reverse().find((ev) => ev.type === 'capture') || null;
+  return {
+    pit,
+    player,
+    extraTurn: result.meta.extraTurn,
+    capturedSeeds: result.meta.capturedSeeds,
+    captureCount: result.meta.captureCount,
+    continued: result.meta.continued,
+    storeGain: Math.max(0, result.state.stores[player] - state.stores[player]),
+    landingKind: lastStep?.kind || 'pit',
+    landingPit: lastStep?.kind === 'pit' ? lastStep.pit : -1,
+    landingRing,
+    capturePit: lastCaptureEvent?.pit ?? -1,
+    captureOpposite: lastCaptureEvent?.opposite ?? -1,
+  };
+}
+
 export function getHintData(state) {
   const moves = getLegalMoves(state);
   if (!moves.length) return null;

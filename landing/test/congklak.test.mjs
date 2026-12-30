@@ -28,6 +28,7 @@ import {
   isLegalMove,
   oppositePit,
   pitToRing,
+  previewMove,
   ringToPit,
   serializeState,
   simulateMove,
@@ -90,7 +91,7 @@ test('Katalog dan data Congklak menggantikan Pilihan Langka dengan benar', () =>
   assert.ok(CREDIT_LINES.length >= 2);
 
   const ids = GAMES_CATALOG.map((g) => g.id);
-  assert.equal(ids.length, 7);
+  assert.equal(ids.length, 8);
   assert.ok(ids.includes('congklak-challenge'));
   assert.ok(!ids.includes('rare-picks'));
   const entry = GAMES_CATALOG.find((g) => g.id === 'congklak-challenge');
@@ -320,4 +321,31 @@ test('Render: koordinat hit-test 14 lubang presisi dalam kanvas 1280x720', () =>
     assert.equal(getPitAtPoint(c.x, c.y), pit);
   }
   assert.equal(getPitAtPoint(20, 20), -1);
+});
+
+test('Engine: previewMove mendeteksi giliran ekstra, tangkapan, dan titik pendaratan tanpa mutasi', () => {
+  const extraState = createStateFromSetup({
+    pits: [0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2],
+    stores: [10, 10],
+    turn: 0,
+  });
+  const snapExtra = JSON.stringify(extraState);
+  const pExtra = previewMove(extraState, 6);
+  assert.equal(pExtra.extraTurn, true);
+  assert.equal(pExtra.landingKind, 'store');
+  assert.equal(pExtra.landingRing, 7);
+  assert.equal(pExtra.storeGain, 1);
+  assert.equal(JSON.stringify(extraState), snapExtra, 'previewMove must never mutate state');
+
+  const capState = createStateFromSetup({
+    pits: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1],
+    stores: [4, 4],
+    turn: 0,
+  });
+  const pCap = previewMove(capState, 0);
+  assert.equal(pCap.capturedSeeds, 5);
+  assert.equal(pCap.captureOpposite, 12);
+  assert.equal(pCap.storeGain, 6);
+  assert.equal(pCap.landingPit, 1);
+  assert.equal(previewMove(capState, 1), null);
 });

@@ -119,6 +119,7 @@ async function loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch
   atlas.getAtlas2D()?.resize();
   if (!dom.appShell.hidden) {
     if (state.view === 'atlas') { atlas.renderAtlasHud(); void sub.inspector.renderAtlasInspector(); }
+    else if (state.view === 'desk') sub.languageRoom.render();
     else if (state.view === 'quest') sub.questController.render();
     else if (state.view === 'expedition') sub.expeditionArchive.render();
     else if (state.view === 'discover') void sub.starter.open(state.selectedMapId);

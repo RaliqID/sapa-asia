@@ -16,6 +16,7 @@ const VALID_SOURCES = new Set([
   'ppoppi',
   'flag-map-quiz',
   'congklak-challenge',
+  'grandmate-chess',
 ]);
 
 const DEFAULT_STATE = {
@@ -31,6 +32,7 @@ const DEFAULT_STATE = {
       ppoppi: 0,
       'flag-map-quiz': 0,
       'congklak-challenge': 0,
+      'grandmate-chess': 0,
     },
     routeHopArrivals: 0,
     routeHopBlindArrivals: 0,
@@ -165,6 +167,7 @@ export function readCollectionState() {
           ppoppi: Number(gp.ppoppi ?? 0) || 0,
           'flag-map-quiz': Number(gp['flag-map-quiz'] ?? 0) || 0,
           'congklak-challenge': Number(gp['congklak-challenge'] ?? 0) || 0,
+          'grandmate-chess': Number(gp['grandmate-chess'] ?? 0) || 0,
         },
         routeHopArrivals: Number(s.routeHopArrivals ?? 0) || 0,
         routeHopBlindArrivals: Number(s.routeHopBlindArrivals ?? 0) || 0,

@@ -882,6 +882,89 @@ html[data-theme="dark"] .driver-popover.sapa-driver-popover .driver-popover-arro
 /* ================================================================
    HUB REDESIGN v4 (clean field-atlas cards)
    ================================================================ */
+#view-minigame #gs-root .hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+#view-minigame #gs-root .hub-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#view-minigame #gs-root .hub-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5c7ab;
+  background-color: #fffdf5;
+  color: #364b42;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#view-minigame #gs-root .hub-filter-btn:hover {
+  border-color: #15352b;
+  color: #15352b;
+}
+#view-minigame #gs-root .hub-filter-btn.is-active {
+  background-color: #15352b;
+  border-color: #15352b;
+  color: #faf4e4;
+}
+#view-minigame #gs-root .hub-filter-btn:focus-visible {
+  outline: 2px solid #eab354;
+  outline-offset: 2px;
+}
+#view-minigame #gs-root .hub-daily-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+}
+#view-minigame #gs-root .hub-daily-label {
+  font-family: var(--gt-mono, ui-monospace, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #15352b;
+  white-space: nowrap;
+}
+#view-minigame #gs-root .hub-daily-track {
+  width: 96px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgb(21 53 43 / 0.14);
+  overflow: hidden;
+}
+#view-minigame #gs-root .hub-daily-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17b26a, #eab354);
+  transition: width 260ms ease;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-filter-btn {
+  background-color: #172b24;
+  border-color: #2d4c40;
+  color: #d6e2da;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-filter-btn.is-active {
+  background-color: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-daily-label {
+  color: #f4c979;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-daily-track {
+  background-color: rgb(244 240 232 / 0.16);
+}
 #view-minigame #gs-root .hub-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -895,21 +978,30 @@ html[data-theme="dark"] .driver-popover.sapa-driver-popover .driver-popover-arro
   position: relative;
   grid-column: span 3;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-template-columns: minmax(0, 1fr) 124px;
   grid-template-areas: "main art" "foot art";
   align-items: center;
-  column-gap: 14px;
-  row-gap: 16px;
+  column-gap: 16px;
+  row-gap: 14px;
   width: 100%;
   padding: 20px 20px 18px;
   text-align: left;
   cursor: pointer;
   border: 1px solid #d8cbb1;
-  border-radius: 14px;
+  border-radius: 16px;
   background-color: #fffdf5;
-  box-shadow: 0 1px 0 rgb(21 53 43 / 0.06);
+  box-shadow: 0 2px 0 rgb(21 53 43 / 0.06);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
+#view-minigame #gs-root .hub-card[hidden] {
+  display: none;
+}
+#view-minigame #gs-root .hub-card[data-game="globe-hunt"]:hover { border-color: #2b4f41; }
+#view-minigame #gs-root .hub-card[data-game="ppoppi"]:hover { border-color: #b86a24; }
+#view-minigame #gs-root .hub-card[data-game="city-guesser"]:hover { border-color: #24546b; }
+#view-minigame #gs-root .hub-card[data-game="sushi-master"]:hover { border-color: #b85636; }
+#view-minigame #gs-root .hub-card[data-game="flag-map-quiz"]:hover { border-color: #a63a31; }
+#view-minigame #gs-root .hub-card[data-game="congklak-challenge"]:hover { border-color: #7c451f; }
 #view-minigame #gs-root .hub-card:hover {
   transform: translateY(-2px);
   border-color: #15352b;
@@ -925,7 +1017,7 @@ html[data-theme="dark"] .driver-popover.sapa-driver-popover .driver-popover-arro
   --art-accent: #eab354;
   --art-soft: #2c5546;
   grid-column: span 6;
-  grid-template-columns: minmax(0, 1fr) 188px;
+  grid-template-columns: minmax(0, 1fr) 214px;
   grid-template-areas: "main art" "side art";
   column-gap: 28px;
   row-gap: 18px;
@@ -941,6 +1033,20 @@ html[data-theme="dark"] .driver-popover.sapa-driver-popover .driver-popover-arro
 }
 #view-minigame #gs-root .hub-card--feature:focus-visible {
   outline-color: #eab354;
+}
+#view-minigame #gs-root .hub-card--feature[data-game="grandmate-chess"] {
+  border-color: #5b371e;
+  background: linear-gradient(135deg, #2d1b10 0%, #462a16 62%, #24150c 100%);
+}
+#view-minigame #gs-root .hub-card--feature[data-game="grandmate-chess"]:hover {
+  border-color: #eab354;
+}
+#view-minigame #gs-root .hub-card--feature[data-game="grandmate-chess"] .hub-card-desc--feature {
+  color: #e5d5bc;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-card--feature[data-game="grandmate-chess"] {
+  border-color: #6b4225;
+  background: linear-gradient(135deg, #26170e 0%, #3d2413 62%, #1d110a 100%);
 }
 #view-minigame #gs-root .hub-card-main {
   grid-area: main;
@@ -1026,22 +1132,115 @@ html[data-theme="dark"] .driver-popover.sapa-driver-popover .driver-popover-arro
   align-items: center;
   justify-content: center;
   justify-self: end;
-  width: 104px;
-  height: 104px;
+  width: 124px;
+  height: 114px;
 }
 #view-minigame #gs-root .hub-card--feature .hub-card-art {
-  width: 188px;
-  height: 188px;
+  width: 214px;
+  height: 196px;
 }
 #view-minigame #gs-root .hub-art-svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
-  transition: transform 220ms ease;
+  filter: drop-shadow(0 6px 12px rgb(12 28 22 / 0.14));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
 }
 #view-minigame #gs-root .hub-card:hover .hub-art-svg {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.03);
+  filter: drop-shadow(0 12px 18px rgb(12 28 22 / 0.22));
+}
+/* Route Hop (#01) Flight Deck HUD */
+#view-minigame #gs-root .rh-flight-deck {
+  background: linear-gradient(135deg, #133128 0%, #1d4739 60%, #14352b 100%);
+  box-shadow: 0 10px 24px rgb(12 31 25 / 0.20), inset 0 1px 0 rgb(255 246 222 / 0.14);
+  color: #faf4e4;
+}
+#view-minigame #gs-root .rh-flight-deck h1 {
+  color: #faf4e4 !important;
+}
+#view-minigame #gs-root .rh-telemetry-row {
+  color: #dce7e0;
+}
+#view-minigame #gs-root .rh-telemetry-row strong {
+  color: #faf4e4;
+}
+#view-minigame #gs-root .rh-stops-label {
+  color: #f6cf7e !important;
+}
+#view-minigame #gs-root .rh-ticket-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(234 179 84 / 0.55);
+  background: rgb(234 179 84 / 0.16);
+  color: #f6cf7e;
+  font-family: var(--gt-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+#view-minigame #gs-root .rh-route-arrow {
+  color: #eab354;
+}
+#view-minigame #gs-root .rh-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgb(255 253 245 / 0.12);
+  border: 1px solid rgb(255 253 245 / 0.22);
+  color: #e4ede7;
+  font-family: var(--gt-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+}
+#view-minigame #gs-root .rh-deck-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 253 245 / 0.28);
+  background: rgb(255 253 245 / 0.10);
+  color: #faf4e4;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#view-minigame #gs-root .rh-deck-btn:hover {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+#view-minigame #gs-root .rh-deck-btn.is-active {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+#view-minigame #gs-root .rh-progress-wrap {
+  display: flex;
+  min-width: 160px;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 8px;
+}
+#view-minigame #gs-root .rh-progress-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(255 253 245 / 0.16);
+  overflow: hidden;
+}
+#view-minigame #gs-root .rh-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eab354, #f6cf7e);
+  transition: width 260ms ease;
 }
 #view-minigame #gs-root .hub-card-foot {
   grid-area: foot;
@@ -1168,7 +1367,90 @@ html[data-theme="dark"] #view-minigame #gs-root .hub-card:hover .hub-play {
 }
 
 @media (max-width: 700px) {
-  #view-minigame #gs-root .hub-grid {
+  #view-minigame #gs-root .hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+#view-minigame #gs-root .hub-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#view-minigame #gs-root .hub-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5c7ab;
+  background-color: #fffdf5;
+  color: #364b42;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#view-minigame #gs-root .hub-filter-btn:hover {
+  border-color: #15352b;
+  color: #15352b;
+}
+#view-minigame #gs-root .hub-filter-btn.is-active {
+  background-color: #15352b;
+  border-color: #15352b;
+  color: #faf4e4;
+}
+#view-minigame #gs-root .hub-filter-btn:focus-visible {
+  outline: 2px solid #eab354;
+  outline-offset: 2px;
+}
+#view-minigame #gs-root .hub-daily-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+}
+#view-minigame #gs-root .hub-daily-label {
+  font-family: var(--gt-mono, ui-monospace, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #15352b;
+  white-space: nowrap;
+}
+#view-minigame #gs-root .hub-daily-track {
+  width: 96px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgb(21 53 43 / 0.14);
+  overflow: hidden;
+}
+#view-minigame #gs-root .hub-daily-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17b26a, #eab354);
+  transition: width 260ms ease;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-filter-btn {
+  background-color: #172b24;
+  border-color: #2d4c40;
+  color: #d6e2da;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-filter-btn.is-active {
+  background-color: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-daily-label {
+  color: #f4c979;
+}
+html[data-theme="dark"] #view-minigame #gs-root .hub-daily-track {
+  background-color: rgb(244 240 232 / 0.16);
+}
+#view-minigame #gs-root .hub-grid {
     gap: 12px;
   }
   #view-minigame #gs-root .hub-card,
@@ -1187,14 +1469,15 @@ html[data-theme="dark"] #view-minigame #gs-root .hub-card:hover .hub-play {
     height: 84px;
   }
   #view-minigame #gs-root .hub-card--feature {
-    grid-template-columns: minmax(0, 1fr) 112px;
-    grid-template-areas: "main art" "side side";
-    column-gap: 12px;
-    padding: 18px 16px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "main" "side";
+    row-gap: 14px;
+    padding: 20px 18px 18px;
   }
   #view-minigame #gs-root .hub-card--feature .hub-card-art {
-    width: 112px;
-    height: 112px;
+    justify-self: center;
+    width: 184px;
+    height: 168px;
   }
   #view-minigame #gs-root .hub-card-title {
     font-size: 1.35rem;
@@ -1204,12 +1487,12 @@ html[data-theme="dark"] #view-minigame #gs-root .hub-card:hover .hub-play {
   }
 }
 @media (max-width: 400px) {
-  #view-minigame #gs-root .hub-card {
-    grid-template-columns: minmax(0, 1fr) 72px;
+  #view-minigame #gs-root .hub-card:not(.hub-card--feature) {
+    grid-template-columns: minmax(0, 1fr) 80px;
   }
-  #view-minigame #gs-root .hub-card-art {
-    width: 72px;
-    height: 72px;
+  #view-minigame #gs-root .hub-card:not(.hub-card--feature) .hub-card-art {
+    width: 80px;
+    height: 74px;
   }
   #view-minigame #gs-root .hub-card-desc {
     font-size: 0.84rem;
