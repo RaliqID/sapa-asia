@@ -131,6 +131,19 @@ const SKIP_DIST_MEDIA = new Set([
   'expedition-atlas.webp',
   'expedition-route.webp',
   'expedition-poster.webp',
+  'festival-island.glb',
+  'asia-volcano.glb',
+  'mtn-coastal-hills.png',
+  'mtn-distant-alpine.png',
+  'mtn-hero-volcano.png',
+  'ground-grass.png',
+  'ground-grass-nrm.png',
+  'ground-sand.png',
+  'ground-sand-nrm.png',
+  'ground-soil.png',
+  'ground-soil-nrm.png',
+  'ocean-outer-2d.png',
+  'waternormals.png',
 ]);
 
 async function copyIfExists(src, dest) {
@@ -211,7 +224,9 @@ async function copyStaticPagesAndAssets() {
       recursive: true,
       filter: dir === 'media'
         ? src => !SKIP_DIST_MEDIA.has(src.split(/[\\/]/).pop())
-        : undefined,
+        : dir === 'minigames'
+          ? src => src.split(/[\\/]/).pop() !== 'mg-culling-lab.mjs'
+          : undefined,
     });
   }
   for (const file of geoFiles) {

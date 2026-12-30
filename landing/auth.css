@@ -351,10 +351,32 @@ button:focus-visible {
   gap: 10px;
 }
 
+.google-btn-stage {
+  position: relative;
+  display: grid;
+  inline-size: 100%;
+  min-block-size: 46px;
+}
+
 .google-btn-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
+  align-items: center;
   justify-content: center;
-  min-block-size: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+  opacity: 0.0001;
+  cursor: pointer;
+}
+
+.google-btn-slot > div,
+.google-btn-slot iframe {
+  inline-size: 100% !important;
+  min-block-size: 46px !important;
+  transform: scale(1.18);
+  transform-origin: center;
 }
 
 .auth-google {
@@ -374,8 +396,14 @@ button:focus-visible {
   transition: background-color 150ms ease-out, transform 150ms ease-out;
 }
 
-.auth-google:hover { background: #ffffff; }
-.auth-google:active { transform: scale(.985); }
+.auth-google:hover,
+.google-btn-stage:hover .auth-google { background: #ffffff; }
+.auth-google:active,
+.google-btn-stage:active .auth-google { transform: scale(.985); }
+.google-btn-stage:focus-within .auth-google {
+  outline: 2.5px solid var(--amber);
+  outline-offset: 2px;
+}
 
 .google-setup-panel {
   padding: 12px 14px;

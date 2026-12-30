@@ -462,16 +462,28 @@ async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal })
     if (dom.googleSlot) {
       dom.googleSlot.hidden = false;
       dom.googleSlot.replaceChildren();
-      const width = Math.min(360, Math.max(240, Math.round(dom.googleSlot.parentElement?.clientWidth || 320)));
+      const width = Math.min(400, Math.max(240, Math.round(dom.googleSlot.parentElement?.clientWidth || 360)));
       google.accounts.id.renderButton(dom.googleSlot, {
         type: 'standard', theme: 'outline', size: 'large', text: 'continue_with',
-        shape: 'rectangular', logo_alignment: 'left', locale: 'id', width,
+        shape: 'rectangular', logo_alignment: 'center', locale: 'id', width,
       });
     }
-    if (dom.googleFallbackBtn) dom.googleFallbackBtn.hidden = true;
+    if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = 'Lanjutkan dengan Google';
+    if (dom.googleFallbackBtn) {
+      dom.googleFallbackBtn.hidden = false;
+      dom.googleFallbackBtn.disabled = false;
+      dom.googleFallbackBtn.setAttribute('aria-hidden', 'true');
+      dom.googleFallbackBtn.tabIndex = -1;
+    }
     if (dom.googleSetupPanel) dom.googleSetupPanel.hidden = true;
   } catch (error) {
-    if (dom.googleFallbackBtn) { dom.googleFallbackBtn.disabled = false; dom.googleFallbackBtn.hidden = false; }
+    if (dom.googleSlot) dom.googleSlot.hidden = true;
+    if (dom.googleFallbackBtn) {
+      dom.googleFallbackBtn.disabled = false;
+      dom.googleFallbackBtn.hidden = false;
+      dom.googleFallbackBtn.removeAttribute('aria-hidden');
+      dom.googleFallbackBtn.tabIndex = 0;
+    }
     if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = 'Coba ulang Google Sign-In';
     showNotice(error instanceof Error ? error.message : 'Gagal memuat Google Sign-In.', 'error');
     dom.googleFallbackBtn?.addEventListener('click', () => { void initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal }); }, { once: true, signal });

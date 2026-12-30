@@ -156,7 +156,7 @@ test('all 9 dossier-backed languages convert into complete 3-topic courses', asy
 test('island boot preloads 2x archipelago village, stall, char, and prop assets', () => {
   const names = new Set(MINIGAME_PRELOAD_LIST.map(i => i.name));
   assert.ok(MINIGAME_PRELOAD_LIST.length >= 40, `expected >=40 island assets, got ${MINIGAME_PRELOAD_LIST.length}`);
-  for (const required of ['planks.glb', 'fountain.glb', 'windmill.glb', 'stall-red.glb', 'stall-green.glb', 'char-player.glb', 'char-nara.glb', 'lantern.glb', 'chest.glb', 'ship-medium.glb']) {
+  for (const required of ['hall-grand-hall.glb', 'hall-windmill-house.glb', 'fountain.glb', 'pf-river-boat.glb', 'stall-red.glb', 'stall-green.glb', 'char-player.glb', 'char-nara.glb', 'lantern.glb', 'chest.glb']) {
     assert.ok(names.has(required), `${required} must be present in island preload`);
   }
 });

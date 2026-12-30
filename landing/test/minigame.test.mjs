@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   AVATAR_ACCESSORIES,
   AVATAR_CHARACTERS,
+  AVATAR_GLIDERS,
   PHOTO_FILTERS,
   SKY_MOODS,
   TOTAL_ARTIFACTS,
@@ -21,6 +22,7 @@ import {
   getMinigameSummary,
   getTodayDateKey,
   getUnlockedAccessories,
+  getUnlockedGliders,
   loadMinigameState,
   normalizeMinigameState,
   recordMinigameResult,
@@ -149,7 +151,7 @@ test('all expanded U4 minigame datasets are complete and sourced without empty p
   assert.equal(ARTIFACT_COORDS.length, TOTAL_ARTIFACTS);
   assert.equal(EXTRA_ARTIFACT_COORDS.length, 5);
   assert.equal(OUTER_NPC_SPECS.length, 4);
-  assert.equal(Object.keys(TOYBOX_MESSAGES).length, 10);
+  assert.equal(Object.keys(TOYBOX_MESSAGES).length, 15);
 
   assert.equal(TEA_CEREMONIES.length, 5);
   for (let i = 0; i < TEA_CEREMONIES.length; i++) {
@@ -184,7 +186,10 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
   try {
     assert.deepEqual(Object.keys(WEATHER_THEMES), ['berawan', 'cerah']);
     assert.deepEqual(Object.keys(PHOTO_FILTERS), ['normal', 'ghibli', 'lantern', 'vintage']);
-    assert.equal(AVATAR_ACCESSORIES.length, 6);
+    assert.equal(AVATAR_ACCESSORIES.length, 5);
+    assert.equal(AVATAR_ACCESSORIES.some(a => a.id === 'kite-glider'), false);
+    assert.equal(AVATAR_GLIDERS.length, 2);
+    assert.equal(AVATAR_GLIDERS.some(g => g.id === 'kite-glider'), true);
 
     const today = getTodayDateKey(new Date('2026-12-27T08:00:00Z'));
     assert.equal(today, '2026-12-27');
@@ -196,8 +201,16 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
     assert.equal(initial.snowEnabled, true);
     assert.equal(initial.skyMood, 'senja');
     assert.equal(initial.equippedAccessory, 'none');
+    assert.equal(initial.equippedGlider, 'kite-glider');
+    assert.equal(getUnlockedAccessories(initial).length, 1, 'Collectible accessories must start locked except none');
     assert.equal(getUnlockedAccessories(initial).includes('none'), true);
     assert.equal(getUnlockedAccessories(initial).includes('caping'), false);
+    assert.equal(getUnlockedGliders(initial).includes('kite-glider'), true);
+
+    // Legacy saves that stored kite-glider in equippedAccessory migrate cleanly to separate slots
+    const migrated = normalizeMinigameState({ equippedAccessory: 'kite-glider' });
+    assert.equal(migrated.equippedAccessory, 'none');
+    assert.equal(migrated.equippedGlider, 'kite-glider');
 
     initial.foundArtifacts = ARTIFACT_DETAILS.slice(0, 5).map(a => a.id);
     initial.teaCeremonies = ['JPN'];
@@ -210,8 +223,9 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
     assert.ok(unlocked.includes('caping'));
     assert.ok(unlocked.includes('sakura-hat'));
     assert.ok(unlocked.includes('gold-lantern'));
-    assert.ok(unlocked.includes('kite-glider'));
     assert.ok(unlocked.includes('curator-cape'));
+    const unlockedGliders = getUnlockedGliders(loadMinigameState('user-u5'));
+    assert.ok(unlockedGliders.includes('kite-glider'));
 
     const claim1 = claimDailyMissionReward('user-u5', daily[0].id, 30, today);
     assert.equal(claim1.claimed, true);
@@ -345,7 +359,7 @@ test('preview server registers and serves all minigame module routes including 2
   }
 });
 
-test('Round 3: 2x world, 3 walkable catapults, 12 seats, 6 quests, 12 achievements, structured NPCs, and GPU warm-up', async () => {
+test('Round 3: 2x world, 5 walkable catapults (1 per island), 12 seats, 6 quests, 12 achievements, structured NPCs, and GPU warm-up', async () => {
   assert.equal(AVATAR_CHARACTERS.length, 6);
   for (const ch of AVATAR_CHARACTERS) {
     const s = await stat(new URL(`../media/minigame/chars/${ch.file}`, import.meta.url));
@@ -360,17 +374,17 @@ test('Round 3: 2x world, 3 walkable catapults, 12 seats, 6 quests, 12 achievemen
 
   assert.equal(WORLD_SPAN, 840);
   assert.equal(OCEAN_BOUNDARY_RADIUS, 192);
-  assert.equal(CATAPULT_SPOTS.length, 3);
+  assert.equal(CATAPULT_SPOTS.length, 5);
   for (const cat of CATAPULT_SPOTS) {
     const g = sampleIslandGround(cat.x, cat.z);
     assert.equal(g.walkable, true, `Catapult ${cat.id} at (${cat.x},${cat.z}) must be on walkable ground`);
   }
 
   assert.equal(MAIN_QUESTS.length, 6);
-  assert.equal(ACHIEVEMENTS.length, 12);
+  assert.equal(ACHIEVEMENTS.length, 14);
   const blankState = normalizeMinigameState({});
   assert.equal(computeQuestStates(blankState).length, 6);
-  assert.equal(computeAchievementStates(blankState).length, 12);
+  assert.equal(computeAchievementStates(blankState).length, 14);
   const naraDialog = buildStructuredNpcDialog('npc-nara', blankState);
   assert.ok(naraDialog.greeting.length > 20 && naraDialog.lore.length > 20 && naraDialog.activeQuest);
 
@@ -381,7 +395,7 @@ test('Round 3: 2x world, 3 walkable catapults, 12 seats, 6 quests, 12 achievemen
   }
   const fakeScene = new THREE.Scene();
   const catRes = createCatapults(fakeScene, null, sampleIslandGround);
-  assert.equal(catRes.items.length, 3);
+  assert.equal(catRes.items.length, 5);
   const seatRes = createSittableSeats(fakeScene, null, sampleIslandGround, null);
   await seatRes.ready;
   assert.equal(seatRes.seats.length, 12);
@@ -548,8 +562,11 @@ test('M1: accessory anchors, glider transform, sitting surface and seat stand po
 });
 
 test('M2: music playlist ships 3 distinct audio files and engine keeps its public API', async () => {
-  const { VILLAGE_MUSIC_TRACKS, createVillageMusicEngine } = await import('../minigames/mg-music.mjs');
+  const { VILLAGE_MUSIC_TRACKS, createVillageMusicEngine, computePerceptualMusicGain } = await import('../minigames/mg-music.mjs');
   assert.equal(VILLAGE_MUSIC_TRACKS.length, 3);
+  assert.ok(computePerceptualMusicGain(0.05) > 0 && computePerceptualMusicGain(0.05) < 0.005, '5% music slider must stay genuinely quiet');
+  assert.ok(computePerceptualMusicGain(0.5) > 0.15 && computePerceptualMusicGain(0.5) < 0.26, '50% default music slider must be relaxed');
+  assert.equal(computePerceptualMusicGain(1), 1);
   const sizes = new Set();
   for (const tr of VILLAGE_MUSIC_TRACKS) {
     assert.ok(tr.id && tr.title && tr.src.includes('/media/minigame/music/'));
@@ -816,5 +833,548 @@ test('Story Cutscenes & VoiceStudio manifest: routes, scripts, and state normali
     assert.ok(Array.isArray(manJson.clips));
   } finally {
     await srv.close();
+  }
+});
+
+test('Hardware graphics auto-tiering classifies software, iGPU, discrete GPU, and steps down safely', async () => {
+  const { classifyHardwareGraphicsTier, stepDownGraphicsPreset } = await import('../minigames/mg-storage.mjs');
+  assert.deepEqual(classifyHardwareGraphicsTier({ rendererName: 'Google SwiftShader' }).preset, 'low');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Google SwiftShader' }).fpsCap, 30);
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'ANGLE (Intel, Intel(R) UHD Graphics 620)' }).preset, 'medium');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'ANGLE (Intel, Intel(R) UHD Graphics 620)' }).fpsCap, 60);
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060)' }).preset, 'high');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Apple M2' }).preset, 'high');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 4 }).preset, 'low');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 4 }).fpsCap, 30);
+  assert.equal(normalizeMinigameState({ graphics: { version: 2, fpsCap: 30 } }).graphics.fpsCap, 30);
+  assert.equal(normalizeMinigameState({ graphics: { version: 2, fpsCap: 999 } }).graphics.fpsCap, 60);
+
+  const d1 = stepDownGraphicsPreset({ preset: 'high' });
+  assert.equal(d1?.preset, 'medium');
+  assert.equal(d1?.userCustomized, false);
+  const d2 = stepDownGraphicsPreset({ preset: 'medium' });
+  assert.equal(d2?.preset, 'low');
+  assert.equal(stepDownGraphicsPreset({ preset: 'low' }), null);
+});
+
+test('Camera sensitivity clamps bounds, persists invertY, and computes spike-safe orbit deltas', async () => {
+  const { clampCameraSensitivity, computeCameraOrbitDelta } = await import('../minigames/mg-storage.mjs');
+  assert.equal(clampCameraSensitivity(0.05), 0.25);
+  assert.equal(clampCameraSensitivity(9.9), 2.5);
+  assert.equal(clampCameraSensitivity('bad'), 1.0);
+  assert.equal(normalizeMinigameState({}).cameraSensitivity, 1.0);
+  assert.equal(normalizeMinigameState({}).invertY, false);
+  assert.equal(normalizeMinigameState({ cameraSensitivity: 1.6, invertY: true }).cameraSensitivity, 1.6);
+  assert.equal(normalizeMinigameState({ cameraSensitivity: 1.6, invertY: true }).invertY, true);
+
+  const normal = computeCameraOrbitDelta(100, 50, { sensitivity: 1.0, invertY: false });
+  const fastInv = computeCameraOrbitDelta(100, 50, { sensitivity: 2.0, invertY: true });
+  assert.ok(Math.abs(fastInv.dYaw - normal.dYaw * 2) < 1e-6);
+  assert.ok(Math.abs(fastInv.dPitch + normal.dPitch * 2) < 1e-6);
+  const spiked = computeCameraOrbitDelta(9000, -9000, { sensitivity: 1.0, invertY: false });
+  assert.ok(Math.abs(spiked.dYaw) <= 220 * 0.0065 + 1e-6);
+  assert.ok(Math.abs(spiked.dPitch) <= 220 * 0.004 + 1e-6);
+});
+
+test('4-Relic Hunt: storm prolog with Nara umbrella gift, airborne catapult relic, and challenge unlocks', async () => {
+  const {
+    CUTSCENE_SCRIPTS,
+    checkRelicChallengeUnlocks,
+    countCollectedRelics,
+  } = await import('../minigames/mg-cutscene.mjs');
+  const {
+    FESTIVAL_RELIC_SPECS,
+    buildStarRouteWaypoints,
+    createFestivalSealPillars,
+    createFestivalWorldRelics,
+    createQuestWaypointBeacon,
+    createStormEffects,
+  } = await import('../minigames/mg-world-extras.mjs');
+
+  const st = normalizeMinigameState({
+    collectedRelics: ['north', 'east', 'bogus'],
+    gliderGifted: true,
+    teaCeremonies: ['matcha'],
+    courierDeliveries: ['c1'],
+  });
+  assert.deepEqual(st.collectedRelics, ['north', 'east']);
+  assert.equal(st.gliderGifted, true);
+  assert.deepEqual(countCollectedRelics(st), { count: 2, total: 4, allCollected: false });
+
+  const unlocks = checkRelicChallengeUnlocks(st);
+  assert.equal(unlocks.north, true);
+  assert.equal(unlocks.east, true);
+  assert.equal(unlocks.west, false);
+  assert.equal(unlocks.south, false, 'South relic seal requires all 4 courier routes before unlocking');
+  assert.equal(checkRelicChallengeUnlocks({ courierDeliveries: ['c1', 'c2', 'c3', 'c4'] }).south, true, 'All 4 courier routes must unlock South relic seal');
+
+  // Prolog must contain storm scatter, morning transition, Nara interactive choices, and umbrella gift
+  const prologShots = CUTSCENE_SCRIPTS.prolog.shots;
+  assert.ok(prologShots.some(s => s.storm && s.stormPhase === 'scatter'), 'prolog needs storm scatter shot');
+  assert.ok(prologShots.some(s => s.sky === 'pagi' && s.speaker === 'Nara'), 'prolog needs morning Nara dialog');
+  assert.ok(prologShots.filter(s => Array.isArray(s.choices) && s.choices.length >= 2).length >= 2, 'prolog needs interactive choices');
+  const giftShot = prologShots.find(s => s.giftId === 'kite-glider' && s.rewardModal?.itemName);
+  assert.ok(giftShot, 'prolog must show Payung Angin Bangasa congratulations modal');
+  assert.equal(giftShot.rewardModal.steps?.length, 3, 'ID umbrella reward modal must list 3 clear how-to-use steps');
+  assert.equal(giftShot.rewardModalEn?.steps?.length, 3, 'EN umbrella reward modal must list 3 clear how-to-use steps');
+  assert.ok(giftShot.rewardModal.tipNote && giftShot.rewardModalEn?.tipNote, 'Umbrella reward modal must note Accessories -> Glider menu');
+  const { getCachedBangasaPreviewUrl, renderBangasaPreviewDataUrl } = await import('../minigames/mg-character-3d.mjs');
+  assert.equal(typeof getCachedBangasaPreviewUrl, 'function');
+  assert.equal(await renderBangasaPreviewDataUrl(null), '', 'renderBangasaPreviewDataUrl must gracefully return empty string without WebGL renderer');
+
+  // Island reset modes: missions-only preserves achievements/artifacts/XP; full reset preserves graphics/audio
+  const { resetMinigameMissionsOnly, resetMinigameFull } = await import('../minigames/mg-storage.mjs');
+  const seedResetState = {
+    collectedRelics: ['north', 'east', 'west', 'south'],
+    courierDeliveries: ['courier-archive', 'courier-silk', 'courier-spice', 'courier-chart'],
+    festivalIntroSeen: true,
+    festivalFinaleSeen: true,
+    claimedQuests: ['quest-1', 'quest-6'],
+    claimedAchievements: ['ach-catapult', 'ach-curator'],
+    foundArtifacts: ['artifact-0', 'artifact-1'],
+    totalXp: 420,
+    sfxVolume: 0.75,
+    cameraSensitivity: 1.4,
+  };
+  const afterMissionsReset = resetMinigameMissionsOnly('reset-test-user', seedResetState);
+  assert.deepEqual(afterMissionsReset.collectedRelics, []);
+  assert.deepEqual(afterMissionsReset.courierDeliveries, []);
+  assert.equal(afterMissionsReset.festivalIntroSeen, false);
+  assert.deepEqual(afterMissionsReset.claimedAchievements, ['ach-catapult', 'ach-curator']);
+  assert.deepEqual(afterMissionsReset.foundArtifacts, ['artifact-0', 'artifact-1']);
+  assert.equal(afterMissionsReset.totalXp, 420);
+  assert.equal(afterMissionsReset.sfxVolume, 0.75);
+
+  const afterFullReset = resetMinigameFull('reset-test-user', seedResetState);
+  assert.deepEqual(afterFullReset.claimedAchievements, []);
+  assert.deepEqual(afterFullReset.foundArtifacts, []);
+  assert.equal(afterFullReset.totalXp, 0);
+  assert.equal(afterFullReset.sfxVolume, 0.75);
+  assert.equal(afterFullReset.cameraSensitivity, 1.4);
+
+  // Paket B: Locked accessories + 4 NPC 3-question cultural quizzes + progressive costumes + Gamelan achievement
+  const { getUnlockedCharacters, getUnlockedAccessories } = await import('../minigames/mg-storage.mjs');
+  const { ACCESSORY_QUIZZES, GAMELAN_INSTRUMENT_IDS, computeAchievementStates, buildStructuredNpcDialog: buildNpcB } = await import('../minigames/mg-quests.mjs');
+  const { renderTasksAchievementsModal, renderAccessoryQuizModal } = await import('../minigames/mg-modals-ext.mjs');
+
+  const freshB = normalizeMinigameState({});
+  assert.deepEqual(getUnlockedCharacters(freshB), ['explorer', 'nara'], 'Only explorer & nara start unlocked');
+  assert.deepEqual(getUnlockedAccessories(freshB), ['none'], 'All 4 wearable accessories start locked');
+  const withEastRelic = normalizeMinigameState({ collectedRelics: ['east'], accessoryQuizzes: ['sakura-hat'] });
+  assert.ok(getUnlockedCharacters(withEastRelic).includes('guardian'), 'East relic unlocks Penjaga Gerbang costume');
+  assert.ok(getUnlockedAccessories(withEastRelic).includes('sakura-hat'), 'Passing sakura-hat quiz unlocks Topi Kasa Sakura');
+  const hanaDoneDlg = buildNpcB('npc-tea-master', withEastRelic);
+  assert.match(hanaDoneDlg.greeting, /Terima kasih/i, 'Guardian dialog adapts after their island relic is restored');
+  assert.equal(hanaDoneDlg.accessoryQuiz?.accessoryId, 'sakura-hat');
+
+  for (const [accId, quiz] of Object.entries(ACCESSORY_QUIZZES)) {
+    assert.equal(quiz.questions.length, 3, `Quiz ${accId} must have 3 questions`);
+    for (const q of quiz.questions) {
+      assert.ok(q.q && q.qEn && q.fact && q.factEn, `Quiz ${accId} question must be bilingual`);
+      assert.ok(q.answer >= 0 && q.answer < q.options.length, `Quiz ${accId} answer index in bounds`);
+    }
+  }
+  const accTabHtml = renderTasksAchievementsModal(freshB, 'accessories');
+  assert.match(accTabHtml, /data-mg-track-accessory="caping"/, 'Tasks Accessories tab must offer route tracking for locked accessories');
+  const quizHtml = renderAccessoryQuizModal({ accessoryId: 'caping', qIdx: 0, answered: false }, freshB);
+  assert.match(quizHtml, /data-mg-acc-quiz-pick="0"/);
+  const gamelanDone = computeAchievementStates(normalizeMinigameState({ toyboxTouched: GAMELAN_INSTRUMENT_IDS })).find(a => a.id === 'ach-gamelan');
+  assert.equal(gamelanDone?.unlocked, true, 'Playing all 6 Gamelan instruments must unlock Penabuh Gamelan Nusantara achievement');
+
+  // 4 Relics: 1 airborne catapult relic + 3 walkable ground relics
+  assert.equal(FESTIVAL_RELIC_SPECS.length, 4);
+  const airSpec = FESTIVAL_RELIC_SPECS.find(r => r.mode === 'airborne');
+  assert.equal(airSpec?.id, 'north');
+  assert.ok(airSpec.y > 25 && airSpec.guideRings.length === 3 && airSpec.catchRadius >= 6);
+  for (const spec of FESTIVAL_RELIC_SPECS.filter(r => r.mode === 'ground')) {
+    const g = sampleIslandGround(spec.x, spec.z);
+    assert.equal(g.walkable, true, `Ground relic ${spec.id} at (${spec.x},${spec.z}) must be walkable`);
+  }
+
+  // 3D world relic airborne catch + altar storm scatter smoke test
+  const fakeScene = new THREE.Scene();
+  const pillars = createFestivalSealPillars(fakeScene, () => 2.0);
+  pillars.setStormPhase('calm', 0);
+  pillars.update(1.0);
+  pillars.setStormPhase('scatter', 0.65);
+  pillars.update(2.0);
+  pillars.setStormPhase('normal', 0);
+  pillars.sync({}, ['north']);
+
+  const storm = createStormEffects(fakeScene);
+  storm.setActive(true);
+  storm.triggerFlash();
+  storm.update(0.016, 1.0, { x: 0, y: 10, z: 12 });
+  storm.setActive(false);
+
+  const worldRelics = createFestivalWorldRelics(fakeScene, () => 2.0);
+  worldRelics.sync([], { north: true, east: false, west: false, south: false });
+  let caughtId = null;
+  worldRelics.update(0.5, { x: airSpec.x, y: airSpec.y, z: airSpec.z }, spec => { caughtId = spec.id; });
+  assert.equal(caughtId, 'north', 'Flying through airborne Dragon Lantern must trigger catch callback');
+
+  // Bilingual ID/EN voice option & face-to-face Nara staging
+  assert.equal(normalizeMinigameState({}).voiceLang, 'id');
+  assert.equal(normalizeMinigameState({ voiceLang: 'en' }).voiceLang, 'en');
+  assert.equal(normalizeMinigameState({ voiceLang: 'jp' }).voiceLang, 'id');
+  for (const shot of prologShots) {
+    assert.ok(shot.clipId?.endsWith('-id') && shot.clipIdEn?.endsWith('-en'), `Shot ${shot.clipId} must define ID & EN VoiceStudio clips`);
+    assert.ok(shot.line && shot.lineEn, `Shot ${shot.clipId} must define ID & EN lines`);
+    assert.ok(shot.sfx, `Shot ${shot.clipId} must trigger cutscene SFX`);
+  }
+  const naraShots = prologShots.filter(s => s.speaker === 'Nara');
+  assert.ok(naraShots.length >= 6 && naraShots.every(s => s.stageActors === 'nara-chat'), 'Every Nara dialog shot must stage player face-to-face in front of Nara');
+
+  // Unobstructed side two-shot camera check: camera never clips behind player's head
+  const { NARA_CHAT_STAGE } = await import('../minigames/mg-cutscene.mjs');
+  for (const shot of naraShots) {
+    for (const pos of [shot.fromPos, shot.toPos]) {
+      const distPlayer = Math.hypot(pos[0] - NARA_CHAT_STAGE.playerX, pos[2] - NARA_CHAT_STAGE.playerZ);
+      const distNara = Math.hypot(pos[0] - NARA_CHAT_STAGE.naraX, pos[2] - NARA_CHAT_STAGE.naraZ);
+      assert.ok(distPlayer >= 3.8 && distNara >= 3.8, `Cutscene shot ${shot.clipId} camera too close to actor (${distPlayer.toFixed(2)}m, ${distNara.toFixed(2)}m)`);
+    }
+  }
+
+  // Solid walkable roofs for all 6 Grand Halls when landing from above
+  const { isInsideGrandHall } = await import('../minigames/mg-world-3d.mjs');
+  for (const hall of GRAND_HALLS) {
+    const roofSample = sampleIslandGround(hall.x, hall.z, 14.0);
+    assert.equal(roofSample.walkable, true, `Roof of ${hall.id} must be walkable`);
+    assert.equal(roofSample.onRoof, true, `Landing on ${hall.id} from above must land onRoof`);
+    assert.ok(roofSample.height > hall.floorH + 8.5, `Roof height of ${hall.id} must sit high above interior floor`);
+    assert.equal(isInsideGrandHall(hall.x, hall.z, roofSample.height), null, `Standing on roof of ${hall.id} must not count as inside`);
+    const floorSample = sampleIslandGround(hall.x, hall.z, hall.floorH + 0.2);
+    assert.equal(floorSample.onRoof, undefined, `Walking inside ${hall.id} must stay on interior floor`);
+    assert.ok(Math.abs(floorSample.height - (hall.floorH + 0.14)) < 1e-6);
+  }
+
+  // Bridge-routed 18-star guiding highway across islands (e.g. South Harbor Courier -> East Japan Tea House)
+  const crossRoute = buildStarRouteWaypoints(22, 92, 88, 0);
+  assert.ok(crossRoute.some(([x, z]) => x === 0 && z === 48), 'Cross-island route must enter South Bridge outer portal');
+  assert.ok(crossRoute.some(([x, z]) => x === 0 && z === 17), 'Cross-island route must exit South Bridge inner portal');
+  assert.ok(crossRoute.some(([x, z]) => x === 17 && z === 0), 'Cross-island route must enter East Bridge inner portal');
+  assert.ok(crossRoute.some(([x, z]) => x === 48 && z === 0), 'Cross-island route must exit East Bridge outer portal');
+
+  const onBridgeRoute = buildStarRouteWaypoints(0, 36, 88, 0);
+  assert.equal(onBridgeRoute.some(([x, z]) => x === 0 && z === 48), false, 'Player already mid-bridge must not backtrack to outer portal');
+  assert.ok(onBridgeRoute.some(([x, z]) => x === 0 && z === 17), 'Player mid-bridge must route forward to inner portal');
+
+  const beacon = createQuestWaypointBeacon(fakeScene, sampleIslandGround);
+  beacon.setTarget(88, 0, 0x6be8b8);
+  beacon.update(1.25, { x: 22, y: 2.0, z: 92 });
+  const trailObj = fakeScene.getObjectByName('QuestGuidingStarTrail');
+  assert.ok(trailObj && trailObj.visible === true && trailObj.children.length === 18, 'Guiding road chevron trail must allocate 18 markers');
+  const visibleMarkers = trailObj.children.filter(c => c.visible);
+  assert.ok(visibleMarkers.length >= 12, 'Long cross-island route must show stationary directional markers along road');
+  assert.ok(visibleMarkers.every(c => Number.isFinite(c.position.y) && c.position.y > 1.5), 'Markers must hug road & bridge surfaces cleanly');
+  // Verify same-island Indonesia road routing stays on paved avenue (0, 62) -> (0, 92) -> (11, 92) instead of cutting through hall wall
+  const southRoadRoute = buildStarRouteWaypoints(0, 62, 22, 92);
+  assert.ok(southRoadRoute.some(([x, z]) => x === 0 && z === 92), 'South island route must follow paved main avenue to Captain Hall turnoff');
+  assert.ok(southRoadRoute.some(([x, z]) => x === 11 && z === 92), 'South island route must end at Captain Hall front porch instead of wall');
+  // Verify cutscene mode hides waypoint beam & road chevrons cleanly (no bright beams over Nara)
+  beacon.setCutsceneHidden(true);
+  beacon.update(1.5, { x: 22, y: 2.0, z: 92 });
+  assert.equal(fakeScene.getObjectByName('QuestWaypointBeacon')?.visible, false);
+  assert.equal(trailObj.visible, false);
+  beacon.setCutsceneHidden(false);
+  beacon.clear();
+  assert.equal(trailObj.visible, false);
+
+  // Linear 1-direction courier progression (auto-next 1 -> 2 -> 3 -> 4)
+  const { getNextCourierMission, renderCourierModal } = await import('../minigames/mg-modals-ext.mjs');
+  const firstStep = getNextCourierMission(normalizeMinigameState({}));
+  assert.equal(firstStep.mission.id, COURIER_MISSIONS[0].id);
+  assert.equal(firstStep.stageIndex, 0);
+  const secondStep = getNextCourierMission(normalizeMinigameState({ courierDeliveries: [COURIER_MISSIONS[0].id] }));
+  assert.equal(secondStep.mission.id, COURIER_MISSIONS[1].id);
+  assert.equal(secondStep.stageIndex, 1);
+  const courierHtml = renderCourierModal(normalizeMinigameState({}), null);
+  assert.match(courierHtml, /Ambil Paket &amp; Mulai Antar/);
+  assert.equal((courierHtml.match(/data-mg-start-courier=/g) || []).length, 1, 'Linear courier modal must expose a single direct CTA');
+  const activeCourierHtml = renderCourierModal(normalizeMinigameState({}), COURIER_MISSIONS[0]);
+  assert.match(activeCourierHtml, /data-mg-cancel-courier/, 'Active courier modal must allow canceling delivery');
+
+  // QA Audit regressions: factual sakura spring fix, bilingual 4-question India quiz unlocks West relic, no raw coords in quests/NPCs
+  const japanScope = TELESCOPE_TARGETS.find(t => t.id === 'scope-east');
+  assert.match(japanScope?.fact || '', /musim semi/i, 'Sakura blossoms must accurately say musim semi (spring), not musim gugur');
+  assert.equal(/musim gugur/i.test(japanScope?.fact || ''), false);
+  assert.equal(checkRelicChallengeUnlocks({ indiaQuizPassed: false }).west, false, 'West India relic seal must stay locked before passing India quiz');
+  assert.equal(checkRelicChallengeUnlocks({ indiaQuizPassed: true }).west, true, 'Passing the 4-question bilingual India quiz must unlock India relic seal');
+  const { MAIN_QUESTS } = await import('../minigames/mg-quests.mjs');
+  for (const q of MAIN_QUESTS) {
+    assert.equal(/\(-?\d+,\s*-?\d+\)/.test(`${q.objective} ${q.where}`), false, `Quest ${q.id} must not expose raw coordinates to players`);
+  }
+  const { buildStructuredNpcDialog: buildNpcForAudit } = await import('../minigames/mg-quests.mjs');
+  const tenzinDlg = buildNpcForAudit('npc-north-keeper', normalizeMinigameState({}));
+  assert.equal(tenzinDlg.actionKey, 'track-north-catapult', 'Tenzin action must directly track North Catapult & Dragon Lantern');
+  assert.equal(/\(-?\d+,\s*-?\d+\)/.test(tenzinDlg.greeting), false, 'Tenzin greeting must not expose raw coordinates');
+
+  // 16 Iconic Landmark Heritage Plaques (4 per nation island, walkable, bilingual modal, historian achievement)
+  const { LANDMARK_LORE } = await import('../minigames/mg-games-data.mjs');
+  const { createLandmarkPlaques } = await import('../minigames/mg-world-extras.mjs');
+  const { renderLandmarkLoreModal } = await import('../minigames/mg-modals-ext.mjs');
+  const { computeAchievementStates: computeAchForLore } = await import('../minigames/mg-quests.mjs');
+  assert.equal(LANDMARK_LORE.length, 16, 'Must define 16 landmark history plaques (4 per nation island)');
+  const loreByCountry = new Map();
+  for (const lore of LANDMARK_LORE) {
+    loreByCountry.set(lore.country, (loreByCountry.get(lore.country) || 0) + 1);
+    assert.ok(lore.name && lore.nameEn && lore.summary.length > 40 && lore.summaryEn.length > 40, `Incomplete bilingual summary for ${lore.id}`);
+    assert.equal(lore.facts.length, 3, `Expected 3 ID facts for ${lore.id}`);
+    assert.equal(lore.factsEn.length, 3, `Expected 3 EN facts for ${lore.id}`);
+    const ground = sampleIslandGround(lore.x, lore.z);
+    assert.equal(ground.walkable, true, `Heritage plaque ${lore.id} at (${lore.x}, ${lore.z}) must sit on walkable ground`);
+  }
+  for (const country of ['Indonesia', 'Jepang', 'Tiongkok', 'India']) {
+    assert.equal(loreByCountry.get(country), 4, `${country} must have 4 iconic landmark plaques`);
+  }
+  const plaqueBundle = createLandmarkPlaques(fakeScene, (x, z) => sampleIslandGround(x, z).height, LANDMARK_LORE);
+  assert.equal(plaqueBundle.items.length, 16);
+  assert.ok(plaqueBundle.items.every(p => p.kind === 'landmark-lore' && typeof p.cameraPose === 'function'));
+  plaqueBundle.syncRead([LANDMARK_LORE[0].id]);
+  assert.equal(plaqueBundle.items[0].isRead(), true);
+  assert.equal(plaqueBundle.items[1].isRead(), false);
+  const sampleLoreHtml = renderLandmarkLoreModal({ loreId: 'lore-borobudur', firstTime: true }, normalizeMinigameState({ readLandmarks: ['lore-borobudur'] }));
+  assert.match(sampleLoreHtml, /Stupa Candi Borobudur/);
+  assert.match(sampleLoreHtml, /\+15 XP/);
+  assert.match(sampleLoreHtml, /Total 1\/16/);
+  const histLocked = computeAchForLore(normalizeMinigameState({ readLandmarks: LANDMARK_LORE.slice(0, 7).map(x => x.id) })).find(a => a.id === 'ach-historian');
+  const histUnlocked = computeAchForLore(normalizeMinigameState({ readLandmarks: LANDMARK_LORE.slice(0, 8).map(x => x.id) })).find(a => a.id === 'ach-historian');
+  assert.equal(histLocked?.unlocked, false);
+  assert.equal(histUnlocked?.unlocked, true);
+
+  // Reset confirmation dialog guard: must use getUserId() (never undefined getUser/onProgressChange) and open confirm-reset warning modal first
+  const mgSrc = await readFile(new URL('../dashboard-minigame.mjs', import.meta.url), 'utf8');
+  assert.equal(/\bgetUser\s*\(/.test(mgSrc), false, 'dashboard-minigame.mjs must not call undefined getUser()');
+  assert.equal(/\bonProgressChange\b/.test(mgSrc), false, 'dashboard-minigame.mjs must not call undefined onProgressChange');
+  assert.match(mgSrc, /data-mg-ask-reset="missions"/);
+  assert.match(mgSrc, /data-mg-ask-reset="all"/);
+  assert.match(mgSrc, /activeModal\.type === 'confirm-reset'/);
+  assert.match(mgSrc, /data-mg-cancel-reset/);
+  assert.match(mgSrc, /btn\.matches\('\[data-mg-do-reset\]'\)/);
+
+  // Indoor furniture, museum exhibit pedestals/board, and heritage plaque solid colliders
+  const { createMuseumExhibits } = await import('../minigames/mg-world-extras.mjs');
+  let museumCircles = 0;
+  let museumBoxes = 0;
+  const mockCols = {
+    addCircle: () => { museumCircles += 1; },
+    addBox: () => { museumBoxes += 1; },
+  };
+  createMuseumExhibits(fakeScene, GRAND_HALLS[0], [], mockCols);
+  assert.equal(museumCircles, 15, 'All 15 museum pedestals inside Balai Agung must have solid circle colliders');
+  assert.equal(museumBoxes, 1, 'Daily Mission Notice Board inside Balai Agung must have a solid box collider');
+  let plaqueCircles = 0;
+  createLandmarkPlaques(fakeScene, (x, z) => sampleIslandGround(x, z).height, LANDMARK_LORE, { addCircle: () => { plaqueCircles += 1; } });
+  assert.equal(plaqueCircles, 16, 'All 16 Heritage Plaques must register solid circle colliders');
+  const worldSrc = await readFile(new URL('../minigames/mg-world-3d.mjs', import.meta.url), 'utf8');
+  for (const hall of GRAND_HALLS) {
+    assert.ok(worldSrc.includes(`hall.id === '${hall.id}'`), `Expected indoor furniture colliders branch for ${hall.id}`);
+  }
+
+  // No auto-tracking bonus lanterns after main story ends + no floating Spark Glide Run bridge stars
+  const { getActiveQuest: getActiveQuestForPost } = await import('../minigames/mg-quests.mjs');
+  const { createSparkGlideRun: createSparkCheck } = await import('../minigames/mg-world-extras.mjs');
+  const finishedMainSt = normalizeMinigameState({
+    collectedRelics: ['north', 'east', 'west', 'south'],
+    festivalFinaleSeen: true,
+    litLanterns: ['lantern-0'],
+  });
+  assert.equal(getActiveQuestForPost(finishedMainSt), null, 'After 4 Relics + Finale, optional bonus lantern quest must NOT auto-track');
+  const explicitBonusSt = normalizeMinigameState({
+    collectedRelics: ['north', 'east', 'west', 'south'],
+    festivalFinaleSeen: true,
+    trackedQuestId: 'quest-2',
+  });
+  assert.equal(getActiveQuestForPost(explicitBonusSt)?.id, 'quest-2', 'Explicitly tracking bonus lantern quest must still work');
+  const sparkCheck = createSparkCheck(fakeScene, (x, z) => sampleIslandGround(x, z).height);
+  sparkCheck.update(0.016, 1.0, { x: 0, y: 2, z: -24 }, null);
+  assert.equal(sparkCheck.mesh.visible, false, 'Floating bridge Spark Glide Run stars must remain hidden');
+
+  // Verify all 16 landmark photos exist, modal renders figure, zero plaques/cameras clip into any of the 6 Grand Halls, campfire seats & back-waist lantern
+  const { toHallLocal } = await import('../minigames/mg-world-3d.mjs');
+  for (const lore of LANDMARK_LORE) {
+    assert.match(lore.image || '', /^\/landing\/media\/minigame\/lore\/lore-[a-z0-9-]+\.png$/);
+    const imgName = lore.image.split('/').pop();
+    const imgStat = await stat(new URL(`../media/minigame/lore/${imgName}`, import.meta.url));
+    assert.ok(imgStat.size > 5000, `Landmark photo missing or too small: ${imgName}`);
+    for (const h of GRAND_HALLS) {
+      const hw = h.width * 0.5 + 1.8;
+      const hd = h.depth * 0.5 + 1.8;
+      const pLoc = toHallLocal(h, lore.x, lore.z);
+      const cLoc = toHallLocal(h, lore.camPos[0], lore.camPos[2]);
+      assert.equal(Math.abs(pLoc.lx) < hw && Math.abs(pLoc.lz) < hd, false, `Plaque ${lore.id} must not overlap hall ${h.id}`);
+      assert.equal(Math.abs(cLoc.lx) < hw && Math.abs(cLoc.lz) < hd, false, `Camera for ${lore.id} must not sit inside hall ${h.id}`);
+    }
+  }
+  assert.match(sampleLoreHtml, /<figure class="mg-lore-figure">/, 'Landmark modal must display real photo figure');
+  assert.match(sampleLoreHtml, /\/landing\/media\/minigame\/lore\/lore-borobudur\.png/);
+  assert.match(worldSrc, /id: `seat-campfire-\$\{idx \+ 1\}`/, 'Indonesia campfire log benches must be registered as sittable seats');
+  const charSrc = await readFile(new URL('../minigames/mg-character-3d.mjs', import.meta.url), 'utf8');
+  assert.match(charSrc, /goldLantern\.position\.set\(0,\s*0\.04,\s*0\.34\)/, 'Golden Belt Lantern must sit on the front waist to avoid arm clipping');
+  const sitPoseBlock = charSrc.match(/function applySeatedChillPose[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(sitPoseBlock.length > 50, 'applySeatedChillPose must exist in mg-character-3d.mjs');
+  assert.equal(/\.rotation\.[xyz]\s*\+=/.test(sitPoseBlock), false, 'applySeatedChillPose must use absolute .rotation.set() so seated avatar never spins');
+
+  // China North Catapult route avoids Jing'an Temple (34, -84), relic showcase stays visible during cutscene, indoor kitchen camera stays indoors, bilingual India quiz
+  const chinaCatRoute = buildStarRouteWaypoints(0, -58, 38, -110);
+  for (let i = 0; i < chinaCatRoute.length - 1; i++) {
+    const [x1, z1] = chinaCatRoute[i];
+    const [x2, z2] = chinaCatRoute[i + 1];
+    for (let s = 0; s <= 10; s++) {
+      const t = s / 10;
+      const sx = x1 + (x2 - x1) * t;
+      const sz = z1 + (z2 - z1) * t;
+      assert.equal(Math.abs(sx - 34) < 9.0 && Math.abs(sz - (-84)) < 9.0, false, `China catapult route point (${sx.toFixed(1)}, ${sz.toFixed(1)}) must not cut through Jing'an Temple`);
+    }
+  }
+  const relicBundle = createFestivalWorldRelics(fakeScene, (x, z) => sampleIslandGround(x, z).height);
+  const eastRelic = relicBundle.items.find(r => r.relicId === 'east');
+  relicBundle.sync(['east'], { east: true });
+  assert.equal(eastRelic.group.visible, false, 'Collected relic should hide after cutscene');
+  relicBundle.setShowcaseRelic('east');
+  assert.equal(eastRelic.group.visible, true, 'Collected relic must remain visible & shining while its discovery cutscene plays');
+  relicBundle.setShowcaseRelic(null);
+  assert.equal(eastRelic.group.visible, false, 'Collected relic must hide cleanly once discovery cutscene finishes');
+  const { INDIA_RELIC_QUIZ } = await import('../minigames/mg-quests.mjs');
+  const { renderIndiaRelicQuizModal } = await import('../minigames/mg-modals-ext.mjs');
+  assert.equal(INDIA_RELIC_QUIZ.questions.length, 4, 'India Relic Quiz must define 4 bilingual questions');
+  for (const iq of INDIA_RELIC_QUIZ.questions) {
+    assert.ok(iq.q && iq.qEn && iq.options.length === 4 && iq.optionsEn.length === 4 && iq.fact && iq.factEn);
+  }
+  assert.match(renderIndiaRelicQuizModal({ qIdx: 0 }, normalizeMinigameState({})), /Kuis Budaya &amp; Sejarah India/);
+  assert.match(mgSrc, /item\.id === 'interior-culinary-house' \? null : world\?\.kitchenStall\?\.cameraPose/);
+  const { resolveHallIndoorGuide } = await import('../minigames/mg-world-extras.mjs');
+  assert.equal(resolveHallIndoorGuide(-125.8, 0)?.id, 'observatory-house');
+  assert.equal(resolveHallIndoorGuide(88, 0)?.id, 'sakura-house');
+  assert.equal(resolveHallIndoorGuide(22, 92)?.id, 'harbor-house');
+  assert.equal(resolveHallIndoorGuide(-94, 22), null, 'Outdoor relics must not trigger indoor hall guide');
+  const indoorScene = new THREE.Scene();
+  const indoorBeacon = createQuestWaypointBeacon(indoorScene, sampleIslandGround);
+  indoorBeacon.setTarget(-125.8, 0, 0xf09a44);
+  indoorBeacon.update(1.0, { x: -78, y: 2.4, z: 0 });
+  assert.equal(indoorBeacon.isIndoorGuideActive(), false, 'Approaching from afar keeps glowing doorway circle outside');
+  assert.equal(indoorScene.getObjectByName('QuestWaypointBeacon')?.position.x, -114);
+  indoorBeacon.update(1.2, { x: -114, y: 2.5, z: 0 });
+  assert.equal(indoorBeacon.isIndoorGuideActive(), true, 'Reaching glowing doorway circle must switch immediately to indoor floor arrows');
+  assert.equal(indoorScene.getObjectByName('QuestWaypointBeacon')?.position.x, -123.5);
+  const indoorArrows = indoorScene.getObjectByName('QuestGuidingStarTrail')?.children.filter(c => c.visible) || [];
+  assert.ok(indoorArrows.length >= 3, `Expected >= 3 glowing indoor floor arrows guiding to book desk, got ${indoorArrows.length}`);
+  assert.ok(indoorArrows.every(a => a.position.x < -114 && a.position.x > -124 && Math.abs(a.position.z) < 0.2), 'Indoor floor arrows must run straight through doorway onto carpet toward book desk');
+  indoorBeacon.update(1.4, { x: -123.2, y: 2.64, z: 0 });
+  assert.equal(indoorScene.getObjectByName('QuestGuidingStarTrail')?.visible, false, 'Indoor floor arrows hide once player reaches book desk');
+  indoorBeacon.update(1.6, { x: -100, y: 2.4, z: 0 });
+  assert.equal(indoorBeacon.isIndoorGuideActive(), false, 'Walking far back outside restores doorway beam');
+  assert.match(worldSrc, /ObservatoryQuizBook/, 'Observatory central table must display 3D open quiz book prop');
+  // Cutscene keeps player physics/gravity & animation alive (no mid-air freeze) while blocking WASD & leaving cutscene camera untouched
+  assert.match(mgSrc, /controller\.step\(dt,\s*elapsed,\s*\{\s*skipCamera:\s*true\s*\}\)/, 'Cutscene tick must step controller physics/anim with skipCamera:true');
+  assert.match(charSrc, /function step\(dt,\s*elapsed,\s*\{\s*skipCamera = false\s*\} = \{\}\)/);
+  assert.match(charSrc, /if \(skipCamera\) return;/);
+  const { createThirdPersonController } = await import('../minigames/mg-character-3d.mjs');
+  const mockAvatar = {
+    root: new THREE.Group(),
+    parts: { shadowDisc: new THREE.Mesh() },
+    updateAnim() {},
+    setSeated() {},
+    getGlider: () => 'kite-glider',
+  };
+  const mockCam = new THREE.PerspectiveCamera();
+  mockCam.position.set(12, 9, 25);
+  const cutCtrl = createThirdPersonController({
+    avatar: mockAvatar,
+    camera: mockCam,
+    sampleGround: () => ({ walkable: true, height: 2.0 }),
+    reducedMotion: false,
+  });
+  cutCtrl.teleport(-94, 22);
+  cutCtrl.triggerJump();
+  cutCtrl.step(0.05, 0.05, { skipCamera: true });
+  assert.ok(cutCtrl.pos.y > 2.1, 'Jumping character rises into air');
+  for (let s = 0; s < 35; s++) cutCtrl.step(0.04, 0.1 + s * 0.04, { skipCamera: true });
+  assert.equal(cutCtrl.isGrounded(), true, 'Mid-air player must smoothly fall and land during cutscene instead of freezing in air');
+  assert.ok(Math.abs(cutCtrl.pos.y - 2.0) < 0.05);
+  assert.deepEqual([mockCam.position.x, mockCam.position.y, mockCam.position.z], [12, 9, 25], 'skipCamera:true must not overwrite cutscene camera');
+  // Indonesia Courier dialogue-first flow: talk to Captain Bima outside -> indoor floor arrows lead to package table inside Captain Hall
+  assert.equal(normalizeMinigameState({}).courierBriefed, false);
+  assert.equal(normalizeMinigameState({ courierBriefed: true }).courierBriefed, true);
+  assert.equal(resetMinigameMissionsOnly('reset-courier-user', { courierBriefed: true }).courierBriefed, false);
+  const bimaStartDlg = buildNpcForAudit('npc-harbor-captain', normalizeMinigameState({}));
+  assert.equal(bimaStartDlg.actionKey, 'start-courier-briefing', 'Captain Bima must brief player and direct them inside Captain Hall');
+  assert.match(bimaStartDlg.greeting, /dalam Rumah Nakhoda/i);
+  const bimaMidDlg = buildNpcForAudit('npc-harbor-captain', normalizeMinigameState({ courierBriefed: true, courierDeliveries: ['courier-archive'] }));
+  assert.match(bimaMidDlg.greeting, /1\/4.*Rute 2/i);
+  assert.match(mgSrc, /action === 'start-courier-briefing'/);
+  assert.match(mgSrc, /st\.courierBriefed = true/);
+  assert.match(worldSrc, /HarborCourierParcel/, 'Captain Hall table must display 3D wrapped courier parcel prop');
+  // Swim-under-bridge clearance: bridge rails respect minY so swimmers pass freely under bridge arches while walking on top stays solid
+  const bridgeTop = sampleIslandGround(0, 34, 3.2);
+  assert.equal(bridgeTop.walkable, true, 'Walking on top of bridge deck must remain walkable');
+  assert.ok(bridgeTop.height > 2.5, 'Bridge deck arch sits well above canal water');
+  const underBridge = sampleIslandGround(0, 34, -0.24);
+  assert.equal(underBridge.walkable, false, 'Swimming under bridge arch must stay in canal water instead of snapping onto deck');
+  assert.ok(underBridge.ceilingY > 2.0, 'Under-bridge sample exposes underside ceilingY');
+  assert.match(worldSrc, /pos\.y < c\.minY/, 'Collider world must respect minY so overhead bridge rails do not block swimmers');
+  assert.match(worldSrc, /colliders\.addBox\([\s\S]*?railMinY\)/, 'Bridge side rail colliders must elevate above canal water with railMinY');
+  const gwCenter = sampleIslandGround(-94, 34);
+  assert.equal(gwCenter.walkable, true, 'Gateway of India central archway must be walkable');
+  assert.match(worldSrc, /colliders\.addBox\(-97\.15,\s*34,/, 'Gateway of India must split into 4 pier colliders leaving all 3 archways open');
+  assert.match(worldSrc, /Asia3D_JantarMantarMonument/, 'Pulau India must include the 3D Jantar Mantar sundial observatory monument');
+
+  // Full English mode integration for 3D minigame UI, dialogues, HUD, compass, & 2D map
+  const { applyLocale, registerTranslationLayer, translateString } = await import('../i18n.mjs');
+  const { MG_REGEX_EN, MG_TEXT_EN } = await import('../minigames/mg-i18n-en.mjs');
+  const { computeCompassState } = await import('../dashboard-minigame.mjs');
+  const { buildStructuredNpcDialog } = await import('../minigames/mg-quests.mjs');
+  registerTranslationLayer(MG_TEXT_EN, MG_REGEX_EN);
+  try {
+    applyLocale('en', { persist: false });
+    assert.equal(translateString('Pulau Indonesia · Dermaga Nusantara', 'en'), 'Indonesia Island · Nusantara Harbor');
+    assert.equal(translateString('Ambil Paket & Mulai Antar', 'en'), 'Take Package & Depart');
+    assert.equal(translateString('2/4 Pusaka · Pilih Pulau', 'en'), '2/4 Relics · Pick an Island');
+    assert.equal(translateString('Paket "Peti Rempah Maluku" diambil! Ikuti panah jalan bercahaya menuju Pulau India · Rumah Jamuan & Bazar!', 'en'), 'Package "Maluku Spice Crate" picked up! Follow the glowing road arrows to India Island · Banquet Hall & Bazaar!');
+    const { createFestivalSfxEngine } = await import('../minigames/mg-sfx.mjs');
+    const sfxTest = createFestivalSfxEngine();
+    for (const fnName of [
+      'unlock', 'playStep', 'playSprintStart', 'playJump', 'playLand', 'playGlideOpen', 'playGlideClose',
+      'setGlidingWind', 'playSplash', 'playSwimStroke', 'playCatapult',
+      'playGong', 'playBedug', 'playGambang', 'playSaron', 'playKendang', 'playBonang', 'playKenong',
+      'playTempleBell', 'playWindChime', 'playCatChime',
+      'playDoorEnter', 'playMapOpen', 'playCameraShutter', 'playWrong', 'playSeatSit', 'playArtifactPickup',
+    ]) {
+      assert.equal(typeof sfxTest[fnName], 'function', `SFX engine must expose ${fnName}`);
+      sfxTest[fnName]();
+    }
+    const { TOYBOX_MESSAGES } = await import('../minigames/mg-games-data.mjs');
+    for (const id of ['toy-gong', 'toy-gambang', 'toy-saron', 'toy-kendang', 'toy-bonang', 'toy-kenong', 'toy-bedug', 'toy-bell', 'toy-chime']) {
+      assert.ok(TOYBOX_MESSAGES[id], `TOYBOX_MESSAGES must include ${id}`);
+    }
+    const naraDialog = buildStructuredNpcDialog('npc-nara', normalizeMinigameState({}));
+    assert.match(translateString(naraDialog.greeting, 'en'), /4-Relic hunt/i);
+    assert.match(translateString(naraDialog.role, 'en'), /Plaza/i);
+    for (const [k, v] of Object.entries(MG_TEXT_EN)) {
+      assert.ok(k.length > 0 && typeof v === 'string' && v.trim().length > 0, `Empty MG_TEXT_EN entry for ${k}`);
+    }
+    const enCompass = computeCompassState({ camYaw: 0, playerPos: { x: 0, z: 0 }, target: { x: 0, z: -50 } });
+    assert.equal(enCompass.dirShort, 'N', 'Compass short direction must switch to N in English mode');
+  } finally {
+    applyLocale('id', { persist: false });
+  }
+
+  const manifestRaw = await readFile(new URL('../media/minigame/voices/cutscene-manifest.json', import.meta.url), 'utf8');
+  const manifestSet = new Set(JSON.parse(manifestRaw).clips || []);
+  for (const script of Object.values(CUTSCENE_SCRIPTS)) {
+    for (const shot of script.shots) {
+      for (const cid of [shot.clipId, shot.clipIdEn]) {
+        assert.ok(manifestSet.has(cid), `Manifest missing ${cid}`);
+        const stFile = await stat(new URL(`../media/minigame/voices/${cid}.mp3`, import.meta.url));
+        assert.ok(stFile.size > 4000, `VoiceStudio MP3 too small or missing: ${cid}.mp3`);
+      }
+      for (const ch of (shot.choices || [])) {
+        for (const rcid of [ch.replyClip, ch.replyClipEn]) {
+          assert.ok(manifestSet.has(rcid), `Manifest missing choice reply ${rcid}`);
+          const stFile = await stat(new URL(`../media/minigame/voices/${rcid}.mp3`, import.meta.url));
+          assert.ok(stFile.size > 4000, `VoiceStudio choice MP3 too small or missing: ${rcid}.mp3`);
+        }
+      }
+    }
   }
 });

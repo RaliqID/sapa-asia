@@ -45,3 +45,7 @@ CATATAN-PERUBAHAN.md
 assets/blender/kaykit/
 assets/blender/asia3d/
 *.blend1
+
+# Local 3D culling & performance test lab
+landing/uji-3d.html
+landing/minigames/mg-culling-lab.mjs
