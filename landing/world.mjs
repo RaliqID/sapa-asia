@@ -934,7 +934,40 @@ function startStory() {
   };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); void showFallback(); }, { signal });
   window.addEventListener('pagehide', e => { if (!e.persisted) { listeners.abort(); releaseScene(); } }, { signal });
-  void mountStoryWorldScene({ story, stage, canvas, poster, status, interaction, schedule, showFallback, state, signal });
+  const bootWorldScene = () => {
+    void mountStoryWorldScene({ story, stage, canvas, poster, status, interaction, schedule, showFallback, state, signal });
+  };
+  const hashId = location.hash ? location.hash.slice(1) : '';
+  const hashTarget = hashId && !['panorama', 'permukaan', 'tujuan', 'world-story'].includes(hashId)
+    ? document.getElementById(hashId)
+    : null;
+  const deferForBelowFold = Boolean(
+    (hashTarget && hashTarget.getBoundingClientRect().top > story.getBoundingClientRect().bottom - 80)
+    || story.getBoundingClientRect().bottom < -400,
+  );
+  if (!deferForBelowFold || typeof IntersectionObserver === 'undefined') {
+    bootWorldScene();
+  } else {
+    const attachStoryObserver = () => {
+      if (signal.aborted) return;
+      if (story.getBoundingClientRect().bottom >= -200) {
+        bootWorldScene();
+        return;
+      }
+      const storyObserver = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        storyObserver.disconnect();
+        bootWorldScene();
+      }, { rootMargin: '420px 0px' });
+      storyObserver.observe(story);
+      signal.addEventListener('abort', () => storyObserver.disconnect(), { once: true });
+    };
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(attachStoryObserver);
+    } else {
+      window.addEventListener('load', () => requestAnimationFrame(attachStoryObserver), { once: true, signal });
+    }
+  }
 }
 
 if (typeof document !== 'undefined') startStory();

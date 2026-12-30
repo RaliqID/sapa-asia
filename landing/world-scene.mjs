@@ -1,7 +1,7 @@
 import {
-  ACESFilmicToneMapping, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
+  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
   Float32BufferAttribute, Fog, Group, HemisphereLight, LineBasicMaterial, LineSegments,
-  MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
+  MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
   Raycaster, RingGeometry, Scene, ShapeUtils, SphereGeometry, SRGBColorSpace, Texture,
   Vector2, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
@@ -9,6 +9,10 @@ import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
 import { createSoftCloudBank } from './world-clouds-soft.mjs';
 import { createLivingEcosystem } from './world-ecosystem.mjs';
+import {
+  applyAsiaRealismTerrainShader, applyCoastalPlinthShader, buildAsiaSkyEnvironment,
+  createSculptedHeightSampler, subdivideAndSculptLandGeometry,
+} from './world-terrain-realism.mjs';
 import { createHolidaySanta3D } from './holiday-santa-3d.mjs';
 import { createHolidaySnow3D } from './holiday-snow-3d.mjs';
 import { createCelestialSystem3D } from './world-celestial-3d.mjs';
@@ -213,11 +217,43 @@ function terrainGeometry(islands, modelHeight, elevation, elevationBounds) {
     appendLand(land, rings, terrainCaps[islandIndex], modelHeight, elevation, elevationBounds);
     appendCliff(rock, rings, depth, modelHeight);
   }
+  const baseLand = bufferGeometry(land);
+  const pickLand = new BufferGeometry();
+  pickLand.setAttribute('position', new Float32BufferAttribute(new Float32Array(baseLand.getAttribute('position').array), 3));
+  pickLand.setIndex(new BufferAttribute(baseLand.index.array.slice(), 1));
+  pickLand.boundingSphere = baseLand.boundingSphere.clone();
   return {
-    land: bufferGeometry(land),
+    land: subdivideAndSculptLandGeometry(baseLand, {
+      modelHeight, elevationBounds, passes: 2,
+    }),
+    pickLand,
     rock: bufferGeometry(rock),
     bounds: shapeBounds(ringsList.flat(2)),
   };
+}
+
+function cloneCachedTerrain(cached) {
+  const land = new BufferGeometry();
+  land.setAttribute('position', new Float32BufferAttribute(cached.landPos, 3));
+  land.setAttribute('uv', new Float32BufferAttribute(cached.landUv, 2));
+  land.setAttribute('normal', new Float32BufferAttribute(cached.landNorm, 3));
+  land.setIndex(new BufferAttribute(cached.landIdx, 1));
+  land.boundingSphere = cached.landSphere.clone();
+
+  const pickLand = new BufferGeometry();
+  pickLand.setAttribute('position', new Float32BufferAttribute(cached.pickPos, 3));
+  pickLand.setIndex(new BufferAttribute(cached.pickIdx, 1));
+  pickLand.boundingSphere = cached.pickSphere.clone();
+
+  const rock = new BufferGeometry();
+  rock.setAttribute('position', new Float32BufferAttribute(cached.rockPos, 3));
+  rock.setAttribute('uv', new Float32BufferAttribute(cached.rockUv, 2));
+  rock.setAttribute('color', new Float32BufferAttribute(cached.rockCol, 3));
+  rock.setAttribute('normal', new Float32BufferAttribute(cached.rockNorm, 3));
+  rock.setIndex(new BufferAttribute(cached.rockIdx, 1));
+  rock.boundingSphere = cached.rockSphere.clone();
+
+  return { land, pickLand, rock, bounds: cached.bounds };
 }
 
 function drapedCountryOutline(rings, sampleSurface, lift = 0.032, stepSize = 0.072) {
@@ -288,126 +324,6 @@ function cameraStops(bounds) {
   ];
 }
 
-function applyPlinthDetailShader(material) {
-  material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vPlinthPos;`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-vPlinthPos = position;`);
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vPlinthPos;
-float pHash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float pNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(pHash(i), pHash(i + vec2(1.0, 0.0)), u.x),
-    mix(pHash(i + vec2(0.0, 1.0)), pHash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-{
-  float band = pNoise(vec2((vPlinthPos.x + vPlinthPos.z) * 1.4, vPlinthPos.y * 26.0));
-  float stoneShift = (band - 0.5) * 0.032;
-  diffuseColor.rgb = clamp(diffuseColor.rgb + vec3(stoneShift, stoneShift * 0.97, stoneShift * 0.90), 0.0, 1.0);
-}`);
-  };
-  material.customProgramCacheKey = () => 'sapa-asia-plinth-detail-v1';
-}
-
-function applyContinentSnowShader(material) {
-  material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vSnowPos;
-varying vec3 vSnowNormal;
-float svHash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float svNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(svHash(i), svHash(i + vec2(1.0, 0.0)), u.x),
-    mix(svHash(i + vec2(0.0, 1.0)), svHash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-vSnowPos = position;
-vSnowNormal = normalize(normal);
-{
-  float svBroad = svNoise(position.xz * 0.48 + vec2(3.1, -1.4)) * 0.62
-    + svNoise(position.xz * 1.25 + vec2(-2.2, 4.7)) * 0.38;
-  float svElev = smoothstep(0.56, 1.05, position.y);
-  float svNorth = smoothstep(-3.8, -6.8, position.z) * smoothstep(0.42, 0.78, svBroad);
-  float svSlope = smoothstep(0.48, 0.88, vSnowNormal.y);
-  float svDepth = clamp(max(svElev, svNorth * 0.85), 0.0, 1.0);
-  svDepth = smoothstep(0.32, 0.82, svDepth) * svSlope;
-  float svCoastGuard = smoothstep(0.165, 0.22, position.y);
-  transformed.y += svDepth * (0.015 + 0.045 * svCoastGuard);
-}`);
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vSnowPos;
-varying vec3 vSnowNormal;
-float sHash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float sNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(sHash(i), sHash(i + vec2(1.0, 0.0)), u.x),
-    mix(sHash(i + vec2(0.0, 1.0)), sHash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}
-float sFbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.52;
-  for (int i = 0; i < 4; i++) {
-    v += a * sNoise(p);
-    p *= 2.06;
-    a *= 0.5;
-  }
-  return v;
-}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-{
-  float nBroad = sFbm(vSnowPos.xz * 0.48 + vec2(4.2, -1.7));
-  float nDrift = sFbm(vSnowPos.xz * vec2(1.45, 2.45) + vec2(nBroad * 1.1, -0.8));
-  float nGlint = sNoise(vSnowPos.xz * 7.5);
-  float elevMask = smoothstep(0.54, 1.02, vSnowPos.y);
-  float northRim = smoothstep(-3.6, -6.7, vSnowPos.z) * smoothstep(0.40, 0.76, nBroad);
-  float slopeMask = smoothstep(0.46, 0.86, vSnowNormal.y);
-  float snowCover = clamp(max(elevMask * 1.05, northRim * 0.88) + (nBroad - 0.52) * 0.24 * step(0.12, max(elevMask, northRim)), 0.0, 1.0);
-  snowCover = smoothstep(0.24, 0.76, snowCover) * slopeMask;
-  vec3 snowShadow = vec3(0.82, 0.88, 0.94);
-  vec3 snowCrest = vec3(0.98, 0.99, 1.0);
-  vec3 snowRgb = mix(snowShadow, snowCrest, smoothstep(0.26, 0.78, nDrift * 0.82 + nGlint * 0.18));
-  diffuseColor.rgb = mix(diffuseColor.rgb, snowRgb, snowCover * 0.78);
-}`);
-  };
-  material.customProgramCacheKey = () => 'sapa-asia-continent-snow-v3';
-}
-
 export function projectAsiaCoords(longitude, latitude) {
   return project([longitude, latitude]);
 }
@@ -447,13 +363,51 @@ export function getSharedAsiaTerrainData() {
   if (!sharedTerrainPromise) {
     sharedTerrainPromise = readTerrain().then(data => {
       const elevation = sourceElevation(data);
-      const modelHeight = (longitude, latitude) => 0.16 + Math.max(0, elevation(longitude, latitude)) * 0.00038;
+      const modelHeight = createSculptedHeightSampler(elevation);
+      let cachedTerrain = null;
+      let cachedSampler = null;
+      const ensureCached = () => {
+        if (!cachedTerrain) {
+          const built = terrainGeometry(data.islands, modelHeight, elevation, data.bounds);
+          cachedTerrain = {
+            landPos: built.land.getAttribute('position').array,
+            landUv: built.land.getAttribute('uv').array,
+            landNorm: built.land.getAttribute('normal').array,
+            landIdx: built.land.index.array,
+            landSphere: built.land.boundingSphere.clone(),
+            pickPos: built.pickLand.getAttribute('position').array,
+            pickIdx: built.pickLand.index.array,
+            pickSphere: built.pickLand.boundingSphere.clone(),
+            rockPos: built.rock.getAttribute('position').array,
+            rockUv: built.rock.getAttribute('uv').array,
+            rockCol: built.rock.getAttribute('color').array,
+            rockNorm: built.rock.getAttribute('normal').array,
+            rockIdx: built.rock.index.array,
+            rockSphere: built.rock.boundingSphere.clone(),
+            bounds: built.bounds,
+          };
+          // Build spatial height sampler on 7,122-tri base mesh (16x faster boot & lookup, exact sculpted modelHeight!).
+          cachedSampler = createSurfaceSampler(
+            built.pickLand.getAttribute('position'),
+            built.pickLand.index,
+            (x, z) => {
+              const [lon, lat] = unproject(x, z);
+              return modelHeight(lon, lat);
+            },
+          );
+          built.land.dispose();
+          built.pickLand.dispose();
+          built.rock.dispose();
+        }
+        return cachedTerrain;
+      };
       return {
         data,
         elevation,
         modelHeight,
         surfaceHref: surfaceUrl.href,
-        buildTerrain: () => terrainGeometry(data.islands, modelHeight, elevation, data.bounds),
+        buildTerrain: () => cloneCachedTerrain(ensureCached()),
+        getSampleSurface: () => { ensureCached(); return cachedSampler; },
       };
     });
   }
@@ -498,41 +452,53 @@ function buildWorldOverlaysAndPins(scene) {
   };
 }
 
-function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false, holidayAtmosphere = holidaySanta, cloudStyle = 'volumetric') {
+function buildWorldSceneObjects(canvas, terrain, asiaMap, shared, holidaySanta = false, holidayAtmosphere = holidaySanta, cloudStyle = 'volumetric') {
+  const { elevation, modelHeight, data } = shared;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'default' });
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   asiaMap.colorSpace = SRGBColorSpace; asiaMap.flipY = false;
   asiaMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); asiaMap.needsUpdate = true;
-  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95; renderer.setClearColor('#c2dad0', 0);
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96; renderer.setClearColor('#c2dad0', 0);
 
   const scene = new Scene();
-  scene.fog = new Fog('#c2dad0', 46, 114);
-  const hemiLight = new HemisphereLight('#ffffff', '#84a094', 0.96);
+  const skyEnv = buildAsiaSkyEnvironment(renderer);
+  scene.environment = skyEnv.texture;
+  scene.environmentIntensity = 0.42;
+  scene.fog = new Fog('#c8ded7', 52, 128);
+  const hemiLight = new HemisphereLight('#f4faff', '#566f63', 0.68);
   const [bWest, bSouth, bEast, bNorth] = terrain.bounds;
   const bCenterX = (bWest + bEast) / 2, bCenterZ = (bSouth + bNorth) / 2;
-  const sunlight = new DirectionalLight('#fff6e5', 1.55);
-  sunlight.position.set(bCenterX + 18, 34, bCenterZ + 18); sunlight.target.position.set(bCenterX, 0, bCenterZ);
+  const sunlight = new DirectionalLight('#fff1d2', 2.55);
+  sunlight.position.set(bCenterX + 24, 18.5, bCenterZ + 14); sunlight.target.position.set(bCenterX, 0, bCenterZ);
   sunlight.castShadow = true; sunlight.shadow.mapSize.set(1024, 1024); sunlight.shadow.camera.near = 6; sunlight.shadow.camera.far = 84;
   const shadowSpan = Math.max(bEast - bWest, bNorth - bSouth) * 0.65;
   Object.assign(sunlight.shadow.camera, { left: -shadowSpan, right: shadowSpan, top: shadowSpan, bottom: -shadowSpan });
-  sunlight.shadow.bias = -0.0008; sunlight.shadow.normalBias = 0.035;
-  const fillLight = new DirectionalLight('#eef8f3', 0.35);
-  fillLight.position.set(bCenterX + 14, 18, bCenterZ + 24);
+  sunlight.shadow.bias = -0.0004; sunlight.shadow.normalBias = 0.025;
+  const fillLight = new DirectionalLight('#cbe4ec', 0.34);
+  fillLight.position.set(bCenterX - 18, 15, bCenterZ - 14);
   scene.add(hemiLight, sunlight, sunlight.target, fillLight);
 
-  const surfaceMaterial = new MeshStandardMaterial({ map: asiaMap, roughness: 0.88, metalness: 0.0, side: DoubleSide });
-  if (holidayAtmosphere) applyContinentSnowShader(surfaceMaterial);
-  const baseMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.0, side: DoubleSide });
-  applyPlinthDetailShader(baseMaterial);
+  const sunDir = new Vector3(24, 19, 14).normalize();
+  const surfaceMaterial = new MeshStandardMaterial({ map: asiaMap, roughness: 0.86, metalness: 0.0 });
+  const terrainRealism = applyAsiaRealismTerrainShader(surfaceMaterial, {
+    renderer, holidaySnow: holidayAtmosphere, sunDir, horizonColor: scene.fog.color,
+  });
+  const baseMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0.0, side: DoubleSide });
+  applyCoastalPlinthShader(baseMaterial);
   const surface = new Mesh(terrain.land, surfaceMaterial); surface.castShadow = true; surface.receiveShadow = true;
-  const base = new Mesh(terrain.rock, baseMaterial); base.castShadow = true; base.receiveShadow = true;
+  const pickSurface = new Mesh(terrain.pickLand, baseMaterial);
+  pickSurface.updateMatrixWorld(true);
+  const base = new Mesh(terrain.rock, baseMaterial); base.castShadow = false; base.receiveShadow = true;
   const cloudBank = cloudStyle === 'soft'
     ? createSoftCloudBank(bCenterX, bCenterZ)
     : createCloudBank(bCenterX, bCenterZ);
   const expeditionPlane = createExpeditionPlane(bCenterX, bCenterZ);
-  const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
-  const ecosystem = createLivingEcosystem({ project, sampleSurface, modelHeight, bounds: terrain.bounds });
+  const sampleSurface = shared.getSampleSurface();
+  const ecosystem = createLivingEcosystem({
+    project, sampleSurface, modelHeight, bounds: terrain.bounds,
+    elevation, elevationBounds: data.bounds,
+  });
   const holidaySanta3D = holidaySanta ? createHolidaySanta3D(bCenterX, bCenterZ, { sampleSurface }) : null;
   const holidaySnow3D = holidayAtmosphere ? createHolidaySnow3D(terrain.bounds, { sampleSurface, project }) : null;
   const celestial3D = holidayAtmosphere ? createCelestialSystem3D(bCenterX, bCenterZ) : null;
@@ -542,7 +508,7 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySa
   if (celestial3D) scene.add(celestial3D.group);
 
   return {
-    renderer, scene, hemiLight, sunlight, fillLight, bCenterX, bCenterZ, surfaceMaterial, baseMaterial, surface, base,
+    renderer, scene, skyEnv, terrainRealism, hemiLight, sunlight, fillLight, bCenterX, bCenterZ, surfaceMaterial, baseMaterial, surface, pickSurface, base,
     cloudBank, expeditionPlane, sampleSurface, ecosystem, holidaySanta3D, holidaySnow3D, celestial3D,
     ...buildWorldOverlaysAndPins(scene),
     panLimitX: (bEast - bWest) * 0.42, panLimitZ: (bNorth - bSouth) * 0.42,
@@ -562,7 +528,7 @@ function buildWorldCountryFillGeometry(countries, landPosAttr, landIndexAttr, em
     const mx = (ax + bx + cx) / 3, mz = (az + bz + cz) / 3;
     if (mx < minX || mx > maxX || mz < minZ || mz > maxZ) continue;
     const [lon, lat] = unproject(mx, mz);
-    if (countries.containsCountry(id, lon, lat)) verts.push(ax, ay + 0.036, az, bx, by + 0.036, bz, cx, cy + 0.036, cz);
+    if (countries.containsCountry(id, lon, lat)) verts.push(ax, ay + 0.052, az, bx, by + 0.052, bz, cx, cy + 0.052, cz);
   }
   const geometry = new BufferGeometry();
   if (verts.length) geometry.setAttribute('position', new Float32BufferAttribute(verts, 3));
@@ -740,32 +706,32 @@ function renderWorldCameraFrame({ objs, state, stops, overviewDist, camera, side
 function buildSkyMoodPalettes(bCenterX, bCenterZ) {
   return {
     pagi: {
-      sunColor: new Color('#fff6e5'), sunIntensity: 1.58, sunPos: new Vector3(bCenterX + 18, 34, bCenterZ + 18),
-      hemiSky: new Color('#ffffff'), hemiGround: new Color('#84a094'), hemiIntensity: 0.96,
-      fillColor: new Color('#eef8f3'), fillIntensity: 0.35, fogColor: new Color('#c2dad0'),
-      cloudTint: new Color('#fffef9'), cloudOpacity: 1, borderColor: new Color('#17342b'), borderScale: 1, exposure: 0.96,
+      sunColor: new Color('#fff1d2'), sunIntensity: 2.55, sunPos: new Vector3(bCenterX + 24, 18.5, bCenterZ + 14),
+      hemiSky: new Color('#f4faff'), hemiGround: new Color('#566f63'), hemiIntensity: 0.68,
+      fillColor: new Color('#cbe4ec'), fillIntensity: 0.34, fogColor: new Color('#c8ded7'),
+      cloudTint: new Color('#fffef9'), cloudOpacity: 1, borderColor: new Color('#17342b'), borderScale: 1, exposure: 0.96, envIntensity: 0.42,
     },
     senja: {
-      sunColor: new Color('#ffaa5c'), sunIntensity: 2.05, sunPos: new Vector3(bCenterX + 29, 14, bCenterZ + 9),
-      hemiSky: new Color('#ffe0bd'), hemiGround: new Color('#595868'), hemiIntensity: 0.86,
+      sunColor: new Color('#ffa858'), sunIntensity: 2.35, sunPos: new Vector3(bCenterX + 29, 13, bCenterZ + 9),
+      hemiSky: new Color('#ffe0bd'), hemiGround: new Color('#595868'), hemiIntensity: 0.82,
       fillColor: new Color('#ffcf9e'), fillIntensity: 0.48, fogColor: new Color('#d9b998'),
-      cloudTint: new Color('#ffd6ad'), cloudOpacity: 0.92, borderColor: new Color('#2c1d15'), borderScale: 1.02, exposure: 0.92,
+      cloudTint: new Color('#ffd6ad'), cloudOpacity: 0.92, borderColor: new Color('#2c1d15'), borderScale: 1.02, exposure: 0.94, envIntensity: 0.50,
     },
     malam: {
-      sunColor: new Color('#b7d7ff'), sunIntensity: 1.12, sunPos: new Vector3(bCenterX + 16, 29, bCenterZ - 14),
-      hemiSky: new Color('#6a8fb3'), hemiGround: new Color('#13242b'), hemiIntensity: 0.74,
-      fillColor: new Color('#7ca5c7'), fillIntensity: 0.38, fogColor: new Color('#112529'),
-      cloudTint: new Color('#63879b'), cloudOpacity: 0.52, borderColor: new Color('#b9ded0'), borderScale: 0.74, exposure: 0.88,
+      sunColor: new Color('#b7d7ff'), sunIntensity: 1.28, sunPos: new Vector3(bCenterX + 16, 29, bCenterZ - 14),
+      hemiSky: new Color('#6a8fb3'), hemiGround: new Color('#13242b'), hemiIntensity: 0.68,
+      fillColor: new Color('#7ca5c7'), fillIntensity: 0.36, fogColor: new Color('#112529'),
+      cloudTint: new Color('#63879b'), cloudOpacity: 0.52, borderColor: new Color('#b9ded0'), borderScale: 0.74, exposure: 0.90, envIntensity: 0.34,
     },
   };
 }
 
 function applySkyMoodBlend(objs, state, moods, scratch, p) {
-  const { sunlight, hemiLight, fillLight, scene, cloudBank, allBordersMaterial, renderer, celestial3D, holidaySnow3D } = objs;
+  const { sunlight, hemiLight, fillLight, scene, cloudBank, allBordersMaterial, renderer, celestial3D, holidaySnow3D, terrainRealism, ecosystem } = objs;
   const day = moods.pagi, dusk = moods.senja, night = moods.malam;
   const eased = p * p * (3 - 2 * p), duskWeight = Math.sin(eased * Math.PI) * 0.78;
   sunlight.color.copy(scratch.a.copy(day.sunColor).lerp(night.sunColor, eased)).lerp(dusk.sunColor, duskWeight);
-  sunlight.intensity = MathUtils.lerp(MathUtils.lerp(day.sunIntensity, night.sunIntensity, eased), dusk.sunIntensity * 0.82, duskWeight);
+  sunlight.intensity = MathUtils.lerp(MathUtils.lerp(day.sunIntensity, night.sunIntensity, eased), dusk.sunIntensity * 0.85, duskWeight);
   sunlight.position.set(
     MathUtils.lerp(day.sunPos.x, night.sunPos.x, eased) + Math.sin(eased * Math.PI) * 9,
     MathUtils.lerp(day.sunPos.y, night.sunPos.y, eased) - Math.sin(eased * Math.PI) * 10,
@@ -777,12 +743,22 @@ function applySkyMoodBlend(objs, state, moods, scratch, p) {
   fillLight.color.copy(scratch.a.copy(day.fillColor).lerp(night.fillColor, eased)).lerp(dusk.fillColor, duskWeight * 0.6);
   fillLight.intensity = MathUtils.lerp(day.fillIntensity, night.fillIntensity, eased);
   scene.fog.color.copy(scratch.a.copy(day.fogColor).lerp(night.fogColor, eased)).lerp(dusk.fogColor, duskWeight * 0.75);
+  scene.environmentIntensity = MathUtils.lerp(MathUtils.lerp(day.envIntensity, night.envIntensity, eased), dusk.envIntensity, duskWeight);
   scratch.cloud.copy(scratch.a.copy(day.cloudTint).lerp(night.cloudTint, eased)).lerp(dusk.cloudTint, duskWeight * 0.75);
   scratch.sunDir.set(sunlight.position.x - objs.bCenterX, sunlight.position.y, sunlight.position.z - objs.bCenterZ);
   cloudBank.setTint(scratch.cloud, MathUtils.lerp(day.cloudOpacity, night.cloudOpacity, eased), scratch.sunDir);
   allBordersMaterial.color.copy(day.borderColor).lerp(night.borderColor, eased);
   state.borderOpacityScale = MathUtils.lerp(day.borderScale, night.borderScale, eased);
   renderer.toneMappingExposure = MathUtils.lerp(day.exposure, night.exposure, eased);
+  terrainRealism?.setMood({ sunDir: scratch.sunDir, horizonColor: scene.fog.color, nightFactor: eased, duskFactor: duskWeight });
+  ecosystem?.setMood?.({
+    sunDir: scratch.sunDir,
+    sunColor: sunlight.color,
+    horizonColor: scene.fog.color,
+    mistColor: scratch.cloud,
+    nightFactor: eased,
+    duskFactor: duskWeight,
+  });
   celestial3D?.setProgress(eased);
   holidaySnow3D?.setNightFactor?.(eased);
 }
@@ -803,7 +779,7 @@ function createWorldSkyController({ objs, state, reducedMotion, render, startPla
       if (state.disposed) return;
       const mode = mood === 'malam' ? 'malam' : (mood === 'senja' ? 'senja' : 'pagi');
       targetSkyProgress = mode === 'malam' ? 1 : (mode === 'senja' ? 0.5 : 0);
-      objs.holidaySanta3D?.setSkyMood?.(mode === 'malam' ? 'malam' : 'pagi');
+      objs.holidaySanta3D?.setSkyMood?.(mode);
       if (instant || reducedMotion.matches) {
         skyProgress = targetSkyProgress; skySettling = false;
         applySkyMoodBlend(objs, state, moods, scratch, skyProgress); render();
@@ -835,7 +811,7 @@ function rebuildConqueredPins(objs, state, getCountryBox, ids) {
 
 function createWorldOverlayManager({ objs, state, terrain, vecs, overviewDist, reducedMotion, render, startPlaneLoop }) {
   const outlineCache = new Map(), fillCache = new Map(), silhouetteCache = new Map(), countryBoxCache = new Map();
-  const landPosAttr = terrain.land.getAttribute('position'), landIndexAttr = terrain.land.index;
+  const landPosAttr = terrain.pickLand.getAttribute('position'), landIndexAttr = terrain.pickLand.index;
   const getCountryBox = id => computeWorldCountryBox(state.countries, objs.sampleSurface, countryBoxCache, id);
   let pendingConqueredIds = [];
 
@@ -981,31 +957,49 @@ function createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, muteP
   };
 }
 
-function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render, getSky }) {
-  let planeVisible = true, loopPaused = false, planeRaf = 0, lastPlaneNow = 0, shadowTick = 0;
+function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render, getSky, onAdaptiveDownscale }) {
+  let planeVisible = true, loopPaused = false, planeRaf = 0, lastPlaneNow = 0, lastAmbientRender = 0, shadowTick = 0;
+  let slowFrames = 0, downscaleStep = 0;
   const audio = createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, mutePlane, reducedMotion, isVisible: () => planeVisible && !loopPaused });
-  const shouldKeepRunning = () => state.progress < panoramaPlaneEnd || state.zoomMoving || isWorldOrbitSettling(state, interactiveOrbit) || getSky()?.isSettling() || interactiveOrbit;
+  // Keep ocean waves, currents, ships, whales, lighthouses & mist gliding smoothly while visible.
+  const shouldKeepRunning = () => planeVisible && !loopPaused && !document.hidden && !reducedMotion.matches;
   const tickPlane = now => {
     planeRaf = 0;
     if (state.disposed || !planeVisible || loopPaused || document.hidden || reducedMotion.matches) return;
-    const dt = lastPlaneNow ? Math.max(0, (now - lastPlaneNow) / 1000) : 0.016;
-    lastPlaneNow = now;
     const planeActive = state.progress < panoramaPlaneEnd;
-    if (planeActive) objs.expeditionPlane.update(Math.min(0.06, dt));
+    const zoomChanged = state.zoomMoving, orbitChanged = isWorldOrbitSettling(state, interactiveOrbit);
+    const skySettling = Boolean(getSky()?.isSettling());
+    const highMotion = planeActive || zoomChanged || orbitChanged || skySettling || Boolean(objs.holidaySanta3D);
+    // When camera & aircraft are completely stationary, pace ambient ocean/ships cleanly at ~30fps to save GPU/battery.
+    if (!highMotion && !state.renderDirty && lastAmbientRender && (now - lastAmbientRender) < 32) {
+      if (shouldKeepRunning()) planeRaf = requestAnimationFrame(tickPlane);
+      return;
+    }
+    lastAmbientRender = now;
+    const rawDt = lastPlaneNow ? (now - lastPlaneNow) / 1000 : 0.016;
+    const dt = Math.min(0.05, Math.max(0.001, rawDt));
+    lastPlaneNow = now;
+    if (highMotion && downscaleStep < 2 && rawDt > 0.028 && rawDt < 0.25) {
+      slowFrames++;
+      if (slowFrames >= 18) { slowFrames = 0; downscaleStep++; onAdaptiveDownscale?.(downscaleStep); }
+    } else if (slowFrames > 0) {
+      slowFrames--;
+    }
+    if (planeActive) objs.expeditionPlane.update(dt);
     objs.ecosystem.update(dt);
     objs.holidaySanta3D?.update(dt);
     objs.holidaySnow3D?.update(dt);
     objs.celestial3D?.update(dt);
-    const zoomChanged = state.zoomMoving, orbitChanged = isWorldOrbitSettling(state, interactiveOrbit);
     if (zoomChanged) stepWorldZoom(state, vecs, 1 - Math.exp(-dt * 5.8));
     if (orbitChanged) stepWorldOrbit(state, interactiveOrbit, dt);
-    const skySettling = Boolean(getSky()?.isSettling());
     if (skySettling) getSky().step(dt);
     animateWorldBeacon(objs, now);
-    shadowTick = (shadowTick + 1) % 6;
-    if (skySettling || (shadowTick === 0 && (planeActive || Boolean(objs.holidaySanta3D)))) {
-      objs.renderer.shadowMap.needsUpdate = true;
+    // Terrain shadows are static unless sun angle transitions during skySettling (eliminates 113k-tri shadow re-bake every 6 frames!).
+    if (skySettling) {
+      shadowTick = (shadowTick + 1) % 4;
+      if (shadowTick === 0) objs.renderer.shadowMap.needsUpdate = true;
     }
+    state.renderDirty = false;
     render();
     if (zoomChanged || orbitChanged) onZoomFrame?.();
     audio.updateSpatial();
@@ -1044,7 +1038,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     if (state.zoomMoving) { stepWorldZoom(state, vecs, 1); stepWorldOrbit(state, interactiveOrbit, Infinity); render(); onZoomFrame?.(); }
   });
   return {
-    startPlaneLoop, setLoopPaused, updatePlaneAudioSpatial: audio.updateSpatial, setAudioPaused: audio.setPaused,
+    startPlaneLoop, setLoopPaused, isRunning: () => Boolean(planeRaf), updatePlaneAudioSpatial: audio.updateSpatial, setAudioPaused: audio.setPaused,
     destroy() { if (planeRaf) cancelAnimationFrame(planeRaf); document.removeEventListener('visibilitychange', onVisibility); planeObserver.disconnect(); audio.dispose(); },
   };
 }
@@ -1056,13 +1050,20 @@ function disposeWorldResources(objs, state, terrain, asiaMap) {
     cp.stemGeo, cp.headGeo, cp.haloGeo, cp.stemMat, cp.headMat, cp.haloMat,
     objs.beaconStem.geometry, objs.beaconStem.material, objs.beaconHead.geometry, objs.beaconHead.material,
     objs.beaconRing.geometry, objs.beaconRingMat, state.allBordersGeometry, objs.emptyBorders, objs.allBordersMaterial,
-    objs.cloudBank, objs.expeditionPlane, objs.ecosystem, objs.holidaySanta3D, objs.holidaySnow3D, objs.celestial3D,
-    terrain.land, terrain.rock, objs.surfaceMaterial, objs.baseMaterial, asiaMap, objs.renderer,
+    objs.cloudBank, objs.expeditionPlane, objs.ecosystem, objs.skyEnv, objs.holidaySanta3D, objs.holidaySnow3D, objs.celestial3D,
+    terrain.land, terrain.pickLand, terrain.rock, objs.surfaceMaterial, objs.baseMaterial, asiaMap, objs.renderer,
   ]) item?.dispose?.();
 }
 
 function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, elevation, modelHeight, camera, interactiveOrbit, reducedMotion, pendingCountries, countriesReady, overlays, loop, sky, orbitCleanup, isOrbitModified, resetOrbit, notifyOrbitIfChanged, render, resize }) {
-  const raycaster = new Raycaster(), pointer = new Vector2(), pickable = [objs.surface, objs.base];
+  // Raycast against 7,122-tri pickSurface instead of 113,952-tri sculpted mesh (16x faster instant hover & click!).
+  const raycaster = new Raycaster(), pointer = new Vector2(), pickable = [objs.pickSurface, objs.base];
+  const scheduleRender = () => {
+    state.renderDirty = true;
+    if (loop.isRunning() && !reducedMotion.matches) return;
+    render();
+    state.renderDirty = false;
+  };
   const setRayFromClient = (clientX, clientY) => {
     if (state.disposed) return false;
     const rect = canvas.getBoundingClientRect();
@@ -1078,10 +1079,10 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
     return { x: rect.left + (vec.x + 1) * rect.width / 2, y: rect.top + (1 - vec.y) * rect.height / 2 };
   };
   return {
-    setProgress(value, offsetX = 0, offsetY = 0) { state.progress = MathUtils.clamp(value, 0, 1); vecs.drift.set(offsetX, offsetY); render(); loop.updatePlaneAudioSpatial(); loop.startPlaneLoop(); },
+    setProgress(value, offsetX = 0, offsetY = 0) { state.progress = MathUtils.clamp(value, 0, 1); vecs.drift.set(offsetX, offsetY); scheduleRender(); loop.updatePlaneAudioSpatial(); loop.startPlaneLoop(); },
     resize, countriesReady, resetOrbit, isOrbitModified, setAudioPaused: loop.setAudioPaused, setPaused: loop.setLoopPaused,
     setSkyMood: (mood, instant = false) => sky.setSkyMood(mood, instant),
-    setConqueredCountries(ids) { if (!state.disposed) { overlays.syncConqueredPins(Array.isArray(ids) ? ids : []); render(); } },
+    setConqueredCountries(ids) { if (!state.disposed) { overlays.syncConqueredPins(Array.isArray(ids) ? ids : []); scheduleRender(); } },
     pick(clientX, clientY) {
       if (!setRayFromClient(clientX, clientY)) return null;
       const hit = raycaster.intersectObjects(pickable, false)[0];
@@ -1092,7 +1093,7 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
     pickCountry(clientX, clientY) {
       if (!state.countries || !setRayFromClient(clientX, clientY)) return null;
       const hit = raycaster.intersectObjects(pickable, false)[0];
-      if (!hit || hit.object !== objs.surface) return null;
+      if (!hit || hit.object !== objs.pickSurface) return null;
       const [lon, lat] = unproject(hit.point.x, hit.point.z);
       return state.countries.countryAt(lon, lat);
     },
@@ -1106,7 +1107,7 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
       if (state.disposed || !objs.holidaySanta3D) return null;
       return projectWorldVec(objs.holidaySanta3D.getPosition(vecs.projected));
     },
-    setActiveCountry(id) { if (state.activeCountry !== id && !state.disposed) { state.activeCountry = id; overlays.updateOutline(); render(); } },
+    setActiveCountry(id) { if (state.activeCountry !== id && !state.disposed) { state.activeCountry = id; overlays.updateOutline(); scheduleRender(); } },
     focusCountry(id) {
       if (state.disposed) return;
       const nextId = id || null;
@@ -1119,7 +1120,7 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
         if (reducedMotion.matches) { state.zoomBlend = 0; state.zoomHasTarget = false; state.zoomMoving = false; render(); }
         else { state.zoomMoving = state.zoomHasTarget; loop.startPlaneLoop(); }
       }
-      overlays.updateOutline(); render(); loop.startPlaneLoop();
+      overlays.updateOutline(); scheduleRender(); loop.startPlaneLoop();
     },
     getCountrySilhouette(id) {
       if (!state.countries || state.disposed) return '';
@@ -1151,7 +1152,7 @@ export async function mountWorld(canvas, options = {}) {
   const [shared, asiaMap] = await Promise.all([getSharedAsiaTerrainData(), loadSharedAsiaSurfaceTexture()]);
   const { elevation, modelHeight } = shared;
   const terrain = shared.buildTerrain();
-  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta, holidayAtmosphere, cloudStyle);
+  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, shared, holidaySanta, holidayAtmosphere, cloudStyle);
   const camera = new PerspectiveCamera(37.5, 1, 0.15, 156);
   const sideBySidePanorama = window.matchMedia('(min-width: 801px), (min-width: 641px) and (orientation: landscape)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1164,14 +1165,26 @@ export async function mountWorld(canvas, options = {}) {
   };
   const state = {
     activeCountry: null, focusedCountry: null, countries: null, allBordersGeometry: null, borderOpacityScale: 1,
-    progress: 0, width: 1, height: 1, disposed: false, zoomBlend: 0, zoomHasTarget: false, zoomMoving: false,
+    progress: 0, width: 1, height: 1, disposed: false, renderDirty: false, zoomBlend: 0, zoomHasTarget: false, zoomMoving: false,
     orbitYaw: 0, orbitYawTarget: 0, orbitPitch: 0, orbitPitchTarget: 0, orbitZoom: 1, orbitZoomTarget: 1,
     orbitPan: new Vector2(0, 0), orbitPanTarget: new Vector2(0, 0), lastOrbitModified: false,
   };
 
   let skyRef = null;
+  let dprCap = 1.5;
   const render = () => renderWorldCameraFrame({ objs, state, stops, overviewDist, camera, sideBySidePanorama, interactiveOrbit, vecs });
-  const loop = createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render, getSky: () => skyRef });
+  const resize = () => {
+    if (state.disposed) return;
+    state.width = Math.max(1, canvas.clientWidth); state.height = Math.max(1, canvas.clientHeight);
+    const maxDpr = state.width >= 900 ? dprCap : Math.min(dprCap, 1.25);
+    objs.renderer.setPixelRatio(Math.min(maxDpr, window.devicePixelRatio || 1));
+    objs.renderer.setSize(state.width, state.height, false);
+  };
+  const loop = createWorldAudioAndLoop({
+    canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render,
+    getSky: () => skyRef,
+    onAdaptiveDownscale: step => { dprCap = step >= 2 ? 1.0 : 1.25; resize(); },
+  });
   const sky = createWorldSkyController({ objs, state, reducedMotion, render, startPlaneLoop: loop.startPlaneLoop });
   skyRef = sky;
   const overlays = createWorldOverlayManager({ objs, state, terrain, vecs, overviewDist, reducedMotion, render, startPlaneLoop: loop.startPlaneLoop });
@@ -1201,12 +1214,6 @@ export async function mountWorld(canvas, options = {}) {
       return true;
     }).catch(() => false);
 
-  const resize = () => {
-    if (state.disposed) return;
-    state.width = Math.max(1, canvas.clientWidth); state.height = Math.max(1, canvas.clientHeight);
-    objs.renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
-    objs.renderer.setSize(state.width, state.height, false);
-  };
   resize(); render(); loop.startPlaneLoop();
   return createWorldPublicApi({
     canvas, objs, state, vecs, terrain, asiaMap, elevation, modelHeight, camera, interactiveOrbit,

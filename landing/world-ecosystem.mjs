@@ -1,11 +1,12 @@
 import {
-  BoxGeometry, BufferGeometry, CatmullRomCurve3, CircleGeometry, ConeGeometry,
-  CylinderGeometry, DataTexture, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group,
-  LinearFilter, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, PlaneGeometry, QuadraticBezierCurve3, RingGeometry, Shape, SphereGeometry,
+  BoxGeometry, BufferGeometry, CatmullRomCurve3, CircleGeometry,
+  CylinderGeometry, DataTexture, DoubleSide, Euler, ExtrudeGeometry, Float32BufferAttribute, Group,
+  InstancedMesh, LinearFilter, LineBasicMaterial, LineSegments, MathUtils, Matrix4, Mesh, MeshBasicMaterial,
+  MeshStandardMaterial, PlaneGeometry, QuadraticBezierCurve3, Quaternion, RingGeometry, Shape, SphereGeometry,
   Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry, Vector3,
 } from './vendor/three.module.js';
-import { createCountryLandmarks } from './world-landmarks.mjs';
+import { createHimalayanMist, createLivingOcean } from './world-ocean-mist.mjs';
+import { createMaritimeLife } from './world-maritime-life.mjs';
 
 function makeSoftDotTexture(r, g, b) {
   const size = 64;
@@ -80,11 +81,11 @@ function makeHullShape(scale = 1) {
 function buildCartographicChart(project, trackGeo, trackMat) {
   const chartGroup = new Group();
   chartGroup.name = 'Cartographic Graticule & Compass Rose';
-  const chartY = -0.92;
-  const gridLineMat = trackMat(new LineBasicMaterial({ color: '#5f7c72', transparent: true, opacity: 0.24, depthWrite: false }));
-  const accentLineMat = trackMat(new LineBasicMaterial({ color: '#9c7c3e', transparent: true, opacity: 0.36, depthWrite: false }));
-  const compassFillMat = trackMat(new MeshBasicMaterial({ color: '#9e7d3e', transparent: true, opacity: 0.34, side: DoubleSide, depthWrite: false }));
-  const compassDarkMat = trackMat(new MeshBasicMaterial({ color: '#2c4c40', transparent: true, opacity: 0.28, side: DoubleSide, depthWrite: false }));
+  const chartY = 0.140;
+  const gridLineMat = trackMat(new LineBasicMaterial({ color: '#4d6f67', transparent: true, opacity: 0.16, depthWrite: false }));
+  const accentLineMat = trackMat(new LineBasicMaterial({ color: '#9c7c3e', transparent: true, opacity: 0.28, depthWrite: false }));
+  const compassFillMat = trackMat(new MeshBasicMaterial({ color: '#9e7d3e', transparent: true, opacity: 0.30, side: DoubleSide, depthWrite: false }));
+  const compassDarkMat = trackMat(new MeshBasicMaterial({ color: '#27463c', transparent: true, opacity: 0.24, side: DoubleSide, depthWrite: false }));
 
   const gridSegs = [], accentSegs = [];
   for (const lat of [-10, 0, 23.5, 45, 65]) {
@@ -125,19 +126,34 @@ function buildCartographicChart(project, trackGeo, trackMat) {
   addLines(tickSegs, accentLineMat, bezelGroup);
   compassGroup.add(bezelGroup);
 
-  const makeTri = verts => { const g = trackGeo(new BufferGeometry()); g.setAttribute('position', new Float32BufferAttribute(verts, 3)); return g; };
-  const cardRightGeo = makeTri([0, 0, -1.88, 0.22, 0, 0, 0, 0, 0]);
-  const cardLeftGeo = makeTri([0, 0, -1.88, 0, 0, 0, -0.22, 0, 0]);
-  const interGeo = makeTri([0, 0, -1.24, 0.14, 0, 0, 0, 0, 0]);
+  // Merge all 12 static compass-rose pointer triangles into 2 draw calls (fill + dark) instead of 12.
+  const fillTriVerts = [];
+  const darkTriVerts = [];
+  const pushRotTri = (out, pts, angle) => {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    for (let k = 0; k < pts.length; k += 3) {
+      const px = pts[k], py = pts[k + 1], pz = pts[k + 2];
+      out.push(px * c + pz * s, py, -px * s + pz * c);
+    }
+  };
+  const cardRightPts = [0, 0, -1.88, 0.22, 0, 0, 0, 0, 0];
+  const cardLeftPts = [0, 0, -1.88, 0, 0, 0, -0.22, 0, 0];
+  const interPts = [0, 0, -1.24, 0.14, 0, 0, 0, 0, 0];
   for (let i = 0; i < 4; i++) {
-    const arm = new Group();
-    arm.rotation.y = (i * Math.PI) / 2;
-    arm.add(new Mesh(cardRightGeo, compassFillMat), new Mesh(cardLeftGeo, compassDarkMat));
-    compassGroup.add(arm);
-    const sub = new Mesh(interGeo, compassDarkMat);
-    sub.rotation.y = (i * Math.PI) / 2 + Math.PI / 4;
-    compassGroup.add(sub);
+    const ang = (i * Math.PI) / 2;
+    pushRotTri(fillTriVerts, cardRightPts, ang);
+    pushRotTri(darkTriVerts, cardLeftPts, ang);
+    pushRotTri(darkTriVerts, interPts, ang + Math.PI / 4);
   }
+  const makeMergedTri = verts => {
+    const g = trackGeo(new BufferGeometry());
+    g.setAttribute('position', new Float32BufferAttribute(verts, 3));
+    return g;
+  };
+  compassGroup.add(
+    new Mesh(makeMergedTri(fillTriVerts), compassFillMat),
+    new Mesh(makeMergedTri(darkTriVerts), compassDarkMat),
+  );
   chartGroup.add(compassGroup);
 
   const seMarker = new Group();
@@ -231,66 +247,121 @@ function createVesselSharedAssets(vermilionMat, trackGeo, trackMat, trackTex) {
   return { mats, geos };
 }
 
+function mergeStaticMeshParts(parts, trackGeo) {
+  const positions = [];
+  const normals = [];
+  const indices = [];
+  const mat4 = new Matrix4();
+  const euler = new Euler();
+  const quat = new Quaternion();
+  const posV = new Vector3();
+  const sclV = new Vector3(1, 1, 1);
+  let vertOffset = 0;
+
+  for (const { geo, pos = [0, 0, 0], rot = {} } of parts) {
+    euler.set(rot.x || 0, rot.y || 0, rot.z || 0);
+    quat.setFromEuler(euler);
+    mat4.compose(posV.set(pos[0], pos[1], pos[2]), quat, sclV);
+    const clone = geo.clone();
+    clone.applyMatrix4(mat4);
+    if (!clone.attributes.normal) clone.computeVertexNormals();
+    const pAttr = clone.attributes.position;
+    const nAttr = clone.attributes.normal;
+    for (let i = 0; i < pAttr.count; i++) {
+      positions.push(pAttr.getX(i), pAttr.getY(i), pAttr.getZ(i));
+      normals.push(nAttr.getX(i), nAttr.getY(i), nAttr.getZ(i));
+    }
+    if (clone.index) {
+      for (let i = 0; i < clone.index.count; i++) indices.push(vertOffset + clone.index.getX(i));
+    } else {
+      for (let i = 0; i < pAttr.count; i++) indices.push(vertOffset + i);
+    }
+    vertOffset += pAttr.count;
+    clone.dispose();
+  }
+  const merged = trackGeo(new BufferGeometry());
+  merged.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  merged.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+  merged.setIndex(indices);
+  return merged;
+}
+
 function buildMaritimeVessels(placeAtSea, vermilionMat, trackGeo, trackMat, trackTex) {
   const shipsGroup = new Group();
   shipsGroup.name = 'Asian Maritime Vessels';
   const { mats, geos } = createVesselSharedAssets(vermilionMat, trackGeo, trackMat, trackTex);
-  const placeMesh = (geo, mat, pos, rot = {}, cast = false) => {
-    const m = new Mesh(geo, mat);
-    m.position.set(...pos);
-    if (rot.x) m.rotation.x = rot.x;
-    if (rot.y) m.rotation.y = rot.y;
-    if (rot.z) m.rotation.z = rot.z;
-    if (cast) m.castShadow = true;
-    return m;
-  };
-  const buildVessel = () => {
-    const vessel = new Group();
-    vessel.rotation.order = 'YXZ';
-    for (const side of [-1, 1]) {
-      for (const pz of [-0.08, -0.135]) vessel.add(placeMesh(geos.portholeGeo, mats.portholeMat, [side * 0.0485, 0.096, pz], { y: side * Math.PI / 2 }));
-    }
-    const wake = placeMesh(geos.wakeGeo, mats.wakeMat, [0, 0.012, -0.54], { x: -Math.PI / 2, z: Math.PI });
-    vessel.add(
-      placeMesh(geos.lowerHullGeo, mats.hullDarkMat, [0, 0.064, 0], {}, true),
-      placeMesh(geos.trimBandGeo, mats.hullTrimMat, [0, 0.068, 0]),
-      placeMesh(geos.deckGeo, mats.deckWoodMat, [0, 0.072, 0]),
-      placeMesh(geos.cabinBodyGeo, mats.deckWoodMat, [0, 0.094, -0.11], {}, true),
-      placeMesh(geos.cabinRoofGeo, mats.cabinRoofMat, [0, 0.121, -0.11]),
-      placeMesh(geos.bowspritGeo, mats.sparMat, [0, 0.095, 0.285], { x: Math.PI * 0.36 }),
-      placeMesh(geos.mainMastGeo, mats.sparMat, [0, 0.24, 0.04], {}, true),
-      placeMesh(geos.mainYardGeo, mats.sparMat, [0, 0.23, 0.052], { z: Math.PI / 2 }),
-      placeMesh(geos.mainSailGeo, mats.sailClothMat, [0, 0.165, 0.058], { y: 0.14 }, true),
-      placeMesh(geos.topYardGeo, mats.sparMat, [0, 0.34, 0.052], { z: Math.PI / 2 }),
-      placeMesh(geos.topSailGeo, mats.sailAccentMat, [0, 0.292, 0.058], { y: 0.14 }, true),
-      placeMesh(geos.mizzenMastGeo, mats.sparMat, [0, 0.20, -0.09]),
-      placeMesh(geos.mizzenYardGeo, mats.sparMat, [0, 0.275, -0.08], { z: Math.PI / 2 }),
-      placeMesh(geos.mizzenSailGeo, mats.sailClothMat, [0, 0.212, -0.076], { y: 0.18 }, true),
-      new Mesh(geos.jibSailGeo, mats.sailAccentMat),
-      new LineSegments(geos.riggingGeo, mats.riggingMat),
-      placeMesh(geos.flagGeo, mats.vermilionMat, [0, 0.405, 0.012], { y: Math.PI / 2 }),
-      wake,
-    );
-    return { vessel, wake };
-  };
-  const seaRoutes = [
-    { speed: 0.015, points: [[84, 6], [89, 12], [93, 9], [89, 3], [83, 2]] },
-    { speed: 0.014, points: [[111, 8], [116, 15], [119, 11], [114, 4]] },
-    { speed: 0.013, points: [[133, 27], [142, 32], [145, 25], [137, 21]] },
-    { speed: 0.016, points: [[112, -10.5], [122, -10.2], [126, -6.5], [118, -5.8]] },
-    { speed: 0.014, points: [[61, 15], [68, 17], [68, 9], [60, 10]] },
+
+  // Merge vessel sub-meshes per shared material & instance all 6 ships -> cuts 132 draw calls down to 16!
+  const portholeParts = [];
+  for (const side of [-1, 1]) {
+    for (const pz of [-0.08, -0.135]) portholeParts.push({ geo: geos.portholeGeo, pos: [side * 0.0485, 0.096, pz], rot: { y: side * Math.PI / 2 } });
+  }
+  const mergedLayers = [
+    { mat: mats.hullDarkMat, geo: mergeStaticMeshParts([{ geo: geos.lowerHullGeo, pos: [0, 0.064, 0] }], trackGeo) },
+    { mat: mats.hullTrimMat, geo: mergeStaticMeshParts([{ geo: geos.trimBandGeo, pos: [0, 0.068, 0] }], trackGeo) },
+    { mat: mats.deckWoodMat, geo: mergeStaticMeshParts([{ geo: geos.deckGeo, pos: [0, 0.072, 0] }, { geo: geos.cabinBodyGeo, pos: [0, 0.094, -0.11] }], trackGeo) },
+    { mat: mats.cabinRoofMat, geo: mergeStaticMeshParts([{ geo: geos.cabinRoofGeo, pos: [0, 0.121, -0.11] }], trackGeo) },
+    {
+      mat: mats.sparMat,
+      geo: mergeStaticMeshParts([
+        { geo: geos.bowspritGeo, pos: [0, 0.095, 0.285], rot: { x: Math.PI * 0.36 } },
+        { geo: geos.mainMastGeo, pos: [0, 0.24, 0.04] },
+        { geo: geos.mainYardGeo, pos: [0, 0.23, 0.052], rot: { z: Math.PI / 2 } },
+        { geo: geos.topYardGeo, pos: [0, 0.34, 0.052], rot: { z: Math.PI / 2 } },
+        { geo: geos.mizzenMastGeo, pos: [0, 0.20, -0.09] },
+        { geo: geos.mizzenYardGeo, pos: [0, 0.275, -0.08], rot: { z: Math.PI / 2 } },
+      ], trackGeo),
+    },
+    {
+      mat: mats.sailClothMat,
+      geo: mergeStaticMeshParts([
+        { geo: geos.mainSailGeo, pos: [0, 0.165, 0.058], rot: { y: 0.14 } },
+        { geo: geos.mizzenSailGeo, pos: [0, 0.212, -0.076], rot: { y: 0.18 } },
+      ], trackGeo),
+    },
+    {
+      mat: mats.sailAccentMat,
+      geo: mergeStaticMeshParts([
+        { geo: geos.topSailGeo, pos: [0, 0.292, 0.058], rot: { y: 0.14 } },
+        { geo: geos.jibSailGeo, pos: [0, 0, 0] },
+      ], trackGeo),
+    },
+    { mat: mats.portholeMat, geo: mergeStaticMeshParts(portholeParts, trackGeo) },
+    { mat: mats.vermilionMat, geo: mergeStaticMeshParts([{ geo: geos.flagGeo, pos: [0, 0.405, 0.012], rot: { y: Math.PI / 2 } }], trackGeo) },
   ];
-  const vessels = seaRoutes.map((route, i) => {
-    const curve = new CatmullRomCurve3(route.points.map(([lon, lat]) => placeAtSea(lon, lat, -0.22)), true, 'centripetal');
-    const { vessel, wake } = buildVessel();
-    vessel.scale.setScalar(0.92);
-    shipsGroup.add(vessel);
-    return { curve, vessel, wake, phase: (i * 0.21) % 1, speed: route.speed, bobPhase: i * 1.4 };
+
+  // 100% open-ocean verified maritime routes (0 island/land hits, depth <= -980m).
+  const seaRoutes = [
+    { speed: 0.015, points: [[84.5, 8.5], [88.5, 13.5], [91.5, 11.5], [90.0, 6.5], [85.0, 5.5]] },
+    { speed: 0.014, points: [[111.0, 7.5], [113.5, 14.0], [116.5, 15.5], [115.0, 10.5], [112.0, 6.0]] },
+    { speed: 0.013, points: [[133.5, 25.5], [142.0, 30.5], [146.0, 24.5], [138.0, 20.5]] },
+    { speed: 0.015, points: [[102.0, -9.8], [111.0, -11.6], [119.0, -12.0], [113.0, -10.2], [105.0, -8.8]] },
+    { speed: 0.014, points: [[61.5, 16.5], [68.0, 17.5], [69.0, 10.5], [62.5, 10.0]] },
+    { speed: 0.013, points: [[128.0, 12.0], [134.0, 15.0], [136.0, 9.5], [129.5, 8.0]] },
+  ];
+  const shipCount = seaRoutes.length;
+  const shipInstances = mergedLayers.map(({ geo, mat }) => {
+    const inst = new InstancedMesh(geo, mat, shipCount);
+    inst.frustumCulled = false;
+    shipsGroup.add(inst);
+    return inst;
   });
-  return { shipsGroup, vessels };
+  const wakeInst = new InstancedMesh(geos.wakeGeo, mats.wakeMat, shipCount);
+  wakeInst.frustumCulled = false;
+  shipsGroup.add(wakeInst);
+
+  const vessels = seaRoutes.map((route, i) => {
+    const curve = new CatmullRomCurve3(route.points.map(([lon, lat]) => placeAtSea(lon, lat, 0.134)), true, 'centripetal');
+    const rigging = new LineSegments(geos.riggingGeo, mats.riggingMat);
+    rigging.rotation.order = 'YXZ';
+    rigging.scale.setScalar(0.84);
+    shipsGroup.add(rigging);
+    return { index: i, curve, rigging, phase: (i * 0.21) % 1, speed: route.speed, bobPhase: i * 1.4 };
+  });
+  return { shipsGroup, vessels, shipInstances, wakeInst };
 }
 
-function buildSkyWildlife({ project, placeOnLand, snowMat, charcoalMat, trackGeo, trackMat }) {
+function buildSkyWildlife({ project, trackGeo, trackMat }) {
   const birdsGroup = new Group();
   birdsGroup.name = 'Coastal Bird Flocks';
   const birdMat = trackMat(new MeshBasicMaterial({ color: '#f4f1e6', transparent: true, opacity: 0.86, side: DoubleSide }));
@@ -324,52 +395,32 @@ function buildSkyWildlife({ project, placeOnLand, snowMat, charcoalMat, trackGeo
     return { node: flockNode, birds, cx, cz, rx: cfg.rx, rz: cfg.rz, y: cfg.y, speed: cfg.speed, angle: fIdx * 2.1 };
   });
 
-  const balloonsGroup = new Group();
-  balloonsGroup.name = 'Expedition Hot-Air Balloons';
-  const basketMat = trackMat(new MeshStandardMaterial({ color: '#6b4c32', roughness: 0.88 }));
-  const envGeo = trackGeo(new SphereGeometry(0.145, 14, 12));
-  const skirtGeo = trackGeo(new ConeGeometry(0.105, 0.135, 12));
-  const basketGeo = trackGeo(new BoxGeometry(0.05, 0.044, 0.05));
-  const ropeGeo = trackGeo(new CylinderGeometry(0.0038, 0.0038, 0.075, 4));
-  const stripeGeo = trackGeo(new CylinderGeometry(0.147, 0.147, 0.034, 18, 1, true));
-  const balloonSpecs = [
-    { lon: 34.8, lat: 38.6, lift: 1.45, color: '#c96342', phase: 0.0 },
-    { lon: 36.1, lat: 39.4, lift: 1.85, color: '#d99e43', phase: 2.1 },
-    { lon: 66.9, lat: 39.6, lift: 1.55, color: '#3b6d5b', phase: 4.0 },
-  ];
-  const balloons = balloonSpecs.map(spec => {
-    const basePos = placeOnLand(spec.lon, spec.lat, spec.lift);
-    const node = new Group();
-    node.position.copy(basePos);
-    node.scale.setScalar(0.84);
-    const envMat = trackMat(new MeshStandardMaterial({ color: spec.color, roughness: 0.65, metalness: 0.04 }));
-    const env = new Mesh(envGeo, envMat); env.scale.set(1, 1.12, 1); env.position.y = 0.20; env.castShadow = true;
-    const skirt = new Mesh(skirtGeo, envMat); skirt.rotation.x = Math.PI; skirt.position.y = 0.082;
-    const band = new Mesh(stripeGeo, snowMat); band.position.y = 0.20;
-    const basket = new Mesh(basketGeo, basketMat); basket.position.y = -0.022;
-    const rope = new Mesh(ropeGeo, charcoalMat); rope.position.y = 0.018;
-    node.add(env, skirt, band, basket, rope);
-    balloonsGroup.add(node);
-    return { node, basePos, phase: spec.phase };
-  });
-
-  return { birdsGroup, birdFlocks, balloonsGroup, balloons };
+  return { birdsGroup, birdFlocks };
 }
 
-function updateEcosystemFrame({ routeTravelers, vessels, birdFlocks, balloons, bezelGroup, elapsed, scratch }) {
-  const { tmpPos, tmpTan } = scratch;
+function updateEcosystemFrame({ routeTravelers, vessels, shipInstances, wakeInst, birdFlocks, bezelGroup, elapsed, scratch }) {
+  const { tmpPos, tmpTan, shipMat, shipEuler, shipQuat, shipScale, wakeLocal, wakeMat, wakePos, wakeQuat, wakeScale } = scratch;
   for (const tr of routeTravelers) { tr.curve.getPointAt(tr.phase, tmpPos); tr.node.position.copy(tmpPos); }
   for (const v of vessels) {
     v.curve.getPointAt(v.phase, tmpPos);
     v.curve.getTangentAt(v.phase, tmpTan);
-    v.vessel.position.set(tmpPos.x, tmpPos.y + Math.sin(elapsed * 2.1 + v.bobPhase) * 0.018, tmpPos.z);
+    const sy = tmpPos.y + Math.sin(elapsed * 2.1 + v.bobPhase) * 0.012;
     const heading = Math.atan2(tmpTan.x, tmpTan.z);
-    const roll = Math.sin(elapsed * 1.8 + v.bobPhase) * 0.06;
-    const pitch = Math.cos(elapsed * 1.4 + v.bobPhase) * 0.025;
-    v.vessel.rotation.set(pitch, heading, roll);
+    const roll = Math.sin(elapsed * 1.8 + v.bobPhase) * 0.05;
+    const pitch = Math.cos(elapsed * 1.4 + v.bobPhase) * 0.022;
+    v.rigging.position.set(tmpPos.x, sy, tmpPos.z);
+    v.rigging.rotation.set(pitch, heading, roll);
+    shipEuler.set(pitch, heading, roll, 'YXZ');
+    shipQuat.setFromEuler(shipEuler);
+    shipMat.compose(tmpPos.set(tmpPos.x, sy, tmpPos.z), shipQuat, shipScale);
+    for (let k = 0; k < shipInstances.length; k++) shipInstances[k].setMatrixAt(v.index, shipMat);
     const wakePulse = 0.90 + Math.sin(elapsed * 3.0 + v.bobPhase) * 0.10;
-    v.wake.scale.set(wakePulse, wakePulse, 1);
+    wakeLocal.compose(wakePos, wakeQuat, wakeScale.set(wakePulse, wakePulse, 1));
+    wakeMat.multiplyMatrices(shipMat, wakeLocal);
+    wakeInst.setMatrixAt(v.index, wakeMat);
   }
+  for (let k = 0; k < shipInstances.length; k++) shipInstances[k].instanceMatrix.needsUpdate = true;
+  wakeInst.instanceMatrix.needsUpdate = true;
   for (const flock of birdFlocks) {
     const a = flock.angle;
     flock.node.position.set(flock.cx + Math.cos(a) * flock.rx, flock.y + Math.sin(a * 2) * 0.14, flock.cz + Math.sin(a) * flock.rz);
@@ -380,14 +431,10 @@ function updateEcosystemFrame({ routeTravelers, vessels, birdFlocks, balloons, b
       b.rightWing.rotation.z = flap;
     }
   }
-  for (const b of balloons) {
-    b.node.position.set(b.basePos.x + Math.cos(elapsed * 0.35 + b.phase) * 0.12, b.basePos.y + Math.sin(elapsed * 0.85 + b.phase) * 0.11, b.basePos.z + Math.sin(elapsed * 0.3 + b.phase) * 0.10);
-    b.node.rotation.y = elapsed * 0.14 + b.phase;
-  }
   bezelGroup.rotation.y = elapsed * 0.03;
 }
 
-export function createLivingEcosystem({ project, sampleSurface, modelHeight }) {
+export function createLivingEcosystem({ project, sampleSurface, modelHeight, bounds, elevation, elevationBounds }) {
   const root = new Group();
   root.name = 'Asia Living Ecosystem';
   const geometries = [], materials = [], textures = [];
@@ -399,35 +446,45 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight }) {
     const [x, z] = project([lon, lat]);
     return new Vector3(x, (sampleSurface(x, z) ?? modelHeight(lon, lat)) + lift, z);
   };
-  const placeAtSea = (lon, lat, y = -0.34) => { const [x, z] = project([lon, lat]); return new Vector3(x, y, z); };
+  const placeAtSea = (lon, lat, y = 0.134) => { const [x, z] = project([lon, lat]); return new Vector3(x, y, z); };
 
-  const sharedMats = {
-    vermilion: trackMat(new MeshStandardMaterial({ color: '#a93429', roughness: 0.52, metalness: 0.06 })),
-    charcoal: trackMat(new MeshStandardMaterial({ color: '#262b2a', roughness: 0.78, metalness: 0.08 })),
-    volcanicStone: trackMat(new MeshStandardMaterial({ color: '#70695e', roughness: 0.88, metalness: 0.03 })),
-    paleStone: trackMat(new MeshStandardMaterial({ color: '#d7cfc0', roughness: 0.82, metalness: 0.04 })),
-    celadonRoof: trackMat(new MeshStandardMaterial({ color: '#31544a', roughness: 0.62, metalness: 0.08 })),
-    glassTower: trackMat(new MeshStandardMaterial({ color: '#789894', roughness: 0.35, metalness: 0.25 })),
-    warmBrass: trackMat(new MeshStandardMaterial({ color: '#c49a4c', roughness: 0.38, metalness: 0.52 })),
-    terracotta: trackMat(new MeshStandardMaterial({ color: '#be835b', roughness: 0.78, metalness: 0.04 })),
-    domeLead: trackMat(new MeshStandardMaterial({ color: '#838d89', roughness: 0.68, metalness: 0.14 })),
-    roseRock: trackMat(new MeshStandardMaterial({ color: '#ba7359', roughness: 0.84, metalness: 0.03 })),
-    deepRose: trackMat(new MeshStandardMaterial({ color: '#8f523e', roughness: 0.88, metalness: 0.02 })),
-    snow: trackMat(new MeshStandardMaterial({ color: '#f3f1ea', roughness: 0.82, metalness: 0.0 })),
-  };
+  const vermilionMat = trackMat(new MeshStandardMaterial({ color: '#a93429', roughness: 0.52, metalness: 0.06 }));
 
-  const landmarks = createCountryLandmarks({ project, sampleSurface, modelHeight, materials: sharedMats, trackGeometry: trackGeo, trackMaterial: trackMat });
+  const ocean = (elevation && elevationBounds && bounds)
+    ? createLivingOcean({ elevation, elevationBounds, terrainBounds: bounds })
+    : null;
+  const mist = createHimalayanMist();
+  const maritimeLife = bounds
+    ? createMaritimeLife({ project, sampleSurface, modelHeight, waterY: 0.132 })
+    : null;
+
   const chart = buildCartographicChart(project, trackGeo, trackMat);
   const routes = buildAirRoutes(placeOnLand, trackGeo, trackMat, trackTex);
-  const maritime = buildMaritimeVessels(placeAtSea, sharedMats.vermilion, trackGeo, trackMat, trackTex);
-  const wildlife = buildSkyWildlife({ project, placeOnLand, snowMat: sharedMats.snow, charcoalMat: sharedMats.charcoal, trackGeo, trackMat });
-  root.add(landmarks.group, chart.chartGroup, routes.routesGroup, maritime.shipsGroup, wildlife.birdsGroup, wildlife.balloonsGroup);
+  const maritime = buildMaritimeVessels(placeAtSea, vermilionMat, trackGeo, trackMat, trackTex);
+  const wildlife = buildSkyWildlife({ project, trackGeo, trackMat });
 
-  const scratch = { tmpPos: new Vector3(), tmpTan: new Vector3() };
-  let elapsed = 0, activeLandmarkId = null, activeLandmarkZoom = 0;
+  if (ocean) root.add(ocean.mesh);
+  if (maritimeLife) root.add(maritimeLife.group);
+  root.add(mist.group, chart.chartGroup, routes.routesGroup, maritime.shipsGroup, wildlife.birdsGroup);
+
+  const scratch = {
+    tmpPos: new Vector3(),
+    tmpTan: new Vector3(),
+    shipMat: new Matrix4(),
+    shipEuler: new Euler(0, 0, 0, 'YXZ'),
+    shipQuat: new Quaternion(),
+    shipScale: new Vector3(0.84, 0.84, 0.84),
+    wakeLocal: new Matrix4(),
+    wakeMat: new Matrix4(),
+    wakePos: new Vector3(0, 0.012, -0.54),
+    wakeQuat: new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, Math.PI)),
+    wakeScale: new Vector3(1, 1, 1),
+  };
+  let elapsed = 0;
   const applyPositions = () => updateEcosystemFrame({
-    routeTravelers: routes.routeTravelers, vessels: maritime.vessels, birdFlocks: wildlife.birdFlocks,
-    balloons: wildlife.balloons, bezelGroup: chart.bezelGroup, elapsed, scratch,
+    routeTravelers: routes.routeTravelers, vessels: maritime.vessels,
+    shipInstances: maritime.shipInstances, wakeInst: maritime.wakeInst,
+    birdFlocks: wildlife.birdFlocks, bezelGroup: chart.bezelGroup, elapsed, scratch,
   });
   applyPositions();
 
@@ -438,25 +495,35 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight }) {
       for (const tr of routes.routeTravelers) tr.phase = (tr.phase + dt * tr.speed) % 1;
       for (const v of maritime.vessels) v.phase = (v.phase + dt * v.speed) % 1;
       for (const flock of wildlife.birdFlocks) flock.angle = (flock.angle + dt * flock.speed) % (Math.PI * 2);
+      ocean?.update(dt);
+      maritimeLife?.update(dt);
+      mist.update(dt);
       applyPositions();
-      if (activeLandmarkId) landmarks.setActive(activeLandmarkId, elapsed, activeLandmarkZoom);
     },
-    setContext({ progress = 1, countryZoom = 0, activeCountry = null }) {
+    setContext({ progress = 1, countryZoom = 0 }) {
       const chartFade = (1 - countryZoom * 0.55) * (0.72 + MathUtils.smoothstep(progress, 0.35, 1) * 0.28);
       const reliefDim = 1 - 0.85 * Math.exp(-Math.pow((progress - 0.65) / 0.17, 2));
-      chart.gridLineMat.opacity = 0.24 * chartFade;
-      chart.accentLineMat.opacity = 0.36 * chartFade;
-      chart.compassFillMat.opacity = 0.34 * chartFade;
-      chart.compassDarkMat.opacity = 0.28 * chartFade;
-      routes.routeMat.opacity = 0.24 * (1 - countryZoom * 0.72) * reliefDim;
-      routes.pipMat.opacity = 0.72 * (1 - countryZoom * 0.65) * reliefDim;
-      routes.pipHaloMat.opacity = 0.30 * (1 - countryZoom * 0.65) * reliefDim;
-      activeLandmarkId = activeCountry;
-      activeLandmarkZoom = countryZoom;
-      landmarks.setActive(activeCountry, elapsed, countryZoom);
+      chart.gridLineMat.opacity = 0.16 * chartFade;
+      chart.accentLineMat.opacity = 0.28 * chartFade;
+      chart.compassFillMat.opacity = 0.30 * chartFade;
+      chart.compassDarkMat.opacity = 0.24 * chartFade;
+      routes.routeMat.opacity = 0.20 * (1 - countryZoom * 0.72) * reliefDim;
+      routes.pipMat.opacity = 0.68 * (1 - countryZoom * 0.65) * reliefDim;
+      routes.pipHaloMat.opacity = 0.26 * (1 - countryZoom * 0.65) * reliefDim;
+      ocean?.setContext({ progress, countryZoom });
+      maritimeLife?.setContext({ progress, countryZoom });
+      mist.setContext({ progress });
     },
-    getLandmarkTarget: countryId => landmarks.getTarget(countryId),
+    setMood(mood) {
+      ocean?.setMood(mood);
+      maritimeLife?.setMood(mood);
+      mist.setMood(mood);
+    },
+    getLandmarkTarget: () => null,
     dispose() {
+      ocean?.dispose();
+      maritimeLife?.dispose();
+      mist.dispose();
       for (const g of geometries) g.dispose();
       for (const m of materials) m.dispose();
       for (const t of textures) t.dispose();

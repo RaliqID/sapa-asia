@@ -90,22 +90,28 @@ function periodicTurbulence3(u, v, w, baseFrequency, seed) {
   return sum / total;
 }
 
+let cachedCloudNoiseBytes = null;
+const CLOUD_NOISE_SIZE = 24;
+
 function makeCloudNoiseTexture() {
-  const size = 32;
-  const data = new Uint8Array(size * size * size * 4);
-  let offset = 0;
-  for (let z = 0; z < size; z++) {
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        const u = x / size, v = y / size, w = z / size;
-        data[offset++] = Math.round(periodicFbm3(u, v, w, 3, 7) * 255);
-        data[offset++] = Math.round(periodicFbm3(u, v, w, 6, 29) * 255);
-        data[offset++] = Math.round(periodicTurbulence3(u, v, w, 4, 53) * 255);
-        data[offset++] = Math.round(periodicNoise3(u * 14, v * 14, w * 14, 14, 71) * 255);
+  const size = CLOUD_NOISE_SIZE;
+  if (!cachedCloudNoiseBytes) {
+    const data = new Uint8Array(size * size * size * 4);
+    let offset = 0;
+    for (let z = 0; z < size; z++) {
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const u = x / size, v = y / size, w = z / size;
+          data[offset++] = Math.round(periodicFbm3(u, v, w, 3, 7) * 255);
+          data[offset++] = Math.round(periodicFbm3(u, v, w, 6, 29) * 255);
+          data[offset++] = Math.round(periodicTurbulence3(u, v, w, 4, 53) * 255);
+          data[offset++] = Math.round(periodicNoise3(u * 14, v * 14, w * 14, 14, 71) * 255);
+        }
       }
     }
+    cachedCloudNoiseBytes = data;
   }
-  const texture = new Data3DTexture(data, size, size, size);
+  const texture = new Data3DTexture(cachedCloudNoiseBytes, size, size, size);
   texture.format = RGBAFormat;
   texture.type = UnsignedByteType;
   texture.minFilter = LinearFilter;
@@ -121,6 +127,9 @@ function makeCloudNoiseTexture() {
 const cloudVertexShader = `
 attribute float aOpacity;
 attribute float aPhase;
+attribute vec3 aBankMotion;
+uniform float uProgress;
+uniform float uOpacityScale;
 varying vec3 vWorld;
 varying vec3 vNormalW;
 varying vec3 vLocal;
@@ -128,7 +137,13 @@ varying float vOpacity;
 varying float vPhase;
 
 void main() {
-  vec4 worldPos = modelMatrix * instanceMatrix * vec4(position, 1.0);
+  float dim = 1.0 - smoothstep(0.76, 1.0, uProgress) * 0.26;
+  float panorama = 1.0 - smoothstep(0.08, 0.35, uProgress);
+  float foreground = smoothstep(0.0, 17.0, aBankMotion.y);
+  vec4 localWorld = instanceMatrix * vec4(position, 1.0);
+  localWorld.x += uProgress * aBankMotion.x;
+  localWorld.y -= panorama * (0.42 + foreground * 0.9);
+  vec4 worldPos = modelMatrix * localWorld;
   vec3 axisX = instanceMatrix[0].xyz;
   vec3 axisY = instanceMatrix[1].xyz;
   vec3 axisZ = instanceMatrix[2].xyz;
@@ -139,7 +154,7 @@ void main() {
   vNormalW = normalize(mat3(modelMatrix) * (puffRot * normalLocal));
   vWorld = worldPos.xyz;
   vLocal = position;
-  vOpacity = aOpacity;
+  vOpacity = aOpacity * dim * (1.0 - panorama * (0.12 + foreground * 0.16)) * uOpacityScale;
   vPhase = aPhase;
   gl_Position = projectionMatrix * viewMatrix * worldPos;
 }
@@ -149,7 +164,6 @@ const cloudFragmentShader = `
 uniform vec3 uTint;
 uniform vec3 uSunDir;
 uniform sampler3D uNoise;
-uniform float uOpacity;
 uniform float uMood;
 varying vec3 vWorld;
 varying vec3 vNormalW;
@@ -161,18 +175,18 @@ void main() {
   vec3 normal = normalize(vNormalW);
   vec3 viewDir = normalize(cameraPosition - vWorld);
   float facing = clamp(dot(normal, viewDir), 0.0, 1.0);
+  if (facing < 0.04) discard;
   float rho = sqrt(max(1.0 - facing * facing, 0.0));
   vec3 offset = vec3(vPhase * 3.1, vPhase * 1.7, vPhase * 4.3);
   vec3 coarse = texture(uNoise, vWorld * 0.11 + offset).rgb;
-  vec4 fine = texture(uNoise, vWorld * 0.33 + offset);
-  vec4 wispSample = texture(uNoise, vWorld * 0.95 + offset);
-  float wisp = wispSample.r * 0.55 + wispSample.b * 0.45;
+  vec4 fine = texture(uNoise, vWorld * 0.36 + offset);
+  float wisp = fine.a * 0.60 + fine.b * 0.40;
   float billow = coarse.r * 0.34 + coarse.g * 0.26 + coarse.b * 0.40;
   billow = clamp(billow + (fine.r - 0.5) * 0.14 + (wisp - 0.5) * 0.10, 0.0, 1.0);
   float erosion = rho + (1.0 - billow) * 0.38 + (0.5 - fine.r) * 0.22 + (0.5 - wisp) * 0.14;
   float softEdge = smoothstep(0.94, 0.30, erosion);
-  float angleFade = smoothstep(0.03, 0.38, facing);
-  float alpha = softEdge * angleFade * clamp(uOpacity * vOpacity * 1.24, 0.0, 0.92);
+  float angleFade = smoothstep(0.04, 0.38, facing);
+  float alpha = softEdge * angleFade * clamp(vOpacity * 1.24, 0.0, 0.92);
   if (alpha < 0.015) discard;
   float sun = clamp(dot(normal, uSunDir) * 0.5 + 0.5, 0.0, 1.0);
   float top = clamp(vLocal.y * 0.5 + 0.5, 0.0, 1.0);
@@ -189,7 +203,7 @@ void main() {
   color = mix(color, litColor, smoothstep(0.50, 0.90, light));
   float rim = pow(1.0 - facing, 2.2) * smoothstep(0.30, 0.88, sun);
   color += uTint * rim * (0.18 + (fine.r - 0.5) * 0.06);
-  color *= 0.84 + 0.16 * vOpacity;
+  color *= 0.84 + 0.16 * clamp(vOpacity, 0.0, 1.0);
   color *= 0.34 + 0.66 * pow(clamp(uMood, 0.0, 1.0), 1.25);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
@@ -253,87 +267,90 @@ export function createCloudBank(centerX, centerZ) {
   const group = new Group();
   group.name = 'Clouds beneath Asia';
   const tint = new Color('#fffef9');
-  const shared = {
-    tint: { value: tint },
-    sunDir: { value: new Vector3(18, 34, 18).normalize() },
-    noise: { value: makeCloudNoiseTexture() },
-    mood: { value: 1 },
+  const noiseTex = makeCloudNoiseTexture();
+  const uniforms = {
+    uTint: { value: tint },
+    uSunDir: { value: new Vector3(18, 34, 18).normalize() },
+    uNoise: { value: noiseTex },
+    uMood: { value: 1 },
+    uProgress: { value: 0 },
+    uOpacityScale: { value: 1 },
   };
-  const matrix = new Matrix4(), rotation = new Quaternion(), axis = new Vector3(0, 1, 0);
-  const localPos = new Vector3(), localScale = new Vector3();
-  const clouds = cloudPositions.map((definition, index) => {
+
+  // Merge all 17 cloud banks into 1 single InstancedMesh draw call (Icosahedron detail=1: 4x fewer tris, 17x fewer calls).
+  const bankBuilds = cloudPositions.map((definition, index) => {
     const [x, y, z, , , opacity, , , formIndex, drift] = definition;
     const { puffs, yaw } = buildCloudPuffs(definition, cloudForms[formIndex % cloudForms.length], index);
-    const geometry = new IcosahedronGeometry(1, 2);
-    const opacityValues = new Float32Array(puffs.length);
-    const phaseValues = new Float32Array(puffs.length);
-    const material = new ShaderMaterial({
-      vertexShader: cloudVertexShader,
-      fragmentShader: cloudFragmentShader,
-      uniforms: {
-        uTint: shared.tint,
-        uSunDir: shared.sunDir,
-        uNoise: shared.noise,
-        uMood: shared.mood,
-        uOpacity: { value: opacity },
-      },
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    const mesh = new InstancedMesh(geometry, material, puffs.length);
-    mesh.renderOrder = -2;
-    puffs.forEach((puff, puffIndex) => {
-      rotation.setFromAxisAngle(axis, puff.yaw);
-      matrix.compose(localPos.set(puff.x, puff.y, puff.z), rotation, localScale.set(puff.rx, puff.ry, puff.rz));
-      mesh.setMatrixAt(puffIndex, matrix);
-      opacityValues[puffIndex] = puff.weight;
-      phaseValues[puffIndex] = puff.phase;
-    });
-    geometry.setAttribute('aOpacity', new InstancedBufferAttribute(opacityValues, 1));
-    geometry.setAttribute('aPhase', new InstancedBufferAttribute(phaseValues, 1));
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.position.set(centerX + x, y, centerZ + z);
-    mesh.rotation.y = yaw;
-    mesh.frustumCulled = false;
-    group.add(mesh);
-    return { mesh, material, geometry, initialX: centerX + x, y, z, opacity, drift };
+    return { x, y, z, opacity, drift, puffs, yaw };
+  });
+  const totalPuffs = bankBuilds.reduce((sum, b) => sum + b.puffs.length, 0);
+
+  const geometry = new IcosahedronGeometry(1, 1);
+  const material = new ShaderMaterial({
+    vertexShader: cloudVertexShader,
+    fragmentShader: cloudFragmentShader,
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
   });
 
-  let opacityScale = 1;
-  let lastProgress = 0;
+  const mesh = new InstancedMesh(geometry, material, totalPuffs);
+  mesh.renderOrder = -2;
+  mesh.frustumCulled = false;
 
-  function applyClouds(progress) {
-    lastProgress = progress;
-    const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
-    const panorama = 1 - MathUtils.smoothstep(progress, 0.08, 0.35);
-    for (const { mesh, material, initialX, y, z, opacity, drift } of clouds) {
-      const foreground = MathUtils.smoothstep(z, 0, 17);
-      mesh.position.x = initialX + progress * drift;
-      mesh.position.y = y - panorama * (0.42 + foreground * 0.9);
-      material.uniforms.uOpacity.value = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16)) * opacityScale;
+  const opacityValues = new Float32Array(totalPuffs);
+  const phaseValues = new Float32Array(totalPuffs);
+  const bankMotionValues = new Float32Array(totalPuffs * 3);
+  const bankMatrix = new Matrix4();
+  const puffMatrix = new Matrix4();
+  const finalMatrix = new Matrix4();
+  const rotation = new Quaternion();
+  const bankRot = new Quaternion();
+  const axis = new Vector3(0, 1, 0);
+  const localPos = new Vector3();
+  const localScale = new Vector3();
+  const unitScale = new Vector3(1, 1, 1);
+
+  let cursor = 0;
+  for (const bank of bankBuilds) {
+    bankRot.setFromAxisAngle(axis, bank.yaw);
+    bankMatrix.compose(localPos.set(centerX + bank.x, bank.y, centerZ + bank.z), bankRot, unitScale);
+    for (const puff of bank.puffs) {
+      rotation.setFromAxisAngle(axis, puff.yaw);
+      puffMatrix.compose(localPos.set(puff.x, puff.y, puff.z), rotation, localScale.set(puff.rx, puff.ry, puff.rz));
+      finalMatrix.multiplyMatrices(bankMatrix, puffMatrix);
+      mesh.setMatrixAt(cursor, finalMatrix);
+      opacityValues[cursor] = puff.weight * bank.opacity;
+      phaseValues[cursor] = puff.phase;
+      bankMotionValues[cursor * 3] = bank.drift;
+      bankMotionValues[cursor * 3 + 1] = bank.z;
+      bankMotionValues[cursor * 3 + 2] = 0;
+      cursor++;
     }
   }
+  geometry.setAttribute('aOpacity', new InstancedBufferAttribute(opacityValues, 1));
+  geometry.setAttribute('aPhase', new InstancedBufferAttribute(phaseValues, 1));
+  geometry.setAttribute('aBankMotion', new InstancedBufferAttribute(bankMotionValues, 3));
+  mesh.instanceMatrix.needsUpdate = true;
+  group.add(mesh);
 
   return {
     group,
     setProgress(progress) {
-      applyClouds(progress);
+      uniforms.uProgress.value = progress;
     },
     setTint(colorHex, nextOpacityScale = 1, sunDirection = null) {
       tint.set(colorHex);
-      if (sunDirection) shared.sunDir.value.copy(sunDirection).normalize();
-      opacityScale = nextOpacityScale;
-      shared.mood.value = nextOpacityScale;
-      applyClouds(lastProgress);
+      if (sunDirection) uniforms.uSunDir.value.copy(sunDirection).normalize();
+      uniforms.uOpacityScale.value = nextOpacityScale;
+      uniforms.uMood.value = nextOpacityScale;
     },
     dispose() {
-      for (const { mesh, material, geometry } of clouds) {
-        group.remove(mesh);
-        material.dispose();
-        geometry.dispose();
-      }
-      shared.noise.value.dispose();
+      group.remove(mesh);
+      geometry.dispose();
+      material.dispose();
+      noiseTex.dispose();
     },
   };
 }

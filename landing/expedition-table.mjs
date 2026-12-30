@@ -448,7 +448,8 @@ export async function createExpeditionView(host, canvas, options = {}) {
       resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (w < 1 || h < 1) return;
-        const dpr = Math.min(cinema ? 1.25 : 1.35, window.devicePixelRatio || 1);
+        const maxDpr = w >= 900 ? 1.5 : 1.25;
+        const dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
         if (w === viewSize.w && h === viewSize.h && dpr === viewSize.dpr) return;
         viewSize.w = w;
         viewSize.h = h;

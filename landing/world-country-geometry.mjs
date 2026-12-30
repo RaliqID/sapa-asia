@@ -121,10 +121,11 @@ export function createCountryIndex(collection) {
   };
 }
 
-export function createSurfaceSampler(positions, indices) {
+export function createSurfaceSampler(positions, indices, exactHeightAt = null) {
   const cellSize = 0.55;
   const grid = new Map();
   const cellIndex = value => Math.floor(value / cellSize);
+  const cellKey = (cx, cz) => ((cx + 512) << 11) | ((cz + 512) & 2047);
 
   for (let offset = 0; offset < indices.count; offset += 3) {
     const a = indices.getX(offset), b = indices.getX(offset + 1), c = indices.getX(offset + 2);
@@ -138,7 +139,7 @@ export function createSurfaceSampler(positions, indices) {
     const south = cellIndex(Math.min(az, bz, cz)), north = cellIndex(Math.max(az, bz, cz));
     for (let z = south; z <= north; z++) {
       for (let x = west; x <= east; x++) {
-        const key = `${x},${z}`;
+        const key = cellKey(x, z);
         const cell = grid.get(key);
         if (cell) cell.push(triangle);
         else grid.set(key, [triangle]);
@@ -147,14 +148,16 @@ export function createSurfaceSampler(positions, indices) {
   }
 
   return (x, z) => {
-    const candidates = grid.get(`${cellIndex(x)},${cellIndex(z)}`);
+    const candidates = grid.get(cellKey(cellIndex(x), cellIndex(z)));
     if (!candidates) return null;
-    for (const { a, b, c, ax, az, bx, bz, cx, cz, inverse } of candidates) {
-      const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) * inverse;
-      const v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) * inverse;
+    for (let i = 0; i < candidates.length; i++) {
+      const t = candidates[i];
+      const u = ((t.bz - t.cz) * (x - t.cx) + (t.cx - t.bx) * (z - t.cz)) * t.inverse;
+      const v = ((t.cz - t.az) * (x - t.cx) + (t.ax - t.cx) * (z - t.cz)) * t.inverse;
       const w = 1 - u - v;
-      if (Math.min(u, v, w) < -1e-6) continue;
-      return u * positions.getY(a) + v * positions.getY(b) + w * positions.getY(c);
+      if (u < -1e-6 || v < -1e-6 || w < -1e-6) continue;
+      if (exactHeightAt) return exactHeightAt(x, z);
+      return u * positions.getY(t.a) + v * positions.getY(t.b) + w * positions.getY(t.c);
     }
     return null;
   };

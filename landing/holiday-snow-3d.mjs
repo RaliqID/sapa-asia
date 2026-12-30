@@ -17,8 +17,9 @@ varying float vTwinkle;
 void main() {
   vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
   float dist = max(1.0, -mvPosition.z);
-  gl_PointSize = clamp(aSize * (uPixelRatio * 240.0 / dist), 2.0, 16.0);
-  vAlpha = aAlpha;
+  float nearFade = smoothstep(5.0, 14.0, dist);
+  gl_PointSize = clamp(aSize * (uPixelRatio * 145.0 / dist), 1.6, 6.2);
+  vAlpha = aAlpha * nearFade;
   vTwinkle = 0.84 + 0.16 * sin(uTime * 3.8 + aTwinkle);
   gl_Position = projectionMatrix * mvPosition;
 }
@@ -46,7 +47,7 @@ void main() {
 }
 `;
 
-const SNOW_CFG = { count: 680, skyMinY: 6.2, skyMaxY: 12.6, oceanFloorY: -0.45, padX: 3.6, padZ: 2.8 };
+const SNOW_CFG = { count: 420, skyMinY: 6.2, skyMaxY: 12.6, oceanFloorY: 0.10, padX: 3.6, padZ: 2.8 };
 
 function randomRange(min, max) {
   return min + Math.random() * (max - min);

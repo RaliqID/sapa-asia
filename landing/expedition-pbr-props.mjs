@@ -81,7 +81,7 @@ export function applyWalnutDeskPbr(three, model, renderer, { cinema = false, onR
   const loader = new TextureLoader();
   const repeatX = cinema ? 4.4 : 2.8;
   const repeatY = cinema ? 3.2 : 2.2;
-  const maxAniso = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() || 2);
+  const maxAniso = Math.min(8, renderer.capabilities?.getMaxAnisotropy?.() || 4);
   const loaded = [];
   let disposed = false;
 

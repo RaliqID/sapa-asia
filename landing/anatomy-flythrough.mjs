@@ -6,7 +6,9 @@ import {
   SRGBColorSpace, TubeGeometry, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { getSharedAsiaTerrainData, loadSharedAsiaSurfaceTexture, projectAsiaCoords } from './world-scene.mjs';
-import { createSurfaceSampler } from './world-country-geometry.mjs';
+import { applyAsiaRealismTerrainShader, applyCoastalPlinthShader, buildAsiaSkyEnvironment } from './world-terrain-realism.mjs';
+import { createLivingOcean } from './world-ocean-mist.mjs';
+import { createOceanCurrents } from './world-maritime-life.mjs';
 import { playPhraseWithManifest } from './audio-player.mjs';
 
 const FLY_GREETING_AUDIO = {
@@ -348,13 +350,17 @@ function projectFlythroughPins({ pinRecords, camera, proj, viewW, viewH, metrics
   }
 }
 
-function renderFlythroughSceneFrame({ renderer, scene, fog, oceanMat, keyLight, camera, seaColors, lightColors, liveSeaColor, liveLightColor, cameraAnchors, curves, tracer, markers, vecs, reducedMotion, pinRecords, viewSize, metrics }, progress, now) {
+function renderFlythroughSceneFrame({ renderer, scene, fog, oceanMat, livingOcean, oceanCurrents, terrainRealism, keyLight, camera, seaColors, lightColors, liveSeaColor, liveLightColor, cameraAnchors, curves, tracer, markers, vecs, reducedMotion, pinRecords, viewSize, metrics }, progress, now, dt = 0.016) {
   const isNarrow = camera.aspect < 0.88, maxSeg = FLY_STOPS.length - 1, scaled = MathUtils.clamp(progress, 0, 1) * maxSeg;
   const idxA = Math.min(maxSeg, Math.floor(scaled)), idxB = Math.min(maxSeg, idxA + 1), segT = smoothstep(scaled - idxA);
   liveSeaColor.lerpColors(seaColors[idxA], seaColors[idxB], segT);
   liveLightColor.lerpColors(lightColors[idxA], lightColors[idxB], segT);
   scene.background.copy(liveSeaColor); fog.color.copy(liveSeaColor);
   oceanMat.color.copy(liveSeaColor).multiplyScalar(1.22); keyLight.color.copy(liveLightColor);
+  terrainRealism?.setMood({ horizonColor: liveSeaColor, nightFactor: 0.38, duskFactor: 0.16 });
+  livingOcean?.setMood({ sunColor: liveLightColor, horizonColor: liveSeaColor, nightFactor: 0.72, duskFactor: 0.18 });
+  livingOcean?.update(dt);
+  oceanCurrents?.update(dt);
   const sA = FLY_STOPS[idxA], sB = FLY_STOPS[idxB], cA = cameraAnchors[idxA], cB = cameraAnchors[idxB];
   const eOffA = isNarrow ? sA.mobileEyeOffset : sA.eyeOffset, eOffB = isNarrow ? sB.mobileEyeOffset : sB.eyeOffset;
   const fOffA = isNarrow ? sA.mobileFocusOffset : sA.focusOffset, fOffB = isNarrow ? sB.mobileFocusOffset : sB.focusOffset;
@@ -391,28 +397,44 @@ async function createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotio
   asiaMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); asiaMap.needsUpdate = true;
 
   const scene = new Scene();
+  const skyEnv = buildAsiaSkyEnvironment(renderer);
+  scene.environment = skyEnv.texture;
+  scene.environmentIntensity = 0.42;
   scene.background = liveSeaColor.clone();
-  const fog = new Fog(liveSeaColor.clone(), 11, 32);
+  const fog = new Fog(liveSeaColor.clone(), 11, 34);
   scene.fog = fog;
-  scene.add(new HemisphereLight('#c4e8db', '#091814', 0.96));
+  scene.add(new HemisphereLight('#c4e8db', '#0b1e19', 0.98));
   const [bWest, bSouth, bEast, bNorth] = terrain.bounds;
   const bCenterX = (bWest + bEast) / 2, bCenterZ = (bSouth + bNorth) / 2;
-  const keyLight = new DirectionalLight(liveLightColor, 2.1);
+  const keyLight = new DirectionalLight(liveLightColor, 2.25);
   keyLight.position.set(bCenterX - 18, 22, bCenterZ + 18); keyLight.target.position.set(bCenterX, 0, bCenterZ);
-  const rimLight = new DirectionalLight('#f2bd6b', 0.62);
+  const rimLight = new DirectionalLight('#f2bd6b', 0.68);
   rimLight.position.set(bCenterX + 18, 11, bCenterZ - 14);
   const oceanMat = new MeshStandardMaterial({ color: liveSeaColor.clone().multiplyScalar(1.18), roughness: 0.48, metalness: 0.24 });
   const ocean = new Mesh(new PlaneGeometry(88, 66), oceanMat);
-  ocean.rotation.x = -Math.PI / 2; ocean.position.set(bCenterX, 0.125, bCenterZ);
-  const graticule = createOceanGraticule(); graticule.position.set(bCenterX, 0, bCenterZ);
+  ocean.rotation.x = -Math.PI / 2; ocean.position.set(bCenterX, 0.118, bCenterZ);
+  const livingOcean = createLivingOcean({
+    elevation: shared.elevation, elevationBounds: shared.data.bounds, terrainBounds: terrain.bounds,
+  });
+  livingOcean.mesh.position.y = 0.132;
+  livingOcean.setMood({ sunDir: new Vector3(-18, 22, 18), sunColor: liveLightColor, horizonColor: liveSeaColor, nightFactor: 0.72, duskFactor: 0.18 });
+  const oceanCurrents = createOceanCurrents({ project: ([lon, lat]) => projectAsiaCoords(lon, lat), waterY: 0.138 });
+  oceanCurrents.setMood({ nightFactor: 0.65, duskFactor: 0.15 });
+  const graticule = createOceanGraticule(); graticule.position.set(bCenterX, 0.012, bCenterZ);
+  const landMat = new MeshStandardMaterial({ map: asiaMap, roughness: 0.84, metalness: 0.02 });
+  const terrainRealism = applyAsiaRealismTerrainShader(landMat, {
+    renderer, sunDir: new Vector3(-18, 22, 18).normalize(), horizonColor: liveSeaColor,
+  });
+  const rockMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.02, side: DoubleSide });
+  applyCoastalPlinthShader(rockMat);
   scene.add(
-    keyLight, keyLight.target, rimLight, ocean, graticule,
-    new Mesh(terrain.land, new MeshStandardMaterial({ map: asiaMap, roughness: 0.82, metalness: 0.04, side: DoubleSide })),
-    new Mesh(terrain.rock, new MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.04, side: DoubleSide })),
+    keyLight, keyLight.target, rimLight, ocean, livingOcean.mesh, oceanCurrents.group, graticule,
+    new Mesh(terrain.land, landMat),
+    new Mesh(terrain.rock, rockMat),
   );
 
   const cameraAnchors = FLY_STOPS.map(s => { const [x, z] = projectAsiaCoords(s.lon, s.lat); return new Vector3(x, shared.modelHeight(s.lon, s.lat) + 0.04, z); });
-  const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
+  const sampleSurface = shared.getSampleSurface();
   const pinPosition = ({ lon, lat }, lift) => { const [x, z] = projectAsiaCoords(lon, lat); return new Vector3(x, (sampleSurface(x, z) ?? shared.modelHeight(lon, lat)) + lift, z); };
   const routeAnchors = FLY_STOPS.map(stop => pinPosition(stop.pins.find(pin => pin.primary), 0.04));
   pinRecords.forEach(rec => rec.worldPos.copy(pinPosition(rec.pin, rec.pin.primary ? 0.54 : 0.34)));
@@ -424,20 +446,24 @@ async function createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotio
   const camera = new PerspectiveCamera(35, 1, 0.15, 120);
   const vecs = { eye: new Vector3(), focus: new Vector3(), eyeA: new Vector3(), eyeB: new Vector3(), focusA: new Vector3(), focusB: new Vector3(), proj: new Vector3() };
   const viewSize = { w: 1280, h: 720 };
-  const renderCtx = { renderer, scene, fog, oceanMat, keyLight, camera, seaColors, lightColors, liveSeaColor, liveLightColor, cameraAnchors, curves, tracer, markers, vecs, reducedMotion, pinRecords, viewSize, metrics };
+  const renderCtx = { renderer, scene, fog, oceanMat, livingOcean, oceanCurrents, terrainRealism, keyLight, camera, seaColors, lightColors, liveSeaColor, liveLightColor, cameraAnchors, curves, tracer, markers, vecs, reducedMotion, pinRecords, viewSize, metrics };
 
   return {
-    renderAt: (progress, now) => renderFlythroughSceneFrame(renderCtx, progress, now),
+    renderAt: (progress, now, dt) => renderFlythroughSceneFrame(renderCtx, progress, now, dt),
     resize() {
       const rect = canvas.getBoundingClientRect();
       viewSize.w = Math.max(1, Math.round(rect.width)); viewSize.h = Math.max(1, Math.round(rect.height));
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      const maxDpr = viewSize.w >= 900 ? 1.5 : 1.25;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(viewSize.w, viewSize.h, false);
       camera.aspect = viewSize.w / viewSize.h;
       camera.updateProjectionMatrix();
       refreshCachedMetrics();
     },
     dispose() {
+      livingOcean.dispose();
+      oceanCurrents.dispose();
+      skyEnv.dispose();
       scene.traverse(obj => {
         obj.geometry?.dispose?.();
         if (Array.isArray(obj.material)) obj.material.forEach(m => m?.dispose?.());
@@ -460,13 +486,13 @@ function attachFlythroughObservers({ section, state, reducedMotion, computeScrol
   const onScroll = () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(applyScroll);
   };
-  const preloadObserver = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { void initWebGL(); preloadObserver.disconnect(); } }, { rootMargin: '360px 0px' });
+  const preloadObserver = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { void initWebGL(); preloadObserver.disconnect(); } }, { rootMargin: '-88px 0px 240px 0px' });
   preloadObserver.observe(section);
   new IntersectionObserver(entries => {
     state.visible = entries.some(e => e.isIntersecting);
     if (state.visible) { void initWebGL(); applyScroll(); }
     else if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
-  }, { rootMargin: '0px' }).observe(section);
+  }, { rootMargin: '-88px 0px 0px 0px' }).observe(section);
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
@@ -510,16 +536,25 @@ export function mountAnatomyFlythrough() {
 
   function frame(now) {
     state.rafId = 0;
-    if (!state.visible) return;
-    const dt = state.lastNow ? Math.min(0.08, Math.max(0.008, (now - state.lastNow) / 1000)) : 0.016;
-    state.lastNow = now;
+    if (!state.visible || document.hidden) return;
     const diff = state.targetProgress - state.smoothProgress;
+    const settling = Math.abs(diff) > 0.0005;
+    if (!settling && state.lastRenderMs && (now - state.lastRenderMs) < 42) {
+      if (!reducedMotion.matches) state.rafId = requestAnimationFrame(frame);
+      return;
+    }
+    const dt = state.lastNow ? Math.min(0.06, Math.max(0.008, (now - state.lastNow) / 1000)) : 0.016;
+    state.lastNow = now;
+    state.lastRenderMs = now;
     if (reducedMotion.matches) state.smoothProgress = state.targetProgress;
     else { state.smoothProgress += diff * (1 - Math.exp(-dt * 14)); if (Math.abs(diff) < 0.0004) state.smoothProgress = state.targetProgress; }
     updateCard(MathUtils.clamp(Math.round(state.smoothProgress * (FLY_STOPS.length - 1)), 0, FLY_STOPS.length - 1), state.smoothProgress);
-    state.sceneState?.renderAt(state.smoothProgress, now);
-    if (Math.abs(state.targetProgress - state.smoothProgress) > 0.0005) state.rafId = requestAnimationFrame(frame);
-    else state.lastNow = 0;
+    state.sceneState?.renderAt(state.smoothProgress, now, dt);
+    if (!reducedMotion.matches || Math.abs(state.targetProgress - state.smoothProgress) > 0.0005) {
+      state.rafId = requestAnimationFrame(frame);
+    } else {
+      state.lastNow = 0;
+    }
   }
   const scheduleLoop = () => { if (!state.rafId && state.visible) state.rafId = requestAnimationFrame(frame); };
 

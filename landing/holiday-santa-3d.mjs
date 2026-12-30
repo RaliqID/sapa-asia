@@ -1,7 +1,7 @@
 import {
   AnimationMixer, BoxGeometry, BufferAttribute, BufferGeometry, CatmullRomCurve3,
   Color, DataTexture, DoubleSide, Group, LinearFilter, LoopRepeat, MathUtils,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PointLight, Quaternion,
+  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion,
   SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry, Vector3,
 } from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/expedition-gltf.mjs';
@@ -141,7 +141,7 @@ function createSantaAssets(trackTex, trackMat) {
 function trackObjectResources(root, trackGeo, trackMat) {
   root.traverse(obj => {
     if (obj.isMesh || obj.isSkinnedMesh) {
-      obj.castShadow = true;
+      obj.castShadow = false;
       obj.receiveShadow = false;
       if (obj.geometry) trackGeo(obj.geometry);
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -170,10 +170,6 @@ function buildReinsAndLanterns(rig, trackGeo, m) {
     rig.add(halo);
     lanternHalos.push(halo);
   }
-  const lanternLight = new PointLight('#ffd37a', 1.4, 9.0, 1.6);
-  lanternLight.position.set(0, 0.42, 0.45);
-  rig.add(lanternLight);
-
   for (const side of [-1, 1]) {
     const reinCurve = new CatmullRomCurve3([
       new Vector3(SLEIGH_OFFSET.x + side * 0.484 * SLEIGH_SCALE, SLEIGH_OFFSET.y + 1.351 * SLEIGH_SCALE, SLEIGH_OFFSET.z + 0.143 * SLEIGH_SCALE),
@@ -189,7 +185,7 @@ function buildReinsAndLanterns(rig, trackGeo, m) {
     ]);
     rig.add(new Mesh(trackGeo(new TubeGeometry(shaftCurve, 10, 0.018, 6, false)), m.crimsonMat));
   }
-  return { lanternHalos, lanternLight };
+  return { lanternHalos };
 }
 
 async function loadPolyforkSantaTeam({ rig, state, m, trackGeo, trackMat }) {
@@ -396,7 +392,7 @@ function stepGiftInstance(gift, dt, { sampleSurface, onBurst, allowBurst }) {
     gift.boxGroup.rotation.y += gift.spinSpeed * dt;
     if (sampleSurface) {
       const s = sampleSurface(gift.root.position.x, gift.root.position.z);
-      gift.groundY = (s !== null ? s : 0.06) + 0.16;
+      gift.groundY = (s !== null ? s : 0.132) + 0.16;
     }
     if (gift.root.position.y <= gift.groundY) {
       gift.root.position.y = gift.groundY;
@@ -518,7 +514,7 @@ function createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, goldTin
       gift.root.position.set(origin.x - dir.x * 0.85 + emitSide.x * sideOffset, origin.y + 0.24, origin.z - dir.z * 0.85 + emitSide.z * sideOffset);
       gift.vel.set(dir.x * 0.42 + emitSide.x * sideOffset * 0.55, 0.58, dir.z * 0.42 + emitSide.z * sideOffset * 0.55);
       const sampled = sampleSurface ? sampleSurface(gift.root.position.x, gift.root.position.z) : null;
-      gift.groundY = (sampled !== null ? sampled : 0.06) + 0.16;
+      gift.groundY = (sampled !== null ? sampled : 0.132) + 0.16;
       gift.root.rotation.set(0, nextGiftIdx * 0.9, 0); gift.root.scale.setScalar(1); gift.boxGroup.scale.setScalar(1);
       gift.chute.visible = true; gift.chute.scale.setScalar(0.01); gift.root.visible = true;
       if (initialAge > 0) {
@@ -604,7 +600,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   const m = createSantaAssets(trackTex, trackMat);
   const rig = new Group();
   rig.scale.setScalar(1.06);
-  const { lanternHalos, lanternLight } = buildReinsAndLanterns(rig, trackGeo, m);
+  const { lanternHalos } = buildReinsAndLanterns(rig, trackGeo, m);
   const hitMesh = new Mesh(trackGeo(new BoxGeometry(2.55, 2.2, 6.4)), m.hitMat);
   hitMesh.position.set(0, 0.42, 0.85);
   hitMesh.name = 'SapaHolidaySantaHitbox';
@@ -634,8 +630,9 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   const applySkyMood = nextMood => {
     mood = nextMood === 'malam'
       ? { lantern: 3.6, haloScale: 1.15, haloOpacity: 0.96, ribbonOpacity: 0.94, sparkBoost: 1.0 }
-      : { lantern: 1.4, haloScale: 0.72, haloOpacity: 0.78, ribbonOpacity: 0.72, sparkBoost: 0.88 };
-    lanternLight.intensity = mood.lantern;
+      : (nextMood === 'senja'
+        ? { lantern: 2.5, haloScale: 0.94, haloOpacity: 0.88, ribbonOpacity: 0.84, sparkBoost: 0.94 }
+        : { lantern: 1.4, haloScale: 0.72, haloOpacity: 0.78, ribbonOpacity: 0.72, sparkBoost: 0.88 });
     m.lanternHaloMat.opacity = mood.haloOpacity;
     for (const r of trail.ribbons) r.mat.opacity = mood.ribbonOpacity;
   };
