@@ -1,11 +1,16 @@
 import { getLocale, translateString } from './i18n.mjs';
 
 export const MINUTES_OPTIONS = [5, 10, 15];
+export const SESSION_PRESETS = {
+  5: { paceId: 'Cepat', paceEn: 'Quick', noteId: '2 langkah prioritas', noteEn: '2 priority steps' },
+  10: { paceId: 'Rutin', paceEn: 'Steady', noteId: '3 langkah seimbang', noteEn: '3 balanced steps' },
+  15: { paceId: 'Mendalam', paceEn: 'Deep', noteId: '3 langkah fokus penuh', noteEn: '3 deep-focus steps' },
+};
 export const FOCUS_MODES = [
-  { id: 'balanced', label: 'Seimbang' },
-  { id: 'language', label: 'Kejar Bahasa' },
-  { id: 'contest', label: 'Siap Lomba' },
-  { id: 'explore', label: 'Jelajah Santai' },
+  { id: 'balanced', label: 'Seimbang', labelEn: 'Balanced' },
+  { id: 'language', label: 'Kejar Bahasa', labelEn: 'Language Focus' },
+  { id: 'contest', label: 'Siap Lomba', labelEn: 'Quiz Ready' },
+  { id: 'explore', label: 'Jelajah Santai', labelEn: 'Explore Atlas' },
 ];
 export const PROMPT_CHIPS = [
   'Latih sapaan',
@@ -16,10 +21,46 @@ export const PROMPT_CHIPS = [
 const SVG_CHECK = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>';
 const FOCUS_ORDER = {
   balanced: ['srs', 'desk', 'quest', 'minigame', 'atlas', 'expedition'],
-  language: ['srs', 'desk', 'expedition', 'quest', 'atlas', 'minigame'],
+  language: ['srs', 'desk', 'quest', 'atlas', 'expedition', 'minigame'],
   contest: ['srs', 'quest', 'atlas', 'desk', 'expedition', 'minigame'],
   explore: ['atlas', 'minigame', 'quest', 'desk', 'srs', 'expedition'],
 };
+
+export function getStepCtaLabel(step, { isEn = getLocale() === 'en' } = {}) {
+  if (!step) return isEn ? 'Open Calendar' : 'Lihat Kalender';
+  const map = isEn ? {
+    srs: 'Review SRS',
+    desk: 'Open Language',
+    quest: 'Start Quest',
+    minigame: 'Open Island',
+    atlas: 'Open Atlas',
+    expedition: 'Open 3D Desk',
+    calendar: 'Open Calendar',
+  } : {
+    srs: 'Ulas SRS',
+    desk: 'Mulai Bahasa',
+    quest: 'Main Quest',
+    minigame: 'Masuk Pulau',
+    atlas: 'Buka Atlas',
+    expedition: 'Buka Meja 3D',
+    calendar: 'Lihat Kalender',
+  };
+  return map[step.target] || step.actionLabel || (isEn ? 'Open' : 'Buka');
+}
+
+export function renderSessionBudgetBarHtml(steps, manualChecks, autoCats) {
+  const isEn = getLocale() === 'en';
+  let foundCurrent = false;
+  return steps.map((step, idx) => {
+    const done = manualChecks.has(step.id) || autoCats.has(step.category);
+    const isCurrent = !done && !foundCurrent;
+    if (isCurrent) foundCurrent = true;
+    const stateCls = done ? ' is-done' : (isCurrent ? ' is-current' : '');
+    const stateLbl = done ? (isEn ? 'Done' : 'Selesai') : (isCurrent ? (isEn ? 'Next' : 'Berikutnya') : (isEn ? 'Queued' : 'Antre'));
+    const tip = `${isEn ? 'Step' : 'Langkah'} ${idx + 1}: ${step.stage} · ${step.minutes} ${isEn ? 'min' : 'mnt'} (${stateLbl})`;
+    return `<span class="na-budget-seg${stateCls}" style="flex:${Math.max(1, step.minutes || 1)}" title="${escapeHtml(tip)}"></span>`;
+  }).join('');
+}
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -165,12 +206,12 @@ export function buildGreetingText({ streak, srsDue, completedSteps, totalSteps }
     if (totalSteps > 0 && completedSteps >= totalSteps) return 'All steps for today are complete. Check your trail in the Calendar.';
     if (srsDue > 0) return `${srsDue} phrases are waiting for review today.`;
     if (streak > 0) return `Your ${streak}-day streak is active. Keep it going with one short session.`;
-    return 'Pick a short duration, then finish each step one by one.';
+    return 'Ordered automatically from your language, quest, and atlas progress.';
   }
   if (totalSteps > 0 && completedSteps >= totalSteps) return 'Semua langkah hari ini tuntas. Cek jejakmu di Kalender.';
   if (srsDue > 0) return `Ada ${srsDue} frasa menunggu diulas hari ini.`;
   if (streak > 0) return `Streak ${streak} harimu sedang jalan. Lanjutkan satu sesi singkat.`;
-  return 'Pilih durasi singkat, lalu selesaikan satu per satu.';
+  return 'Diurutkan otomatis dari progres bahasa, quest, dan atlasmu.';
 }
 
 export function formatAdviceLabel(label) {
@@ -180,6 +221,7 @@ export function formatAdviceLabel(label) {
 }
 
 export function renderChecklistHtml(steps, manualChecks, autoCats) {
+  const isEn = getLocale() === 'en';
   let foundCurrent = false;
   return steps.map((step, idx) => {
     const autoDone = autoCats.has(step.category);
@@ -187,15 +229,28 @@ export function renderChecklistHtml(steps, manualChecks, autoCats) {
     const isCurrent = !done && !foundCurrent;
     if (isCurrent) foundCurrent = true;
     const detailCopy = autoDone
-      ? 'Tercatat hari ini · klik untuk lanjut atau ulangi.'
+      ? (isEn ? 'Completed today · click to revisit anytime.' : 'Tercatat otomatis hari ini · klik untuk ulangi.')
       : step.detail;
-    const btnLabel = done ? 'Ulangi' : step.actionLabel;
+    const stateBadge = done
+      ? `<span class="na-step-state is-done">${isEn ? 'Done' : 'Selesai'}</span>`
+      : (isCurrent ? `<span class="na-step-state is-current">${isEn ? 'Next' : 'Berikutnya'}</span>` : '');
+    const btnLabel = done ? (isEn ? 'Repeat' : 'Ulangi') : getStepCtaLabel(step, { isEn });
+    const toggleLabel = done
+      ? (isEn ? `Unmark step: ${step.title}` : `Batalkan tanda selesai: ${step.title}`)
+      : (isEn ? `Mark done: ${step.title}` : `Tandai selesai: ${step.title}`);
+    const toggleTitle = isEn
+      ? 'Tick manually when finished · today activity ticks automatically'
+      : 'Centang manual jika sudah selesai · aktivitas hari ini otomatis tercentang';
     return `<li class="na-item${done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}">
-      <button type="button" class="na-check nc-check" data-coach-toggle="${escapeHtml(step.id)}" aria-pressed="${done}" aria-label="Tandai selesai: ${escapeHtml(step.title)}">${done ? SVG_CHECK : idx + 1}</button>
+      <button type="button" class="na-check nc-check" data-coach-toggle="${escapeHtml(step.id)}" aria-pressed="${done}" title="${escapeHtml(toggleTitle)}" aria-label="${escapeHtml(toggleLabel)}">${done ? SVG_CHECK : idx + 1}</button>
       <div class="na-item-copy">
+        <div class="na-item-meta">
+          <span class="na-stage-tag">${escapeHtml(step.stage)}</span>
+          <span class="nc-step-min">${step.minutes} ${isEn ? 'min' : 'mnt'}</span>
+          ${stateBadge}
+        </div>
         <div class="na-item-title">
           <strong>${escapeHtml(step.title)}</strong>
-          <span class="nc-step-min">${step.minutes} mnt</span>
         </div>
         <p>${escapeHtml(detailCopy)}</p>
       </div>

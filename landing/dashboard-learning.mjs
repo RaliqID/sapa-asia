@@ -26,14 +26,17 @@ import {
 import {
   FOCUS_MODES,
   MINUTES_OPTIONS,
+  SESSION_PRESETS,
   bindCountryPicker,
   buildAdaptiveCoachPlan,
   buildGreetingText,
   buildOfflineAiAdvice,
   escapeHtml,
   formatAdviceLabel,
+  getStepCtaLabel,
   renderChecklistHtml,
   renderPickerOptionsHtml,
+  renderSessionBudgetBarHtml,
   renderThreadHistoryHtml,
   resolveSelectedCountry,
   sortedCountryCatalog,
@@ -52,70 +55,99 @@ const SVG_SEND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" st
 const SVG_CHEVRON = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
 
 function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, nextStep, targetCountry, catalog, learnerSnapshot, shareContext }) {
+  const isEn = getLocale() === 'en';
   const hint = formatExplorerCoachHint(explorerProfile) || buildGreetingText({
     streak: snap.streak || 0, srsDue: telemetry.srsDue || 0, completedSteps: doneSteps, totalSteps: steps.length,
   });
   const dynamicChips = buildContextualPromptChips({ snapshot: learnerSnapshot, targetCountry });
   const ribbonText = shareContext
     ? formatContextRibbonText(learnerSnapshot)
-    : 'Konteks aktivitas dimatikan · Nara hanya membaca negara dan tujuan yang kamu tulis.';
+    : (isEn
+      ? 'Activity context paused · Nara only reads the country and message you enter.'
+      : 'Konteks aktivitas dimatikan · Nara hanya membaca negara dan tujuan yang kamu tulis.');
   const remainingMin = steps
     .filter(s => !manualChecks.has(s.id) && !autoCats.has(s.category))
     .reduce((sum, s) => sum + (s.minutes || 0), 0);
+  const totalPlannedMin = steps.reduce((sum, s) => sum + (s.minutes || 0), 0) || prefs.minutes;
+  const activePreset = SESSION_PRESETS[prefs.minutes] || SESSION_PRESETS[10];
+  const minUnit = isEn ? 'min' : 'mnt';
   const footCaption = nextStep
-    ? `Langkah berikut · ~${remainingMin || nextStep.minutes} mnt tersisa`
-    : `Target hari ini tuntas (${steps.length}/${steps.length})`;
-  const footCtaLabel = nextStep
-    ? 'Lanjut Sekarang'
-    : 'Lihat Kalender';
+    ? (isEn
+      ? `Next step · ~${remainingMin || nextStep.minutes} ${minUnit} planned left`
+      : `Langkah berikut · ±${remainingMin || nextStep.minutes} ${minUnit} rencana tersisa`)
+    : (isEn
+      ? `Daily goal complete (${steps.length}/${steps.length})`
+      : `Target hari ini tuntas (${steps.length}/${steps.length})`);
+  const footCtaLabel = getStepCtaLabel(nextStep, { isEn });
+  const budgetCaption = isEn
+    ? `Time split: ${steps.map(s => `${s.minutes} ${minUnit}`).join(' + ')} = ${totalPlannedMin} ${minUnit}`
+    : `Pembagian waktu: ${steps.map(s => `${s.minutes} ${minUnit}`).join(' + ')} = ${totalPlannedMin} ${minUnit}`;
   return `<div class="learning-room learning-room--coach ed-page">
     <header class="ed-head">
       <div class="ed-head-copy">
-        <h1 tabindex="-1">Asisten Nara</h1>
-        <p>Pilih lama belajar, ikuti daftar langkahnya, atau tanya Nara langsung.</p>
+        <h1 tabindex="-1">${isEn ? 'Nara Assistant' : 'Asisten Nara'}</h1>
+        <p>${isEn ? 'Set how much time you have, follow the auto-planned steps, or ask Nara directly.' : 'Pilih waktu luangmu, ikuti urutan langkah otomatis, atau tanya Nara langsung.'}</p>
       </div>
-      <nav class="ed-switch" aria-label="Pindah antara Kalender dan Asisten Nara">
-        <button type="button" class="ed-switch-btn" id="nc-open-calendar">Kalender</button>
-        <button type="button" class="ed-switch-btn is-active" aria-current="page">Asisten Nara</button>
+      <nav class="ed-switch" aria-label="${isEn ? 'Switch between Calendar and Nara Assistant' : 'Pindah antara Kalender dan Asisten Nara'}">
+        <button type="button" class="ed-switch-btn" id="nc-open-calendar">${isEn ? 'Calendar' : 'Kalender'}</button>
+        <button type="button" class="ed-switch-btn is-active" aria-current="page">${isEn ? 'Nara Assistant' : 'Asisten Nara'}</button>
       </nav>
     </header>
-    <div class="ed-metrics jc-stats" aria-label="Progres singkat">
-      <div class="ed-metric jc-stat"><strong>${telemetry.exploredCount || 0}<small>/48</small></strong><span>Negara dibuka</span></div>
-      <div class="ed-metric jc-stat"><strong>${telemetry.completedTopics || 0}<small>/${telemetry.totalTopics || 36}</small></strong><span>Topik bahasa</span></div>
-      <button type="button" class="ed-metric ed-metric--btn jc-stat${telemetry.srsDue ? ' is-due' : ''}" id="nc-open-srs"><strong>${telemetry.srsDue || 0} <small>kartu</small></strong><span>${telemetry.srsDue ? 'Siap diulas' : 'Ulasan aman'}</span></button>
-      <div class="ed-metric jc-stat"><strong>${snap.streak || 0} <small>hari</small></strong><span>Streak · ${telemetry.litLanterns || 0}/10 lentera</span></div>
+    <div class="ed-metrics jc-stats" aria-label="${isEn ? 'Quick progress' : 'Progres singkat'}">
+      <div class="ed-metric jc-stat"><strong>${telemetry.exploredCount || 0}<small>/48</small></strong><span>${isEn ? 'Countries opened' : 'Negara dibuka'}</span></div>
+      <div class="ed-metric jc-stat"><strong>${telemetry.completedTopics || 0}<small>/${telemetry.totalTopics || 36}</small></strong><span>${isEn ? 'Language topics' : 'Topik bahasa'}</span></div>
+      <button type="button" class="ed-metric ed-metric--btn jc-stat${telemetry.srsDue ? ' is-due' : ''}" id="nc-open-srs"><strong>${telemetry.srsDue || 0} <small>${isEn ? 'cards' : 'kartu'}</small></strong><span>${telemetry.srsDue ? (isEn ? 'Ready to review' : 'Siap diulas') : (isEn ? 'Reviews clear' : 'Ulasan aman')}</span></button>
+      <div class="ed-metric jc-stat"><strong>${snap.streak || 0} <small>${isEn ? 'days' : 'hari'}</small></strong><span>Streak · ${telemetry.litLanterns || 0}/10 ${isEn ? 'lanterns' : 'lentera'}</span></div>
     </div>
     <div class="na-grid">
-      <section class="ed-sheet na-session" aria-label="Sesi belajar hari ini">
+      <section class="ed-sheet na-session" aria-label="${isEn ? 'Today study plan' : 'Rencana belajar hari ini'}">
         <div class="na-session-head">
-          <div><h2>Sesi hari ini</h2><p>${escapeHtml(hint)}</p></div>
-          <span class="na-progress-pill">${doneSteps}/${steps.length} selesai</span>
+          <div><h2>${isEn ? 'Today’s study plan' : 'Rencana belajar hari ini'}</h2><p>${escapeHtml(hint)}</p></div>
+          <span class="na-progress-pill" data-done="${doneSteps === steps.length ? 'true' : 'false'}">${doneSteps}/${steps.length} ${isEn ? 'done' : 'selesai'} · ${pct}%</span>
         </div>
-        <div class="na-controls">
-          <div class="na-min-seg" role="group" aria-label="Durasi sesi">
-            ${MINUTES_OPTIONS.map(m => `<button type="button" class="na-min-btn" data-coach-min="${m}" aria-pressed="${prefs.minutes === m}">${m} mnt</button>`).join('')}
+        <div class="na-planner-box">
+          <div class="na-planner-label">
+            <strong>${isEn ? 'Available session time' : 'Target waktu luang'}</strong>
+            <span>${escapeHtml(isEn ? `${activePreset.noteEn} (not a countdown)` : `${activePreset.noteId} (bukan hitung mundur)`)}</span>
           </div>
-          <label class="na-focus-wrap"><span class="sr-only">Fokus belajar</span>
-            <select id="nc-focus-select" class="na-focus-select" aria-label="Fokus belajar">
-              ${FOCUS_MODES.map(f => `<option value="${f.id}"${prefs.focus === f.id ? ' selected' : ''}>Fokus: ${escapeHtml(f.label)}</option>`).join('')}
-            </select>
-          </label>
+          <div class="na-controls">
+            <div class="na-min-seg" role="group" aria-label="${isEn ? 'Session duration target' : 'Target durasi sesi belajar'}">
+              ${MINUTES_OPTIONS.map(m => {
+                const preset = SESSION_PRESETS[m] || SESSION_PRESETS[10];
+                return `<button type="button" class="na-min-btn" data-coach-min="${m}" aria-pressed="${prefs.minutes === m}"><span>${m} ${minUnit}</span><small>${escapeHtml(isEn ? preset.paceEn : preset.paceId)}</small></button>`;
+              }).join('')}
+            </div>
+            <label class="na-focus-wrap"><span class="sr-only">${isEn ? 'Study focus' : 'Fokus belajar'}</span>
+              <select id="nc-focus-select" class="na-focus-select" aria-label="${isEn ? 'Study focus' : 'Fokus belajar'}">
+                ${FOCUS_MODES.map(f => `<option value="${f.id}"${prefs.focus === f.id ? ' selected' : ''}>${isEn ? 'Focus' : 'Fokus'}: ${escapeHtml(isEn ? f.labelEn : f.label)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div class="na-budget-wrap">
+            <div class="na-budget-bar" role="img" aria-label="${escapeHtml(budgetCaption)}">${renderSessionBudgetBarHtml(steps, manualChecks, autoCats)}</div>
+            <div class="na-budget-meta">
+              <span>${escapeHtml(budgetCaption)}</span>
+              <span class="na-budget-legend">
+                <i><b class="is-done"></b>${isEn ? 'Done' : 'Selesai'}</i>
+                <i><b class="is-current"></b>${isEn ? 'Next' : 'Berikutnya'}</i>
+              </span>
+            </div>
+          </div>
         </div>
-        <span class="ed-track"><span class="ed-fill" style="width:${pct}%"></span></span>
         <ol class="na-list">${renderChecklistHtml(steps, manualChecks, autoCats)}</ol>
         <div class="na-session-foot">
           <div class="na-session-foot-copy">
-            <strong>${escapeHtml(nextStep ? nextStep.title : 'Semua langkah hari ini selesai')}</strong>
+            <strong>${escapeHtml(nextStep ? nextStep.title : (isEn ? 'All steps completed today' : 'Semua langkah hari ini selesai'))}</strong>
             <span>${escapeHtml(footCaption)}</span>
           </div>
           <button type="button" class="ed-primary-btn na-next-cta" id="nc-next-step-btn" data-next-target="${escapeHtml(nextStep ? nextStep.target : 'calendar')}" data-next-region="${escapeHtml(nextStep?.region || '')}">${escapeHtml(footCtaLabel)} →</button>
         </div>
       </section>
-      <aside class="ed-sheet na-chat" aria-label="Tanya Nara">
+      <aside class="ed-sheet na-chat" aria-label="${isEn ? 'Ask Nara' : 'Tanya Nara'}">
         <div class="na-chat-head">
           <img src="/landing/media/nara-map.webp" width="44" height="44" alt="Nara" decoding="async">
-          <div class="na-chat-head-copy"><h2>Tanya Nara</h2><p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">Pendamping belajar 48 negara Asia</p></div>
-          <button type="button" class="ed-text-cta na-clear-thread" id="nc-clear-thread" hidden>Bersihkan</button>
+          <div class="na-chat-head-copy"><h2>${isEn ? 'Ask Nara' : 'Tanya Nara'}</h2><p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">${isEn ? 'Study guide for 48 Asian countries' : 'Pendamping belajar 48 negara Asia'}</p></div>
+          <button type="button" class="ed-text-cta na-clear-thread" id="nc-clear-thread" hidden>${isEn ? 'Clear' : 'Bersihkan'}</button>
         </div>
         <div class="na-country">
           <div class="na-picker" id="nc-country-picker">
@@ -123,8 +155,8 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
               <span>${escapeHtml(targetCountry.name)}</span>${SVG_CHEVRON}
             </button>
             <div class="na-picker-popover" id="nc-country-popover" hidden>
-              <input type="search" class="na-picker-search" id="nc-country-search" placeholder="Cari negara atau kawasan..." aria-label="Cari negara target belajar" autocomplete="off">
-              <ul class="na-picker-list" id="nc-country-list" role="listbox" aria-label="Pilih negara target belajar">
+              <input type="search" class="na-picker-search" id="nc-country-search" placeholder="${isEn ? 'Search country or region...' : 'Cari negara atau kawasan...'}" aria-label="${isEn ? 'Search target study country' : 'Cari negara target belajar'}" autocomplete="off">
+              <ul class="na-picker-list" id="nc-country-list" role="listbox" aria-label="${isEn ? 'Choose target study country' : 'Pilih negara target belajar'}">
                 ${renderPickerOptionsHtml(sortedCountryCatalog(catalog), targetCountry.id)}
               </ul>
             </div>
@@ -132,22 +164,25 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
           <div class="na-country-links">
             <button type="button" class="ed-text-cta" data-open-target-atlas="${escapeHtml(targetCountry.id)}">Atlas</button>
             <span aria-hidden="true">·</span>
-            <button type="button" class="ed-text-cta" data-open-target-basics="${escapeHtml(targetCountry.id)}">Bacaan</button>
+            <button type="button" class="ed-text-cta" data-open-target-basics="${escapeHtml(targetCountry.id)}">${isEn ? 'Basics' : 'Bacaan'}</button>
           </div>
         </div>
-        <div class="na-context-strip" aria-label="Status konteks belajar yang dibaca Nara">
+        <div class="na-context-strip" aria-label="${isEn ? 'Learning context read by Nara' : 'Status konteks belajar yang dibaca Nara'}">
           <div class="na-context-summary">
-            <strong>Jejak terbaca</strong>
+            <strong>${isEn ? 'Live context' : 'Jejak terbaca'}</strong>
             <span>${escapeHtml(ribbonText)}</span>
           </div>
-          <button type="button" class="na-context-toggle" id="nc-context-toggle" aria-pressed="${shareContext ? 'true' : 'false'}" title="Aktifkan agar Nara membaca progres, kesalahan terbaru, dan kartu SRS jatuh tempo">
-            ${shareContext ? 'Konteks: Aktif' : 'Konteks: Mati'}
+          <button type="button" class="na-context-toggle" id="nc-context-toggle" aria-pressed="${shareContext ? 'true' : 'false'}" title="${isEn ? 'Let Nara read your progress, recent mistakes, and due SRS cards' : 'Aktifkan agar Nara membaca progres, kesalahan terbaru, dan kartu SRS jatuh tempo'}">
+            <span class="na-context-dot" aria-hidden="true"></span>${shareContext ? (isEn ? 'Context: On' : 'Konteks: Aktif') : (isEn ? 'Context: Off' : 'Konteks: Mati')}
           </button>
         </div>
         <div class="na-chat-stream">
-          <p class="na-greeting">Mau belajar apa tentang <strong>${escapeHtml(targetCountry.name)}</strong> dalam ${prefs.minutes} menit?</p>
-          <div class="na-chips" role="group" aria-label="Saran pertanyaan sesuai progresmu">
-            ${dynamicChips.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
+          <p class="na-greeting">${isEn ? `What would you like to learn about <strong>${escapeHtml(targetCountry.name)}</strong> in ${prefs.minutes} minutes?` : `Mau belajar apa tentang <strong>${escapeHtml(targetCountry.name)}</strong> dalam sesi ${prefs.minutes} menit?`}</p>
+          <div class="na-chips-wrap">
+            <div class="na-chips" role="group" aria-label="${isEn ? 'Suggested prompts based on your progress' : 'Saran pertanyaan sesuai progresmu'}">
+              ${dynamicChips.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
+            </div>
+            <span class="na-chips-hint">${isEn ? 'Tap a prompt to fill the message box.' : 'Klik saran untuk mengisi kolom pesan.'}</span>
           </div>
           <div class="na-thread" id="nc-thread-history" hidden></div>
           ${renderSentImageHtml()}
@@ -157,10 +192,10 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
         ${renderAttachmentPreviewHtml()}
         <form class="na-composer" id="study-request">
           <input type="file" id="nc-image-input" accept="image/png,image/jpeg,image/webp" hidden>
-          <button type="button" class="na-attach" id="nc-attach-btn" aria-label="Lampirkan gambar (JPG, PNG, WebP)" title="Lampirkan gambar (atau tempel Ctrl+V)">${SVG_IMAGE}</button>
-          <label for="study-goal" class="sr-only">Tulis tujuan belajarmu</label>
-          <input id="study-goal" name="goal" maxlength="160" placeholder="Tulis targetmu untuk ${escapeHtml(targetCountry.name)}...">
-          <button type="submit" class="na-send" id="study-ask" aria-label="Kirim ke Nara">${SVG_SEND}</button>
+          <button type="button" class="na-attach" id="nc-attach-btn" aria-label="${isEn ? 'Attach image (JPG, PNG, WebP)' : 'Lampirkan gambar (JPG, PNG, WebP)'}" title="${isEn ? 'Attach image (or paste Ctrl+V)' : 'Lampirkan gambar (atau tempel Ctrl+V)'}">${SVG_IMAGE}</button>
+          <label for="study-goal" class="sr-only">${isEn ? 'Write your study goal' : 'Tulis tujuan belajarmu'}</label>
+          <input id="study-goal" name="goal" maxlength="160" placeholder="${isEn ? `Write your goal for ${escapeHtml(targetCountry.name)}...` : `Tulis targetmu untuk ${escapeHtml(targetCountry.name)}...`}">
+          <button type="submit" class="na-send" id="study-ask" aria-label="${isEn ? 'Send to Nara' : 'Kirim ke Nara'}">${SVG_SEND}</button>
         </form>
       </aside>
     </div>

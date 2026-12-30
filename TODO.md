@@ -1,5 +1,16 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Misi · Asisten Nara Session Workflow & Layout Overhaul (`N1`–`N2`) · update: 2026-12-30
+
+**Goal**: Menghilangkan kebingungan pil waktu `5/10/15 mnt` pada Asisten Nara dengan label jelas (`Target waktu luang`), mode kecepatan (`Cepat/Rutin/Mendalam`), bar alokasi waktu tersegmen, penanda langkah aktif (`Berikutnya/Selesai`), perbaikan urutan `FOCUS_ORDER.language`, dan menghilangkan pemotongan langkah/chip pada viewport `1280×720` & `1440×900` (`ID`/`EN`, Light/Dark, `375px`).
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| N1 | **Overhaul Workflow & Layout Asisten Nara** (`dashboard-coach-plan.mjs`, `dashboard-learning.mjs`, `dashboard-journal-coach.css`, `quest-and-srs.test.mjs`) — tambah `SESSION_PRESETS`, `renderSessionBudgetBarHtml`, `getStepCtaLabel`, perbaiki `FOCUS_ORDER.language` (`desk -> quest -> atlas -> expedition`), ganti `height` kaku dengan `min-height: 460px` equal-height bebas potong, warna solid `WCAG AA` tanpa `color-mix` kabur, full `ID`/`EN`, tanpa timer placebo | orchestrator | ✅ Done | `landing/dashboard-coach-plan.mjs`, `landing/dashboard-learning.mjs`, `landing/dashboard-journal-coach.css`, `landing/test/quest-and-srs.test.mjs`. |
+| N2 | **Verifikasi Gerbang Akhir (`verify.ps1`, `uislop=0`, Playwright `1440/1280/375` Light/Dark `ID/EN`) & Push `origin/main`** | orchestrator | ✅ Done | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, `127/127` tes PASS, `48/48` `dist/`, `0` rahasia); `uislop_scan` strict **`0/100`** (`dashboard-journal-coach.css`); Playwright `task-13480` (`5/5` viewport: `ovf=0`, `hDiff=0` desktop, `clippedSteps=0`, `clippedChips=0`, `lowContrast=[]`, `hiddenLeaks=0`, `hasTimer=false`, `errs=[]`); `coach-light-1440.png` diverifikasi visual. |
+
+---
+
 ## Misi · Sync Push Tim (`69a75b8`) & Post-Pull Quality/i18n Improvements (`T1`–`T3`) · update: 2026-12-30
 
 **Goal**: Mengintegrasikan 5 commit terbaru rekan tim (`bdfb886`..`69a75b8`: Pulau Festival 3D bilingual ID/EN, 4 misi pusaka, 56 klip cutscene VoiceStudio, 16 foto warisan, Google Sign-In stage), menutup temuan audit pasca-pull (locale Google Sign-In dinamis, duplikat kunci `mg-i18n-en.mjs`, ternary redundan `i18n.mjs`, sinkron `README.md`), dan memverifikasi ulang seluruh gerbang kualitas (`verify.ps1`, parity `48/48`, `uislop=0`, Playwright).

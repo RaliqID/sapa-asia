@@ -338,6 +338,17 @@ test('buildAdaptiveCoachPlan respects focus modes and exact minute sums for 5/10
       assert.ok(steps.length >= 2);
     }
   }
+  const { SESSION_PRESETS, getStepCtaLabel, renderSessionBudgetBarHtml } = await import('../dashboard-coach-plan.mjs');
+  const langSteps = buildAdaptiveCoachPlan({ telemetry, minutes: 15, countryName: 'Indonesia', focusMode: 'language' });
+  assert.equal(langSteps[0].target, 'desk');
+  assert.equal(langSteps[1].target, 'quest');
+  assert.equal(SESSION_PRESETS[5].paceId, 'Cepat');
+  assert.equal(SESSION_PRESETS[15].paceId, 'Mendalam');
+  assert.equal(getStepCtaLabel(langSteps[0], { isEn: false }), 'Mulai Bahasa');
+  assert.equal(getStepCtaLabel(langSteps[1], { isEn: true }), 'Start Quest');
+  const budgetHtml = renderSessionBudgetBarHtml(langSteps, new Set([langSteps[0].id]), new Set());
+  assert.match(budgetHtml, /na-budget-seg is-done/);
+  assert.match(budgetHtml, /na-budget-seg is-current/);
 });
 
 test('explorer onboarding derives archetypes, isolates accounts, and maps to coach prefs', async () => {
