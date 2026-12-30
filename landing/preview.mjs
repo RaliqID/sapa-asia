@@ -57,6 +57,25 @@ const APP_3D_CSP = [
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
+const GZIP_CACHE_MAX_ENTRIES = 96;
+const GZIP_CACHE_MAX_RAW_BYTES = 2 * 1024 * 1024;
+const gzipCache = new Map();
+
+function getCachedGzip(cacheKey) {
+  const hit = gzipCache.get(cacheKey);
+  if (!hit) return null;
+  gzipCache.delete(cacheKey);
+  gzipCache.set(cacheKey, hit);
+  return hit;
+}
+
+function setCachedGzip(cacheKey, buffer) {
+  if (gzipCache.size >= GZIP_CACHE_MAX_ENTRIES) {
+    const oldestKey = gzipCache.keys().next().value;
+    if (oldestKey !== undefined) gzipCache.delete(oldestKey);
+  }
+  gzipCache.set(cacheKey, buffer);
+}
 const profileDataPath = /^\/landing\/profile\/(?:(en)\/)?(data|basics)\/([A-Z]{3})\.json$/;
 const profileDossierPath = /^\/landing\/profile\/(?:(en)\/)?dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
@@ -532,24 +551,38 @@ async function serveStaticPreviewRoute(pathname, request, response) {
   }
   try {
     const fileUrl = new URL(file, import.meta.url);
-    const supportsEtag = isCacheableBinaryAsset(contentType) || isStrictAtlas || pathname === '/landing/world-elevation.json';
+    const isStaticText = isCompressibleContentType(contentType) && !contentType.startsWith('text/html');
+    const supportsEtag = isCacheableBinaryAsset(contentType) || isStrictAtlas || pathname === '/landing/world-elevation.json' || isStaticText;
+    let fileEtag = '';
     if (supportsEtag && !request.headers.range) {
       const meta = await stat(fileUrl);
-      const etag = `W/"${meta.size}-${Math.floor(meta.mtimeMs)}"`;
-      response.setHeader('ETag', etag);
-      if (request.headers['if-none-match'] === etag) {
+      fileEtag = `W/"${meta.size}-${Math.floor(meta.mtimeMs)}"`;
+      response.setHeader('ETag', fileEtag);
+      if (!isCacheableBinaryAsset(contentType) && !isStrictAtlas) response.setHeader('Cache-Control', 'no-cache');
+      const inm = request.headers['if-none-match'];
+      if (typeof inm === 'string' && inm.split(',').some(tag => tag.trim() === fileEtag)) {
         response.writeHead(304).end();
         return;
       }
     }
-    let body = await readFile(fileUrl);
-    if (file === 'auth.html') {
-      const googleClientId = await resolveGoogleClientId();
-      if (googleClientId) body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
-    }
-    if (encoding === 'gzip' && (isStrictAtlas || body.length >= 1024)) {
-      body = await compress(body, { level: 4 });
+    const gzipKey = (encoding === 'gzip' && fileEtag) ? `${fileUrl.href}|${fileEtag}` : '';
+    const cachedGz = gzipKey ? getCachedGzip(gzipKey) : null;
+    let body;
+    if (cachedGz) {
+      body = cachedGz;
       response.setHeader('Content-Encoding', 'gzip');
+    } else {
+      body = await readFile(fileUrl);
+      if (file === 'auth.html') {
+        const googleClientId = await resolveGoogleClientId();
+        if (googleClientId) body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
+      }
+      if (encoding === 'gzip' && (isStrictAtlas || body.length >= 1024)) {
+        const rawLen = body.length;
+        body = await compress(body, { level: 4 });
+        if (gzipKey && rawLen <= GZIP_CACHE_MAX_RAW_BYTES) setCachedGzip(gzipKey, body);
+        response.setHeader('Content-Encoding', 'gzip');
+      }
     }
     if (contentType === 'audio/mpeg') {
       response.setHeader('Accept-Ranges', 'bytes');

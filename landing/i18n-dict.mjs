@@ -1030,8 +1030,10 @@ export const UI_TEXT_EN = Object.freeze({
 
 export const UI_ATTR_EN = Object.freeze({
   'Contoh: Jepang, Asia Tenggara': 'Example: Japan, Southeast Asia',
-  'Cari / Ctrl+K…': 'Search · Ctrl+K',
-  'Cari / Ctrl+K...': 'Search · Ctrl+K',
+  'Cari / Ctrl+K…': 'Search…',
+  'Cari / Ctrl+K...': 'Search…',
+  'Cari negara…': 'Search…',
+  'Cari negara, 12 bahasa, atau tekan Ctrl+K': 'Search countries, 12 languages, or press Ctrl+K',
   'nama@gmail.com': 'name@gmail.com',
   'Contoh: Raka': 'Example: Alex',
   'Minimal 8 karakter': 'At least 8 characters',

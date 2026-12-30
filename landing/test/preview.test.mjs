@@ -8,9 +8,9 @@ import { startPreviewServer } from '../preview.mjs';
 
 const atlasPath = '/assets/geo/asia-admin0.geojson';
 
-function rawRequest(base, path, encoding, method = 'GET') {
+function rawRequest(base, path, encoding, method = 'GET', extraHeaders = {}) {
   return new Promise((resolve, reject) => {
-    const headers = encoding === undefined ? {} : { 'Accept-Encoding': encoding };
+    const headers = encoding === undefined ? { ...extraHeaders } : { 'Accept-Encoding': encoding, ...extraHeaders };
     const req = request(new URL(path, base), { method, headers }, async (response) => {
       try {
         const chunks = [];
@@ -69,6 +69,19 @@ test('preview negotiates lossless GeoJSON gzip for GET and HEAD', async (t) => {
     const landing = await rawRequest(url, '/landing/', 'gzip, br', 'HEAD');
     assert.equal(landing.status, 200);
     assert.equal(landing.headers['content-encoding'], undefined);
+    assert.equal(landing.headers['cache-control'], 'no-store');
+
+    const modFirst = await rawRequest(url, '/landing/i18n.mjs', 'gzip');
+    assert.equal(modFirst.status, 200);
+    assert.equal(modFirst.headers['content-encoding'], 'gzip');
+    assert.equal(modFirst.headers['cache-control'], 'no-cache');
+    assert.ok(modFirst.headers.etag, 'static .mjs should emit ETag');
+    const modCached = await rawRequest(url, '/landing/i18n.mjs', 'gzip');
+    assert.equal(modCached.status, 200);
+    assert.deepEqual(modCached.body, modFirst.body);
+    const mod304 = await rawRequest(url, '/landing/i18n.mjs', 'gzip', 'GET', { 'If-None-Match': modFirst.headers.etag });
+    assert.equal(mod304.status, 304);
+    assert.equal(mod304.body.length, 0);
     t.diagnostic(`GeoJSON bytes ${plain.body.length} → ${compressed.body.length}; SHA-256 ${hash(file)}`);
   } finally {
     await close();

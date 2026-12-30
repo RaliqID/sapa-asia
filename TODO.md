@@ -1,5 +1,16 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Misi · Post-Sync Audit, Server LRU Gzip Cache + Static ETag/304 & Topbar Search Fix (`P1`–`P2`) · update: 2026-12-30
+
+**Goal**: Memastikan status push terbaru Raditya (`629ca03`, `989eb0e`, `4536f47`), mengaudit `BAKED_VOICE_CLIPS`, mempercepat muat ulang 169 modul `.mjs`/`.css`/`.json` dengan LRU gzip cache + `ETag/304` (sambil menjaga `no-store` pada GeoJSON ketat, HTML, dan `/api/*`), serta menutup pemotongan placeholder kotak pencarian topbar (`Search · Ctrl+`) di `1280px` `EN` & `1440px` `ID`.
+
+| ID | Tahap | Owner | Status | Bukti / Verifikasi |
+|----|-------|-------|--------|--------------------|
+| P1 | **Audit Push Raditya (`629ca03..4536f47`)** — verifikasi 0 commit baru pasca `471e6a3`, audit `BAKED_VOICE_CLIPS` (`41/41` ada, `0` 404), `uislop_scan` `dashboard-minigame.css` | orchestrator | ✅ Done | `origin/main` = `471e6a3` (3 commit Raditya sudah ter-rebase & ter-push); `BAKED_VOICE_CLIPS`: `listed=41, missingOnDisk=[], unlistedNonStory=[]`. |
+| P2 | **Optimasi LRU Gzip Cache + `ETag/304` Statis (`preview.mjs`) & Perbaikan Kliping Search Topbar (`dashboard.html`, `i18n-dict.mjs`) + Tes Regresi (`preview.test.mjs`)** | orchestrator | ✅ Done (STOP-GATE) | `scripts/verify.ps1` **exit `0`** (`169` `.mjs`, **`127/127` tes PASS**, `48/48` `dist/`, `0` rahasia); `uislop_scan` strict `0/100` (`dashboard.html`); benchmark `mg-world-3d.mjs` (`328 KB`): cold gzip **`48.89 ms`** -> warm LRU **`21.14 ms` (`2.31×`)** -> `304 Not Modified` **`10.17 ms` (`4.81×`, `0 byte`)**; Playwright `task-13526` (`5/5` viewport `ovf=0, hDiff=0, lowContrast=[], errs=[]`, placeholder `Search…` / `Cari negara…` bersih tanpa terpotong). |
+
+---
+
 ## Misi · Asisten Nara Session Workflow & Layout Overhaul (`N1`–`N2`) · update: 2026-12-30
 
 **Goal**: Menghilangkan kebingungan pil waktu `5/10/15 mnt` pada Asisten Nara dengan label jelas (`Target waktu luang`), mode kecepatan (`Cepat/Rutin/Mendalam`), bar alokasi waktu tersegmen, penanda langkah aktif (`Berikutnya/Selesai`), perbaikan urutan `FOCUS_ORDER.language`, dan menghilangkan pemotongan langkah/chip pada viewport `1280×720` & `1440×900` (`ID`/`EN`, Light/Dark, `375px`).
