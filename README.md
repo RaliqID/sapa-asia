@@ -95,7 +95,7 @@ Tanpa `TOKENHARBOR_API_KEY` atau pada build statis `dist/`, aplikasi tetap berja
 powershell -ExecutionPolicy Bypass -File scripts\verify.ps1
 ```
 
-Skrip ini memvalidasi sintaks seluruh 210 modul `.mjs`, menjalankan seluruh 23 suite tes Node (168 tes), membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
+Skrip ini memvalidasi sintaks seluruh 212 modul `.mjs`, menjalankan seluruh 23 suite tes Node (169 tes), membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
 
 ### Perintah Manual (Lintas OS)
 
@@ -153,7 +153,7 @@ node scripts/build-static.mjs
 │   ├── globeskip/               # Hub mini-game (7 gim Asia, `ppoppi/`, `congklak/`, `sushi/`, i18n)
 │   ├── minigames/               # 17 modul Pulau 3D (4 misi pusaka, mg-i18n-en.mjs, SFX/voice)
 │   ├── vendor/                  # Three.js, Basis transcoder, dan driver.js lokal
-│   └── test/                    # 23 suite tes Node (`node --test`, 168 tes)
+│   └── test/                    # 23 suite tes Node (`node --test`, 169 tes)
 ├── scripts/
 │   ├── build-static.mjs         # Generator build statis ke dist/
 │   ├── audit-profile-parity.mjs # Auditor 19 aturan paritas 48 negara

@@ -344,6 +344,10 @@ export function renderHubView({ dailyProgress, pulauSummary = null, hasPulauActi
     <main class="flex-1">
       <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-8 sm:px-4">
         ${pulauHeroHtml}
+        <div class="hub-section-divider" aria-label="Daftar 8 Mini Game Asia">
+          <span class="hub-section-eyebrow">8 Mini Game Asia</span>
+          <span class="hub-section-rule" aria-hidden="true"></span>
+        </div>
         <div class="hub-toolbar" data-test="hub-toolbar">
           <div class="hub-filter-group" role="group" aria-label="Filter jenis minigame">
             <button type="button" class="hub-filter-btn is-active" data-hub-filter="all" aria-pressed="true">Semua (${GAMES_CATALOG.length})</button>
