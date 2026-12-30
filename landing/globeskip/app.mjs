@@ -40,7 +40,7 @@ const VALID_ROUTES = new Set([
   'collection',
 ]);
 
-export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) {
+export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId, onOpenPulau, getPulauSummary } = {}) {
   if (!rootEl) return null;
 
   rootEl.id = 'gs-root';
@@ -531,10 +531,13 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
     if (route === 'hub') {
       const colState = readCollectionState();
       const collectionSummary = getCollectionSummary(colState);
+      const pulauSummary = typeof getPulauSummary === 'function' ? getPulauSummary() : null;
       mainHost.innerHTML = renderHubView({
         dailyProgress: getDailyGamesProgress(),
         collectionSummary,
         kitCount: collectionSummary.kitItemsUnlocked,
+        pulauSummary,
+        hasPulauAction: typeof onOpenPulau === 'function',
       });
       return;
     }
@@ -609,6 +612,13 @@ export function mountGlobeSkipArcade(rootEl, { onRouteChange, getUserId } = {}) 
         event.preventDefault();
         playTick();
         dismissUnlockToast();
+        return;
+      }
+      if (act === 'open-pulau') {
+        event.preventDefault();
+        playTick();
+        stopTour();
+        onOpenPulau?.();
         return;
       }
       if (act === 'start-tour') {

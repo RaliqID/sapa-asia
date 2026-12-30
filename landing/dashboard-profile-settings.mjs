@@ -174,6 +174,7 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
         <button type="button" class="pd-btn" id="dashboard-tour-replay-btn">Panduan Nara</button>
         <button type="button" class="pd-btn" id="pd-edit-onboarding-btn">Kuesioner Identitas</button>
       </div>
+      <button type="button" class="pd-btn" id="pd-open-report-btn">Laporkan Masalah / Saran</button>
     </section>`;
 }
 

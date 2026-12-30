@@ -1213,6 +1213,77 @@ html[data-theme="dark"] .adm-switch[aria-checked="true"]::after {
   border-color: rgb(245 142 128 / .5);
 }
 
+/* User Reports Filter Pills & Drawer Message */
+.adm-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--adm-line-strong);
+  background: var(--adm-surface-alt);
+  color: var(--adm-ink-2);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.adm-filter-pill strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.adm-filter-pill:hover {
+  border-color: var(--adm-ink);
+  color: var(--adm-ink);
+}
+
+.adm-filter-pill.is-active {
+  background: #143027;
+  border-color: #143027;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .adm-filter-pill.is-active {
+  background: var(--adm-brass);
+  border-color: var(--adm-brass);
+  color: #12261f;
+}
+
+.adm-report-msg {
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--adm-line);
+  background: var(--adm-surface-alt);
+  color: var(--adm-ink);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adm-drawer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .adm-drawer-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive Reflow */
 @media (max-width: 1120px) {
   .adm-ledger {

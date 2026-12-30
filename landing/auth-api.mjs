@@ -214,7 +214,7 @@ function defaultSiteSettings() {
 
 function createAuthStore(storePath) {
   const load = () => {
-    const empty = { users: {}, sessions: {}, otps: {}, resetOtps: {}, settings: defaultSiteSettings() };
+    const empty = { users: {}, sessions: {}, otps: {}, resetOtps: {}, settings: defaultSiteSettings(), reports: [] };
     if (!storePath) return empty;
     try {
       if (!existsSync(storePath)) return empty;
@@ -226,6 +226,7 @@ function createAuthStore(storePath) {
         sessions: parsed?.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
         otps: parsed?.otps && typeof parsed.otps === 'object' ? parsed.otps : {},
         resetOtps: parsed?.resetOtps && typeof parsed.resetOtps === 'object' ? parsed.resetOtps : {},
+        reports: Array.isArray(parsed?.reports) ? parsed.reports : [],
         settings: {
           registrationEnabled: rawSet.registrationEnabled !== false,
           maintenanceMode: Boolean(rawSet.maintenanceMode),

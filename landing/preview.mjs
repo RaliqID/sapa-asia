@@ -123,6 +123,7 @@ const routes = new Map([
   ['/landing/dashboard-expedition.css', ['dashboard-expedition.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-journal-coach.css', ['dashboard-journal-coach.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-profile-drawer.css', ['dashboard-profile-drawer.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard-report.css', ['dashboard-report.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.css', ['vendor/driver.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.js.mjs', ['vendor/driver.js.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world.mjs', ['world.mjs', 'text/javascript; charset=utf-8']],
@@ -144,6 +145,7 @@ const routes = new Map([
   ['/landing/i18n-boot.mjs', ['i18n-boot.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-drawer.mjs', ['dashboard-profile-drawer.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-settings.mjs', ['dashboard-profile-settings.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-report.mjs', ['dashboard-report.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/avatar-upload.mjs', ['avatar-upload.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-inspector-view.mjs', ['dashboard-inspector-view.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-inspector.mjs', ['dashboard-inspector.mjs', 'text/javascript; charset=utf-8']],
@@ -667,7 +669,7 @@ export async function startPreviewServer({
     }
     response.setHeader('Content-Security-Policy', isAdminRoute ? ADMIN_CSP : (isAuthRoute ? AUTH_CSP : APP_3D_CSP));
     if (pathname?.startsWith('/api/auth/')) { await authHandler(pathname, request, response); return; }
-    if (pathname === '/api/site-banner' || pathname?.startsWith('/api/admin/')) { await adminHandler(pathname, request, response); return; }
+    if (pathname === '/api/site-banner' || pathname === '/api/reports' || pathname === '/api/reports/mine' || pathname?.startsWith('/api/admin/')) { await adminHandler(pathname, request, response); return; }
     if (pathname === '/api/capabilities') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(405, { Allow: 'GET, HEAD' }).end();

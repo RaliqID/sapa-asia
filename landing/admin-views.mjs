@@ -10,6 +10,7 @@ export function escapeHtml(value) {
 const ICONS = {
   overview: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="4" rx="1.5"/><rect x="11" y="9.5" width="6" height="7.5" rx="1.5"/><rect x="3" y="11.5" width="6" height="5.5" rx="1.5"/></svg>',
   users: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="6.8" r="2.8"/><path d="M2.8 16a4.8 4.8 0 0 1 9.4 0"/><circle cx="14.2" cy="7.5" r="2.1"/><path d="M13.5 16a4 4 0 0 1 3.7-2.6"/></svg>',
+  reports: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5v13"/><path d="M4.5 4.2h10.2l-2 3.5 2 3.5H4.5"/></svg>',
   security: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 4 5v4.6c0 3.7 2.5 6.8 6 7.9 3.5-1.1 6-4.2 6-7.9V5l-6-2.5Z"/><path d="m7.4 10.2 1.8 1.8 3.6-3.8"/></svg>',
   sessions: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.6"/><path d="M6.8 16.5h6.4M10 13.6v2.9"/></svg>',
   settings: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h8.5m3.5 0h1M3.5 14h2.5m3.5 0h7M14 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM7.8 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>',
@@ -30,6 +31,7 @@ const COPY = {
     nav: {
       overview: { label: 'Ringkasan', kicker: 'Operasi', title: 'Ringkasan Ekspedisi' },
       users: { label: 'Pengguna & RBAC', kicker: 'Operasi', title: 'Manajemen Pengguna & Peran' },
+      reports: { label: 'Laporan Pengguna', kicker: 'Operasi', title: 'Laporan Masalah & Masukan' },
       security: { label: 'Keamanan & Audit', kicker: 'Keamanan & Situs', title: 'Postur Keamanan & Log Audit' },
       sessions: { label: 'Sesi Global', kicker: 'Keamanan & Situs', title: 'Sesi Aktif Lintas Perangkat' },
       settings: { label: 'Pengaturan Situs', kicker: 'Keamanan & Situs', title: 'Kebijakan & Pengumuman Situs' },
@@ -88,6 +90,48 @@ const COPY = {
       editPolicy: 'Atur Kebijakan',
       emptyUsers: 'Belum ada penjelajah yang terdaftar selain akun pengurus.',
       emptyAudit: 'Belum ada peristiwa keamanan tercatat pada log audit.',
+      reportsTitle: 'Laporan Pengguna Terbaru',
+      reportsDesc: 'Kendala bug, koreksi konten, dan saran yang masuk dari pengguna Dashboard.',
+      openReports: 'Kelola Laporan',
+      emptyReports: 'Belum ada laporan pengguna yang masuk saat ini.',
+      reviewReport: 'Tinjau',
+    },
+    reports: {
+      searchPh: 'Cari judul, isi, ID tiket, atau email pelapor...',
+      allStatus: 'Semua',
+      allCategories: 'Semua kategori',
+      exportCsv: 'Unduh CSV',
+      resetFilter: 'Reset Filter',
+      colReport: 'Laporan',
+      colReporter: 'Pelapor',
+      colCategory: 'Kategori',
+      colPriority: 'Prioritas',
+      colStatus: 'Status',
+      colTime: 'Masuk',
+      colAction: 'Tindakan',
+      inspect: 'Tinjau',
+      emptyTitle: 'Tidak ada laporan yang cocok',
+      emptyDesc: 'Belum ada laporan pada filter ini. Laporan baru dari pengguna Dashboard akan langsung tampil di sini.',
+      statuses: { open: 'Menunggu', in_progress: 'Diproses', resolved: 'Selesai', dismissed: 'Ditutup' },
+      priorities: { normal: 'Normal', high: 'Tinggi', urgent: 'Mendesak' },
+      categories: { bug: 'Bug / Error', content: 'Data / Konten', audio: 'Audio / 3D', account: 'Kendala Akun', suggestion: 'Saran Fitur', other: 'Lainnya' },
+      drawerMeta: 'Informasi Tiket & Konteks',
+      drawerMessage: 'Isi Laporan Pengguna',
+      drawerAction: 'Tindak Lanjut & Tanggapan',
+      fieldStatus: 'Status Tiket',
+      fieldPriority: 'Prioritas',
+      fieldNote: 'Tanggapan ke Pengguna (tampil di Riwayat Saya)',
+      notePh: 'Tulis pembaruan perbaikan atau jawaban untuk pelapor (maks. 600 karakter)...',
+      saveBtn: 'Simpan Tindak Lanjut',
+      deleteBtn: 'Hapus Laporan',
+      viewUserBtn: 'Lihat Akun Pelapor',
+      labelContext: 'Halaman',
+      labelDevice: 'Perangkat',
+      labelHandled: 'Ditangani',
+      labelCreated: 'Dikirim',
+      deleteModalTitle: 'Hapus Laporan Pengguna',
+      deleteModalDesc: 'Laporan ini akan dihapus permanen dari daftar tiket dan dicatat pada log audit keamanan.',
+      confirmDeleteBtn: 'Ya, Hapus Laporan',
     },
     users: {
       searchPh: 'Cari nama, email, atau ID pengguna...',
@@ -233,6 +277,7 @@ const COPY = {
     nav: {
       overview: { label: 'Overview', kicker: 'Operations', title: 'Expedition Overview' },
       users: { label: 'Users & RBAC', kicker: 'Operations', title: 'User & Role Management' },
+      reports: { label: 'User Reports', kicker: 'Operations', title: 'User Reports & Feedback' },
       security: { label: 'Security & Audit', kicker: 'Security & Site', title: 'Security Posture & Audit Log' },
       sessions: { label: 'Global Sessions', kicker: 'Security & Site', title: 'Active Cross-Device Sessions' },
       settings: { label: 'Site Settings', kicker: 'Security & Site', title: 'Site Policies & Announcements' },
@@ -291,6 +336,48 @@ const COPY = {
       editPolicy: 'Edit Policies',
       emptyUsers: 'No learner accounts registered yet besides staff.',
       emptyAudit: 'No security events recorded in the audit log yet.',
+      reportsTitle: 'Recent User Reports',
+      reportsDesc: 'Bug reports, content fixes, and feature ideas submitted from the Dashboard.',
+      openReports: 'Manage Reports',
+      emptyReports: 'No user reports have been submitted yet.',
+      reviewReport: 'Review',
+    },
+    reports: {
+      searchPh: 'Search subject, details, ticket ID, or reporter...',
+      allStatus: 'All',
+      allCategories: 'All categories',
+      exportCsv: 'Export CSV',
+      resetFilter: 'Reset Filters',
+      colReport: 'Report',
+      colReporter: 'Reporter',
+      colCategory: 'Category',
+      colPriority: 'Priority',
+      colStatus: 'Status',
+      colTime: 'Submitted',
+      colAction: 'Action',
+      inspect: 'Review',
+      emptyTitle: 'No matching reports',
+      emptyDesc: 'No reports match this filter yet. New reports sent by explorers will appear here live.',
+      statuses: { open: 'Open', in_progress: 'In Progress', resolved: 'Resolved', dismissed: 'Closed' },
+      priorities: { normal: 'Normal', high: 'High', urgent: 'Urgent' },
+      categories: { bug: 'Bug / Error', content: 'Content / Facts', audio: 'Audio / 3D', account: 'Account Issue', suggestion: 'Feature Idea', other: 'Other' },
+      drawerMeta: 'Ticket Details & Context',
+      drawerMessage: 'User Report Message',
+      drawerAction: 'Triage & Staff Response',
+      fieldStatus: 'Ticket Status',
+      fieldPriority: 'Priority',
+      fieldNote: 'Response to User (visible in My Reports)',
+      notePh: 'Write a resolution update or reply for the reporter (max 600 chars)...',
+      saveBtn: 'Save Update',
+      deleteBtn: 'Delete Report',
+      viewUserBtn: 'Inspect Reporter Account',
+      labelContext: 'Page',
+      labelDevice: 'Device',
+      labelHandled: 'Handled by',
+      labelCreated: 'Submitted',
+      deleteModalTitle: 'Delete User Report',
+      deleteModalDesc: 'This report will be permanently removed from the ticket queue and logged in the security audit trail.',
+      confirmDeleteBtn: 'Yes, Delete Report',
     },
     users: {
       searchPh: 'Search name, email, or user ID...',
@@ -457,6 +544,7 @@ export function renderNavHtml({ locale, section, overview }) {
   const lockCount = Number(overview?.kpis?.activeLockouts || 0);
   const sessCount = Number(overview?.kpis?.activeSessions || 0);
   const userCount = Number(overview?.kpis?.totalUsers || 0);
+  const openReportCount = Number(overview?.kpis?.openReports || 0);
   const item = (id, badge = 0) => `
     <button type="button" class="adm-nav-btn${section === id ? ' is-active' : ''}" data-adm-nav="${id}" aria-current="${section === id ? 'page' : 'false'}">
       ${ICONS[id]}
@@ -468,6 +556,7 @@ export function renderNavHtml({ locale, section, overview }) {
       <span class="adm-nav-label">${escapeHtml(t.groupOps)}</span>
       ${item('overview')}
       ${item('users', userCount)}
+      ${item('reports', openReportCount)}
     </div>
     <div class="adm-nav-group">
       <span class="adm-nav-label">${escapeHtml(t.groupSec)}</span>
@@ -598,6 +687,22 @@ function severityPill(sev, t) {
   return `<span class="adm-pill ${cls}">${escapeHtml(label)}</span>`;
 }
 
+function reportStatusPill(status, t) {
+  const cls = status === 'resolved'
+    ? 'adm-pill--ok'
+    : status === 'in_progress'
+      ? 'adm-pill--owner'
+      : status === 'open'
+        ? 'adm-pill--warn'
+        : '';
+  return `<span class="adm-pill ${cls}">${escapeHtml(t.reports.statuses[status] || status)}</span>`;
+}
+
+function reportPriorityPill(priority, t) {
+  const cls = priority === 'urgent' ? 'adm-pill--danger' : (priority === 'high' ? 'adm-pill--warn' : '');
+  return `<span class="adm-pill ${cls}">${escapeHtml(t.reports.priorities[priority] || priority)}</span>`;
+}
+
 export function renderOverviewHtml({ locale, overview }) {
   const t = getAdminCopy(locale);
   const o = t.overview;
@@ -627,6 +732,16 @@ export function renderOverviewHtml({ locale, overview }) {
           ${severityPill(e.severity, t)}
         </li>`).join('')}</ul>`
     : `<p class="adm-muted">${escapeHtml(o.emptyAudit)}</p>`;
+  const reportsHtml = overview.recentReports?.length
+    ? `<ul class="adm-list">${overview.recentReports.slice(0, 5).map(r => `
+        <li class="adm-list-row">
+          <div class="adm-list-copy">
+            <strong>${escapeHtml(r.subject)} ${reportStatusPill(r.status, t)}</strong>
+            <small>${escapeHtml(r.userName || r.userEmail)} · ${escapeHtml(t.reports.categories[r.category] || r.category)} · ${escapeHtml(formatRelativeTime(r.createdAt, locale))}</small>
+          </div>
+          <button type="button" class="adm-btn adm-btn--sm" data-adm-inspect-report="${escapeHtml(r.id)}">${escapeHtml(o.reviewReport)}</button>
+        </li>`).join('')}</ul>`
+    : `<p class="adm-muted">${escapeHtml(o.emptyReports)}</p>`;
   const set = overview.settings || {};
   return `
     <section class="adm-ledger" aria-label="Ringkasan metrik">
@@ -698,7 +813,21 @@ export function renderOverviewHtml({ locale, overview }) {
           </li>
         </ul>
       </section>
-    </div>`;
+    </div>
+
+    <section class="adm-section">
+      <div class="adm-section-head">
+        <div>
+          <h2>${escapeHtml(o.reportsTitle)}</h2>
+          <p>${escapeHtml(o.reportsDesc)}</p>
+        </div>
+        <div class="adm-toolbar">
+          <span class="adm-pill ${k.openReports > 0 ? 'adm-pill--warn' : 'adm-pill--ok'}">${k.openReports || 0} ${escapeHtml(t.reports.statuses.open)}</span>
+          <button type="button" class="adm-btn adm-btn--sm" data-adm-nav="reports">${escapeHtml(o.openReports)}</button>
+        </div>
+      </div>
+      ${reportsHtml}
+    </section>`;
 }
 
 export function renderUsersHtml({ locale, users, filters }) {
@@ -1057,8 +1186,152 @@ export function renderUserDrawerHtml({ locale, detail, actor }) {
     </div>`;
 }
 
-export function renderConfirmModalHtml({ locale, kind, user }) {
+export function renderReportsHtml({ locale, reports, counts, filters }) {
   const t = getAdminCopy(locale);
+  const rp = t.reports;
+  const c = counts || { all: 0, open: 0, in_progress: 0, resolved: 0, dismissed: 0 };
+  const statusPills = [
+    ['all', rp.allStatus, c.all],
+    ['open', rp.statuses.open, c.open],
+    ['in_progress', rp.statuses.in_progress, c.in_progress],
+    ['resolved', rp.statuses.resolved, c.resolved],
+    ['dismissed', rp.statuses.dismissed, c.dismissed],
+  ].map(([val, label, num]) => `
+    <button type="button" class="adm-filter-pill${filters.status === val ? ' is-active' : ''}" data-adm-report-status="${val}" aria-pressed="${filters.status === val ? 'true' : 'false'}">
+      <span>${escapeHtml(label)}</span>
+      <strong>${num || 0}</strong>
+    </button>`).join('');
+
+  const csvParams = new URLSearchParams({
+    format: 'csv',
+    status: filters.status || 'all',
+    category: filters.category || 'all',
+    q: filters.q || '',
+  }).toString();
+
+  const rows = (reports || []).map(row => `
+    <tr>
+      <td>
+        <div class="adm-user-cell">
+          <strong>${escapeHtml(row.subject)}</strong>
+          <small><code class="adm-code">${escapeHtml(row.id)}</code>${row.pageContext ? ` · ${escapeHtml(row.pageContext)}` : ''}</small>
+        </div>
+      </td>
+      <td>
+        <div class="adm-user-cell">
+          <strong>${escapeHtml(row.userName)}</strong>
+          <small>${escapeHtml(row.userEmail)}</small>
+        </div>
+      </td>
+      <td><span class="adm-pill">${escapeHtml(rp.categories[row.category] || row.category)}</span></td>
+      <td>${reportPriorityPill(row.priority, t)}</td>
+      <td>${reportStatusPill(row.status, t)}</td>
+      <td class="adm-num">${escapeHtml(formatRelativeTime(row.createdAt, locale))}</td>
+      <td><button type="button" class="adm-btn adm-btn--sm" data-adm-inspect-report="${escapeHtml(row.id)}">${escapeHtml(rp.inspect)}</button></td>
+    </tr>`).join('');
+
+  return `
+    <section class="adm-section">
+      <div class="adm-filter-pills" role="group" aria-label="${escapeHtml(rp.colStatus)}">${statusPills}</div>
+      <div class="adm-toolbar">
+        <input id="adm-report-q" class="adm-input adm-search" type="search" value="${escapeHtml(filters.q)}" placeholder="${escapeHtml(rp.searchPh)}" aria-label="${escapeHtml(rp.searchPh)}">
+        <select id="adm-report-cat" class="adm-select" aria-label="${escapeHtml(rp.colCategory)}">
+          <option value="all"${filters.category === 'all' ? ' selected' : ''}>${escapeHtml(rp.allCategories)}</option>
+          <option value="bug"${filters.category === 'bug' ? ' selected' : ''}>${escapeHtml(rp.categories.bug)}</option>
+          <option value="content"${filters.category === 'content' ? ' selected' : ''}>${escapeHtml(rp.categories.content)}</option>
+          <option value="audio"${filters.category === 'audio' ? ' selected' : ''}>${escapeHtml(rp.categories.audio)}</option>
+          <option value="account"${filters.category === 'account' ? ' selected' : ''}>${escapeHtml(rp.categories.account)}</option>
+          <option value="suggestion"${filters.category === 'suggestion' ? ' selected' : ''}>${escapeHtml(rp.categories.suggestion)}</option>
+          <option value="other"${filters.category === 'other' ? ' selected' : ''}>${escapeHtml(rp.categories.other)}</option>
+        </select>
+        <a class="adm-btn adm-btn--sm" href="/api/admin/reports?${escapeHtml(csvParams)}" download="sapa-asia-user-reports.csv">${escapeHtml(rp.exportCsv)}</a>
+      </div>
+      ${rows
+        ? `<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>${escapeHtml(rp.colReport)}</th><th>${escapeHtml(rp.colReporter)}</th><th>${escapeHtml(rp.colCategory)}</th><th>${escapeHtml(rp.colPriority)}</th><th>${escapeHtml(rp.colStatus)}</th><th>${escapeHtml(rp.colTime)}</th><th>${escapeHtml(rp.colAction)}</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : `<div class="adm-state-box"><h3>${escapeHtml(rp.emptyTitle)}</h3><p>${escapeHtml(rp.emptyDesc)}</p>${(filters.q || filters.status !== 'all' || filters.category !== 'all') ? `<button type="button" class="adm-btn adm-btn--sm" id="adm-report-reset-filter">${escapeHtml(rp.resetFilter)}</button>` : ''}</div>`}
+    </section>`;
+}
+
+export function renderReportDrawerHtml({ locale, report }) {
+  const t = getAdminCopy(locale);
+  const rp = t.reports;
+  return `
+    <div class="adm-drawer-head">
+      <div>
+        <h2 id="adm-drawer-title">${escapeHtml(report.subject)}</h2>
+        <p class="adm-muted"><code class="adm-code">${escapeHtml(report.id)}</code> · ${escapeHtml(report.userName)} (${escapeHtml(report.userEmail)})</p>
+      </div>
+      <button type="button" class="adm-icon-btn" id="adm-drawer-close" aria-label="Close">${ICONS.close}</button>
+    </div>
+    <div class="adm-drawer-body">
+      <div class="adm-drawer-block">
+        <h3>${escapeHtml(rp.drawerMeta)}</h3>
+        <div class="adm-toolbar">
+          ${reportStatusPill(report.status, t)}
+          ${reportPriorityPill(report.priority, t)}
+          <span class="adm-pill">${escapeHtml(rp.categories[report.category] || report.category)}</span>
+        </div>
+        <div class="adm-kv-grid">
+          <div class="adm-kv"><span>${escapeHtml(rp.labelCreated)}</span><strong>${escapeHtml(formatRelativeTime(report.createdAt, locale))}</strong></div>
+          <div class="adm-kv"><span>${escapeHtml(rp.labelHandled)}</span><strong>${escapeHtml(report.handledBy || '-')}</strong></div>
+          <div class="adm-kv"><span>${escapeHtml(rp.labelContext)}</span><strong>${escapeHtml(report.pageContext || '-')}</strong></div>
+          <div class="adm-kv"><span>${escapeHtml(rp.labelDevice)}</span><strong>${escapeHtml(report.deviceInfo || '-')}</strong></div>
+        </div>
+        ${report.userId ? `<div class="adm-toolbar"><button type="button" class="adm-btn adm-btn--sm" id="adm-report-jump-user" data-user-id="${escapeHtml(report.userId)}">${escapeHtml(rp.viewUserBtn)}</button></div>` : ''}
+      </div>
+
+      <div class="adm-drawer-block">
+        <h3>${escapeHtml(rp.drawerMessage)}</h3>
+        <div class="adm-report-msg">${escapeHtml(report.message)}</div>
+      </div>
+
+      <div class="adm-drawer-block">
+        <h3>${escapeHtml(rp.drawerAction)}</h3>
+        <form id="adm-report-update-form" class="adm-field-stack">
+          <div class="adm-drawer-form-grid">
+            <div class="adm-field">
+              <label for="adm-rpt-status">${escapeHtml(rp.fieldStatus)}</label>
+              <select id="adm-rpt-status" class="adm-select">
+                <option value="open"${report.status === 'open' ? ' selected' : ''}>${escapeHtml(rp.statuses.open)}</option>
+                <option value="in_progress"${report.status === 'in_progress' ? ' selected' : ''}>${escapeHtml(rp.statuses.in_progress)}</option>
+                <option value="resolved"${report.status === 'resolved' ? ' selected' : ''}>${escapeHtml(rp.statuses.resolved)}</option>
+                <option value="dismissed"${report.status === 'dismissed' ? ' selected' : ''}>${escapeHtml(rp.statuses.dismissed)}</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="adm-rpt-priority">${escapeHtml(rp.fieldPriority)}</label>
+              <select id="adm-rpt-priority" class="adm-select">
+                <option value="normal"${report.priority === 'normal' ? ' selected' : ''}>${escapeHtml(rp.priorities.normal)}</option>
+                <option value="high"${report.priority === 'high' ? ' selected' : ''}>${escapeHtml(rp.priorities.high)}</option>
+                <option value="urgent"${report.priority === 'urgent' ? ' selected' : ''}>${escapeHtml(rp.priorities.urgent)}</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-field">
+            <label for="adm-rpt-note">${escapeHtml(rp.fieldNote)}</label>
+            <textarea id="adm-rpt-note" class="adm-textarea" maxlength="600" placeholder="${escapeHtml(rp.notePh)}">${escapeHtml(report.adminNote || '')}</textarea>
+          </div>
+          <div class="adm-toolbar">
+            <button type="submit" class="adm-btn adm-btn--primary adm-btn--sm" id="adm-rpt-save-btn">${escapeHtml(rp.saveBtn)}</button>
+            <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" id="adm-rpt-delete-btn">${escapeHtml(rp.deleteBtn)}</button>
+          </div>
+        </form>
+      </div>
+    </div>`;
+}
+
+export function renderConfirmModalHtml({ locale, kind, user, report }) {
+  const t = getAdminCopy(locale);
+  if (kind === 'delete-report') {
+    return `
+      <h2 id="adm-modal-title">${escapeHtml(t.reports.deleteModalTitle)}</h2>
+      <p>${escapeHtml(t.reports.deleteModalDesc)}</p>
+      <p><code class="adm-code">${escapeHtml(report?.id || '')}</code> · ${escapeHtml(report?.subject || '')}</p>
+      <div class="adm-modal-actions">
+        <button type="button" class="adm-btn" id="adm-modal-cancel">${escapeHtml(t.users.cancel)}</button>
+        <button type="button" class="adm-btn adm-btn--danger" id="adm-modal-confirm">${escapeHtml(t.reports.confirmDeleteBtn)}</button>
+      </div>`;
+  }
   if (kind === 'delete-user') {
     return `
       <h2 id="adm-modal-title">${escapeHtml(t.users.deleteModalTitle)}</h2>

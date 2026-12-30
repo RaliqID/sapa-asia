@@ -32,6 +32,7 @@ import { preloadAudioManifest, setAudioActivityListener } from './audio-player.m
 import { soundEngine } from './sound-engine.mjs';
 import { initI18n } from './i18n.mjs';
 import { createProfileDrawer } from './dashboard-profile-drawer.mjs';
+import { createReportDialog } from './dashboard-report.mjs';
 import { createInspectorController } from './dashboard-inspector.mjs';
 import {
   JOURNEY_VIEWS, bindAtlasPointerEvents, bindGlobalKeyboardShortcuts, bindGlobalSearch,
@@ -234,7 +235,7 @@ function createSecondaryLearningRooms(ctx) {
   return { journal, starter, basics, rooms };
 }
 
-function createStage04Controller({ dom, getUserId, pulau }) {
+function createStage04Controller({ dom, getUserId, pulau, getPulauSummary }) {
   let mode = 'globe';
   let globe = null;
   let globeLoad = null;
@@ -282,7 +283,14 @@ function createStage04Controller({ dom, getUserId, pulau }) {
       globeLoad = import('./globeskip/app.mjs')
         .then(({ mountGlobeSkipArcade }) => {
           if (!dom.minigameGlobeHost) return null;
-          globe = mountGlobeSkipArcade(dom.minigameGlobeHost, { getUserId });
+          globe = mountGlobeSkipArcade(dom.minigameGlobeHost, {
+            getUserId,
+            onOpenPulau: () => {
+              soundEngine.playSfx('click');
+              setMode('pulau');
+            },
+            getPulauSummary: () => (typeof getPulauSummary === 'function' ? getPulauSummary() : { litLanterns: 0, totalLanterns: 10, foundArtifacts: 0, totalArtifacts: 15 }),
+          });
           return globe;
         })
         .catch(() => {
@@ -394,6 +402,10 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
   const minigameController = createDashboardMinigame({
     root: dom.minigamePulauHost, getUserId: () => getUser().id, getCatalog: () => state.catalog, speak: state.speakRef,
     onExit() {
+      if (state.stage04Ref?.getMode?.() === 'pulau') {
+        state.stage04Ref.setMode('globe');
+        return;
+      }
       const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame' ? state.returnFromMinigame : 'atlas';
       setView(target, { focus: true });
     },
@@ -480,6 +492,7 @@ function createDashboardSubsystems(ctx) {
     dom,
     getUserId: () => getUser().id,
     pulau: qm.minigameController,
+    getPulauSummary: () => getMinigameSummary(getUser().id),
   });
   state.stage04Ref = stage04Controller;
   secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
@@ -619,12 +632,13 @@ function createExplorerIdentityLauncher({ state, atlas, sub, getUser, getDisplay
   };
 }
 
-function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, getSyncStatus, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard }) {
+function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, getSyncStatus, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard, openReport }) {
   return createProfileDrawer({
     getPassportMetrics: () => collectPassportMetrics({ getUser, state, extras, activity, sub }),
     getSyncStatus,
     getExplorerProfile: () => loadExplorerProfile(getUser().id),
     editExplorerProfile: () => launchIdentityWizard({ offerTourAfter: false }),
+    openReport,
     triggerBtn: dom.profileTriggerBtn, backdrop: dom.profileBackdrop, drawer: dom.profileDrawer,
     drawerHead: dom.profileDrawerHead, drawerBody: dom.profileDrawerBody,
     state, prefs, progress, extras, getUser, setUser, getDisplayName,
@@ -872,6 +886,25 @@ async function bootDashboard() {
   shortcutsDialog?.addEventListener('click', event => {
     if (event.target === shortcutsDialog) shortcutsDialog.close();
   });
+  const reportDialogEl = document.getElementById('report-dialog');
+  const reportDialog = createReportDialog({
+    dialogEl: reportDialogEl,
+    getContextSummary: () => {
+      const viewNames = {
+        atlas: 'Atlas 3D', desk: 'Ruang Bahasa', quest: 'Quest', minigame: 'Mini Game',
+        expedition: 'Meja Ekspedisi', calendar: 'Kalender', coach: 'Tanya Nara',
+      };
+      const viewLabel = viewNames[state.view] || state.view || 'Dashboard';
+      const cid = state.selectedMapId || state.countryId;
+      const cname = cid ? (state.catalogById.get(cid)?.name || cid) : '';
+      return cname ? `${viewLabel} · ${cname}` : viewLabel;
+    },
+  });
+  const openReport = (initialTab = 'compose') => {
+    if (dom.workspaceMenu?.open) dom.workspaceMenu.close();
+    reportDialog.open(initialTab);
+  };
+  document.getElementById('open-report-btn')?.addEventListener('click', () => openReport('compose'));
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = event.target?.tagName;
@@ -882,7 +915,7 @@ async function bootDashboard() {
       else openShortcuts();
       return;
     }
-    if (/^[1-5]$/.test(event.key) && !shortcutsDialog?.open && !dom.workspaceMenu?.open
+    if (/^[1-5]$/.test(event.key) && !shortcutsDialog?.open && !reportDialogEl?.open && !dom.workspaceMenu?.open
       && dom.profileDrawer?.hidden !== false
       && !document.querySelector('.rb-option-card:not(:disabled), .qt-play-card, .rb-srs-stage, .driver-popover')) {
       const stageViews = ['atlas', 'desk', 'quest', 'minigame', 'expedition'];
@@ -971,7 +1004,7 @@ async function bootDashboard() {
     getUser: () => currentUser, setUser: u => { currentUser = u; },
     getDisplayName: () => displayName, setDisplayName: n => { displayName = n; },
     getSyncStatus: syncBridge.getSyncStatus,
-    persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard,
+    persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard, openReport,
   });
   void serverVerifySession().then(check => {
     if (check.supported && !check.authenticated) {

@@ -303,17 +303,47 @@ export function renderHeaderAndSwitcher({ activeRoute, sfxEnabled, dailyProgress
   `;
 }
 
-export function renderHubView({ dailyProgress }) {
+export function renderHubView({ dailyProgress, pulauSummary = null, hasPulauAction = false }) {
   const dateIso = todayIso();
   const dayNum = dayNumberFromIso(dateIso);
   const doneCount = dailyProgress?.completedCount ?? 0;
   const dailyTotal = GAMES_CATALOG.filter((g) => g.ctaKind === 'daily').length;
   const unlimitedTotal = GAMES_CATALOG.length - dailyTotal;
   const dailyPct = dailyTotal > 0 ? Math.round((doneCount / dailyTotal) * 100) : 0;
+  const lanterns = Number(pulauSummary?.litLanterns || 0);
+  const totalLanterns = Number(pulauSummary?.totalLanterns || 10);
+  const artifacts = Number(pulauSummary?.foundArtifacts || 0);
+  const totalArtifacts = Number(pulauSummary?.totalArtifacts || 15);
+  const pulauHeroHtml = hasPulauAction
+    ? `
+      <section class="hub-pulau-hero" id="mg-pulau-hero-card" data-test="hub-pulau-hero" aria-label="Pulau Festival 3D">
+        <div class="hub-pulau-copy">
+          <div class="hub-card-head">
+            <span class="hub-pulau-kicker">Dunia 3D Interaktif</span>
+            <span class="hub-pulau-pill">${lanterns}/${totalLanterns} Lentera</span>
+            <span class="hub-pulau-pill">${artifacts}/${totalArtifacts} Artefak</span>
+            <span class="hub-pulau-pill">5 Pulau 3D</span>
+          </div>
+          <h1 class="gt-display hub-pulau-title">Pulau Festival 3D</h1>
+          <p class="gt-prose hub-pulau-desc">Jelajahi kepulauan 3D third-person, nyalakan 10 lentera festival, temukan 15 artefak budaya, dan mainkan pos interaksi langsung bersama Nara.</p>
+          <div class="hub-pulau-actions">
+            <button type="button" id="mg-enter-pulau-btn" data-gs-action="open-pulau" data-test="mg-mode-pulau" class="hub-pulau-cta">
+              <span>Masuk Pulau 3D</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hub-pulau-media" aria-hidden="true">
+          <img src="/landing/media/minigame/world/festival-loading-bg.webp" alt="" width="640" height="360" loading="eager" decoding="async">
+        </div>
+      </section>
+    `
+    : '';
 
   return `
     <main class="flex-1">
       <div class="mx-auto w-full max-w-6xl px-3 pt-2 pb-8 sm:px-4">
+        ${pulauHeroHtml}
         <div class="hub-toolbar" data-test="hub-toolbar">
           <div class="hub-filter-group" role="group" aria-label="Filter jenis minigame">
             <button type="button" class="hub-filter-btn is-active" data-hub-filter="all" aria-pressed="true">Semua (${GAMES_CATALOG.length})</button>

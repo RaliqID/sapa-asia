@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="/landing/dashboard-expedition.css">
   <link rel="stylesheet" href="/landing/dashboard-journal-coach.css">
   <link rel="stylesheet" href="/landing/dashboard-profile-drawer.css">
+  <link rel="stylesheet" href="/landing/dashboard-report.css">
   <link rel="stylesheet" href="/landing/styles/i18n.css">
 </head>
 <body data-page="dashboard-studio">
@@ -87,9 +88,9 @@
           <span class="stage-badge" id="stage-badge-quest">0/48</span>
         </button>
         <span class="stage-connector" data-after-stage="quest" aria-hidden="true"></span>
-        <button type="button" class="stage-step" data-nav-view="minigame" data-stage-id="minigame" title="Tahap 04: Jelajahi Pulau Festival 3D Third-Person dan 7 Mini-Game">
+        <button type="button" class="stage-step" data-nav-view="minigame" data-stage-id="minigame" title="Tahap 04: Mini Game Asia dan Pulau Festival 3D">
           <span class="stage-num" aria-hidden="true">04</span>
-          <span class="stage-label">Pulau 3D</span>
+          <span class="stage-label">Mini Game</span>
           <span class="stage-badge" id="stage-badge-minigame">0/10</span>
         </button>
         <span class="stage-connector" data-after-stage="minigame" aria-hidden="true"></span>
@@ -229,18 +230,9 @@
            ============================================================ -->
       <section class="dash-view dash-view--quest" id="view-quest" data-view-panel="quest" hidden aria-label="Quest"></section>
 
-      <section class="dash-view dash-view--minigame" id="view-minigame" data-view-panel="minigame" hidden aria-label="Tahap 04: Minigame dan Pulau Festival 3D">
-        <div class="mg04-mode-bar" id="mg-mode-bar" data-mg-mode-bar role="tablist" aria-label="Mode Tahap 04">
-          <div class="mg04-mode-bar-inner">
-            <div class="mg04-mode-tabs">
-              <button type="button" class="mg04-mode-tab is-active" id="mg-mode-tab-globe" data-mg-mode="globe" data-test="mg-mode-globe" role="tab" aria-selected="true" aria-controls="gs-root" tabindex="0">Minigame</button>
-              <button type="button" class="mg04-mode-tab" id="mg-mode-tab-pulau" data-mg-mode="pulau" data-test="mg-mode-pulau" role="tab" aria-selected="false" aria-controls="mg-pulau-host" tabindex="-1">Pulau Festival 3D</button>
-            </div>
-            <span class="mg04-mode-caption" aria-hidden="true">Tahap 04 · Eksplorasi</span>
-          </div>
-        </div>
-        <div class="mg04-mode-panel mg04-mode-panel--globe" id="gs-root" data-mg-globe-host role="tabpanel" aria-labelledby="mg-mode-tab-globe"></div>
-        <div class="mg04-mode-panel mg04-mode-panel--pulau" id="mg-pulau-host" data-mg-pulau-host role="tabpanel" aria-labelledby="mg-mode-tab-pulau" hidden></div>
+      <section class="dash-view dash-view--minigame" id="view-minigame" data-view-panel="minigame" hidden aria-label="Tahap 04: Mini Game Asia dan Pulau Festival 3D">
+        <div class="mg04-mode-panel mg04-mode-panel--globe" id="gs-root" data-mg-globe-host></div>
+        <div class="mg04-mode-panel mg04-mode-panel--pulau" id="mg-pulau-host" data-mg-pulau-host hidden></div>
       </section>
 
       <!-- ============================================================
@@ -264,7 +256,7 @@
       </button>
       <button type="button" class="mobile-stage-btn" data-nav-view="minigame" data-stage-id="minigame">
         <span class="mobile-stage-num" aria-hidden="true">04</span>
-        <span class="mobile-stage-text">Pulau</span>
+        <span class="mobile-stage-text">Main</span>
       </button>
       <button type="button" class="mobile-stage-btn" data-nav-view="expedition" data-stage-id="expedition">
         <span class="mobile-stage-num" aria-hidden="true">05</span>
@@ -333,7 +325,7 @@
         </button>
         <button type="button" class="mode-btn" data-nav-view="minigame" data-stage-id="minigame">
           <span class="workspace-icon workspace-icon--step">04</span>
-          <span class="workspace-link-copy"><strong>Pulau Festival 3D</strong><small>Jelajah Third-Person &amp; 7 mini-game</small></span>
+          <span class="workspace-link-copy"><strong>Mini Game</strong><small>Pulau Festival 3D &amp; 8 minigame Asia</small></span>
           <span class="mode-pill" id="nav-minigame-count">0/10</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="expedition" data-stage-id="expedition">
@@ -357,6 +349,11 @@
           <span class="workspace-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M8 14h8"/></svg></span>
           <span class="workspace-link-copy"><strong>Pintasan Keyboard</strong><small>Navigasi Cepat Sapa Asia</small></span>
           <kbd class="mode-pill" aria-hidden="true">?</kbd>
+        </button>
+        <button type="button" class="mode-btn" id="open-report-btn">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v17"/><path d="M5 5h11.5l-2.3 4.2L16.5 13.5H5"/></svg></span>
+          <span class="workspace-link-copy"><strong>Lapor Masalah</strong><small>Laporkan bug, konten, atau saran</small></span>
+          <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
       </nav>
 
@@ -393,7 +390,7 @@
       </header>
       <dl class="shortcuts-list">
         <div class="shortcuts-row"><dt><kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>/</kbd></dt><dd>Buka Pencarian Cepat &amp; Command Palette</dd></div>
-        <div class="shortcuts-row"><dt><kbd>1</kbd> – <kbd>5</kbd></dt><dd>Pindah 5 Tahap Ekspedisi (Atlas, Bahasa, Quest, Pulau 3D, Meja 3D)</dd></div>
+        <div class="shortcuts-row"><dt><kbd>1</kbd> – <kbd>5</kbd></dt><dd>Pindah 5 Tahap Ekspedisi (Atlas, Bahasa, Quest, Mini Game, Meja 3D)</dd></div>
         <div class="shortcuts-row"><dt><kbd>Space</kbd></dt><dd>Putar pengucapan audio frasa aktif</dd></div>
         <div class="shortcuts-row"><dt><kbd>1</kbd> – <kbd>3</kbd></dt><dd>Pilih opsi latihan / kuis dengan cepat</dd></div>
         <div class="shortcuts-row"><dt><kbd>Esc</kbd></dt><dd>Tutup drawer, dialog, atau panduan aktif</dd></div>
@@ -402,6 +399,8 @@
       <p class="shortcuts-foot">Tekan ? kapan saja di Dashboard untuk membuka panduan pintasan ini.</p>
     </div>
   </dialog>
+
+  <dialog id="report-dialog" class="report-dialog" aria-labelledby="report-dialog-title"></dialog>
 
   <script type="module" src="/landing/dashboard-app.mjs"></script>
   <script type="module" src="/landing/site-banner.mjs"></script>

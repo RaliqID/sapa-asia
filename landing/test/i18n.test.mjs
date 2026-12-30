@@ -58,6 +58,12 @@ test('i18n dictionary translates UI strings, attrs, regions, countries, and rege
   for (const [k, v] of Object.entries({ ...UI_TEXT_EN, ...UI_ATTR_EN, ...REGION_EN, ...COUNTRY_NAME_EN })) {
     assert.ok(k.length > 0 && typeof v === 'string' && v.trim().length > 0, `Empty translation for ${k}`);
   }
+  for (const [k, v] of Object.entries(REGION_EN)) {
+    assert.equal(translateString(k, 'en'), v, `REGION_EN key "${k}" must not be shadowed in UI_TEXT_EN`);
+  }
+  for (const [k, v] of Object.entries(COUNTRY_NAME_EN)) {
+    assert.equal(translateString(k, 'en'), v, `COUNTRY_NAME_EN key "${k}" must not be shadowed in UI_TEXT_EN`);
+  }
   assert.ok(Object.keys(COUNTRY_NAME_EN).length >= 48);
   assert.equal(profileDataBase('en'), '/landing/profile/en');
   assert.equal(profileDataBase('id'), '/landing/profile');

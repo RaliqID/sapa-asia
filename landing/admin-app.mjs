@@ -4,6 +4,8 @@ import {
   renderGateHtml,
   renderNavHtml,
   renderOverviewHtml,
+  renderReportDrawerHtml,
+  renderReportsHtml,
   renderSecurityHtml,
   renderSessionsHtml,
   renderSettingsHtml,
@@ -44,6 +46,9 @@ const state = {
   overview: null,
   users: [],
   userFilters: { q: '', role: 'all', status: 'all' },
+  reports: [],
+  reportCounts: null,
+  reportFilters: { q: '', status: 'all', category: 'all' },
   security: null,
   pendingTotp: null,
   audit: null,
@@ -51,6 +56,7 @@ const state = {
   sessions: [],
   settings: null,
   drawerUserDetail: null,
+  drawerReport: null,
   modal: null,
   toastTimer: null,
   lastFocus: null,
@@ -238,11 +244,24 @@ function renderActiveSection() {
   if (state.section === 'overview' && state.overview) {
     els.main.innerHTML = renderOverviewHtml({ locale: state.locale, overview: state.overview });
     els.main.querySelectorAll('[data-adm-nav]').forEach(b => b.addEventListener('click', () => void selectSection(b.dataset.admNav)));
+    els.main.querySelectorAll('[data-adm-inspect-report]').forEach(btn => {
+      btn.addEventListener('click', () => void openReportDrawer(btn.dataset.admInspectReport, btn));
+    });
     return;
   }
   if (state.section === 'users') {
     els.main.innerHTML = renderUsersHtml({ locale: state.locale, users: state.users, filters: state.userFilters });
     bindUsersEvents();
+    return;
+  }
+  if (state.section === 'reports') {
+    els.main.innerHTML = renderReportsHtml({
+      locale: state.locale,
+      reports: state.reports,
+      counts: state.reportCounts,
+      filters: state.reportFilters,
+    });
+    bindReportsEvents();
     return;
   }
   if (state.section === 'security') {
@@ -281,6 +300,15 @@ async function loadSectionData(section) {
     const p = new URLSearchParams(state.userFilters).toString();
     const res = await apiFetch(`/api/admin/users?${p}`);
     if (res.ok) state.users = res.data.users || [];
+    return res;
+  }
+  if (section === 'reports') {
+    const p = new URLSearchParams(state.reportFilters).toString();
+    const res = await apiFetch(`/api/admin/reports?${p}`);
+    if (res.ok) {
+      state.reports = res.data.reports || [];
+      state.reportCounts = res.data.counts || null;
+    }
     return res;
   }
   if (section === 'security') {
@@ -331,6 +359,32 @@ function bindUsersEvents() {
   });
   els.main.querySelectorAll('[data-adm-inspect]').forEach(btn => {
     btn.addEventListener('click', () => void openUserDrawer(btn.dataset.admInspect, btn));
+  });
+}
+
+function bindReportsEvents() {
+  let debounce = null;
+  document.getElementById('adm-report-q')?.addEventListener('input', e => {
+    state.reportFilters.q = e.target.value;
+    clearTimeout(debounce);
+    debounce = setTimeout(() => void selectSection('reports'), 180);
+  });
+  document.getElementById('adm-report-cat')?.addEventListener('change', e => {
+    state.reportFilters.category = e.target.value;
+    void selectSection('reports');
+  });
+  els.main.querySelectorAll('[data-adm-report-status]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.reportFilters.status = btn.dataset.admReportStatus;
+      void selectSection('reports');
+    });
+  });
+  document.getElementById('adm-report-reset-filter')?.addEventListener('click', () => {
+    state.reportFilters = { q: '', status: 'all', category: 'all' };
+    void selectSection('reports');
+  });
+  els.main.querySelectorAll('[data-adm-inspect-report]').forEach(btn => {
+    btn.addEventListener('click', () => void openReportDrawer(btn.dataset.admInspectReport, btn));
   });
 }
 
@@ -436,6 +490,7 @@ async function openUserDrawer(userId, triggerEl) {
   state.lastFocus = triggerEl || document.activeElement;
   const res = await apiFetch(`/api/admin/users/${encodeURIComponent(userId)}`);
   if (!res.ok) { showToast(res.data?.error || 'Gagal memuat detail akun.', true); return; }
+  state.drawerReport = null;
   state.drawerUserDetail = res.data;
   els.drawer.innerHTML = renderUserDrawerHtml({ locale: state.locale, detail: res.data, actor: state.user });
   els.drawerBackdrop.hidden = false;
@@ -444,11 +499,53 @@ async function openUserDrawer(userId, triggerEl) {
   document.getElementById('adm-drawer-close')?.focus();
 }
 
+async function openReportDrawer(reportId, triggerEl) {
+  state.lastFocus = triggerEl || document.activeElement;
+  const res = await apiFetch(`/api/admin/reports/${encodeURIComponent(reportId)}`);
+  if (!res.ok) { showToast(res.data?.error || 'Gagal memuat detail laporan.', true); return; }
+  state.drawerUserDetail = null;
+  state.drawerReport = res.data.report;
+  els.drawer.innerHTML = renderReportDrawerHtml({ locale: state.locale, report: state.drawerReport });
+  els.drawerBackdrop.hidden = false;
+  els.drawer.hidden = false;
+  bindReportDrawerEvents();
+  document.getElementById('adm-drawer-close')?.focus();
+}
+
 function closeUserDrawer() {
   state.drawerUserDetail = null;
+  state.drawerReport = null;
   els.drawerBackdrop.hidden = true;
   els.drawer.hidden = true;
   state.lastFocus?.focus?.();
+}
+
+function bindReportDrawerEvents() {
+  const report = state.drawerReport;
+  if (!report) return;
+  document.getElementById('adm-drawer-close')?.addEventListener('click', closeUserDrawer);
+  document.getElementById('adm-report-jump-user')?.addEventListener('click', e => {
+    const uid = e.currentTarget.dataset.userId;
+    if (uid) void openUserDrawer(uid, e.currentTarget);
+  });
+  document.getElementById('adm-report-update-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const saveBtn = document.getElementById('adm-rpt-save-btn');
+    if (saveBtn) saveBtn.disabled = true;
+    const payload = {
+      status: document.getElementById('adm-rpt-status')?.value || report.status,
+      priority: document.getElementById('adm-rpt-priority')?.value || report.priority,
+      adminNote: document.getElementById('adm-rpt-note')?.value?.trim() || '',
+    };
+    const res = await apiFetch(`/api/admin/reports/${encodeURIComponent(report.id)}/update`, { method: 'POST', body: payload });
+    if (saveBtn) saveBtn.disabled = false;
+    showToast(res.ok ? (state.locale === 'en' ? 'Report updated.' : 'Tindak lanjut laporan disimpan.') : (res.data?.error || 'Error'), !res.ok);
+    if (res.ok) {
+      await refreshOverviewAndCurrent();
+      await openReportDrawer(report.id);
+    }
+  });
+  document.getElementById('adm-rpt-delete-btn')?.addEventListener('click', e => openConfirmModal('delete-report', report, e.currentTarget));
 }
 
 function bindUserDrawerEvents() {
@@ -477,9 +574,9 @@ function bindUserDrawerEvents() {
   document.getElementById('adm-drawer-delete-user')?.addEventListener('click', e => openConfirmModal('delete-user', user, e.currentTarget));
 }
 
-function openConfirmModal(kind, user, triggerEl) {
-  state.modal = { kind, user, triggerEl };
-  els.modal.innerHTML = renderConfirmModalHtml({ locale: state.locale, kind, user });
+function openConfirmModal(kind, target, triggerEl) {
+  state.modal = { kind, user: kind === 'delete-report' ? null : target, report: kind === 'delete-report' ? target : null, triggerEl };
+  els.modal.innerHTML = renderConfirmModalHtml({ locale: state.locale, kind, user: state.modal.user, report: state.modal.report });
   els.modalBackdrop.hidden = false;
   els.modal.hidden = false;
   document.getElementById('adm-modal-cancel')?.addEventListener('click', closeConfirmModal);
@@ -510,6 +607,15 @@ async function executeModalAction() {
     closeConfirmModal();
     showToast(res.ok ? (state.locale === 'en' ? 'User progress reset.' : 'Progres pengguna direset.') : (res.data?.error || 'Error'), !res.ok);
     if (res.ok) { await refreshOverviewAndCurrent(); await openUserDrawer(ctx.user.id); }
+    return;
+  }
+  if (ctx.kind === 'delete-report' && ctx.report) {
+    const res = await apiFetch(`/api/admin/reports/${encodeURIComponent(ctx.report.id)}/delete`, { method: 'POST', body: {} });
+    if (!res.ok) { showToast(res.data?.error || 'Error', true); return; }
+    closeConfirmModal();
+    closeUserDrawer();
+    showToast(state.locale === 'en' ? 'Report deleted.' : 'Laporan berhasil dihapus.');
+    await refreshOverviewAndCurrent();
     return;
   }
   if (ctx.kind === 'delete-user') {
@@ -571,6 +677,9 @@ document.querySelectorAll('.adm-topbar [data-adm-locale]').forEach(btn => {
     if (!els.drawer.hidden && state.drawerUserDetail) {
       els.drawer.innerHTML = renderUserDrawerHtml({ locale: state.locale, detail: state.drawerUserDetail, actor: state.user });
       bindUserDrawerEvents();
+    } else if (!els.drawer.hidden && state.drawerReport) {
+      els.drawer.innerHTML = renderReportDrawerHtml({ locale: state.locale, report: state.drawerReport });
+      bindReportDrawerEvents();
     }
   });
 });

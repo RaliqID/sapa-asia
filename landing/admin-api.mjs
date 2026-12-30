@@ -15,6 +15,11 @@ import {
   generateTotpSecret,
   verifyTotpCode,
 } from './totp.mjs';
+import {
+  dispatchAdminReportsRoute,
+  handleUserReportsRoute,
+  summarizeReports,
+} from './report-api.mjs';
 
 const ADMIN_BODY_LIMIT = 16_384;
 const CRITICAL_EVENTS = new Set([
@@ -44,6 +49,7 @@ const WARNING_EVENTS = new Set([
   'admin_settings_updated',
   'login_2fa_failed',
   'admin_2fa_disabled',
+  'admin_report_deleted',
 ]);
 
 function respond(response, status, body, headers = {}, method = 'GET') {
@@ -222,6 +228,7 @@ function buildOverviewPayload(ctx, runtime, readContentHealth) {
 
   const mem = process.memoryUsage();
   const settings = ctx.store.data.settings || {};
+  const reportSummary = summarizeReports(ctx.store.data.reports);
   return {
     ok: true,
     kpis: {
@@ -238,7 +245,12 @@ function buildOverviewPayload(ctx, runtime, readContentHealth) {
       events24h,
       warnings24h,
       critical24h,
+      totalReports: reportSummary.total,
+      openReports: reportSummary.open,
+      inProgressReports: reportSummary.inProgress,
+      resolvedReports: reportSummary.resolved,
     },
+    recentReports: reportSummary.recent,
     levelDistribution: [
       { label: 'Lv. 1-2', count: levelBuckets[0] },
       { label: 'Lv. 3-5', count: levelBuckets[1] },
@@ -766,6 +778,9 @@ export function createAdminHandler(ctx, runtime = {}) {
     const ip = ctx.getClientIp(request);
     const parsedUrl = new URL(request.url || pathname, 'http://127.0.0.1');
     if (pathname === '/api/site-banner') return handleSiteBannerGet(ctx, request, response);
+    if (pathname === '/api/reports' || pathname === '/api/reports/mine') {
+      return handleUserReportsRoute(ctx, pathname, request, response);
+    }
     if (pathname === '/api/admin/bootstrap-status') {
       if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
       const st = ctx.getSetupStatus();
@@ -781,6 +796,7 @@ export function createAdminHandler(ctx, runtime = {}) {
       return respond(response, 200, buildOverviewPayload(ctx, runtime, readContentHealth));
     }
     if (await dispatchAdminUsersRoute(ctx, pathname, parsedUrl, request, response, requireAdmin, ip)) return;
+    if (await dispatchAdminReportsRoute(ctx, pathname, parsedUrl, request, response, requireAdmin, ip)) return;
     if (pathname === '/api/admin/sessions' && request.method === 'GET') {
       const actor = requireAdmin(request, response);
       return actor ? handleSessionsListGet(ctx, actor, response) : undefined;

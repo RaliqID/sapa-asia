@@ -105,6 +105,7 @@ function buildPassportTabHtml({ user, state, stats, explorerProfile }) {
     <div class="passport-quick-actions">
       <button type="button" class="passport-action-btn" id="passport-goto-calendar"><span><strong>Kalender &amp; Jejak Belajar</strong><small>Lihat riwayat belajar harianmu</small></span><span aria-hidden="true">&#8594;</span></button>
       <button type="button" class="passport-action-btn" id="passport-start-tour"><span><strong>Ulangi Panduan Nara</strong><small>Tur sorotan fitur di Dashboard</small></span><span aria-hidden="true">&#8594;</span></button>
+      <button type="button" class="passport-action-btn" id="passport-open-report"><span><strong>Laporkan Masalah / Saran</strong><small>Kirim kendala bug, data, atau masukan ke pengurus</small></span><span aria-hidden="true">&#8594;</span></button>
     </div>
     <div class="profile-footer-stack">
       <div class="profile-sub-actions">
@@ -133,7 +134,7 @@ async function persistProfileUpdate(payload, setUser, syncUserIdentityChrome) {
 }
 
 function bindPassportTabEvents(ctx) {
-  const { drawerBody, state, close, setView, openSrsDeck, startTour, editExplorerProfile, render, passportCardData } = ctx;
+  const { drawerBody, state, close, setView, openSrsDeck, startTour, editExplorerProfile, openReport, render, passportCardData } = ctx;
   document.getElementById('passport-edit-identity')?.addEventListener('click', () => { close(); editExplorerProfile?.(); });
   drawerBody.querySelectorAll('[data-passport-country]').forEach(btn => {
     btn.addEventListener('click', () => { close(); setView('desk', { countryId: btn.dataset.passportCountry, focus: true }); });
@@ -142,6 +143,7 @@ function bindPassportTabEvents(ctx) {
   document.getElementById('passport-goto-calendar')?.addEventListener('click', () => { close(); setView('calendar', { focus: true }); });
   document.getElementById('passport-download-card')?.addEventListener('click', () => downloadPassportCardPng(passportCardData()));
   document.getElementById('passport-start-tour')?.addEventListener('click', () => { close(); startTour(); });
+  document.getElementById('passport-open-report')?.addEventListener('click', () => { close(); openReport?.('compose'); });
   document.getElementById('passport-open-settings')?.addEventListener('click', () => { state.profileTab = 'prefs'; state.settingsSubTab = 'general'; render(); });
   document.getElementById('account-logout-btn')?.addEventListener('click', async () => {
     try { await serverLogout(); } catch { logout(); }
@@ -252,7 +254,7 @@ function bindDataEvents(ctx) {
 }
 
 function bindSettingsTabEvents(ctx) {
-  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, applyTheme, applyGraphicsMode, speak, close, startTour, editExplorerProfile, loadSessions, render, triggerAvatarPick, removeAvatar } = ctx;
+  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, applyTheme, applyGraphicsMode, speak, close, startTour, editExplorerProfile, openReport, loadSessions, render, triggerAvatarPick, removeAvatar } = ctx;
   drawerBody.querySelectorAll('[data-settings-subtab]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.settingsSubTab = btn.dataset.settingsSubtab;
@@ -322,6 +324,7 @@ function bindSettingsTabEvents(ctx) {
   document.getElementById('pref-test-audio')?.addEventListener('click', event => speak('すみません', 'ja-JP', event.currentTarget));
   document.getElementById('dashboard-tour-replay-btn')?.addEventListener('click', () => { close(); startTour(); });
   document.getElementById('pd-edit-onboarding-btn')?.addEventListener('click', () => { close(); editExplorerProfile?.(); });
+  document.getElementById('pd-open-report-btn')?.addEventListener('click', () => { close(); openReport?.('compose'); });
   document.getElementById('pd-back-passport')?.addEventListener('click', () => { state.profileTab = 'passport'; render(); });
   bindDataEvents(ctx);
   bindSecurityEvents(ctx);
@@ -363,7 +366,7 @@ function renderPassportDrawerTab(deps, render, close) {
     unlockedBadges: achievements.unlockedCount, totalBadges: achievements.totalCount, streak: snap.streak, stampedIds: metrics.stampedIds || [],
   });
   drawerBody.innerHTML = buildPassportTabHtml({ user: deps.getUser?.() || null, state, explorerProfile: getExplorerProfile?.() || null, stats: { progression, exploredCount, metrics, streak: snap.streak, achievements, syncLabel } });
-  bindPassportTabEvents({ drawerBody, state, close, setView, openSrsDeck, startTour, editExplorerProfile, render, passportCardData });
+  bindPassportTabEvents({ drawerBody, state, close, setView, openSrsDeck, startTour, editExplorerProfile, openReport: deps.openReport, render, passportCardData });
 }
 
 export function createProfileDrawer(deps) {
@@ -469,7 +472,7 @@ export function createProfileDrawer(deps) {
     drawerBody.innerHTML = buildSettingsTabHtml({ user, displayName: getDisplayName(), tone, prefs, state });
     bindSettingsTabEvents({
       drawerBody, state, prefs, getUser, getDisplayName, setUser, syncUserIdentityChrome, persistPrefs, applyTheme, applyGraphicsMode,
-      speak, close, startTour, editExplorerProfile, onConfirmReset: performReset, loadSessions, render,
+      speak, close, startTour, editExplorerProfile, openReport: deps.openReport, onConfirmReset: performReset, loadSessions, render,
       triggerAvatarPick: () => headFileInput.click(), removeAvatar,
     });
   }

@@ -2411,7 +2411,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         ` : ''}
         <button type="button" class="mg-pause-pill mg-pause-pill--exit" data-mg-exit>
           ${SVG_BACK}
-          <span>Keluar &amp; Kembali ke Dashboard</span>
+          <span>Kembali ke Arena Permainan</span>
         </button>
         <p class="mg-pause-credit" style="margin:6px 0 0;font-size:11px;line-height:1.4;opacity:.72;text-align:center;">
           Aset 3D tambahan oleh <a href="https://github.com/PandhuWibowo/asia-3d-assets" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Asia 3D Assets</a> (CC BY 4.0).
@@ -2671,7 +2671,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           </div>
           <p class="mg-copy">Progres tersimpan otomatis di perangkat ini. Kamu akan keluar dari Pulau Festival 3D.</p>
           <div class="mg-sheet-foot">
-            <button type="button" class="mg-btn mg-btn--ghost" data-mg-confirm-leave>Kembali ke Dashboard</button>
+            <button type="button" class="mg-btn mg-btn--ghost" data-mg-confirm-leave>Kembali ke Arena Permainan</button>
             <button type="button" class="mg-btn mg-btn--primary" data-mg-confirm-stay>Tetap di Pulau</button>
           </div>
         </div>

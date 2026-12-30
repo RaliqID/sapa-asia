@@ -406,6 +406,12 @@ export function applyAsiaRealismTerrainShader(
 ) {
   const rockTex = getSharedRockTexture(renderer);
   const noiseTex = getSharedNoiseTexture();
+  const defaultFocusMask = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, RGBAFormat, UnsignedByteType);
+  defaultFocusMask.flipY = false;
+  defaultFocusMask.minFilter = LinearFilter;
+  defaultFocusMask.magFilter = LinearFilter;
+  defaultFocusMask.needsUpdate = true;
+
   const uniforms = {
     uRockMap: { value: rockTex },
     uNoiseMap: { value: noiseTex },
@@ -414,6 +420,9 @@ export function applyAsiaRealismTerrainShader(
     uDuskFactor: { value: 0.0 },
     uSunDir: { value: sunDir.clone().normalize() },
     uHorizonColor: { value: horizonColor.clone() },
+    uFocusMask: { value: defaultFocusMask },
+    uFocusStrength: { value: 0.0 },
+    uFocusMode: { value: 0.0 },
   };
 
   material.onBeforeCompile = shader => {
@@ -422,24 +431,30 @@ export function applyAsiaRealismTerrainShader(
       .replace('#include <common>', `#include <common>
 varying vec3 vGeoPos;
 varying vec3 vGeoNormal;
-varying float vGeoLat;`)
+varying float vGeoLat;
+varying vec2 vTerrainUv;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 vGeoPos = position;
 vGeoNormal = normalize(normal);
-vGeoLat = 35.0 - position.z / 0.218;`);
+vGeoLat = 35.0 - position.z / 0.218;
+vTerrainUv = uv;`);
 
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vGeoPos;
 varying vec3 vGeoNormal;
 varying float vGeoLat;
+varying vec2 vTerrainUv;
 uniform sampler2D uRockMap;
 uniform sampler2D uNoiseMap;
 uniform float uWinterBoost;
 uniform float uNightFactor;
 uniform float uDuskFactor;
 uniform vec3 uSunDir;
-uniform vec3 uHorizonColor;`)
+uniform vec3 uHorizonColor;
+uniform sampler2D uFocusMask;
+uniform float uFocusStrength;
+uniform float uFocusMode;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float trSnowAmount = 0.0;
 float trRockAmount = 0.0;
@@ -526,6 +541,23 @@ float trMicroHeight = 0.0;
 
   // Smooth mipmapped micro-height for Mikkelsen bump normals (zero high-freq speckle).
   trMicroHeight = nRidge * 0.66 + nMed * 0.34;
+
+  // Editorial country spotlight: softly dims surrounding terrain while illuminating the active country.
+  if (uFocusStrength > 0.002) {
+    float fMask = texture2D(uFocusMask, vTerrainUv).r;
+    float dayBoost = 1.0 - uNightFactor * 0.45;
+    float fLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 dimmed = mix(diffuseColor.rgb, vec3(fLuma) * vec3(0.80, 0.91, 0.89), 0.68 * uFocusStrength);
+    dimmed *= mix(1.0, mix(0.36, 0.44, uNightFactor), uFocusStrength);
+    vec3 lit = diffuseColor.rgb * (1.0 + (0.18 + 0.10 * dayBoost) * uFocusStrength)
+      + vec3(0.055, 0.038, 0.008) * uFocusStrength * (0.65 + 0.35 * dayBoost);
+    float outerShadow = smoothstep(0.02, 0.28, fMask) * (1.0 - smoothstep(0.30, 0.54, fMask));
+    float innerRim = smoothstep(0.32, 0.62, fMask) * (1.0 - smoothstep(0.64, 0.95, fMask));
+    vec3 focusedCol = mix(dimmed, lit, fMask);
+    focusedCol *= 1.0 - outerShadow * 0.36 * uFocusStrength * dayBoost;
+    focusedCol += vec3(0.42, 0.31, 0.10) * innerRim * uFocusStrength * (0.72 + 0.28 * uFocusMode);
+    diffuseColor.rgb = focusedCol;
+  }
 }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
 {
@@ -558,7 +590,7 @@ float trMicroHeight = 0.0;
 }`);
   };
 
-  material.customProgramCacheKey = () => `sapa-asia-realism-terrain-v8-${holidaySnow ? 'w' : 'n'}`;
+  material.customProgramCacheKey = () => `sapa-asia-realism-terrain-v10-${holidaySnow ? 'w' : 'n'}`;
   return {
     uniforms,
     setMood({ sunDir: nextSun, horizonColor: nextHorizon, nightFactor = 0, duskFactor = 0 }) {
@@ -566,6 +598,15 @@ float trMicroHeight = 0.0;
       if (nextHorizon) uniforms.uHorizonColor.value.copy(nextHorizon);
       uniforms.uNightFactor.value = nightFactor;
       uniforms.uDuskFactor.value = duskFactor;
+    },
+    setFocus({ maskTex = null, strength = 0, mode = 0 } = {}) {
+      if (maskTex) uniforms.uFocusMask.value = maskTex;
+      else if (strength <= 0.001) uniforms.uFocusMask.value = defaultFocusMask;
+      uniforms.uFocusStrength.value = MathUtils.clamp(strength, 0, 1);
+      uniforms.uFocusMode.value = MathUtils.clamp(mode, 0, 1);
+    },
+    dispose() {
+      defaultFocusMask.dispose();
     },
   };
 }

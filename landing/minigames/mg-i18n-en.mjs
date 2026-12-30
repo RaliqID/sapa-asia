@@ -18,6 +18,8 @@ export const MG_TEXT_EN = Object.freeze({
   'Pulau Jepang': 'Japan Island',
   'Pulau India': 'India Island',
   'Pulau Indonesia': 'Indonesia Island',
+  'Kembali ke Arena Permainan': 'Back to Game Arena',
+  'Keluar & Kembali ke Arena Permainan': 'Exit & Back to Game Arena',
   'Perairan Kepulauan Festival': 'Festival Archipelago Waters',
   'Kanal Kota Festival': 'Festival Canal Waters',
   'Dermaga Kapal Phinisi': 'Phinisi Ship Pier',

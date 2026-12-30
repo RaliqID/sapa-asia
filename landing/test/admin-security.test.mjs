@@ -381,3 +381,146 @@ test('RFC 6238 TOTP 2FA, audit log auto-rotation, private totp.mjs & HTTP ETag/3
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('user reports lifecycle, privacy isolation, admin triage, CSRF, CSV sanitization & private module check', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sapa-adm-rpt-'));
+  const storePath = join(dir, 'auth-store.json');
+  const auditLogPath = join(dir, 'audit.log');
+  let clock = 1_760_100_000_000;
+  const otps = [];
+
+  const srv = await startPreviewServer({
+    port: 0,
+    authOptions: {
+      storePath,
+      auditLogPath,
+      gmailOnly: true,
+      minFillMs: 1200,
+      ownerEmail: 'owner-rpt@gmail.com',
+      ownerPassword: 'OwnerReportStrong#2026!',
+      ownerName: 'Owner Reports',
+      nowFn: () => clock,
+      logLocal: () => {},
+      async sendEmailImpl({ to, otp }) {
+        otps.push({ to, otp });
+        return { delivered: true, transport: 'smtp' };
+      },
+    },
+  });
+  const origin = new URL(srv.url).origin;
+
+  try {
+    // Private server module must never be publicly readable
+    assert.equal((await fetch(`${origin}/landing/report-api.mjs`)).status, 404);
+
+    // Unauthenticated requests blocked -> 401
+    assert.equal((await fetch(`${origin}/api/reports/mine`)).status, 401);
+    const unauthPost = await postJson(origin, '/api/reports', {
+      category: 'bug',
+      subject: 'Judul uji',
+      message: 'Isi pesan laporan uji coba tanpa sesi.',
+    });
+    assert.equal(unauthPost.status, 401);
+
+    // Register two regular explorers
+    const userA = await registerVerifiedUser(origin, otps, ms => { clock += ms; }, {
+      name: 'Sari Explorer', email: 'sari@gmail.com', password: 'SariPassword2026',
+    });
+    const userB = await registerVerifiedUser(origin, otps, ms => { clock += ms; }, {
+      name: 'Bima Explorer', email: 'bima@gmail.com', password: 'BimaPassword2026',
+    });
+
+    // Validation check: short subject/message rejected -> 400
+    const badRpt = await postJson(origin, '/api/reports', {
+      category: 'bug',
+      subject: 'ab',
+      message: 'pendek',
+    }, { Cookie: userA.cookie });
+    assert.equal(badRpt.status, 400);
+
+    // User A submits a report (includes CSV formula payload to test export sanitization)
+    const createRes = await postJson(origin, '/api/reports', {
+      category: 'audio',
+      subject: '=SUM(1,2) Audio sapaan Jepang tidak berbunyi',
+      message: 'Saat klik tombol suara di profil Jepang, audio tidak keluar di browser.',
+      pageContext: 'Atlas 3D (/dashboard?tab=atlas&negara=JPN)',
+      deviceInfo: 'Chrome / Windows (1440x900)',
+    }, { Cookie: userA.cookie });
+    assert.equal(createRes.status, 201);
+    const created = (await createRes.json()).report;
+    assert.match(created.id, /^rpt-[a-f0-9]{10}$/);
+    assert.equal(created.status, 'open');
+
+    // User A sees their report; User B sees none (strict privacy isolation)
+    const mineA = await (await fetch(`${origin}/api/reports/mine`, { headers: { Cookie: userA.cookie } })).json();
+    assert.equal(mineA.reports.length, 1);
+    assert.equal(mineA.reports[0].id, created.id);
+
+    const mineB = await (await fetch(`${origin}/api/reports/mine`, { headers: { Cookie: userB.cookie } })).json();
+    assert.equal(mineB.reports.length, 0);
+
+    // Regular user cannot read or mutate admin report endpoints -> 403
+    assert.equal((await fetch(`${origin}/api/admin/reports`, { headers: { Cookie: userA.cookie } })).status, 403);
+
+    // Owner logs in
+    const ownerLogin = await postJson(origin, '/api/auth/login', {
+      email: 'owner-rpt@gmail.com', password: 'OwnerReportStrong#2026!',
+    });
+    assert.equal(ownerLogin.status, 200);
+    const ownerCookie = cookieHeader(ownerLogin);
+    const ownerMe = await (await fetch(`${origin}/api/auth/me`, { headers: { Cookie: ownerCookie } })).json();
+    const ownerCsrf = ownerMe.csrfToken;
+
+    // Overview KPI reflects open report
+    const ov = await (await fetch(`${origin}/api/admin/overview`, { headers: { Cookie: ownerCookie } })).json();
+    assert.equal(ov.kpis.openReports, 1);
+    assert.equal(ov.kpis.totalReports, 1);
+    assert.equal(ov.recentReports[0].id, created.id);
+
+    // Admin lists reports & exports sanitized CSV
+    const listRes = await (await fetch(`${origin}/api/admin/reports?status=open`, { headers: { Cookie: ownerCookie } })).json();
+    assert.equal(listRes.total, 1);
+    assert.equal(listRes.counts.open, 1);
+
+    const csvRes = await fetch(`${origin}/api/admin/reports?format=csv`, { headers: { Cookie: ownerCookie } });
+    assert.equal(csvRes.status, 200);
+    const csvText = await csvRes.text();
+    assert.equal(csvText.includes('"\'=SUM(1,2) Audio sapaan Jepang tidak berbunyi"'), true);
+
+    // Admin update requires CSRF -> 403 without CSRF, 200 with CSRF
+    const noCsrfUpdate = await postJson(origin, `/api/admin/reports/${created.id}/update`, {
+      status: 'resolved',
+      priority: 'high',
+      adminNote: 'Sudah diperbaiki pada paket audio terbaru.',
+    }, { Cookie: ownerCookie });
+    assert.equal(noCsrfUpdate.status, 403);
+
+    const okUpdate = await postJson(origin, `/api/admin/reports/${created.id}/update`, {
+      status: 'resolved',
+      priority: 'high',
+      adminNote: 'Sudah diperbaiki pada paket audio terbaru.',
+    }, { Cookie: ownerCookie, 'X-CSRF-Token': ownerCsrf });
+    assert.equal(okUpdate.status, 200);
+    const updatedReport = (await okUpdate.json()).report;
+    assert.equal(updatedReport.status, 'resolved');
+    assert.equal(updatedReport.priority, 'high');
+    assert.equal(updatedReport.handledBy, 'Owner Reports');
+
+    // User A immediately sees updated status & staff response in /api/reports/mine
+    const mineAAfter = await (await fetch(`${origin}/api/reports/mine`, { headers: { Cookie: userA.cookie } })).json();
+    assert.equal(mineAAfter.reports[0].status, 'resolved');
+    assert.equal(mineAAfter.reports[0].adminNote, 'Sudah diperbaiki pada paket audio terbaru.');
+    assert.equal(mineAAfter.reports[0].handledBy, 'Owner Reports');
+
+    // Admin deletes report -> 200 & removed
+    const delRes = await postJson(origin, `/api/admin/reports/${created.id}/delete`, {}, {
+      Cookie: ownerCookie, 'X-CSRF-Token': ownerCsrf,
+    });
+    assert.equal(delRes.status, 200);
+    const listAfterDel = await (await fetch(`${origin}/api/admin/reports`, { headers: { Cookie: ownerCookie } })).json();
+    assert.equal(listAfterDel.total, 0);
+  } finally {
+    await srv.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
