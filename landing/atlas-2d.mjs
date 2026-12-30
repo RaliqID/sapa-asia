@@ -170,7 +170,7 @@ function buildAtlas2DGeo(adminData, contextData) {
   return { countryIndex, countries, countriesById, contextPath };
 }
 
-function drawAtlas2DMarkerPill(ctx, { x, y, width, height, label, outerR, innerR, below }) {
+function drawAtlas2DMarkerPill(ctx, { x, y, width, height, label, outerR, innerR, below, minTop = 8 }) {
   ctx.beginPath();
   ctx.arc(x, y, outerR, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(255, 209, 123, 0.44)';
@@ -187,7 +187,8 @@ function drawAtlas2DMarkerPill(ctx, { x, y, width, height, label, outerR, innerR
   const pw = ctx.measureText(label).width + (below ? 20 : 18);
   const ph = below ? 26 : 24;
   const px = clamp(x - pw * 0.5, below ? 10 : 8, width - pw - (below ? 10 : 8));
-  const py = below ? clamp(y + 14, 10, height - ph - 10) : (y - 34 < 8 ? y + 12 : y - 34);
+  const topEdge = Math.max(8, minTop);
+  const py = below ? clamp(y + 14, topEdge, height - ph - 10) : (y - 34 < topEdge ? y + 12 : y - 34);
   ctx.fillStyle = '#122922';
   ctx.beginPath();
   ctx.roundRect(px, py, pw, ph, 999);
@@ -338,7 +339,7 @@ function drawAtlas2DScene(ctx, st) {
     const sel = countriesById.get(selectedId);
     const [sx, sy] = mapToScreen(sel.metrics.cx, sel.metrics.cy);
     if (sx > -40 && sx < width + 40 && sy > -40 && sy < height + 40) {
-      drawAtlas2DMarkerPill(ctx, { x: sx, y: sy, width, height, label: getCountryMeta?.(selectedId)?.name || selectedId, outerR: 6.5, innerR: 3.8, below: false });
+      drawAtlas2DMarkerPill(ctx, { x: sx, y: sy, width, height, label: getCountryMeta?.(selectedId)?.name || selectedId, outerR: 6.5, innerR: 3.8, below: false, minTop: (st.insets?.top || 0) + 4 });
     }
   }
   drawQuestOverlay(ctx, { ...st, dark });
@@ -431,10 +432,24 @@ function pickAtlas2DAtClient(canvas, clientX, clientY, { countryIndex, countries
 }
 
 function createAtlas2DNav({ v, defaultCenter, himalayaPt, countriesById, baseScale, clampTarget, notifyModified, schedule, draw }) {
+  const getSafeFrame = () => {
+    const padL = clamp(v.insets.left, 0, v.width * 0.4);
+    const padR = clamp(v.insets.right, 0, v.width * 0.4);
+    const padT = clamp(v.insets.top, 0, v.height * 0.45);
+    const padB = clamp(v.insets.bottom, 0, v.height * 0.72);
+    const availW = Math.max(80, v.width - padL - padR);
+    const availH = Math.max(80, v.height - padT - padB);
+    const wantSx = padL + availW * 0.5;
+    const wantSy = padT + availH * 0.5 + (padT > 0 ? Math.min(10, availH * 0.04) : 0);
+    return { availW, availH, wantSx, wantSy };
+  };
   const frameBox = (minX, maxX, minY, maxY, maxZoom = 4.6) => {
-    const sFit = Math.min((v.width * 0.72) / Math.max(24, maxX - minX), (v.height * 0.68) / Math.max(24, maxY - minY));
+    const { availW, availH, wantSx, wantSy } = getSafeFrame();
+    const sFit = Math.min((availW * 0.74) / Math.max(24, maxX - minX), (availH * 0.70) / Math.max(24, maxY - minY));
     v.targetZoom = clamp(sFit / Math.max(0.01, baseScale()), 1.0, maxZoom);
-    v.targetX = (minX + maxX) * 0.5; v.targetY = (minY + maxY) * 0.5;
+    const sTarget = Math.max(0.01, baseScale() * v.targetZoom);
+    v.targetX = (minX + maxX) * 0.5 - (wantSx - v.width * 0.5) / sTarget;
+    v.targetY = (minY + maxY) * 0.5 - (wantSy - v.height * 0.5) / sTarget;
     clampTarget(); notifyModified(); schedule();
   };
   const resetView = () => { v.targetX = defaultCenter.x; v.targetY = defaultCenter.y; v.targetZoom = 1; clampTarget(); notifyModified(); schedule(); };
@@ -473,15 +488,24 @@ function createAtlas2DController(canvas, ctx, geo, { getCountryMeta, onSelect, o
   const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
   const defaultCenter = { x: MAP_W * 0.51, y: MAP_H * 0.51 };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const v = { disposed: false, width: 1, height: 1, dpr: 1, activeId: null, focusedId: null, activeRegion: 'Semua', scrollProgress: -1, questOverlay: null, camX: defaultCenter.x, camY: defaultCenter.y, camZoom: 1, targetX: defaultCenter.x, targetY: defaultCenter.y, targetZoom: 1, rafId: 0, lastNow: 0, lastModified: false };
+  const v = { disposed: false, width: 1, height: 1, dpr: 1, activeId: null, focusedId: null, activeRegion: 'Semua', scrollProgress: -1, questOverlay: null, insets: { top: 0, right: 0, bottom: 0, left: 0 }, camX: defaultCenter.x, camY: defaultCenter.y, camZoom: 1, targetX: defaultCenter.x, targetY: defaultCenter.y, targetZoom: 1, rafId: 0, lastNow: 0, lastModified: false };
   const baseScale = () => Math.min((v.width * 0.94) / MAP_W, (v.height * 0.90) / MAP_H);
   const effectiveScale = (z = v.camZoom) => baseScale() * z;
   const mapToScreen = (mx, my) => { const s = effectiveScale(); return [v.width * 0.5 + (mx - v.camX) * s, v.height * 0.5 + (my - v.camY) * s]; };
   const screenToMap = (sx, sy) => { const s = effectiveScale(); return [v.camX + (sx - v.width * 0.5) / s, v.camY + (sy - v.height * 0.5) / s]; };
   const clampTarget = () => {
     v.targetZoom = clamp(v.targetZoom, 0.95, 6.2);
-    v.targetX = clamp(v.targetX, defaultCenter.x - MAP_W * 0.42, defaultCenter.x + MAP_W * 0.42);
-    v.targetY = clamp(v.targetY, defaultCenter.y - MAP_H * 0.42, defaultCenter.y + MAP_H * 0.42);
+    const s = Math.max(0.05, effectiveScale(v.targetZoom));
+    const padL = clamp(v.insets.left, 0, v.width * 0.4);
+    const padR = clamp(v.insets.right, 0, v.width * 0.4);
+    const padT = clamp(v.insets.top, 0, v.height * 0.45);
+    const padB = clamp(v.insets.bottom, 0, v.height * 0.72);
+    const availW = Math.max(80, v.width - padL - padR);
+    const availH = Math.max(80, v.height - padT - padB);
+    const shiftX = (padL + availW * 0.5 - v.width * 0.5) / s;
+    const shiftY = (padT + availH * 0.5 - v.height * 0.5) / s;
+    v.targetX = clamp(v.targetX, defaultCenter.x - MAP_W * 0.42 - Math.max(0, shiftX), defaultCenter.x + MAP_W * 0.42 + Math.max(0, -shiftX));
+    v.targetY = clamp(v.targetY, defaultCenter.y - MAP_H * 0.42 - Math.max(0, shiftY), defaultCenter.y + MAP_H * 0.42 + Math.max(0, -shiftY));
   };
   const isViewModified = () => Math.abs(v.targetZoom - 1) > 0.06 || Math.hypot(v.targetX - defaultCenter.x, v.targetY - defaultCenter.y) > 12;
   const notifyModified = () => { const mod = isViewModified(); if (mod !== v.lastModified) { v.lastModified = mod; onViewChange?.(mod); } };
@@ -489,7 +513,7 @@ function createAtlas2DController(canvas, ctx, geo, { getCountryMeta, onSelect, o
     if (v.disposed) return;
     const sp = v.scrollProgress;
     const himalayaFocus = sp >= 0 ? (sp <= 0.34 ? clamp(sp / 0.28, 0, 1) : sp <= 0.68 ? 1 : clamp(1 - (sp - 0.68) / 0.24, 0, 1)) : 0;
-    drawAtlas2DScene(ctx, { dpr: v.dpr, width: v.width, height: v.height, camX: v.camX, camY: v.camY, s: effectiveScale(), contextPath, countries, countriesById, getCountryMeta, activeRegion: v.activeRegion, selectedId: v.focusedId || v.activeId, himalayaFocus, himalayaIds: HIMALAYA_IDS, himalayaPt, mapToScreen, questOverlay: v.questOverlay, reducedMotion });
+    drawAtlas2DScene(ctx, { dpr: v.dpr, width: v.width, height: v.height, camX: v.camX, camY: v.camY, s: effectiveScale(), insets: v.insets, contextPath, countries, countriesById, getCountryMeta, activeRegion: v.activeRegion, selectedId: v.focusedId || v.activeId, himalayaFocus, himalayaIds: HIMALAYA_IDS, himalayaPt, mapToScreen, questOverlay: v.questOverlay, reducedMotion });
   };
   const isSettling = () => Math.abs(v.targetX - v.camX) > 0.15 || Math.abs(v.targetY - v.camY) > 0.15 || Math.abs(v.targetZoom - v.camZoom) > 0.002 || (Boolean(v.questOverlay) && !reducedMotion.matches && performance.now() - (v.questOverlay.startedAt || 0) < 620);
   const tick = now => {
@@ -521,6 +545,16 @@ function createAtlas2DController(canvas, ctx, geo, { getCountryMeta, onSelect, o
   resize();
   return {
     resize, setScrollProgress, focusCountry, setRegion, resetView, isViewModified,
+    setFocusInsets(next = {}) {
+      if (v.disposed) return;
+      const top = Math.max(0, Number(next.top) || 0);
+      const right = Math.max(0, Number(next.right) || 0);
+      const bottom = Math.max(0, Number(next.bottom) || 0);
+      const left = Math.max(0, Number(next.left) || 0);
+      const changed = Math.abs(top - v.insets.top) > 1 || Math.abs(right - v.insets.right) > 1 || Math.abs(bottom - v.insets.bottom) > 1 || Math.abs(left - v.insets.left) > 1;
+      v.insets = { top, right, bottom, left };
+      if (changed && v.focusedId) focusCountry(v.focusedId);
+    },
     setActiveCountry(id) { if (v.activeId === id || v.disposed) return; v.activeId = id || null; draw(); },
     setQuestOverlay(overlay) { if (v.disposed) return; v.questOverlay = overlay ? { ...overlay, startedAt: performance.now() } : null; schedule(); },
     zoomIn: () => zoomBy(1.42), zoomOut: () => zoomBy(1 / 1.42),

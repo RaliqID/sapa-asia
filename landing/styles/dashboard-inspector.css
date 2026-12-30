@@ -1085,7 +1085,7 @@
     top: auto;
     width: 100%;
     max-width: none;
-    z-index: 45;
+    z-index: 44;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -1104,21 +1104,73 @@
   .atlas-inspector:not(.is-country-open) .atlas-nara-pill { display: none; }
 
   .atlas-inspector .inspector-card.pf-card {
+    --pf-peek-h: 70px;
     pointer-events: auto;
     border-radius: 20px 20px 0 0;
     border-bottom: 0;
-    height: 92svh;
-    max-height: 92svh;
-    transition: none;
+    box-shadow: 0 -10px 28px rgb(8 20 16 / .16);
+    height: calc(100dvh - var(--topbar-h, 64px) - 72px - env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    transition: height 300ms var(--pf-ease), box-shadow 240ms ease;
     animation: none;
   }
+  .atlas-inspector.is-sheet-dragging .inspector-card.pf-card,
+  .atlas-inspector.is-sheet-dragging .pf-scroll,
+  .atlas-inspector.is-sheet-dragging .pf-foot,
+  .atlas-inspector.is-sheet-dragging .pf-hero {
+    transition: none;
+  }
   .atlas-inspector[data-sheet="peek"] .inspector-card.pf-card {
-    height: calc(104px + env(safe-area-inset-bottom));
-    max-height: calc(104px + env(safe-area-inset-bottom));
+    height: var(--pf-peek-h);
+  }
+  .atlas-inspector[data-sheet="peek"] .pf-sheet-head {
+    border-bottom-color: transparent;
+  }
+  .atlas-inspector .pf-scroll {
+    transition: opacity 200ms ease;
+  }
+  .atlas-inspector[data-sheet="peek"] .pf-scroll {
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .atlas-inspector .pf-foot {
+    position: static;
+    max-height: 64px;
+    overflow: hidden;
+    padding: 7px var(--pf-pad);
+    opacity: 1;
+    transition: max-height 280ms var(--pf-ease), padding-top 280ms var(--pf-ease), padding-bottom 280ms var(--pf-ease), opacity 180ms ease, border-top-color 180ms ease;
+  }
+  .atlas-inspector[data-sheet="peek"] .pf-foot {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-color: transparent;
+    opacity: 0;
+    pointer-events: none;
   }
   .atlas-inspector[data-sheet="half"] .inspector-card.pf-card {
-    height: 57svh;
-    max-height: 57svh;
+    height: clamp(232px, 34dvh, 300px);
+  }
+  .atlas-inspector .pf-hero {
+    transition: height 280ms var(--pf-ease);
+  }
+  .atlas-inspector .inspector-title.pf-title {
+    transition: font-size 280ms var(--pf-ease);
+  }
+  .atlas-inspector[data-sheet="half"] .pf-hero {
+    height: 112px;
+  }
+  .atlas-inspector[data-sheet="half"] .inspector-title.pf-title {
+    font-size: 26px;
+  }
+  @keyframes pf-sheet-rise {
+    from { opacity: 0.72; transform: translate3d(0, 100%, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .atlas-inspector.is-sheet-entering .inspector-card.pf-card {
+    animation: pf-sheet-rise 280ms var(--pf-ease);
   }
 
   .pf-rail,
@@ -1128,45 +1180,64 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    height: 104px;
+    height: var(--pf-peek-h, 70px);
     background: #ffffff;
     border-bottom: 1px solid var(--line);
     border-radius: 20px 20px 0 0;
+    touch-action: none;
+    cursor: pointer;
+    user-select: none;
+    transition: border-bottom-color 200ms ease;
   }
   .pf-sheet-grip {
     width: 36px;
     height: 4px;
-    margin: 8px auto 0;
+    margin: 8px auto 2px;
     border-radius: 999px;
     background: var(--line-strong);
     flex-shrink: 0;
   }
   .pf-sheet-row {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
     align-items: center;
     gap: 6px;
-    height: 84px;
+    flex: 1;
+    min-height: 52px;
     padding: 0 8px 4px;
   }
-  .pf-sheet-title { min-width: 0; display: flex; flex-direction: column; }
+  .pf-sheet-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .pf-sheet-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .pf-sheet-title strong {
     font-family: var(--serif);
     font-size: 20px;
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.08;
     color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .pf-sheet-title small { font-size: 11.5px; color: var(--ink-muted); }
+  .pf-sheet-title small {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .pf-rail-btn,
 
   .pf-sheet-close,
 
+  .pf-sheet-min,
+
   .pf-sheet-toggle { width: 44px; height: 44px; }
-  .pf-sheet-toggle svg { transition: transform 200ms var(--pf-ease); }
+  .pf-sheet-toggle svg { transition: transform 220ms var(--pf-ease); }
   .pf-sheet-toggle.is-full svg { transform: rotate(180deg); }
 
   .pf-hero { height: 160px; }

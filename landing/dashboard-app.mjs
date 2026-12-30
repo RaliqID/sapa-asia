@@ -435,6 +435,7 @@ function createDashboardSubsystems(ctx) {
     state, prefs, progress, extras, getWorld3D: atlas.getWorld3D,
     isConquered: id => getQuestConqueredIds(getUser().id).includes(id),
     persistExtras: ctx.persistExtras, renderTopStats, selectMapCountry, setView, openDiscover, openQuestCountry, onAskNara, speak,
+    onSheetChange: sheet => atlas.syncAtlas2DInsets?.(sheet),
   });
   const languageRoom = createLanguageRoom({
     container: dom.ruangBahasaRoot, getUser, getPrefs: () => prefs, isMobile: atlas.isMobile, speak, recordLesson,

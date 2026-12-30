@@ -142,8 +142,17 @@ function dispatchInspectorClick(event, ctx) {
   if (!target || !countryId) return;
   if (target.closest('#insp-close-btn, #pf-sheet-close, #pf-empty-back')) { void selectMapCountry(null); return; }
   if (target.closest('#pf-empty-search')) { globalSearchInput?.focus(); return; }
+  const minBtn = target.closest('#pf-sheet-min');
+  if (minBtn) {
+    const next = pfUi.sheet === 'full' ? 'half' : 'peek';
+    const moveFocus = next === 'peek' && document.activeElement === minBtn;
+    setInspectorSheet(next);
+    if (moveFocus) atlasInspector.querySelector('#pf-sheet-toggle')?.focus();
+    return;
+  }
   if (target.closest('#pf-sheet-toggle') || (target.closest('.pf-sheet-head') && !target.closest('button'))) {
-    setInspectorSheet(pfUi.sheet === 'peek' ? 'half' : (pfUi.sheet === 'half' ? 'full' : 'peek'));
+    if (pfUi.suppressHeadClick && !target.closest('#pf-sheet-toggle')) { pfUi.suppressHeadClick = false; return; }
+    setInspectorSheet(pfUi.sheet === 'full' ? 'half' : (pfUi.sheet === 'peek' ? 'half' : 'full'));
     return;
   }
   const tabBtn = target.closest('.pf-tab');
@@ -186,8 +195,52 @@ function dispatchInspectorClick(event, ctx) {
   if (neighbor) void selectMapCountry(neighbor.dataset.jumpNeighbor);
 }
 
-function bindInspectorDomEvents(atlasInspector, activateTab, onClick) {
+function bindInspectorDomEvents(atlasInspector, activateTab, onClick, { pfUi, setInspectorSheet }) {
   if (!atlasInspector) return;
+  let drag = null;
+  const resetDrag = () => {
+    if (!drag) return;
+    const card = atlasInspector.querySelector('.pf-card');
+    if (card) card.style.height = '';
+    atlasInspector.classList.remove('is-sheet-dragging');
+    drag = null;
+  };
+  atlasInspector.addEventListener('pointerdown', event => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest('.pf-sheet-head') || target.closest('button')) return;
+    const card = atlasInspector.querySelector('.pf-card');
+    if (!card) return;
+    const maxH = Math.max(240, window.innerHeight - 136);
+    drag = { id: event.pointerId, startY: event.clientY, startH: card.getBoundingClientRect().height, maxH, moved: false };
+    try { target.setPointerCapture(event.pointerId); } catch { /* pointer capture optional */ }
+  });
+  atlasInspector.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dy) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      atlasInspector.classList.add('is-sheet-dragging');
+    }
+    const card = atlasInspector.querySelector('.pf-card');
+    if (card) {
+      const nextH = Math.max(70, Math.min(drag.maxH, drag.startH - dy));
+      card.style.height = `${Math.round(nextH)}px`;
+    }
+  });
+  const finishDrag = event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dy = event.clientY - drag.startY;
+    const moved = drag.moved;
+    resetDrag();
+    if (!moved || Math.abs(dy) < 28) return;
+    pfUi.suppressHeadClick = true;
+    window.setTimeout(() => { pfUi.suppressHeadClick = false; }, 120);
+    if (dy > 0) setInspectorSheet(pfUi.sheet === 'full' ? 'half' : 'peek');
+    else setInspectorSheet(pfUi.sheet === 'peek' ? 'half' : 'full');
+  };
+  atlasInspector.addEventListener('pointerup', finishDrag);
+  atlasInspector.addEventListener('pointercancel', resetDrag);
   atlasInspector.addEventListener('click', onClick);
   atlasInspector.addEventListener('keydown', event => {
     const tabBtn = event.target instanceof Element ? event.target.closest('.pf-tab') : null;
@@ -212,21 +265,27 @@ function bindInspectorDomEvents(atlasInspector, activateTab, onClick) {
   }, true);
 }
 
-function clearInspectorIdleDom(atlasInspector, pfUi) {
+function clearInspectorIdleDom(atlasInspector, pfUi, onSheetChange) {
   pfUi.countryId = null;
   pfUi.phrase = null;
   atlasInspector.removeAttribute('data-sheet');
   atlasInspector.hidden = true;
   atlasInspector.innerHTML = '';
+  onSheetChange?.(null);
 }
 
-function applyInspectorSheetDom(atlasInspector, state, pfUi, sheet) {
+function applyInspectorSheetDom(atlasInspector, state, pfUi, sheet, onSheetChange) {
   if (!atlasInspector) return;
   pfUi.sheet = ['peek', 'half', 'full'].includes(sheet) ? sheet : 'half';
   atlasInspector.dataset.sheet = pfUi.sheet;
+  const name = state.catalogById.get(state.selectedMapId)?.name || 'negara ini';
+  const minBtn = atlasInspector.querySelector('#pf-sheet-min');
+  if (minBtn) {
+    minBtn.hidden = pfUi.sheet !== 'half';
+    minBtn.setAttribute('aria-label', `Perkecil panel profil ${name}`);
+  }
   const toggle = atlasInspector.querySelector('#pf-sheet-toggle');
   if (toggle) {
-    const name = state.catalogById.get(state.selectedMapId)?.name || 'negara ini';
     toggle.setAttribute('aria-expanded', pfUi.sheet === 'peek' ? 'false' : 'true');
     toggle.setAttribute('aria-label', pfUi.sheet === 'full' ? `Perkecil panel profil ${name}` : `Perbesar panel profil ${name}`);
     toggle.classList.toggle('is-full', pfUi.sheet === 'full');
@@ -236,6 +295,7 @@ function applyInspectorSheetDom(atlasInspector, state, pfUi, sheet) {
   const foot = atlasInspector.querySelector('.pf-foot');
   if (scroll) scroll.inert = peek;
   if (foot) foot.inert = peek;
+  onSheetChange?.(pfUi.sheet);
 }
 
 function activateInspectorTabDom(atlasInspector, pfUi, tab, { focusTab = false } = {}) {
@@ -288,7 +348,7 @@ export function createInspectorController(deps) {
     atlasInspector, globalSearchInput, inlineAtlas, motion,
     state, prefs, progress, extras,
     getWorld3D, isConquered, persistExtras, renderTopStats,
-    selectMapCountry, setView, openDiscover, openQuestCountry, onAskNara, speak,
+    selectMapCountry, setView, openDiscover, openQuestCountry, onAskNara, speak, onSheetChange,
   } = deps;
 
   const pendingCards = new Map();
@@ -296,7 +356,7 @@ export function createInspectorController(deps) {
   const pendingDossiers = new Map();
   const basicsCache = new Map();
   const dossierCache = new Map();
-  const pfUi = { tab: 'tempat', quiz: {}, sheet: 'half', token: 0, countryId: null, returnFocus: null, phrase: null, phraseIdx: 0, phrases: [] };
+  const pfUi = { tab: 'tempat', quiz: {}, sheet: 'half', token: 0, countryId: null, returnFocus: null, phrase: null, phraseIdx: 0, phrases: [], suppressHeadClick: false };
 
   const getCountryCard = makeJsonFetcher(state.cardCache, pendingCards, id => `${profileDataBase()}/data/${id}.json`);
   const getCountryBasics = makeJsonFetcher(basicsCache, pendingBasics, id => `${profileDataBase()}/basics/${id}.json`);
@@ -327,20 +387,26 @@ export function createInspectorController(deps) {
     setView('desk', { countryId: exp.id, stageId, focus: true });
   }
 
-  const setInspectorSheet = sheet => applyInspectorSheetDom(atlasInspector, state, pfUi, sheet);
+  const setInspectorSheet = sheet => applyInspectorSheetDom(atlasInspector, state, pfUi, sheet, onSheetChange);
   const activateTab = (tab, opts) => activateInspectorTabDom(atlasInspector, pfUi, tab, opts);
   const paintInspector = ctx => paintInspectorDom({ atlasInspector, state, prefs, extras, pfUi, getWorld3D, isConquered, setInspectorSheet, ctx });
 
   async function renderAtlasInspector({ focusDestination = false, focusReading = false } = {}) {
     if (!atlasInspector) return;
     const token = ++pfUi.token;
+    const wasOpen = !atlasInspector.hidden && Boolean(pfUi.countryId);
     const hasCountry = Boolean(state.selectedMapId);
     atlasInspector.classList.toggle('is-country-open', hasCountry);
     if (!hasCountry) {
-      clearInspectorIdleDom(atlasInspector, pfUi);
+      atlasInspector.classList.remove('is-sheet-entering');
+      clearInspectorIdleDom(atlasInspector, pfUi, onSheetChange);
       return;
     }
     atlasInspector.hidden = false;
+    if (!wasOpen && !motion.matches) {
+      atlasInspector.classList.add('is-sheet-entering');
+      window.setTimeout(() => atlasInspector.classList.remove('is-sheet-entering'), 340);
+    }
     const countryId = state.selectedMapId;
     const resetScroll = pfUi.countryId !== countryId;
     if (resetScroll) { pfUi.countryId = countryId; pfUi.tab = 'tempat'; pfUi.sheet = 'half'; pfUi.phraseIdx = 0; }
@@ -371,7 +437,7 @@ export function createInspectorController(deps) {
     selectMapCountry, setInspectorSheet, activateTab,
     applyQuizState: id => applyQuizStateDom({ atlasInspector, state, pfUi, countryId: id }),
     openDiscover, openQuestCountry, renderAtlasInspector, stepPhrase, setView, openCountryDesk, onAskNara, speak, persistExtras, renderTopStats,
-  }));
+  }), { pfUi, setInspectorSheet });
 
   return { pfUi, dossierCache, getCountryCard, getCountryBasics, getCountryDossier, ensureExpeditionForCountry, openCountryDesk, renderAtlasInspector };
 }

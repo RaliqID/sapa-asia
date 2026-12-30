@@ -61,6 +61,40 @@ function bindAtlasSkyButtons(dom, prefs, persistPrefs, getWorld3D) {
   applyAtlasSky(prefs.atlasSky || 'pagi', { instant: true, persist: false });
 }
 
+function computeAtlas2DFocusInsets(dom, sheetOverride) {
+  const canvas = dom.atlas2DCanvas;
+  if (!canvas || canvas.hidden) return { top: 0, right: 0, bottom: 0, left: 0 };
+  const cRect = canvas.getBoundingClientRect();
+  if (cRect.width < 1 || cRect.height < 1) return { top: 0, right: 0, bottom: 0, left: 0 };
+  let top = 0;
+  for (const el of [dom.atlasStage?.querySelector('.atlas-top-hud'), dom.atlas2DControls, dom.atlasStage?.querySelector('.atlas-top-right-hud')]) {
+    if (!el || el.hidden) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > cRect.top && r.top < cRect.top + cRect.height * 0.45) {
+      top = Math.max(top, r.bottom - cRect.top + 8);
+    }
+  }
+  let bottom = 0;
+  let right = 10;
+  const insp = dom.atlasInspector;
+  const sheet = sheetOverride !== undefined ? sheetOverride : (insp && !insp.hidden ? insp.dataset.sheet || null : null);
+  if (insp && !insp.hidden && sheet) {
+    const bottomSheet = window.matchMedia('(max-width: 900px)').matches;
+    if (bottomSheet) {
+      if (sheet === 'full') return null;
+      const inspRect = insp.getBoundingClientRect();
+      const targetH = sheet === 'peek'
+        ? 70
+        : Math.round(Math.max(232, Math.min(300, window.innerHeight * 0.34)));
+      bottom = Math.max(0, (cRect.bottom - inspRect.bottom) + targetH + 8);
+    } else {
+      const inspRect = insp.getBoundingClientRect();
+      if (inspRect.width > 0) right = Math.max(10, cRect.right - inspRect.left + 12);
+    }
+  }
+  return { top: Math.round(top), right: Math.round(right), bottom: Math.round(bottom), left: 10 };
+}
+
 function startAtlas2DLoad({ dom, state, getSelectMapCountry, renderAtlasHud, onReady }) {
   dom.atlasStage.dataset.atlasState = 'loading';
   return mountAtlas2D(dom.atlas2DCanvas, {
@@ -70,6 +104,8 @@ function startAtlas2DLoad({ dom, state, getSelectMapCountry, renderAtlasHud, onR
   }).then(mounted => {
     onReady(mounted);
     mounted.resize();
+    const insets = computeAtlas2DFocusInsets(dom);
+    if (insets) mounted.setFocusInsets(insets);
     dom.atlasStage.dataset.atlasState = 'ready';
     mounted.setRegion(state.activeRegion);
     if (state.selectedMapId) { mounted.setActiveCountry(state.selectedMapId); mounted.focusCountry(state.selectedMapId); }
@@ -138,11 +174,17 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
   }
   bindAtlasSkyButtons(dom, prefs, persistPrefs, () => m.world3D);
 
+  const syncAtlas2DInsets = sheetOverride => {
+    if (!m.atlas2D) return;
+    const insets = computeAtlas2DFocusInsets(dom, sheetOverride);
+    if (insets) m.atlas2D.setFocusInsets(insets);
+  };
+
   async function ensureAtlas2D() {
     if (!dom.atlas2DCanvas) return;
     destroyAtlas3D(); applyAtlasModeDom(dom, '2d'); syncMobile2DChrome();
     if (m.atlas2D) {
-      m.atlas2D.resize(); m.atlas2D.setRegion(state.activeRegion); m.atlas2D.setActiveCountry(state.selectedMapId); m.atlas2D.focusCountry(state.selectedMapId);
+      m.atlas2D.resize(); syncAtlas2DInsets(); m.atlas2D.setRegion(state.activeRegion); m.atlas2D.setActiveCountry(state.selectedMapId); m.atlas2D.focusCountry(state.selectedMapId);
       dom.atlasStage.dataset.atlasState = 'ready'; renderAtlasHud(); return;
     }
     if (!m.atlas2DInit) m.atlas2DInit = startAtlas2DLoad({ dom, state, getSelectMapCountry, renderAtlasHud, onReady: inst => { m.atlas2D = inst; } });
@@ -168,7 +210,7 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
 
   new ResizeObserver(() => {
     if (state.view !== 'atlas') return;
-    if (isMobile()) m.atlas2D?.resize(); else if (m.world3D) { m.world3D.resize(); m.world3D.setProgress(1); }
+    if (isMobile()) { m.atlas2D?.resize(); syncAtlas2DInsets(); } else if (m.world3D) { m.world3D.resize(); m.world3D.setProgress(1); }
   }).observe(dom.atlasStage);
 
   async function reloadAtlas3D() {
@@ -179,7 +221,7 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
 
   return {
     getWorld3D: () => m.world3D, getAtlas2D: () => m.atlas2D, isMobile, syncMobile2DChrome,
-    renderAtlasHud, ensureAtlas3D, reloadAtlas3D, syncRegionBarThumb,
+    renderAtlasHud, ensureAtlas3D, reloadAtlas3D, syncRegionBarThumb, syncAtlas2DInsets,
     setGraphicsMode: mode => m.world3D?.setGraphicsMode?.(mode),
     setConqueredCountries: ids => m.world3D?.setConqueredCountries?.(ids),
   };

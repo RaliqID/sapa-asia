@@ -509,11 +509,11 @@ html[data-theme="dark"] .workspace-icon--step {
     background: #122720;
     color: #f6cf84;
   }
-  /* Keep bottom sheet cleanly above mobile 4-stage dock when open */
+  /* Keep bottom sheet cleanly above mobile 5-stage dock when open */
   .atlas-inspector,
   .atlas-inspector.is-country-open {
     bottom: calc(60px + env(safe-area-inset-bottom, 0px));
-    max-height: min(62dvh, calc(100dvh - 134px));
+    max-height: calc(100dvh - var(--topbar-h, 64px) - 68px - env(safe-area-inset-bottom, 0px));
   }
 }
 
