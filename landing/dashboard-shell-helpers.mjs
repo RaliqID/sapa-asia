@@ -3,6 +3,7 @@ import { ASIA_FACTS } from './asia-facts.mjs';
 import { computeExpeditionOverview, getAtlasNaraMood, getNaraPose, getNextExpeditionAction } from './nara-companion.mjs';
 import { getSrsBonusXp, getSrsStats } from './srs-deck.mjs';
 import { computeXpBreakdown } from './progression.mjs';
+import { translateString } from './i18n.mjs';
 import {
   REGIONS,
   STAGES,
@@ -637,10 +638,19 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   });
 
   if (dom.topbarXpValue) {
+    const isEn = typeof document !== 'undefined' && document.documentElement?.lang === 'en';
+    const levelName = isEn ? (translateString(progression.levelName, 'en')) : progression.levelName;
     dom.topbarXpValue.textContent = `Lv. ${progression.level} · ${progression.xpIntoLevel}/${progression.xpRequired} XP`;
-    dom.topbarXpValue.title = `${progression.totalXp} XP total · ${progression.xpToNext} XP lagi ke Lv. ${progression.level + 1}`;
+    dom.topbarXpValue.title = isEn
+      ? `${progression.totalXp} total XP · ${progression.xpToNext} XP to Lv. ${progression.level + 1}`
+      : `${progression.totalXp} XP total · ${progression.xpToNext} XP lagi ke Lv. ${progression.level + 1}`;
     const trigger = dom.topbarXpValue.closest('[data-nav-view]');
-    if (trigger) { trigger.dataset.navView = 'calendar'; trigger.setAttribute('aria-label', `Level ${progression.level} ${progression.levelName}, ${progression.totalXp} XP total. Buka kalender belajar.`); }
+    if (trigger) {
+      trigger.dataset.navView = 'calendar';
+      trigger.setAttribute('aria-label', isEn
+        ? `Level ${progression.level} ${levelName}, ${progression.totalXp} total XP. Open study calendar.`
+        : `Level ${progression.level} ${progression.levelName}, ${progression.totalXp} XP total. Buka kalender belajar.`);
+    }
   }
   if (dom.topbarXpFill) {
     dom.topbarXpFill.style.width = `${Math.max(4, Math.min(100, progression.progressPct))}%`;
@@ -681,9 +691,12 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   if (dom.stageBadgeDesk) dom.stageBadgeDesk.textContent = overview.stages.desk.badge;
   if (dom.stageSrsDue) {
     const srsDue = getSrsStats(userId)?.dueCount || 0;
+    const isEn = typeof document !== 'undefined' && document.documentElement?.lang === 'en';
     dom.stageSrsDue.hidden = srsDue <= 0;
-    dom.stageSrsDue.textContent = srsDue > 0 ? `${srsDue} ulas` : '';
-    dom.stageSrsDue.title = srsDue > 0 ? `${srsDue} kartu SRS siap diulas hari ini` : '';
+    dom.stageSrsDue.textContent = srsDue > 0 ? (isEn ? `${srsDue} due` : `${srsDue} ulas`) : '';
+    dom.stageSrsDue.title = srsDue > 0
+      ? (isEn ? `${srsDue} SRS ${srsDue === 1 ? 'card' : 'cards'} ready to review today` : `${srsDue} kartu SRS siap diulas hari ini`)
+      : '';
   }
   if (dom.stageBadgeQuest) dom.stageBadgeQuest.textContent = overview.stages.quest.badge;
   if (dom.stageBadgeMinigame) dom.stageBadgeMinigame.textContent = minigameSummary.badgeLabel;

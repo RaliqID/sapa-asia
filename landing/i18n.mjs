@@ -185,10 +185,15 @@ function translateElementAttrs(el, locale) {
   }
   for (const attr of TRANSLATABLE_ATTRS) {
     if (!el.hasAttribute(attr)) continue;
-    if (!Object.hasOwn(saved, attr)) saved[attr] = el.getAttribute(attr);
+    const curVal = el.getAttribute(attr);
+    if (!Object.hasOwn(saved, attr)) {
+      saved[attr] = curVal;
+    } else if (locale === 'en' && curVal !== translateString(saved[attr], 'en')) {
+      saved[attr] = curVal;
+    }
     const baseVal = saved[attr];
     const targetVal = locale === 'en' ? translateString(baseVal, 'en') : baseVal;
-    if (el.getAttribute(attr) !== targetVal) el.setAttribute(attr, targetVal);
+    if (curVal !== targetVal) el.setAttribute(attr, targetVal);
   }
 }
 

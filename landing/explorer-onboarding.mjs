@@ -1,3 +1,5 @@
+import { getLocale, translateString } from './i18n.mjs';
+
 const PROFILE_STORAGE_PREFIX = 'sapa-asia.explorer-profile.v1.';
 const SKIP_STORAGE_PREFIX = 'sapa-asia.explorer-onboarding-skip.v1.';
 
@@ -150,6 +152,14 @@ export function markExplorerOnboardingSkipped(userId) {
 
 export function formatExplorerCoachHint(profile) {
   if (!profile) return '';
+  if (getLocale() === 'en') {
+    const arch = translateString(profile.archetype, 'en');
+    const reg = translateString(profile.startingRegion, 'en');
+    if (profile.goal === 'contest') return `As a ${arch}, today’s plan prioritizes SRS and Quest.`;
+    if (profile.goal === 'language') return `As a ${arch}, today’s plan focuses on pronunciation and SRS.`;
+    if (profile.goal === 'explore') return `As a ${arch}, explore ${reg} culture for your ${profile.dailyMinutes}-min goal.`;
+    return `Your daily goal is ${profile.dailyMinutes} min as a ${arch}.`;
+  }
   if (profile.goal === 'contest') return `Sebagai ${profile.archetype}, urutan hari ini diprioritaskan ke SRS dan Quest.`;
   if (profile.goal === 'language') return `Sebagai ${profile.archetype}, urutan hari ini fokus pada pengucapan dan SRS.`;
   if (profile.goal === 'explore') return `Sebagai ${profile.archetype}, jelajahi budaya ${profile.startingRegion} sesuai target ${profile.dailyMinutes} mnt.`;

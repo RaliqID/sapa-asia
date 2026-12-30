@@ -86,7 +86,7 @@ function buildCandidates(t, countryName, weakestRegion) {
   return {
     srs: (t.srsDue || 0) > 0 ? {
       id: 'step-srs', category: 'review', stage: isEn ? 'SRS Review' : 'Ulas SRS',
-      title: isEn ? `Review ${t.srsDue} due greeting cards` : `Ulas ${t.srsDue} kartu sapaan jatuh tempo`,
+      title: isEn ? `Review ${t.srsDue} due greeting ${t.srsDue === 1 ? 'card' : 'cards'}` : `Ulas ${t.srsDue} kartu sapaan jatuh tempo`,
       detail: isEn ? 'Keep previously studied phrases fresh in memory.' : 'Biar frasa yang sudah dipelajari tidak mudah lupa.',
       actionLabel: isEn ? 'Review' : 'Ulas', target: 'srs',
     } : null,
@@ -194,10 +194,13 @@ export function renderPickerOptionsHtml(list, selectedId, query = '') {
   const filtered = q
     ? list.filter(c => `${c.name || ''} ${c.region || ''} ${c.id || ''}`.toLowerCase().includes(q))
     : list;
-  if (!filtered.length) return `<li class="na-picker-empty">Negara tidak ditemukan.</li>`;
+  const isEn = getLocale() === 'en';
+  if (!filtered.length) return `<li class="na-picker-empty">${isEn ? 'No country found.' : 'Negara tidak ditemukan.'}</li>`;
   return filtered.map(c => {
     const active = c.id === selectedId;
-    return `<li><button type="button" role="option" aria-selected="${active}" class="na-picker-opt${active ? ' is-selected' : ''}" data-pick-country="${escapeHtml(c.id)}"><span>${escapeHtml(c.name || c.id)}</span><small>${active ? 'Aktif' : escapeHtml(c.region || c.id)}</small></button></li>`;
+    const cName = isEn ? translateString(c.name || c.id, 'en') : (c.name || c.id);
+    const cReg = isEn ? translateString(c.region || c.id, 'en') : (c.region || c.id);
+    return `<li><button type="button" role="option" aria-selected="${active}" class="na-picker-opt${active ? ' is-selected' : ''}" data-pick-country="${escapeHtml(c.id)}"><span>${escapeHtml(cName)}</span><small>${active ? (isEn ? 'Active' : 'Aktif') : escapeHtml(cReg)}</small></button></li>`;
   }).join('');
 }
 
@@ -215,9 +218,14 @@ export function buildGreetingText({ streak, srsDue, completedSteps, totalSteps }
 }
 
 export function formatAdviceLabel(label) {
-  if (/Saran AI Nara/i.test(label || '')) return 'Catatan Nara';
-  if (/Rencana Adaptif Lokal/i.test(label || '')) return 'Panduan ringkas';
-  return label || 'Catatan Nara';
+  const isEn = getLocale() === 'en';
+  if (/Saran AI Nara/i.test(label || '')) return isEn ? 'Nara Note' : 'Catatan Nara';
+  if (/Rencana Adaptif Lokal/i.test(label || '')) return isEn ? 'Quick guide' : 'Panduan ringkas';
+  if (isEn) {
+    if (label === 'Catatan Nara') return 'Nara Note';
+    if (label === 'Panduan ringkas') return 'Quick guide';
+  }
+  return label || (isEn ? 'Nara Note' : 'Catatan Nara');
 }
 
 export function renderChecklistHtml(steps, manualChecks, autoCats) {
@@ -318,7 +326,8 @@ export function bindCountryPicker({ coach, catalog, selectedId, onSelect, onEsca
 }
 
 export function renderThreadHistoryHtml(historyItems) {
+  const isEn = getLocale() === 'en';
   return historyItems.map(m => m.role === 'user'
-    ? `<div class="na-user-msg">${m.hasImage ? '<span class="na-msg-tag">Lampiran gambar</span>' : ''}${escapeHtml(m.text)}</div>`
+    ? `<div class="na-user-msg">${m.hasImage ? `<span class="na-msg-tag">${isEn ? 'Image attachment' : 'Lampiran gambar'}</span>` : ''}${escapeHtml(m.text)}</div>`
     : `<div class="na-prev-reply"><span class="na-reply-src">${escapeHtml(formatAdviceLabel(m.label))}</span><p>${escapeHtml(m.text)}</p></div>`).join('');
 }

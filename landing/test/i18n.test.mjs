@@ -13,6 +13,8 @@ import {
   translateString,
 } from '../i18n.mjs';
 import { MG_REGEX_EN, MG_TEXT_EN } from '../minigames/mg-i18n-en.mjs';
+import { formatExplorerCoachHint } from '../explorer-onboarding.mjs';
+import { formatContextRibbonText } from '../nara-context-tracker.mjs';
 import { renderCountryBasics, renderCountryProfile, renderNotFoundPage } from '../profile.mjs';
 import { startPreviewServer } from '../preview.mjs';
 
@@ -61,6 +63,39 @@ test('i18n dictionary translates UI strings, attrs, regions, countries, and rege
   assert.equal(profileDataBase('id'), '/landing/profile');
   assert.equal(applyLocale('id', { persist: false }), 'id');
   assert.equal(getLocale(), 'id');
+});
+
+test('EN mode eliminates leaked Indonesian coach, ribbon, badge, region, and regex regressions', () => {
+  assert.equal(translateString('Asia Timur', 'en'), 'East Asia');
+  assert.equal(translateString('Asia Selatan', 'en'), 'South Asia');
+  assert.equal(translateString('Asia Barat', 'en'), 'West Asia');
+  assert.equal(translateString('Kartografer Budaya', 'en'), 'Culture Cartographer');
+  assert.equal(translateString('Tahap 01: Jelajahi 48 negara di Atlas', 'en'), 'Stage 01: Explore 48 countries in Atlas');
+  assert.equal(translateString('Dengar sapaan', 'en'), 'Play greeting');
+  assert.equal(translateString('Dengar sapaan Bahasa Korea', 'en'), 'Play Korean greeting');
+  assert.equal(translateString('Jepang (JPN)', 'en'), 'Japan (JPN)');
+  assert.equal(translateString('Ramallah / Yerusalem Timur · Arabic', 'en'), 'Ramallah / East Jerusalem · Arabic');
+  assert.equal(translateString('Temukan minimal 1 artefak Pulau 3D', 'en'), 'Find at least 1 artifact on Island 3D');
+  assert.equal(translateString('1 kartu SRS siap diulas hari ini', 'en'), '1 SRS card ready to review today');
+  assert.equal(translateString('Membuka China di Atlas 3D', 'en'), 'Opened China in 3D Atlas');
+  assert.equal(translateString('Level 1 Awal Ekspedisi, 5 XP total. Buka kalender belajar.', 'en'), 'Level 1 Expedition Start, 5 total XP. Open study calendar.');
+  assert.equal(translateString('Nyalakan musik latar (auto-pelan saat audio sapaan diputar)', 'en'), 'Turn on background music (auto-ducks during voice clips)');
+
+  applyLocale('en', { persist: false });
+  try {
+    const hint = formatExplorerCoachHint({ goal: 'explore', archetype: 'Kartografer Budaya', startingRegion: 'Asia Timur', dailyMinutes: 10 });
+    assert.equal(hint, 'As a Culture Cartographer, explore East Asia culture for your 10-min goal.');
+    const ribbon = formatContextRibbonText({
+      level: 5,
+      negaraDibuka: 21,
+      srsJatuhTempo: 1,
+      catatanSalah: ['Salah Pos 01 Jepang: Etika'],
+      aktivitasTerbaru: ['Membuka China di Atlas 3D'],
+    });
+    assert.equal(ribbon, 'Lv. 5 · 21/48 countries · 1 SRS card due · 1 mistake note · Latest: Opened China in 3D Atlas');
+  } finally {
+    applyLocale('id', { persist: false });
+  }
 });
 
 test('registerTranslationLayer integrates minigame EN dictionary, straight quotes, and regex layers', () => {

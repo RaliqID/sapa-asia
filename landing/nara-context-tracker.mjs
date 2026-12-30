@@ -140,7 +140,9 @@ export function buildContextualPromptChips({ snapshot = {}, targetCountry = { na
     chips.push(isEn ? 'Review my recent mistakes & how to fix them' : 'Evaluasi kesalahanku terakhir & cara perbaikannya');
   }
   if ((snapshot.srsJatuhTempo || 0) > 0) {
-    chips.push(isEn ? `Help me memorize ${snapshot.srsJatuhTempo} due SRS cards` : `Bantu hafalkan ${snapshot.srsJatuhTempo} kartu SRS yang jatuh tempo`);
+    chips.push(isEn
+      ? `Help me memorize ${snapshot.srsJatuhTempo} due SRS ${snapshot.srsJatuhTempo === 1 ? 'card' : 'cards'}`
+      : `Bantu hafalkan ${snapshot.srsJatuhTempo} kartu SRS yang jatuh tempo`);
   }
   chips.push(isEn ? 'Based on my recent activity, what should I study next?' : 'Dari aktivitasku barusan, langkah belajarku selanjutnya apa?');
   chips.push(isEn ? `Practice greetings & local etiquette in ${name}` : `Latih sapaan & etika penting di ${name}`);
@@ -157,12 +159,18 @@ export function formatContextRibbonText(snapshot = {}) {
     isEn ? `${snapshot.negaraDibuka || 0}/48 countries` : `${snapshot.negaraDibuka || 0}/48 negara`,
   ];
   if ((snapshot.srsJatuhTempo || 0) > 0) {
-    parts.push(isEn ? `${snapshot.srsJatuhTempo} SRS cards due` : `${snapshot.srsJatuhTempo} kartu SRS jatuh tempo`);
+    parts.push(isEn
+      ? `${snapshot.srsJatuhTempo} SRS ${snapshot.srsJatuhTempo === 1 ? 'card' : 'cards'} due`
+      : `${snapshot.srsJatuhTempo} kartu SRS jatuh tempo`);
   }
   if (Array.isArray(snapshot.catatanSalah) && snapshot.catatanSalah.length > 0) {
-    parts.push(isEn ? `${snapshot.catatanSalah.length} mistake notes` : `${snapshot.catatanSalah.length} catatan salah`);
+    const n = snapshot.catatanSalah.length;
+    parts.push(isEn ? `${n} mistake ${n === 1 ? 'note' : 'notes'}` : `${n} catatan salah`);
   }
-  const latest = snapshot.aktivitasTerbaru?.[0] || snapshot.catatanSalah?.[0] || '';
-  if (latest) parts.push(`${isEn ? 'Latest' : 'Terakhir'}: ${safeClip(latest, 46)}`);
+  const latestRaw = snapshot.aktivitasTerbaru?.[0] || snapshot.catatanSalah?.[0] || '';
+  if (latestRaw) {
+    const latest = isEn ? translateString(latestRaw, 'en') : latestRaw;
+    parts.push(`${isEn ? 'Latest' : 'Terakhir'}: ${safeClip(latest, 46)}`);
+  }
   return parts.join(' · ');
 }

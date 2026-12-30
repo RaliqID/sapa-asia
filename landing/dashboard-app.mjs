@@ -827,11 +827,14 @@ async function bootDashboard() {
   const audioToggleBtn = document.getElementById('topbar-audio-btn');
   if (audioToggleBtn) {
     const syncAudioBtn = snap => {
+      const isEn = document.documentElement?.lang === 'en';
       audioToggleBtn.setAttribute('aria-pressed', snap.bgmEnabled ? 'true' : 'false');
-      audioToggleBtn.setAttribute('aria-label', snap.bgmEnabled ? 'Matikan musik latar ekspedisi' : 'Nyalakan musik latar ekspedisi');
+      audioToggleBtn.setAttribute('aria-label', snap.bgmEnabled
+        ? (isEn ? 'Mute background music' : 'Matikan musik latar ekspedisi')
+        : (isEn ? 'Turn on background music' : 'Nyalakan musik latar ekspedisi'));
       audioToggleBtn.title = snap.bgmEnabled
-        ? `Musik aktif: ${snap.trackLabel || 'Standby'} (klik untuk mematikan)`
-        : 'Nyalakan musik latar (auto-pelan saat audio sapaan diputar)';
+        ? (isEn ? `Music on: ${snap.trackLabel || 'Standby'} (click to mute)` : `Musik aktif: ${snap.trackLabel || 'Standby'} (klik untuk mematikan)`)
+        : (isEn ? 'Turn on background music (auto-ducks during voice clips)' : 'Nyalakan musik latar (auto-pelan saat audio sapaan diputar)');
     };
     soundEngine.onChange(syncAudioBtn);
     audioToggleBtn.addEventListener('click', () => {

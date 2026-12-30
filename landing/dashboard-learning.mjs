@@ -1,5 +1,5 @@
 import { formatExplorerCoachHint, loadExplorerProfile } from './explorer-onboarding.mjs';
-import { getLocale, onLocaleChange } from './i18n.mjs';
+import { getLocale, onLocaleChange, translateString } from './i18n.mjs';
 import {
   appendCoachThread,
   classifyActivityEntry,
@@ -82,6 +82,8 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
   const budgetCaption = isEn
     ? `Time split: ${steps.map(s => `${s.minutes} ${minUnit}`).join(' + ')} = ${totalPlannedMin} ${minUnit}`
     : `Pembagian waktu: ${steps.map(s => `${s.minutes} ${minUnit}`).join(' + ')} = ${totalPlannedMin} ${minUnit}`;
+  const srsDue = telemetry.srsDue || 0;
+  const streakDays = snap.streak || 0;
   return `<div class="learning-room learning-room--coach ed-page">
     <header class="ed-head">
       <div class="ed-head-copy">
@@ -96,8 +98,8 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
     <div class="ed-metrics jc-stats" aria-label="${isEn ? 'Quick progress' : 'Progres singkat'}">
       <div class="ed-metric jc-stat"><strong>${telemetry.exploredCount || 0}<small>/48</small></strong><span>${isEn ? 'Countries opened' : 'Negara dibuka'}</span></div>
       <div class="ed-metric jc-stat"><strong>${telemetry.completedTopics || 0}<small>/${telemetry.totalTopics || 36}</small></strong><span>${isEn ? 'Language topics' : 'Topik bahasa'}</span></div>
-      <button type="button" class="ed-metric ed-metric--btn jc-stat${telemetry.srsDue ? ' is-due' : ''}" id="nc-open-srs"><strong>${telemetry.srsDue || 0} <small>${isEn ? 'cards' : 'kartu'}</small></strong><span>${telemetry.srsDue ? (isEn ? 'Ready to review' : 'Siap diulas') : (isEn ? 'Reviews clear' : 'Ulasan aman')}</span></button>
-      <div class="ed-metric jc-stat"><strong>${snap.streak || 0} <small>${isEn ? 'days' : 'hari'}</small></strong><span>Streak · ${telemetry.litLanterns || 0}/10 ${isEn ? 'lanterns' : 'lentera'}</span></div>
+      <button type="button" class="ed-metric ed-metric--btn jc-stat${srsDue ? ' is-due' : ''}" id="nc-open-srs"><strong>${srsDue} <small>${isEn ? (srsDue === 1 ? 'card' : 'cards') : 'kartu'}</small></strong><span>${srsDue ? (isEn ? 'Ready to review' : 'Siap diulas') : (isEn ? 'Reviews clear' : 'Ulasan aman')}</span></button>
+      <div class="ed-metric jc-stat"><strong>${streakDays} <small>${isEn ? (streakDays === 1 ? 'day' : 'days') : 'hari'}</small></strong><span>Streak · ${telemetry.litLanterns || 0}/10 ${isEn ? 'lanterns' : 'lentera'}</span></div>
     </div>
     <div class="na-grid">
       <section class="ed-sheet na-session" aria-label="${isEn ? 'Today study plan' : 'Rencana belajar hari ini'}">
@@ -233,13 +235,14 @@ export function createLearningRooms({
 
   function paintAdviceBubble(adviceEl, entry, { scroll = false } = {}) {
     if (!adviceEl || !entry) return;
-    const isAi = /AI Nara|Catatan Nara/i.test(entry.label);
+    const isEn = getLocale() === 'en';
+    const isAi = /AI Nara|Catatan Nara|Nara Note/i.test(entry.label);
     adviceEl.innerHTML = `<span class="na-reply-src${isAi ? ' is-live' : ''} nc-advice-src${isAi ? ' nc-advice-src--live' : ''}">${escapeHtml(formatAdviceLabel(entry.label))}</span>
       <div class="na-reply-text nc-advice-body">${escapeHtml(entry.text)}</div>
       <div class="na-reply-foot">
         <div class="na-reply-actions">
-          <button type="button" class="ed-text-cta" data-save-advice-note>Simpan ke catatan hari ini</button>
-          <button type="button" class="ed-text-cta" data-copy-advice>Salin</button>
+          <button type="button" class="ed-text-cta" data-save-advice-note>${isEn ? 'Save to today’s notes' : 'Simpan ke catatan hari ini'}</button>
+          <button type="button" class="ed-text-cta" data-copy-advice>${isEn ? 'Copy' : 'Salin'}</button>
         </div>
         <span class="ed-status" id="nc-advice-save-status" role="status"></span>
       </div>`;
@@ -249,6 +252,7 @@ export function createLearningRooms({
   }
 
   async function requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status, learnerState }) {
+    const isEn = getLocale() === 'en';
     const aiReady = await hasStudyAi();
     if (studyRequest !== req) return;
     const commit = (text, label, note) => {
@@ -258,9 +262,18 @@ export function createLearningRooms({
       status.textContent = note;
       return entry;
     };
-    const fallback = () => commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState }), 'Panduan ringkas', 'Disusun dari panduan bawaan sesuai progresmu.');
+    const fallback = () => commit(
+      buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState }),
+      isEn ? 'Quick guide' : 'Panduan ringkas',
+      isEn ? 'Built from your offline guide and current progress.' : 'Disusun dari panduan bawaan sesuai progresmu.',
+    );
     if (!aiReady) {
-      if (attached) { status.textContent = 'Pembacaan gambar butuh koneksi ke layanan belajar Nara. Ketik teks dari gambar bila sedang offline.'; return null; }
+      if (attached) {
+        status.textContent = isEn
+          ? 'Reading images requires an active Nara connection. Type the text instead while offline.'
+          : 'Pembacaan gambar butuh koneksi ke layanan belajar Nara. Ketik teks dari gambar bila sedang offline.';
+        return null;
+      }
       return fallback();
     }
     const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
@@ -271,8 +284,15 @@ export function createLearningRooms({
     const res = await fetch('/api/nara-study', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadBody), signal: req.signal });
     const payload = await res.json().catch(() => null);
     if (studyRequest !== req) return null;
-    if (res.ok && typeof payload?.advice === 'string' && payload.advice.trim()) return commit(payload.advice.trim(), 'Catatan Nara', 'Tersimpan untuk sesi hari ini.');
-    if (attached) { status.textContent = payload?.error || 'Gambar belum bisa dibaca saat ini. Coba gambar lebih kecil atau kirim teks.'; return null; }
+    if (res.ok && typeof payload?.advice === 'string' && payload.advice.trim()) {
+      return commit(payload.advice.trim(), isEn ? 'Nara Note' : 'Catatan Nara', isEn ? 'Saved for today’s session.' : 'Tersimpan untuk sesi hari ini.');
+    }
+    if (attached) {
+      status.textContent = payload?.error || (isEn
+        ? 'Could not read that image right now. Try a smaller file or send text.'
+        : 'Gambar belum bisa dibaca saat ini. Coba gambar lebih kecil atau kirim teks.');
+      return null;
+    }
     return fallback();
   }
 
@@ -304,12 +324,13 @@ export function createLearningRooms({
       paintAdviceBubble(advice, latestAdvice);
     }
     clearThreadBtn?.addEventListener('click', () => {
+      const isEn = getLocale() === 'en';
       clearCoachThread(uid, targetCountry.id);
       lastSentImage = null;
       media.paintSent(null);
       paintThread([]);
       if (advice) advice.hidden = true;
-      if (status) status.textContent = 'Riwayat obrolan negara ini dibersihkan.';
+      if (status) status.textContent = isEn ? 'Chat history for this country cleared.' : 'Riwayat obrolan negara ini dibersihkan.';
     });
 
     const media = bindCoachMediaControls({
@@ -319,21 +340,30 @@ export function createLearningRooms({
 
     hasStudyAi().then(ready => {
       if (!badgeEl?.isConnected) return;
-      badgeEl.textContent = ready ? `Siap memandu sesi ${targetCountry.name}` : 'Panduan ringkas tersimpan di perangkat';
+      const isEn = getLocale() === 'en';
+      const displayCountry = isEn ? translateString(targetCountry.name, 'en') : targetCountry.name;
+      badgeEl.textContent = ready
+        ? (isEn ? `Ready to guide your ${displayCountry} session` : `Siap memandu sesi ${targetCountry.name}`)
+        : (isEn ? 'Offline quick guide stored on device' : 'Panduan ringkas tersimpan di perangkat');
       badgeEl.dataset.aiReady = ready ? 'true' : 'false';
     });
 
     advice?.addEventListener('click', async event => {
+      const isEn = getLocale() === 'en';
       const saveBtn = event.target instanceof Element ? event.target.closest('[data-save-advice-note]') : null;
       const copyBtn = event.target instanceof Element ? event.target.closest('[data-copy-advice]') : null;
       const saveStatus = coach.querySelector('#nc-advice-save-status');
       if (saveBtn && latestAdvice) {
         const existing = loadDailyNote(uid, today);
-        const compact = `[${latestAdvice.countryName || targetCountry.name} · ${latestAdvice.minutes} mnt] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
-        if (saveStatus) saveStatus.textContent = saveDailyNote(uid, today, (existing ? `${existing}\n${compact}` : compact).slice(0, 800)) ? 'Tersimpan di Kalender!' : 'Gagal menyimpan';
+        const unit = isEn ? 'min' : 'mnt';
+        const cLabel = isEn ? translateString(latestAdvice.countryName || targetCountry.name, 'en') : (latestAdvice.countryName || targetCountry.name);
+        const compact = `[${cLabel} · ${latestAdvice.minutes} ${unit}] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
+        if (saveStatus) saveStatus.textContent = saveDailyNote(uid, today, (existing ? `${existing}\n${compact}` : compact).slice(0, 800))
+          ? (isEn ? 'Saved to Calendar!' : 'Tersimpan di Kalender!')
+          : (isEn ? 'Failed to save' : 'Gagal menyimpan');
       } else if (copyBtn && latestAdvice) {
-        try { await navigator.clipboard.writeText(latestAdvice.text); if (saveStatus) saveStatus.textContent = 'Tersalin!'; }
-        catch { if (saveStatus) saveStatus.textContent = 'Gagal menyalin'; }
+        try { await navigator.clipboard.writeText(latestAdvice.text); if (saveStatus) saveStatus.textContent = isEn ? 'Copied!' : 'Tersalin!'; }
+        catch { if (saveStatus) saveStatus.textContent = isEn ? 'Copy failed' : 'Gagal menyalin'; }
       }
     });
 
@@ -356,7 +386,10 @@ export function createLearningRooms({
       const req = new AbortController();
       studyRequest = req;
       const deadline = setTimeout(() => req.abort(), attached ? 34000 : 26000);
-      const goal = goalInput.value.trim() || (attached ? 'Baca dan jelaskan gambar ini untuk belajar' : 'Lanjutkan ekspedisi');
+      const isEn = getLocale() === 'en';
+      const goal = goalInput.value.trim() || (attached
+        ? (isEn ? 'Read and explain this image for study' : 'Baca dan jelaskan gambar ini untuk belajar')
+        : (isEn ? 'Continue my expedition' : 'Lanjutkan ekspedisi'));
       const activeLearnerState = shareContext ? learnerSnapshot : null;
       advice.hidden = true; ask.disabled = true;
       if (media.attachBtn) media.attachBtn.disabled = true;
@@ -365,7 +398,9 @@ export function createLearningRooms({
       if (attached) { pendingImage = null; media.paintPending(); goalInput.value = ''; }
       else goalInput.value = '';
       paintThread(appendCoachThread(uid, targetCountry.id, { role: 'user', text: goal, hasImage: Boolean(attached) }));
-      status.textContent = attached ? 'Nara sedang membaca gambar...' : 'Nara sedang menyusun rencana...';
+      status.textContent = attached
+        ? (isEn ? 'Nara is reading the image...' : 'Nara sedang membaca gambar...')
+        : (isEn ? 'Nara is drafting your plan...' : 'Nara sedang menyusun rencana...');
       try {
         const saved = await requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status, learnerState: activeLearnerState });
         if (saved) {
@@ -374,12 +409,23 @@ export function createLearningRooms({
         }
       } catch {
         if (studyRequest !== req) return;
-        if (attached) status.textContent = 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
-        else {
-          latestAdvice = { text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState: activeLearnerState }), label: 'Panduan ringkas', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
+        if (attached) {
+          status.textContent = isEn
+            ? 'Connection is slow. Please resend the image.'
+            : 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
+        } else {
+          latestAdvice = {
+            text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState: activeLearnerState }),
+            label: isEn ? 'Quick guide' : 'Panduan ringkas',
+            countryId: targetCountry.id,
+            countryName: targetCountry.name,
+            minutes: prefs.minutes,
+          };
           saveSavedAdvice(uid, today, latestAdvice); paintAdviceBubble(advice, latestAdvice);
           paintThread(appendCoachThread(uid, targetCountry.id, { role: 'nara', text: latestAdvice.text, label: latestAdvice.label }));
-          status.textContent = 'Koneksi sedang lambat; memakai panduan ringkas.';
+          status.textContent = isEn
+            ? 'Connection is slow; showing quick offline guide.'
+            : 'Koneksi sedang lambat; memakai panduan ringkas.';
         }
       } finally {
         clearTimeout(deadline);
