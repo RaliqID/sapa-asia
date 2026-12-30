@@ -997,49 +997,93 @@ export function attachZoomPanoramaController(host, {
   targetLen = curLen;
   placeCruiser(curLen, 1);
 
+  const leftArrowBtn = host.querySelector('[data-qt-pan-dir="-1"]');
+  const rightArrowBtn = host.querySelector('[data-qt-pan-dir="1"]');
+
+  function syncPanArrows() {
+    const vw = scroller.clientWidth || 1;
+    const maxScroll = Math.max(0, PANORAMA_W - vw);
+    const sx = scroller.scrollLeft;
+    if (leftArrowBtn) leftArrowBtn.disabled = sx <= 2;
+    if (rightArrowBtn) rightArrowBtn.disabled = sx >= maxScroll - 2;
+  }
+
+  let momentumVel = 0;
+
   function panToStop(idx, smooth = true) {
+    momentumVel = 0;
     const pt = PANORAMA_POINTS[Math.max(0, Math.min(PANORAMA_POINTS.length - 1, idx))];
     if (!pt) return;
     const vw = scroller.clientWidth || 1000;
-    const desired = Math.max(0, Math.min(PANORAMA_W - vw, pt.x - vw * 0.36));
+    const anchor = vw < 520 ? 0.5 : 0.36;
+    const desired = Math.max(0, Math.min(PANORAMA_W - vw, pt.x - vw * anchor));
     scroller.scrollTo({ left: desired, behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
+    syncPanArrows();
   }
 
   function panBy(deltaPx) {
+    momentumVel = 0;
     const vw = scroller.clientWidth || 1000;
-    const next = Math.max(0, Math.min(PANORAMA_W - vw, scroller.scrollLeft + deltaPx));
+    const dir = deltaPx >= 0 ? 1 : -1;
+    const step = Math.min(Math.abs(deltaPx), Math.max(240, Math.round(vw * 0.84))) * dir;
+    const next = Math.max(0, Math.min(PANORAMA_W - vw, scroller.scrollLeft + step));
     scroller.scrollTo({ left: next, behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
   panToStop(curSelectedIdx, false);
 
   let dragging = false;
+  let dragPointerId = null;
   let dragStartX = 0;
   let dragStartScroll = 0;
+  let lastDragX = 0;
+  let lastDragTime = 0;
   let movedDrag = false;
 
   const onPointerDown = e => {
+    if (e.pointerType === 'touch') return;
     if (e.button !== 0) return;
     if (e.target.closest('button, a')) return;
+    momentumVel = 0;
     dragging = true;
+    dragPointerId = e.pointerId;
     movedDrag = false;
     dragStartX = e.clientX;
+    lastDragX = e.clientX;
+    lastDragTime = performance.now();
     dragStartScroll = scroller.scrollLeft;
     scroller.classList.add('is-dragging');
+    try { scroller.setPointerCapture(e.pointerId); } catch { /* capture optional */ }
   };
   const onPointerMove = e => {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== dragPointerId) return;
+    const now = performance.now();
     const dx = e.clientX - dragStartX;
     if (Math.abs(dx) > 4) movedDrag = true;
+    const dtMs = Math.max(8, now - lastDragTime);
+    const instVel = ((lastDragX - e.clientX) / dtMs) * 1000;
+    momentumVel = momentumVel * 0.45 + instVel * 0.55;
+    lastDragX = e.clientX;
+    lastDragTime = now;
     scroller.scrollLeft = dragStartScroll - dx;
   };
-  const onPointerUp = () => {
-    if (!dragging) return;
+  const finishPointerDrag = e => {
+    if (!dragging || (e && e.pointerId !== dragPointerId)) return;
     dragging = false;
+    if (dragPointerId !== null) {
+      try { scroller.releasePointerCapture(dragPointerId); } catch { /* released */ }
+    }
+    dragPointerId = null;
     scroller.classList.remove('is-dragging');
+    if (reducedMotion || !movedDrag || performance.now() - lastDragTime > 90 || Math.abs(momentumVel) < 60) {
+      momentumVel = 0;
+    } else {
+      momentumVel = Math.max(-2200, Math.min(2200, momentumVel));
+    }
   };
   const onWheel = e => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      momentumVel = 0;
       e.preventDefault();
       scroller.scrollLeft += e.deltaY * 1.15;
     }
@@ -1047,7 +1091,8 @@ export function attachZoomPanoramaController(host, {
 
   scroller.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerup', onPointerUp, { passive: true });
+  window.addEventListener('pointerup', finishPointerDrag, { passive: true });
+  window.addEventListener('pointercancel', finishPointerDrag, { passive: true });
   scroller.addEventListener('wheel', onWheel, { passive: false });
 
   const mapCtx = mapCanvas ? mapCanvas.getContext('2d') : null;
@@ -1197,28 +1242,111 @@ export function attachZoomPanoramaController(host, {
     ctx.restore();
   }
 
-  function renderStaticMap(vw, vh, dpr, scrollX, dark) {
-    if (!mapCacheCtx) return;
-    const ctx = mapCacheCtx, pal = dark ? profile.dark : profile.light, yScale = vh / PANORAMA_H;
+  const TILE_W = 1024;
+  const tileCache = new Map();
+  let tileCacheDark = null;
+  let tileCacheH = 0;
+  let tileCacheDpr = 0;
+  let tileCacheHasScene = false;
+  const cloudSprites = { light: null, dark: null };
+
+  function getCloudPuffSprite(dark) {
+    const key = dark ? 'dark' : 'light';
+    if (cloudSprites[key]) return cloudSprites[key];
+    const size = 128;
+    const half = size * 0.5;
+    const cv = document.createElement('canvas');
+    cv.width = size;
+    cv.height = size;
+    const c = cv.getContext('2d');
+    const grad = c.createRadialGradient(half - half * 0.18, half - half * 0.28, half * 0.08, half, half, half);
+    if (dark) {
+      grad.addColorStop(0, 'rgba(126, 168, 154, 0.34)');
+      grad.addColorStop(0.55, 'rgba(38, 74, 63, 0.36)');
+      grad.addColorStop(1, 'rgba(11, 28, 22, 0)');
+    } else {
+      grad.addColorStop(0, 'rgba(255, 254, 250, 0.94)');
+      grad.addColorStop(0.58, 'rgba(244, 240, 229, 0.76)');
+      grad.addColorStop(1, 'rgba(236, 232, 220, 0)');
+    }
+    c.fillStyle = grad;
+    c.fillRect(0, 0, size, size);
+    cloudSprites[key] = cv;
+    return cv;
+  }
+
+  function getStaticTile(tileIdx, vh, dpr, dark) {
+    const existing = tileCache.get(tileIdx);
+    if (existing) return existing;
+    const tileX = tileIdx * TILE_W;
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(TILE_W * dpr));
+    cv.height = Math.max(1, Math.round(vh * dpr));
+    const ctx = cv.getContext('2d');
+    const pal = dark ? profile.dark : profile.light;
+    const yScale = vh / PANORAMA_H;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const seaGrad = ctx.createLinearGradient(0, 0, 0, vh);
     seaGrad.addColorStop(0, pal.seaTop); seaGrad.addColorStop(0.52, pal.seaMid); seaGrad.addColorStop(1, pal.seaBot);
-    ctx.fillStyle = seaGrad; ctx.fillRect(0, 0, vw, vh);
-    drawSeaPattern(ctx, vw, vh, scrollX, profile.seaPattern, pal.pattern);
-    if (!scene) return;
-    drawStaticWorldGeo(ctx, pal, dark, scrollX, yScale);
-    for (const cl of scene.placedClusters || []) {
-      const sx = cl.x - scrollX;
-      if (sx < -80 || sx > vw + 80) continue;
-      drawTerrainCluster(ctx, { kind: cl.kind, cx: sx, cy: cl.y * yScale, scale: cl.scale, pal, dark });
+    ctx.fillStyle = seaGrad; ctx.fillRect(0, 0, TILE_W, vh);
+    drawSeaPattern(ctx, TILE_W, vh, tileX, profile.seaPattern, pal.pattern);
+    if (scene) {
+      drawStaticWorldGeo(ctx, pal, dark, tileX, yScale);
+      for (const cl of scene.placedClusters || []) {
+        const sx = cl.x - tileX;
+        if (sx < -100 || sx > TILE_W + 100) continue;
+        drawTerrainCluster(ctx, { kind: cl.kind, cx: sx, cy: cl.y * yScale, scale: cl.scale, pal, dark });
+      }
+      for (const item of scene.placedLandmarks || []) {
+        const sx = item.x - tileX;
+        if (sx < -140 || sx > TILE_W + 140) continue;
+        drawCulturalLandmark(ctx, { kind: item.kind, cx: sx, cy: item.y * yScale, scale: item.scale, pal, dark, label: item.label });
+      }
+      if (paperPattern) {
+        const patOff = tileX % 128;
+        ctx.save();
+        ctx.globalAlpha = dark ? 0.25 : 0.45;
+        ctx.translate(-patOff, 0);
+        ctx.fillStyle = paperPattern;
+        ctx.fillRect(patOff, 0, TILE_W, vh);
+        ctx.restore();
+      }
     }
-    for (const item of scene.placedLandmarks || []) {
-      const sx = item.x - scrollX;
-      if (sx < -120 || sx > vw + 120) continue;
-      drawCulturalLandmark(ctx, { kind: item.kind, cx: sx, cy: item.y * yScale, scale: item.scale, pal, dark, label: item.label });
+    tileCache.set(tileIdx, cv);
+    return cv;
+  }
+
+  function renderStaticMap(vw, vh, dpr, scrollX, dark) {
+    if (!mapCacheCtx) return;
+    const hasScene = Boolean(scene);
+    if (mapDirty || dark !== tileCacheDark || vh !== tileCacheH || dpr !== tileCacheDpr || hasScene !== tileCacheHasScene) {
+      tileCache.clear();
+      tileCacheDark = dark;
+      tileCacheH = vh;
+      tileCacheDpr = dpr;
+      tileCacheHasScene = hasScene;
     }
-    if (paperPattern) { ctx.save(); ctx.globalAlpha = dark ? 0.25 : 0.45; ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, vw, vh); ctx.restore(); }
-    drawStaticMapLabels(ctx, pal, dark, { vw, vh, scrollX, yScale });
+    const ctx = mapCacheCtx;
+    const maxTileIdx = Math.floor(PANORAMA_W / TILE_W);
+    const firstTile = Math.max(0, Math.floor(scrollX / TILE_W));
+    const lastTile = Math.min(maxTileIdx, Math.floor((scrollX + vw) / TILE_W));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let idx = firstTile; idx <= lastTile; idx++) {
+      const tile = getStaticTile(idx, vh, dpr, dark);
+      const tileX = idx * TILE_W;
+      const sx = Math.max(0, scrollX - tileX);
+      const dx = Math.max(0, tileX - scrollX);
+      const copyW = Math.min(TILE_W - sx, vw - dx);
+      if (copyW > 0.25) {
+        ctx.drawImage(tile, sx * dpr, 0, copyW * dpr, vh * dpr, dx * dpr, 0, copyW * dpr, vh * dpr);
+      }
+    }
+    if (scene) {
+      const pal = dark ? profile.dark : profile.light;
+      const yScale = vh / PANORAMA_H;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawStaticMapLabels(ctx, pal, dark, { vw, vh, scrollX, yScale });
+    }
   }
 
   function drawAmbientEnvironment(vw, vh, scrollX, yScale, dark) {
@@ -1312,43 +1440,25 @@ export function attachZoomPanoramaController(host, {
       fogGrad.addColorStop(0, 'rgba(246, 242, 232, 0)'); fogGrad.addColorStop(0.45, 'rgba(245, 241, 230, 0.74)'); fogGrad.addColorStop(1, 'rgba(239, 235, 222, 0.88)');
     }
     cloudCtx.fillStyle = fogGrad; cloudCtx.fillRect(Math.max(0, fogStart), 0, vw - Math.max(0, fogStart) + 4, vh);
-    const drawLobe = (cx, cy, rad, alpha) => {
-      const grad = cloudCtx.createRadialGradient(cx - rad * 0.18, cy - rad * 0.28, rad * 0.08, cx, cy, rad);
-      if (dark) {
-        grad.addColorStop(0, `rgba(126, 168, 154, ${(0.34 * alpha).toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(38, 74, 63, ${(0.36 * alpha).toFixed(3)})`); grad.addColorStop(1, 'rgba(11, 28, 22, 0)');
-      } else {
-        grad.addColorStop(0, `rgba(255, 254, 250, ${(0.94 * alpha).toFixed(3)})`);
-        grad.addColorStop(0.58, `rgba(244, 240, 229, ${(0.76 * alpha).toFixed(3)})`); grad.addColorStop(1, 'rgba(236, 232, 220, 0)');
-      }
-      cloudCtx.fillStyle = grad; cloudCtx.beginPath(); cloudCtx.arc(cx, cy, rad, 0, Math.PI * 2); cloudCtx.fill();
-    };
+    const puffSprite = getCloudPuffSprite(dark);
     for (const pf of cloudPuffs) {
       if (pf.x < frontierX - 55) continue;
       const sx = pf.x + (reducedMotion ? 0 : Math.sin(elapsed * pf.speed + pf.phase) * 18) - scrollX;
       const rx = pf.r * 1.65; if (sx < -rx * 1.4 || sx > vw + rx * 1.4) continue;
       const sy = pf.yRatio * vh + (reducedMotion ? 0 : Math.cos(elapsed * pf.speed * 0.75 + pf.phase) * 5);
       const edgeAlpha = Math.max(0, Math.min(1, (pf.x - (frontierX - 55)) / 145));
-      cloudCtx.save(); cloudCtx.translate(sx, sy); cloudCtx.scale(1.42, 0.76);
-      drawLobe(-pf.r * 0.44, pf.r * 0.10, pf.r * 0.78, edgeAlpha);
-      drawLobe(pf.r * 0.46, pf.r * 0.12, pf.r * 0.74, edgeAlpha);
-      drawLobe(0, -pf.r * 0.08, pf.r * 0.96, edgeAlpha);
+      if (edgeAlpha <= 0.01) continue;
+      cloudCtx.save(); cloudCtx.translate(sx, sy); cloudCtx.scale(1.42, 0.76); cloudCtx.globalAlpha = edgeAlpha;
+      const r1 = pf.r * 0.78, r2 = pf.r * 0.74, r3 = pf.r * 0.96;
+      cloudCtx.drawImage(puffSprite, -pf.r * 0.44 - r1, pf.r * 0.10 - r1, r1 * 2, r1 * 2);
+      cloudCtx.drawImage(puffSprite, pf.r * 0.46 - r2, pf.r * 0.12 - r2, r2 * 2, r2 * 2);
+      cloudCtx.drawImage(puffSprite, -r3, -pf.r * 0.08 - r3, r3 * 2, r3 * 2);
       cloudCtx.restore();
     }
   }
 
-  function tick(now) {
+  function paintFrameNow() {
     if (disposed) return;
-    const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000));
-    lastNow = now; elapsed += dt;
-    if (isDriving) {
-      const t = Math.min(1, (now - driveStart) / 680);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      curLen = startLen + (targetLen - startLen) * eased;
-      placeCruiser(curLen, driveDir);
-      if (t >= 1) isDriving = false;
-    }
-    frontierX += (targetFrontierX - frontierX) * (reducedMotion ? 1 : 1 - Math.exp(-3.4 * dt));
     const vw = host.clientWidth || 1, vh = host.clientHeight || 1;
     const dpr = Math.min(window.devicePixelRatio || 1, 2), scrollX = scroller.scrollLeft, dark = isDarkNow();
     if (mapDirty || Math.abs(scrollX - lastDrawScroll) > 0.25 || dark !== lastDrawDark || vw !== lastDrawW || vh !== lastDrawH) {
@@ -1357,6 +1467,36 @@ export function attachZoomPanoramaController(host, {
     }
     renderAmbientLife(vw, vh, dpr, scrollX, dark);
     drawFogCloudWall(vw, vh, dpr, scrollX, dark);
+  }
+
+  const onScroll = () => {
+    syncPanArrows();
+    paintFrameNow();
+  };
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  syncPanArrows();
+
+  function tick(now) {
+    if (disposed) return;
+    const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000));
+    lastNow = now; elapsed += dt;
+    if (!dragging && Math.abs(momentumVel) > 8) {
+      const vw = scroller.clientWidth || 1;
+      const maxScroll = Math.max(0, PANORAMA_W - vw);
+      const next = Math.max(0, Math.min(maxScroll, scroller.scrollLeft + momentumVel * dt));
+      scroller.scrollLeft = next;
+      momentumVel *= Math.exp(-5.4 * dt);
+      if (next <= 0 || next >= maxScroll || Math.abs(momentumVel) <= 8) momentumVel = 0;
+    }
+    if (isDriving) {
+      const t = Math.min(1, (now - driveStart) / 680);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      curLen = startLen + (targetLen - startLen) * eased;
+      placeCruiser(curLen, driveDir);
+      if (t >= 1) isDriving = false;
+    }
+    frontierX += (targetFrontierX - frontierX) * (reducedMotion ? 1 : 1 - Math.exp(-3.4 * dt));
+    paintFrameNow();
     rafId = requestAnimationFrame(tick);
   }
 
@@ -1391,9 +1531,12 @@ export function attachZoomPanoramaController(host, {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
+      tileCache.clear();
+      scroller.removeEventListener('scroll', onScroll);
       scroller.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointerup', finishPointerDrag);
+      window.removeEventListener('pointercancel', finishPointerDrag);
       scroller.removeEventListener('wheel', onWheel);
     },
   };

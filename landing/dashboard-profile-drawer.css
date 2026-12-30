@@ -24,6 +24,7 @@
   z-index: 75;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
   --pd-paper: #faf5e8;
@@ -53,12 +54,37 @@ html[data-theme="dark"] .profile-drawer {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
   padding: 20px 20px 14px;
   background: #132a22;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
   display: flex;
   flex-direction: column;
   gap: 13px;
+}
+
+.profile-drawer-head .profile-head-row {
+  min-width: 0;
+}
+
+.profile-drawer-head .profile-id-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-width: 0;
+}
+
+.profile-drawer-head .profile-id-meta > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .profile-avatar-btn {
@@ -113,12 +139,15 @@ html[data-theme="dark"] .profile-drawer {
 .profile-drawer-body {
   position: relative;
   z-index: 1;
+  min-width: 0;
   min-height: 0;
+  max-width: 100%;
   padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
 }
 
@@ -158,6 +187,8 @@ html[data-theme="dark"] .profile-drawer {
 /* Flat editorial settings section (single surface, hairline divider) */
 .pd-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 12px;
   padding: 14px 16px;
   border: 1px solid var(--pd-line);
@@ -358,9 +389,32 @@ html[data-theme="dark"] .pd-status.is-err {
 
 .pd-audio-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.pd-audio-head > label {
+  min-width: 0;
+}
+
+.profile-drawer .avatar-color-row {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.profile-drawer .seg-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.profile-drawer .seg-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-drawer .seg-row--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 html[data-theme="dark"] .seg-btn {

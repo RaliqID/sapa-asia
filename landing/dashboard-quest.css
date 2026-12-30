@@ -6697,6 +6697,9 @@ html[data-theme="dark"] .qt-pan-viewport {
   height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
@@ -7040,10 +7043,16 @@ html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan.is-selected .qt-tree-ca
   cursor: pointer;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px rgb(8 20 16 / .34);
-  transition: transform .16s ease, background .16s ease;
+  transition: transform .16s ease, background-color .16s ease, opacity .18s ease;
 }
 
-.qt-pan-arrow:hover {
+.qt-pan-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(.9);
+}
+
+.qt-pan-arrow:hover:not(:disabled) {
   background: var(--q-forest);
   transform: translateY(-50%) scale(1.06);
 }
@@ -7860,6 +7869,19 @@ html[data-theme="dark"] .qt-tree-node--pano::before {
 
   .qt-pan-scale-rule i {
     width: 48px;
+  }
+
+  .qt-pan-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .qt-pan-arrow--left {
+    left: 8px;
+  }
+
+  .qt-pan-arrow--right {
+    right: 8px;
   }
 
   .qt-pan-hint {
