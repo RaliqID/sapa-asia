@@ -3,7 +3,13 @@
 // Track 2: "Medieval: Market Day" by RandomMind (CC0), https://opengameart.org/content/medieval-market-day
 // Track 3: "Fantasy: Rising Moon" by RandomMind (CC0), https://opengameart.org/content/fantasy-rising-moon
 
-const MASTER_GAIN = 1.8;
+const BGM_MAX_GAIN = 0.56;
+
+export function computePerceptualMusicGain(linearVolume) {
+  const v = Math.max(0, Math.min(1, Number(linearVolume) || 0));
+  if (v <= 0.005) return 0;
+  return Math.pow(v, 2.2);
+}
 
 export const VILLAGE_MUSIC_TRACKS = [
   { id: 'firelit-tavern', title: 'Firelit Tavern', src: new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href, gain: 0.72 },
@@ -30,7 +36,7 @@ export function createVillageMusicEngine() {
 
   function targetVolume() {
     if (!active || !enabled || volume <= 0.005 || document.hidden) return 0;
-    const base = volume * currentTrack().gain * MASTER_GAIN * (nightMode ? 0.85 : 1.0);
+    const base = computePerceptualMusicGain(volume) * currentTrack().gain * BGM_MAX_GAIN * (nightMode ? 0.85 : 1.0);
     return Math.min(1, ducked ? base * 0.24 : base);
   }
 
@@ -109,7 +115,7 @@ export function createVillageMusicEngine() {
       if (!audio) { fadeRaf = 0; return; }
       const goal = targetVolume();
       const diff = goal - audio.volume;
-      if (Math.abs(diff) < 0.012) {
+      if (Math.abs(diff) < 0.0015) {
         audio.volume = goal;
         if (goal === 0 && !audio.paused) audio.pause();
         fadeRaf = 0;

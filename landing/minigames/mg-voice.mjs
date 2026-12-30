@@ -1,3 +1,5 @@
+import { getLocale, translateString } from '../i18n.mjs';
+
 const spec = (label, voice, style, pitch, rate) => ({ label, voice, style, pitch, rate });
 
 export const CHARACTER_VOICES = {
@@ -28,27 +30,29 @@ function bakedClipUrl(clipId) {
   return new URL(`../media/minigame/voices/${clipId}.mp3`, import.meta.url).href;
 }
 
-function runBrowserSpeech({ text, profile, note, emit, isStale }) {
+function runBrowserSpeech({ text, profile, note, emit, isStale, locale = 'id' }) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    emit({ status: 'idle', engine: 'browser', note: note || 'Browser tidak mendukung suara.' });
+    emit({ status: 'idle', engine: 'browser', note: note || (locale === 'en' ? 'Browser speech not supported.' : 'Browser tidak mendukung suara.') });
     return;
   }
   try {
     window.speechSynthesis.cancel();
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = 'id-ID';
+    utt.lang = locale === 'en' ? 'en-US' : 'id-ID';
     utt.rate = profile.rate || 1.0;
     utt.pitch = profile.pitch || 1.0;
     const voices = window.speechSynthesis.getVoices?.() || [];
-    const idVoice = voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /^ms/i.test(v.lang));
-    if (idVoice) utt.voice = idVoice;
+    const matchedVoice = locale === 'en'
+      ? (voices.find(v => /^en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)))
+      : (voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /^ms/i.test(v.lang)));
+    if (matchedVoice) utt.voice = matchedVoice;
     utt.onstart = () => { if (!isStale()) emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
     utt.onend = () => { if (!isStale()) emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
     utt.onerror = () => { if (!isStale()) emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
     emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
     window.speechSynthesis.speak(utt);
   } catch {
-    emit({ status: 'idle', engine: 'browser', note: note || 'Gagal memutar suara.' });
+    emit({ status: 'idle', engine: 'browser', note: note || (locale === 'en' ? 'Could not play voice.' : 'Gagal memutar suara.') });
   }
 }
 
@@ -76,19 +80,22 @@ function bindEngineAudioElement(src, profile, engine, seq, ctx, onFailure = null
   });
 }
 
-async function fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx }) {
+async function fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx, locale = 'id' }) {
   const canGemini = await checkGeminiVoiceCap();
   if (seq !== ctx.getSeq()) return;
   if (!canGemini) {
-    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq(), locale });
     return;
   }
   const abort = new AbortController();
   ctx.setAbort(abort);
   try {
+    const style = locale === 'en'
+      ? 'Speak warmly and clearly in natural English as a friendly Asian festival guide.'
+      : profile.style;
     const res = await fetch('/api/gemini-voice', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, voice: profile.voice, style: profile.style }), signal: abort.signal,
+      body: JSON.stringify({ text, voice: profile.voice, style }), signal: abort.signal,
     });
     if (seq !== ctx.getSeq()) return;
     if (res.ok && /^audio\//i.test(res.headers.get('content-type') || '')) {
@@ -98,10 +105,10 @@ async function fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx }) 
       bindEngineAudioElement(url, profile, 'gemini', seq, ctx);
       return;
     }
-    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq(), locale });
   } catch (error) {
     if (seq !== ctx.getSeq() || error?.name === 'AbortError') return;
-    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq(), locale });
   } finally {
     ctx.clearAbort(abort);
   }
@@ -135,24 +142,26 @@ export function createNpcVoiceEngine({ onStateChange, onSpeakingChange } = {}) {
     if (state.status !== 'idle') emit({ status: 'idle' });
   }
 
-  async function speakCharacter(roleKey, rawText, { clipId = '', force = false } = {}) {
-    const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, 320);
+  async function speakCharacter(roleKey, rawText, { clipId = '', force = false, locale = getLocale() } = {}) {
+    const loc = locale === 'en' ? 'en' : 'id';
+    const rawClean = String(rawText || '').replace(/\s+/g, ' ').trim();
+    const text = (loc === 'en' ? translateString(rawClean, 'en') : rawClean).slice(0, 320);
     if ((!text && !clipId) || (!enabled && !force)) return;
     const profile = CHARACTER_VOICES[roleKey] || CHARACTER_VOICES['npc-nara'];
     stop();
     const seq = reqSeq;
-    const clipSrc = bakedClipUrl(clipId);
+    const clipSrc = loc === 'id' ? bakedClipUrl(clipId) : '';
     if (clipSrc) {
       bindEngineAudioElement(clipSrc, profile, 'ai-baked', seq, ctx, () => {
-        if (seq === reqSeq && text) runBrowserSpeech({ text, profile, note: '', emit, isStale: () => seq !== ctx.getSeq() });
+        if (seq === reqSeq && text) runBrowserSpeech({ text, profile, note: '', emit, isStale: () => seq !== ctx.getSeq(), locale: loc });
       });
       return;
     }
-    const cacheKey = `${profile.voice}|${text}`;
+    const cacheKey = `${loc}|${profile.voice}|${text}`;
     const cachedUrl = urlCache.get(cacheKey);
     if (cachedUrl) { bindEngineAudioElement(cachedUrl, profile, 'gemini', seq, ctx); return; }
     emit({ status: 'loading', engine: 'gemini', speaker: profile.label, voiceName: profile.voice, note: '' });
-    await fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx });
+    await fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx, locale: loc });
   }
 
   return {
