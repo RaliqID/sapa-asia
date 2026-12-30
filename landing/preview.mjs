@@ -772,7 +772,14 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
     if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
   }
   const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
-  const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
+  const isCloudRuntime = Boolean(
+    cli.env.K_SERVICE
+    || cli.env.RAILWAY_ENVIRONMENT
+    || cli.env.RENDER
+    || cli.env.FLY_APP_NAME
+    || cli.env.DYNO
+  );
+  const bindHost = cli.env.HOST?.trim() || (isCloudRuntime ? '0.0.0.0' : host);
   const { url, close } = await startPreviewServer({
     port: cli.env.PORT?.trim() || envPort || 3000,
     host: bindHost,

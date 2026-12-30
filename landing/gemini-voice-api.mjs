@@ -1,3 +1,5 @@
+import { isTrustedOrigin } from './http-origin.mjs';
+
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-preview-tts';
 const FALLBACK_GEMINI_MODEL = 'gemini-2.5-flash';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -68,15 +70,7 @@ function parseSampleRate(mimeType) {
 }
 
 function hasLocalOrigin(request) {
-  const port = request.socket.localPort;
-  const authority = request.headers.host;
-  if (authority !== `127.0.0.1:${port}` && authority !== `localhost:${port}`) return false;
-  try {
-    const parsed = new URL(request.headers.origin ?? '');
-    return parsed.protocol === 'http:' && parsed.host === authority && parsed.pathname === '/';
-  } catch {
-    return false;
-  }
+  return isTrustedOrigin(request, { allowHttps: true, requireRootPath: true });
 }
 
 async function readJsonBody(request) {

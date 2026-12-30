@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
+import { isTrustedOrigin } from './http-origin.mjs';
 
 const catalogNameById = (() => {
   try {
@@ -79,15 +80,7 @@ function resolveProviderEndpoint(configuredUrl) {
 }
 
 function hasLocalOrigin(request) {
-  const port = request.socket.localPort;
-  const authority = request.headers.host;
-  if (authority !== `127.0.0.1:${port}` && authority !== `localhost:${port}`) return false;
-  try {
-    const parsed = new URL(request.headers.origin ?? '');
-    return parsed.protocol === 'http:' && parsed.host === authority && parsed.pathname === '/';
-  } catch {
-    return false;
-  }
+  return isTrustedOrigin(request, { allowHttps: true, requireRootPath: true });
 }
 
 async function readRequest(request) {

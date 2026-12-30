@@ -1,0 +1,15 @@
+{
+  "name": "sapa-asia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explorer Passport platform for all 48 Asian countries (UN M49): 3D Atlas, 48-country Language Studio, Quest 10-Pos, 3D Festival Island, and 8 mini-games.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node landing/preview.mjs",
+    "build": "node scripts/build-static.mjs",
+    "test": "node --test landing/test/*.test.mjs"
+  }
+}

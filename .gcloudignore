@@ -1,5 +1,6 @@
 .git/
 .env*
+.local/
 .venv/
 venv/
 __pycache__/
@@ -9,6 +10,8 @@ node_modules/.cache/
 .cache/
 .turbo/
 coverage/
+dist/
+build/
 *.map
 *.d.ts
 *.tsbuildinfo
@@ -25,4 +28,4 @@ design/
 docs/
 scripts/
 *.md
-jalankan.bat
+*.bat

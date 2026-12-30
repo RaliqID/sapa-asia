@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { detectEmailDelivery, sendVerificationEmail } from './smtp-client.mjs';
 import { sanitizeProgressPayload } from './progression.mjs';
 import { verifyTotpCode } from './totp.mjs';
+import { isTrustedOrigin } from './http-origin.mjs';
 
 const COOKIE_NAME = 'sapa_sid';
 const VALID_ROLES = new Set(['user', 'admin', 'owner']);
@@ -114,17 +115,7 @@ function safeEqualHex(a, b) {
 }
 
 function hasLocalOrigin(request) {
-  const port = request.socket.localPort;
-  const authority = request.headers.host;
-  if (authority !== `127.0.0.1:${port}` && authority !== `localhost:${port}`) return false;
-  const origin = request.headers.origin;
-  if (!origin) return false;
-  try {
-    const parsed = new URL(origin);
-    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.host === authority;
-  } catch {
-    return false;
-  }
+  return isTrustedOrigin(request, { allowHttps: true, requireRootPath: false });
 }
 
 function parseCookies(header) {
