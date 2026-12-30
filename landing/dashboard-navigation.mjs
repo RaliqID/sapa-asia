@@ -260,7 +260,8 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
     if (dom.whipVeilEl) { dom.whipVeilEl.style.opacity = '0'; dom.whipVeilEl.style.transform = ''; }
     for (const [key, panel] of Object.entries(dom.viewPanels)) {
       if (!panel) continue;
-      panel.classList.remove('is-leaving', 'is-entering');
+      panel.classList.remove('is-leaving', 'is-entering', 'is-page-enter', 'is-stage-fade', 'is-journal-swap');
+      delete panel.dataset.swapDir;
       panel.style.transform = ''; panel.style.opacity = ''; panel.style.filter = '';
       panel.hidden = key !== state.view;
     }
@@ -270,7 +271,8 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
     if (!Object.hasOwn(dom.viewPanels, viewName) || !dom.viewPanels[viewName]) return;
     const sub = getSubsystems();
     const prevView = state.view;
-    const shouldAnimate = hasMountedInitialView && prevView !== viewName && !options.fromHistory
+    const wasMounted = hasMountedInitialView;
+    const shouldAnimate = wasMounted && prevView !== viewName && !options.fromHistory
       && (prevView === 'atlas' || prevView === 'desk') && (viewName === 'atlas' || viewName === 'desk') && !motion.matches;
 
     cancelViewTransitions();
@@ -302,6 +304,7 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
     if (options.focus) { window.scrollTo({ top: 0, behavior: 'instant' }); dom.dashMainEl?.focus({ preventScroll: true }); }
     if (viewName === 'discover') void sub.starter.open(state.selectedMapId);
     if (viewName === 'basics') void sub.basics.open(state.selectedMapId, { focus: options.focus, topic: options.topic });
+    const shouldPageAnimate = wasMounted && prevView && prevView !== viewName && !shouldAnimate && !motion.matches;
     if (shouldAnimate && dom.viewPanels[prevView] && dom.viewPanels[viewName]) {
       const dive = runCameraDiveAnimation({
         prevPanel: dom.viewPanels[prevView], nextPanel: dom.viewPanels[viewName],
@@ -316,6 +319,23 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
       });
       activeViewAnims = dive.anims;
       viewTransitionTimer = dive.timer;
+    } else if (shouldPageAnimate && dom.viewPanels[viewName]) {
+      const nextPanel = dom.viewPanels[viewName];
+      const isJournalPair = (prevView === 'calendar' && viewName === 'coach')
+        || (prevView === 'coach' && viewName === 'calendar');
+      if (isJournalPair) {
+        nextPanel.dataset.swapDir = viewName === 'coach' ? 'forward' : 'back';
+        nextPanel.classList.add('is-journal-swap');
+      } else if (viewName === 'atlas' || viewName === 'minigame' || viewName === 'expedition') {
+        nextPanel.classList.add('is-stage-fade');
+      } else {
+        nextPanel.classList.add('is-page-enter');
+      }
+      viewTransitionTimer = window.setTimeout(() => {
+        nextPanel.classList.remove('is-page-enter', 'is-stage-fade', 'is-journal-swap');
+        delete nextPanel.dataset.swapDir;
+        viewTransitionTimer = 0;
+      }, 360);
     }
   };
 }

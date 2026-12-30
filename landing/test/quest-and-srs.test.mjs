@@ -1291,3 +1291,32 @@ test('D2: dossier courses pair matching exampleScript/Reading/Meaning, weekly XP
   assert.match(helperSrc, /QUICK_COMMANDS/, 'Global search must expose quick command palette actions');
   assert.match(helperSrc, /event\.key\.toLowerCase\(\) === 'k'/, 'Global shortcuts must handle Ctrl+K / Cmd+K');
 });
+
+test('D3: Ruang Bahasa has Quest-parity view/step transitions and Ask Nara locks to single-viewport desktop layout', async () => {
+  const { readFileSync } = await import('node:fs');
+  const langJs = readFileSync(new URL('../dashboard-language.mjs', import.meta.url), 'utf8');
+  const langCss = readFileSync(new URL('../dashboard-language.css', import.meta.url), 'utf8');
+  const dashCss = readFileSync(new URL('../dashboard.css', import.meta.url), 'utf8');
+  const coachCss = readFileSync(new URL('../dashboard-journal-coach.css', import.meta.url), 'utf8');
+
+  assert.match(langCss, /@keyframes rbStageSwap/, 'Ruang Bahasa must define rbStageSwap keyframe');
+  assert.match(langCss, /@keyframes rbStepSlide/, 'Ruang Bahasa must define rbStepSlide keyframe');
+  assert.match(langCss, /@keyframes rbTileIn/, 'Ruang Bahasa must define rbTileIn keyframe');
+  assert.match(langCss, /@keyframes rbRiseIn/, 'Ruang Bahasa must define rbRiseIn keyframe');
+  assert.match(langCss, /@keyframes rbBubbleIn/, 'Ruang Bahasa must define rbBubbleIn keyframe');
+  assert.match(langCss, /prefers-reduced-motion:\s*reduce[\s\S]*?\.rb-anim-stage/, 'Ruang Bahasa animations must honor prefers-reduced-motion');
+  assert.match(langJs, /function applyTransitionClasses\(/, 'Ruang Bahasa must apply transition classes on phase/step/card swaps');
+  assert.match(langJs, /rb-anim-stage/, 'Ruang Bahasa must animate stage transitions');
+  assert.match(langJs, /rb-anim-step/, 'Ruang Bahasa must animate step transitions');
+  assert.match(langJs, /rb-anim-tile/, 'Ruang Bahasa must stagger lobby/topic cards');
+
+  assert.match(dashCss, /\.dash-shell\[data-view="coach"\][\s\S]*?height:\s*100dvh;[\s\S]*?overflow:\s*hidden;/, 'Ask Nara must lock desktop shell to 100dvh with no outer page scroll');
+  assert.match(dashCss, /@keyframes dashPageEnter/, 'Dashboard must define smooth page-switch enter animation');
+  assert.match(coachCss, /\.journal-calendar\.ed-page[\s\S]*?max-width:\s*1080px;[\s\S]*?padding:\s*clamp\(22px, min\(3\.5vw, 4\.8vh\), 52px\)/, 'Kalender and Ask Nara must share identical top spacing and width');
+  assert.match(coachCss, /\.learning-room--coach\.ed-page[\s\S]*?height:\s*100%;[\s\S]*?max-width:\s*1080px;[\s\S]*?display:\s*flex;[\s\S]*?flex-direction:\s*column;[\s\S]*?overflow:\s*hidden;/, 'Ask Nara container must fit viewport as non-scrolling flex column aligned with Kalender');
+  assert.match(coachCss, /\.learning-room--coach \.na-grid[\s\S]*?flex:\s*1 1 0;[\s\S]*?min-height:\s*0;/, 'Ask Nara two-column spread must fill remaining viewport height cleanly');
+  assert.match(coachCss, /@keyframes edSlideFromRight[\s\S]*?@keyframes edSlideFromLeft/, 'Kalender <-> Ask Nara switch must animate directionally');
+  const navJs = readFileSync(new URL('../dashboard-navigation.mjs', import.meta.url), 'utf8');
+  assert.match(navJs, /is-journal-swap/, 'Navigation must trigger directional journal/coach swap animation');
+  assert.match(navJs, /is-page-enter/, 'Navigation must animate page switches across dashboard views');
+});
